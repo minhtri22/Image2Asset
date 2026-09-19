@@ -3,7 +3,7 @@
   "current_stage": "R2.5-A-SCD",
   "current_protocol": "R2.5-A spatial correspondence diagnostic",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
+  "status": "R2_5_A_SCD_DIAGNOSTIC_COMPLETE_NOT_SUPPORTED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "git pull origin main; run RUN_R2_5_A_SCD_WINDOWS.ps1 with existing dataset, local DINO snapshot, and frozen renders; return SCD_RESULT.json and SCD_CASES.csv.provenance.json",
+  "next_action": "close the DINO patch-correspondence rescue family; perform a label-independent representation-family selection review before opening any new candidate",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -162,7 +162,7 @@
     }
   },
   "r2_5_a_scd": {
-    "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
+    "status": "DIAGNOSTIC_COMPLETE",
     "parent_stage": "R2.4-B-FMD",
     "parent_candidate": "PO-DINO-MVC-v1",
     "parent_candidate_closed": true,
@@ -183,6 +183,36 @@
     "github_actions_commit": "ef90d79cbac75aec7c444a19f64609aa1fc0c2b9",
     "github_actions": "PASS",
     "scd_contract_tests": "14/14 PASS",
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "workstation_final_run": {
+      "consistency_pass": true,
+      "max_abs_diff": 0,
+      "H_SCD1_missing_spatial_coherence_signal": "NOT_SUPPORTED",
+      "metrics": {
+        "accept_object_balanced_auc": 0.5375611415241789,
+        "accept_ci95": [
+          0.4075755626505503,
+          0.659544860942339
+        ],
+        "reject_object_balanced_auc": 0.5038943707971764,
+        "reject_ci95": [
+          0.40654781944864204,
+          0.5986150112418931
+        ],
+        "ordinal_object_balanced_concordance": 0.5127166674907729,
+        "ordinal_ci95": [
+          0.420039506098733,
+          0.5990684237184856
+        ]
+      },
+      "candidate_promotion_allowed": false,
+      "new_score_selection_allowed": false,
+      "holdout100": "SEALED",
+      "artifact_hashes": {
+        "SCD_RESULT_json": "5a344058d590d7f751986873352d0941c9a6ec9339f9758eee82dbc9a6d19137",
+        "SCD_CASES_provenance_json": "f094c466f674619a535405cc585cfce2660982078be63b4b2b7d1e3d734becb5",
+        "SCD_CASES_csv": "240b0d5efee55348788bc41e9543c063ff5f48e1140418f96044e974d28499a9"
+      }
+    }
   }
 }
