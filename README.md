@@ -182,6 +182,29 @@ STOP FOR EXPLICIT QUALITY-GATE STRATEGY REVIEW
 
 Chi tiết evidence: [evidence/r2_1_b/](./evidence/r2_1_b/) và [lineage.md](./lineage.md).
 
+### Kết luận strategy review sau R2.1-B
+
+Review tiếp theo đã tái dựng M0 và giải thích khoảng cách giữa validation AUC 0.8846 và object-level LOOO 0.6891:
+
+```text
+validation cross-object AUC      0.8987
+validation cross-pair fraction   87.3%
+
+LOOO cross-object AUC            0.6852
+mixed-object-fold macro AUC      0.6270
+```
+
+Nghĩa là fixed validation split đang hưởng lợi đáng kể từ **between-object composition**. M0 không nhận `object_id` trực tiếp, nhưng các GT metrics mang dấu vết morphology / reconstruction difficulty đủ mạnh để tạo object-conditioned proxy.
+
+Quan trọng hơn, M0 dùng Chamfer/p95/F-score so với **GT mesh**. Production không có GT mesh, nên M0 chỉ còn vai trò **offline research oracle / diagnostic**, không phải production gate.
+
+Xem đầy đủ:
+
+- [R2.1 Quality-Gate Strategy Review](./docs/R2_1_QUALITY_GATE_STRATEGY_REVIEW.md)
+- [Review QA](./docs/R2_1_QUALITY_GATE_STRATEGY_REVIEW_QA.md)
+- [M0 Generalization Audit](./evidence/r2_1_quality_gate_review/M0_GENERALIZATION_AUDIT.json)
+
+
 ---
 
 ## Scientific / engineering guardrails
@@ -336,7 +359,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất là **explicit quality-gate strategy review sau R2.1-B INCONCLUSIVE**. Chỉ khi một candidate rule được freeze mới được mở `holdout100`.
+Mốc gần nhất là **quality-gate target/evaluation redesign**. Review đã xác định M0 không phải production gate vì phụ thuộc GT mesh và validation AUC bị chi phối mạnh bởi object composition. Chỉ khi production-observable candidate + operating rule được freeze mới được mở `holdout100`.
 
 ---
 
