@@ -597,7 +597,6 @@ Oracle-only:
 - holdout-derived information
 
 Production candidates may use only signals available before the publish decision:
-
 - source image
 - clean segmentation if part of the production preprocessing contract
 - generated 3D asset
@@ -1198,7 +1197,6 @@ pytorch_model.bin
 ~~~
 
 Fail-closed verification:
-
 1. `config.json` must match the frozen ViT-B/16 architecture fields;
 2. `pytorch_model.bin` SHA256 must exactly equal the value above;
 3. preflight verifies the snapshot before Blender;
@@ -1612,4 +1610,82 @@ R2.4-B-FMD               PREREGISTERED / READY FOR WORKSTATION
 PO-DINO-MVC-v2           NOT OPEN
 holdout100               SEALED
 NEXT                      EXTRACT 3120 PER-VIEW SCORES → RUN FROZEN FMD ADJUDICATOR
+~~~
+
+---
+
+## R2.4-B-FMD — workstation attempt 1 — PRE-EXTRACTION PATH RESOLUTION FAILURE / NO DIAGNOSTIC VERDICT
+
+Date: 2026-09-19.
+
+The first FMD workstation attempt did not reach the diagnostic extraction loop.
+
+Observed:
+
+~~~text
+=== R2.4-B-FMD LABEL-FREE EXTRACTION ===
+local DINO snapshot loaded
+FileNotFoundError:
+C:\Users\minht\r2_4_b_results\assets\case_manifest.csv
+~~~
+
+Root cause:
+
+The PowerShell wrapper kept the default CaseManifest, ArchivedOof, and OutDir as relative paths and then used .NET GetFullPath directly. On this workstation, the process current directory used by .NET was C:\Users\minht, not the repository root on D:. Therefore the default case-manifest path was resolved outside the repository.
+
+Classification:
+
+~~~text
+PRE_EXTRACTION_PATH_RESOLUTION_FAILURE
+NO DIAGNOSTIC VERDICT
+~~~
+
+Scientific boundary:
+
+~~~text
+case manifest read           NO
+per-view extraction loop     NOT STARTED
+3120 per-view score rows     NOT PRODUCED
+labels used                  NO
+H-FM1/H-FM2/H-FM3            NOT ADJUDICATED
+PO-DINO-MVC-v1               REMAINS CLOSED
+holdout100                   SEALED
+~~~
+
+The ViT loader emitted a warning that pooler weights were newly initialized. FMD and parent R2.4-B use last_hidden_state patch tokens only; the pooler output is not read. Therefore this warning does not alter the frozen measurement path and no loader/model change was made.
+
+### Path fix
+
+The wrapper now uses a repository-root-aware path resolver:
+
+~~~text
+relative path  → resolve against repository root
+absolute path  → preserve as absolute
+~~~
+
+Resolved paths are validated before invoking the extractor.
+
+The contract test additionally forbids regression to direct GetFullPath(CaseManifest) behavior.
+
+QA:
+
+~~~text
+commit                     661f4615edca11251f58a709e08cff73a623e6f1
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    PASS
+FMD contract tests         14/14 PASS
+GitHub Actions             PASS
+~~~
+
+Decision:
+
+~~~text
+R2.4-B-FMD = PREREGISTERED / NOT YET SCIENTIFICALLY RUN
+NEXT = RERUN SAME FROZEN FMD PROTOCOL
+NO MODEL CHANGE
+NO AGGREGATOR CHANGE
+NO LABEL USE DURING EXTRACTION
+HOLDOUT100 = SEALED
 ~~~
