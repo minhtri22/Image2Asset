@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.4-B",
-  "current_protocol": "QG-TARGET-EVAL-v1.0",
+  "current_stage": "R2.4-B-FMD",
+  "current_protocol": "R2.4-B-FMD diagnostic protocol",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "R2_4_B_FAIL_GROUP_DISCRIMINATION_GATE",
+  "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -68,12 +68,66 @@
       "budget_complete": false,
       "selected_operating_point": null,
       "verdict": "FAIL_GROUP_DISCRIMINATION_GATE",
-      "exact_metric_json_ingest": "PENDING",
+      "exact_metric_json_ingest": "COMPLETE",
       "scientific_candidate_closed": true,
-      "post_hoc_tuning_forbidden": true
+      "post_hoc_tuning_forbidden": true,
+      "metrics": {
+        "accept_object_balanced_auc": 0.6441320518185532,
+        "accept_ci95": [
+          0.5306386186939693,
+          0.7554714101614848
+        ],
+        "reject_object_balanced_auc": 0.5273598768066027,
+        "reject_ci95": [
+          0.39060679438601725,
+          0.6411529817606638
+        ],
+        "ordinal_object_balanced_concordance": 0.5313070954862011,
+        "ordinal_ci95": [
+          0.40182410127773344,
+          0.6300704505282356
+        ]
+      },
+      "evidence_bundle_sha256": "6fd3eb784ce555b3e32d21548e1e521ec9448592b28d27134a7a4f635a34ff65",
+      "provenance": {
+        "model_load_mode": "local_verified_snapshot",
+        "pytorch_model_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+        "device": "xpu",
+        "cases": 120,
+        "labels_accessed_during_scoring": false,
+        "holdout_accessed": false,
+        "resolved_commit_hash": null,
+        "config_sha256_archived": false
+      }
+    },
+    "failure_mode_analysis": {
+      "status": "COMPLETE_INITIAL_DECOMPOSITION",
+      "boundary_collapse": "BORDERLINE_REJECT",
+      "object_eta_squared": 0.4335495555345926,
+      "label_eta_squared": 0.05595028084751002,
+      "within_object_reject_auc_mean": 0.43547867063492063,
+      "cross_object_reject_auc_mean": 0.535349546908488,
+      "within_object_ordinal_mean": 0.3898051209543145,
+      "cross_object_ordinal_mean": 0.543611615010713,
+      "max_view_mechanism": "UNRESOLVED_REQUIRES_FULL_26_VIEW_VECTOR",
+      "representation_vs_aggregation": "UNRESOLVED"
     }
   },
   "holdout100": "SEALED",
-  "next_action": "ingest exact QUALITY_GATE_EVAL.json and score provenance from workstation; then analyze failure modes without tuning PO-DINO-MVC-v1 on current labels",
-  "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json"
+  "next_action": "git pull origin main; run RUN_R2_4_B_FMD_WINDOWS.ps1 using the existing 3120 frozen renders and verified local DINO snapshot; return FMD_RESULT.json and PER_VIEW_SCORES.csv.provenance.json",
+  "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json",
+  "r2_4_b_fmd": {
+    "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
+    "parent_candidate": "PO-DINO-MVC-v1",
+    "candidate_promotion_allowed": false,
+    "labels_forbidden_during_extraction": true,
+    "cases": 120,
+    "views_per_case": 26,
+    "expected_rows": 3120,
+    "bootstrap_seed": 20260920,
+    "bootstrap_resamples": 2000,
+    "github_actions_commit": "4d71f113f656482e0c075462e5f87ad3904ed70b",
+    "github_actions": "PASS",
+    "holdout100": "SEALED"
+  }
 }
