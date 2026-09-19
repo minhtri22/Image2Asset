@@ -1197,8 +1197,7 @@ Fail-closed verification:
 1. `config.json` must match the frozen ViT-B/16 architecture fields;
 2. `pytorch_model.bin` SHA256 must exactly equal the value above;
 3. preflight verifies the snapshot before Blender;
-4. scoring verifies it again immediately before model load;
-5. local load uses `local_files_only=True`;
+4. scoring verifies it again immediately before model load;5. local load uses `local_files_only=True`;
 6. provenance continues to record canonical model ID/revision and additionally records local load mode + weights SHA.
 
 This is classified as:
@@ -2109,3 +2108,128 @@ evidence/r2_5_a_scd/
 PO-DINO-MVC-v1 remains CLOSED.
 
 holdout100 remains SEALED.
+
+---
+
+## R2.6 — Representation-Family Selection / XF0 — OPEN
+
+Date: 2026-09-19.
+
+Trigger:
+
+~~~text
+PO-DINO-MVC-v1          CLOSED / FAIL
+R2.4-B-FMD H-FM1       SUPPORTED
+R2.5-A-SCD H-SCD1      NOT SUPPORTED
+~~~
+
+Therefore no further DINO patch-score rescue is permitted on the current 120 labels.
+
+A label-independent representation-family review was performed using:
+
+~~~text
+production-observable inputs
+structural-correspondence architectural fit
+license suitability
+checkpoint reproducibility
+commodity-hardware feasibility
+implementation complexity
+independence from current utility labels
+~~~
+
+The current 120 utility labels were not used to rank families.
+
+Reviewed:
+
+~~~text
+XFeat            selected for label-free feasibility
+LightGlue        deferred
+Tiny RoMa/RoMa   deferred pending XFeat feasibility
+MASt3R           not selected for production path
+VGGT             deferred
+~~~
+
+XFeat selection is based on its dedicated local-feature representation, sparse/semi-dense matching support, CPU-oriented deployment design, and Apache-2.0 source path.
+
+Pinned implementation:
+
+~~~text
+repository
+verlab/accelerated_features
+
+source commit
+e92685f57f8318b18725c5c8c0bd28c7fe188d9a
+
+official weight
+weights/xfeat.pt
+
+Git blob SHA1
+9da942e9c7406b8add3746bf98d4b1840233cd92
+~~~
+
+### R2.6-XF0 protocol
+
+XF0 is label-free feasibility only, not a production candidate.
+
+Inputs:
+
+~~~text
+120 development-visible source images
+26 frozen neutral renders per case
+3120 source/render pairs
+review labels = forbidden
+GT metrics    = forbidden
+holdout100    = sealed
+~~~
+
+Frozen XFeat extraction:
+
+~~~text
+top_k               1024
+detection_threshold 0.05
+mutual NN matching  no cosine cutoff
+RGB preprocessing   256 × 256
+~~~
+
+Mechanical matchability:
+
+~~~text
+a case is mechanically matchable
+iff at least one of 26 views has >=8 mutual correspondences
+~~~
+
+The count 8 is used only as the minimum correspondence count for the classical eight-point epipolar formulation, not as a reconstruction-quality threshold.
+
+XF0 verdicts:
+
+~~~text
+FEASIBLE_FOR_CANDIDATE_DESIGN
+REPRESENTATION_FEASIBILITY_FAILURE
+~~~
+
+No utility label is consulted.
+
+### QA
+
+Initial CI failed because the static test prohibited the substring review_label and therefore incorrectly rejected the allowed provenance field review_labels_accessed=false.
+
+The test was corrected to forbid actual review-label column access / label attachment instead.
+
+Final QA:
+
+~~~text
+commit                 50478a113b0c70cd7b70456ca18de01729830efd
+Compile                PASS
+XF0 contract tests     18/18 PASS
+GitHub Actions         PASS
+~~~
+
+Decision:
+
+~~~text
+R2.6-XF0               PREREGISTERED / READY
+new production candidate  NO
+current utility labels    NOT USED
+holdout100                SEALED
+NEXT                      LABEL-FREE XFEAT FEASIBILITY RUN
+~~~
