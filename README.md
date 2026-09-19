@@ -207,6 +207,52 @@ Xem đầy đủ:
 
 ---
 
+## R2.3 / R2.4 — trạng thái hiện tại
+
+R2.3 đã xác nhận evaluator mới có thể nhận ra signal thật bằng M0 oracle, nhưng M0 vẫn **không deployable** vì cần GT mesh.
+
+R2.4-A thử candidate production-observable đầu tiên từ metadata/runtime/legacy diagnostics:
+
+```text
+PO-META-v0
+accept OB-AUC lower CI   0.5134
+reject OB-AUC lower CI   0.4926   ← FAIL
+ordinal lower CI         0.5076
+```
+
+Verdict:
+
+```text
+FAIL_GROUP_DISCRIMINATION_GATE
+DO NOT PROMOTE
+DO NOT POST-HOC TUNE
+```
+
+R2.4-B hiện đã được preregister:
+
+```text
+PO-DINO-MVC-v1
+source RGBA object
+  vs
+26 neutral renders of final.glb
+  via
+frozen DINO patch correspondence
+
+GT mesh input       NO
+label fitting       NO
+holdout access      NO
+```
+
+Chi tiết:
+
+- [R2.3 Evaluation Qualification](./docs/R2_3_EVALUATION_QUALIFICATION.md)
+- [R2.3 Risk-Budget Power](./docs/R2_3_RISK_BUDGET_POWER.md)
+- [R2.4-A PO-META-v0](./docs/R2_4_A_PO_META_V0_RESULT.md)
+- [R2.4-B PO-DINO-MVC-v1 Plan](./docs/R2_4_B_PO_DINO_MVC_V1_PLAN.md)
+- [R2.4-B QA](./docs/R2_4_B_PO_DINO_MVC_V1_QA.md)
+
+---
+
 ## Scientific / engineering guardrails
 
 Dự án áp dụng một số nguyên tắc cố định:
@@ -359,7 +405,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất là **chốt product risk budget rồi mới thiết kế candidate production-observable theo R2.2**. Chỉ khi candidate qua nested object-group development gate, operating point được freeze và fresh 10-object confirmation PASS mới được mở `holdout100`.
+Mốc gần nhất là **chạy R2.4-B PO-DINO-MVC-v1 theo preregistration đã freeze**. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy; fresh confirmation đã được power-review và dự kiến tăng từ 100 lên 200 cases nếu policy này được phê duyệt. `holdout100` vẫn sealed.
 
 ---
 
