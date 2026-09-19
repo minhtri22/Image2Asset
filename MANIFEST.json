@@ -1,0 +1,16 @@
+{
+  "package": "image2asset_r2_1_b_v2.2.0",
+  "stage": "R2.1-B",
+  "predecessor": "R2.1-A.d FAIL_SILHOUETTE_FAMILY",
+  "changed_variable": "visible part-topology measurement family only",
+  "frozen_review_rows": 120,
+  "frozen_best_view_source": "R2.1-A.d mv_best_direction",
+  "holdout_policy": "MUST_NOT_ACCESS",
+  "status": "QA_PASS_READY_FOR_WORKSTATION_RUN",
+  "qa": "32/32 PASS",
+  "self_test": "7/7 PASS",
+  "synthetic_integration": "24/24 PASS",
+  "real_glb_smoke": "2/2 PASS",
+  "source_mask_contract": "staged500 RGBA alpha > 0",
+  "mesh_raster_contract": "exact orthographic triangle union"
+}
