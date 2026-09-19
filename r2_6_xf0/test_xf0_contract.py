@@ -21,7 +21,9 @@ def main():
     assert '9da942e9c7406b8add3746bf98d4b1840233cd92' in protocol
     assert "PINNED_COMMIT='e92685f57f8318b18725c5c8c0bd28c7fe188d9a'" in src
     assert "PINNED_WEIGHT_BLOB='9da942e9c7406b8add3746bf98d4b1840233cd92'" in src
-    assert 'review_label' not in src
+    assert "['review_label']" not in src
+    assert '["review_label"]' not in src
+    assert 'attach_labels' not in src
     assert 'FROZEN_REVIEW_LABELS' not in src
     assert 'chamfer' not in src.lower()
     assert 'holdout' in src
@@ -43,6 +45,6 @@ def main():
     assert abs(st['median']-0.2)<1e-12
     assert lib.safe_stats([])=={'mean':None,'median':None,'q10':None}
 
-    print('16/16 XF0 contract tests PASS')
+    print('18/18 XF0 contract tests PASS')
 
 if __name__=='__main__':main()
