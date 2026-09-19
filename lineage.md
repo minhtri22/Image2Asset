@@ -897,7 +897,6 @@ vs
 neutral multi-view renders of generated final.glb
 using frozen DINO patch representation correspondence
 ~~~
-
 Frozen before execution:
 
 ~~~text
@@ -1797,7 +1796,6 @@ max        0.43355        0.05595
 median     0.38001        0.02259
 q25        0.51998        0.08712
 ~~~
-
 However q25 violates the required ordinal condition:
 
 ~~~text
@@ -1845,4 +1843,145 @@ H-FM3          NOT SUPPORTED
 PO-DINO-MVC-v1 CLOSED
 holdout100     SEALED
 NEXT           diagnostic-only spatial-correspondence mechanism probe
+~~~
+
+---
+
+## R2.5-A-SCD — Spatial Correspondence Diagnostic — PREREGISTERED
+
+Date: 2026-09-19.
+
+Trigger:
+
+~~~text
+R2.4-B-FMD
+H-FM1 representation/tested-summary insufficiency = SUPPORTED
+H-FM2 max-view opportunism = NOT SUPPORTED
+H-FM3 object/morphology confound = NOT SUPPORTED under frozen rule
+~~~
+
+Therefore the next step does not alter the encoder, view selector, or scalar aggregator. It tests one narrower mechanism:
+
+> Does spatial coherence in the existing DINO cosine nearest-neighbor matches carry reject/ordinal utility information that the unordered parent scalar discards?
+
+### Architectural motivation
+
+The parent score computes cosine nearest-neighbor matching over foreground patch token sets and then averages row/column maxima.
+
+Therefore, after encoding:
+
+~~~text
+permuting token order does not change the parent cosine score
+~~~
+
+because row/column maxima of the similarity matrix are permutation invariant.
+
+This is a capability property of the score, not yet a causal explanation of the R2.4-B failure.
+
+### Frozen changed variable
+
+Only one new diagnostic measurement is introduced:
+
+~~~text
+spatial coherence of the frozen parent best-view patch matches
+~~~
+
+The parent best view remains the exact max-cosine view frozen in R2.4-B-FMD.
+
+No alternative view selection is allowed.
+
+For each case, source-to-render and render-to-source cosine nearest-neighbor assignments are converted to normalized 2D patch-grid coordinates. A 2D similarity Procrustes transform is fitted independently in each direction, allowing translation, isotropic scale, rotation, and reflection.
+
+Frozen quantities:
+
+~~~text
+spatial_distortion = mean(forward normalized RMS, backward normalized RMS)
+spatial_coherence  = -spatial_distortion
+~~~
+
+### Consistency gates
+
+Before label analysis:
+
+~~~text
+PER_VIEW_SCORES.csv SHA256
+31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf
+
+each case has exactly 26 frozen views
+
+abs(recomputed parent score - frozen parent score) <= 1e-6
+for all 120 cases
+~~~
+
+Any violation terminates the stage without a mechanism verdict.
+
+### Primary hypothesis
+
+~~~text
+H-SCD1 — missing spatial-coherence signal
+~~~
+
+After label-free extraction is frozen, spatial_coherence is evaluated with the unchanged QG object-balanced metric definitions.
+
+Support H-SCD1 only if:
+
+~~~text
+REJECT object-balanced AUC lower 95% CI > 0.5
+AND
+ordinal object-balanced concordance lower 95% CI > 0.5
+~~~
+
+Bootstrap:
+
+~~~text
+2000 object-cluster resamples
+seed 20260921
+~~~
+
+The ACCEPT metric is reported but is not part of the support rule because ACCEPT-side signal already existed in the parent family.
+
+### Governance
+
+~~~text
+diagnostic only                     YES
+candidate promotion                 FORBIDDEN
+new score selection on current 120  FORBIDDEN
+PO-DINO-MVC-v1                      REMAINS CLOSED
+fresh identities for new candidate REQUIRED
+holdout100                          SEALED
+~~~
+
+If H-SCD1 is supported, a spatially-aware production candidate may be designed prospectively but must be confirmed on fresh object identities.
+
+If H-SCD1 is not supported, the spatial-correspondence rescue hypothesis is closed and no additional spatial penalties may be tuned on the current 120 labels.
+
+### QA
+
+A negative-control contract test uses the same token multiset with a non-geometric patch permutation.
+
+Expected and verified:
+
+~~~text
+parent unordered cosine score    unchanged
+spatial distortion               changes strongly
+~~~
+
+This demonstrates that the new diagnostic measures information actually discarded by the parent scalar.
+
+GitHub Actions:
+
+~~~text
+commit                  ef90d79cbac75aec7c444a19f64609aa1fc0c2b9
+Compile                 PASS
+SCD contract tests      14/14 PASS
+overall lightweight QA  PASS
+~~~
+
+Decision:
+
+~~~text
+R2.5-A-SCD    PREREGISTERED / READY FOR WORKSTATION
+candidate     NONE NEW
+holdout100    SEALED
+NEXT          RUN LABEL-FREE SCD EXTRACTION → FROZEN H-SCD1 ADJUDICATION
 ~~~
