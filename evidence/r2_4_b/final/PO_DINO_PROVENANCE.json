@@ -1,0 +1,13 @@
+{
+  "candidate": "PO-DINO-MVC-v1",
+  "model": "facebook/dino-vitb16",
+  "requested_revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+  "resolved_commit_hash": null,
+  "model_load_mode": "local_verified_snapshot",
+  "local_model_dir": "D:\\I2A\\models\\dino-vitb16-f010b059",
+  "pytorch_model_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+  "device": "xpu",
+  "cases": 120,
+  "labels_accessed_during_scoring": false,
+  "holdout_accessed": false
+}
