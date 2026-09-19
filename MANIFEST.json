@@ -1,16 +1,30 @@
 {
-  "package": "image2asset_r2_1_b_v2.2.0",
-  "stage": "R2.1-B",
-  "predecessor": "R2.1-A.d FAIL_SILHOUETTE_FAMILY",
-  "changed_variable": "visible part-topology measurement family only",
-  "frozen_review_rows": 120,
-  "frozen_best_view_source": "R2.1-A.d mv_best_direction",
-  "holdout_policy": "MUST_NOT_ACCESS",
-  "status": "QA_PASS_READY_FOR_WORKSTATION_RUN",
-  "qa": "32/32 PASS",
-  "self_test": "7/7 PASS",
-  "synthetic_integration": "24/24 PASS",
-  "real_glb_smoke": "2/2 PASS",
-  "source_mask_contract": "staged500 RGBA alpha > 0",
-  "mesh_raster_contract": "exact orthographic triangle union"
+  "project": "Image2Asset",
+  "current_stage": "R2.2",
+  "current_protocol": "QG-TARGET-EVAL-v1.0",
+  "status": "QUALITY_GATE_TARGET_EVALUATION_REDESIGN_COMPLETE",
+  "predecessor_findings": [
+    "R2.1-A FAIL_SILHOUETTE_FAMILY",
+    "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
+    "M0_OFFLINE_ORACLE_ONLY"
+  ],
+  "target": "three-state selective utility: publish / abstain / reject",
+  "development_data": "current 120 reviewed cases are development-visible",
+  "primary_generalization_unit": "object_id",
+  "row_random_cv": "FORBIDDEN",
+  "fresh_confirmation": "10 new object identities x 10 views",
+  "holdout100": "SEALED",
+  "next_blocker": "EXPLICIT_PRODUCT_RISK_BUDGET",
+  "required_risk_budget_fields": [
+    "max_publish_error",
+    "max_reject_error",
+    "min_coverage"
+  ],
+  "qa": {
+    "redesign_evaluator_tests": "10/10 PASS",
+    "python_compile": "PASS",
+    "holdout_accessed": false,
+    "new_feature_family_added": false
+  },
+  "canonical_contract": "contracts/quality_gate_target_evaluation_v1.json"
 }
