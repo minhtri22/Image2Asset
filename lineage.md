@@ -298,7 +298,6 @@ Surface-point sampling is forbidden for topology extraction because QA showed th
 RGB re-segmentation is forbidden because neutral-background-colored object pixels can create false internal holes.
 
 Features:
-
 - hole-count delta;
 - hole-area delta;
 - skeleton endpoint delta;
@@ -598,7 +597,6 @@ A borderline case auto-published or auto-rejected counts as an error for that si
 ### Signal governance
 
 Oracle-only:
-
 - GT-mesh Chamfer
 - GT-mesh surface p95
 - GT-mesh F-score
@@ -897,7 +895,6 @@ PO-META-v0 = FAIL_GROUP_DISCRIMINATION_GATE
 DO NOT PROMOTE
 DO NOT POST-HOC TUNE ON CURRENT 120 LABELS
 ~~~
-
 Scientific consequence:
 
 Cheap runtime / size / legacy observable metadata is insufficient. The next candidate must add genuinely new production-observable information.
@@ -967,4 +964,72 @@ Current state:
 R2.4-B = READY FOR WORKSTATION RUN
 RISK BUDGET = STILL PROVISIONAL
 HOLDOUT100 = SEALED
+~~~
+
+---
+
+## R2.4-B — workstation attempt 1 — PRE-SCORE INFRASTRUCTURE FAILURE / NO SCIENTIFIC VERDICT
+
+Date: 2026-09-19.
+
+The first real workstation attempt reached artifact preparation:
+
+~~~text
+ASSET PREP PASS 120/120
+~~~
+
+but stopped before any PO-DINO score or R2.2 evaluation was produced.
+
+Observed runtime failures:
+
+~~~text
+Blender 5.2.1 LTS
+requested engine: BLENDER_EEVEE_NEXT
+available Eevee identifier: BLENDER_EEVEE
+result: Python TypeError before neutral rendering
+
+facebook/dino-vitb16
+requested revision: f010b0593df30cda23c40c5fb62811f21e53f5ec
+local cache: missing
+outgoing traffic: disabled because -AllowDownload was not supplied
+result: model load failed before score generation
+~~~
+
+The log also exposed an execution-integrity defect: Blender could report a Python exception yet the parent orchestration continued to the DINO scoring command. Therefore the pre-score runtime boundary was not sufficiently fail-closed.
+
+Scientific interpretation:
+
+~~~text
+PO-DINO-MVC-v1 scientific verdict = NOT YET EVALUATED
+candidate ID                       = UNCHANGED
+holdout100                         = SEALED
+labels used for scoring            = NO
+post-hoc tuning                    = NO
+~~~
+
+The candidate remains valid because no utility score was produced and no frozen scientific variable was changed after observing a result.
+
+Runtime integrity patch:
+
+- Blender 5.2 Eevee identifier fixed to `BLENDER_EEVEE`;
+- Blender launched with `--python-exit-code 1`;
+- stale render/score/evaluation outputs removed before rerun;
+- render completeness gate requires exactly 120 cases × 26 frozen views = 3120 PNGs before scoring;
+- runtime-integrity self-test added; deleting one expected render must fail the gate;
+- DINO model/revision, view set, preprocessing, patch occupancy threshold, scoring formula, max-view rule, label isolation, and R2.2 evaluation contract remain unchanged.
+
+Static post-patch QA:
+
+~~~text
+runtime-integrity tests   5/5 PASS
+Python syntax / AST           PASS
+real Blender/DINO rerun   REQUIRED
+~~~
+
+Next action:
+
+~~~text
+git pull origin main
+rerun the same R2.4-B candidate with -AllowDownload
+audit provenance and apply the frozen R2.2 gate only after the run completes
 ~~~
