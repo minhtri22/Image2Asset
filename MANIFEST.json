@@ -3,7 +3,7 @@
   "current_stage": "R2.4-B",
   "current_protocol": "QG-TARGET-EVAL-v1.0",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "PRE_SCORE_DOWNLOAD_ENV_FIX_COMMITTED_RERUN_REQUIRED",
+  "status": "EXTERNAL_HF_TLS_BLOCKER_LOCAL_VERIFIED_SNAPSHOT_READY",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -35,19 +35,30 @@
       "python_compile": "PASS",
       "real_blender_dino_run": "NOT VERIFIED - RERUN REQUIRED",
       "workstation_attempt_1": "PRE_SCORE_INFRA_FAILURE_NO_SCIENTIFIC_VERDICT",
-      "runtime_integrity_tests": "8/8 PASS",
+      "runtime_integrity_tests": "13/13 PASS",
       "blender_5_2_engine_id": "BLENDER_EEVEE",
       "dino_preflight_before_blender": true,
-      "github_actions_commit": "f3f3d4f11fde25958cd198b183df1b4bd81bf4a2",
+      "github_actions_commit": "ddfe0cad7a4a952ee9bc84d897603357778446d0",
       "github_actions": "PASS",
       "workstation_attempt_2": "PRE_SCORE_DOWNLOAD_ENV_FAILURE_NO_SCIENTIFIC_VERDICT",
       "allow_download_clears_inherited_offline_flags": [
         "HF_HUB_OFFLINE",
         "TRANSFORMERS_OFFLINE"
-      ]
+      ],
+      "workstation_attempt_3": "PRE_SCORE_EXTERNAL_TLS_RESET_NO_SCIENTIFIC_VERDICT",
+      "local_snapshot": {
+        "enabled": true,
+        "required_files": [
+          "config.json",
+          "pytorch_model.bin"
+        ],
+        "pytorch_model_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+        "model_load_mode": "local_verified_snapshot",
+        "scientific_contract_change": false
+      }
     }
   },
   "holdout100": "SEALED",
-  "next_action": "git pull origin main; rerun R2.4-B with -AllowDownload; if DINO preflight still fails, inspect external network/proxy/firewall without changing candidate",
+  "next_action": "obtain exact pinned DINO config.json + pytorch_model.bin locally, verify SHA256, then rerun R2.4-B with -DinoModelDir and without -AllowDownload",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json"
 }
