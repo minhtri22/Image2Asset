@@ -132,3 +132,66 @@ overall lightweight QA     PASS
 ```
 
 Frozen scientific variables remain unchanged.
+
+
+## 2026-09-19 workstation attempt 3 — external TLS reset
+
+Attempt 3 confirmed that the runner's download policy was no longer the blocker.
+
+Observed:
+
+```text
+ASSET PREP PASS 120/120
+DINO DOWNLOAD POLICY remote enabled
+cleared inherited offline flags: HF_HUB_OFFLINE,TRANSFORMERS_OFFLINE
+TLS handshake/request path reached huggingface.co
+ConnectionResetError [WinError 10054]
+no Blender render stage started
+no PO-DINO score produced
+```
+
+This moves the root cause outside the experiment runner: the workstation network path to Hugging Face is being reset before the pinned model can populate the cache.
+
+Scientific status remains unchanged:
+
+```text
+PO-DINO-MVC-v1 = NOT YET EVALUATED
+holdout100     = SEALED
+post-hoc tune  = NO
+```
+
+### Verified local-snapshot fallback
+
+To remove the transport dependency without changing the candidate, the runtime now supports a local model directory containing the exact frozen model bytes.
+
+Required weight identity:
+
+```text
+model_id              facebook/dino-vitb16
+revision              f010b0593df30cda23c40c5fb62811f21e53f5ec
+pytorch_model.bin SHA256
+a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e
+```
+
+The local path is accepted only if:
+
+1. `config.json` exists and matches the frozen ViT-B/16 architecture fields;
+2. `pytorch_model.bin` exists;
+3. the full weights SHA256 matches the value above;
+4. scoring re-verifies the snapshot immediately before model load;
+5. provenance continues to record the canonical model ID/revision and records `model_load_mode=local_verified_snapshot`.
+
+This changes transport only, not scientific signal definition.
+
+Latest GitHub Actions verification:
+
+```text
+commit                     ddfe0cad7a4a952ee9bc84d897603357778446d0
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    13/13 PASS
+overall lightweight QA     PASS
+```
+
+Intermediate CI failures on commits `83a86ea...` and `cd7ebd9...` occurred while the implementation had landed but the old runtime-integrity test still expected the previous function signature. They were superseded by the updated tests and final PASS above; they are engineering integration failures, not experiment results.
