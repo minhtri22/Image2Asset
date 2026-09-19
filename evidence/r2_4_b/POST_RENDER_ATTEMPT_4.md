@@ -1,6 +1,6 @@
 # R2.4-B workstation attempt 4 — post-render path-resolution failure
 
-Date: 2026-09-20
+Date: 2026-09-19
 
 Classification:
 
