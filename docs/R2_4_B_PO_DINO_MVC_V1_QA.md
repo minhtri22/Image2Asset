@@ -2,7 +2,7 @@
 
 ## Status
 
-**PASS — READY FOR WORKSTATION RUN; candidate not yet evaluated.**
+**STATIC QA PASS — WORKSTATION RERUN REQUIRED; candidate not yet evaluated.**
 
 Executed before Git delivery:
 
@@ -45,3 +45,38 @@ The workstation run must establish:
 This is intentionally fail-closed.
 
 `holdout100` remains sealed.
+
+## 2026-09-19 workstation attempt 1 — pre-score failure
+
+Observed:
+
+```text
+ASSET PREP PASS 120/120
+Blender 5.2.1 LTS
+TypeError: enum "BLENDER_EEVEE_NEXT" not found; supported enum includes "BLENDER_EEVEE"
+DINO cache miss with outgoing traffic disabled
+R2.4-B failed before any PO-DINO score was produced
+```
+
+This is **not** a scientific FAIL of `PO-DINO-MVC-v1`. The run did not reach score generation or R2.2 evaluation.
+
+The attempt also exposed an execution-integrity bug: Blender can terminate after a Python-script exception without making the orchestrator fail at that boundary. The runtime patch therefore:
+
+1. uses Blender 5.2's explicit Eevee identifier `BLENDER_EEVEE`;
+2. invokes Blender with `--python-exit-code 1`;
+3. removes stale render/score/evaluation outputs before rerun;
+4. requires exactly 120 cases × 26 expected PNG views before DINO scoring;
+5. adds a runtime-integrity test that deliberately removes one render and requires fail-closed behavior.
+
+No frozen scientific variable changed: DINO model/revision, 26-view set, preprocessing, patch threshold, view score, case score, label isolation, and evaluation gate are unchanged.
+
+The DINO cache miss is handled by rerunning with `-AllowDownload`; it is not a candidate change.
+
+Post-patch static QA:
+
+```text
+runtime-integrity tests       5/5 PASS
+Python syntax / AST               PASS
+real Blender/DINO rerun       REQUIRED
+holdout100 access                  NO
+```
