@@ -1,0 +1,22 @@
+{
+  "experiment": "R2.1-B visible part-topology adequacy",
+  "frozen_table_sha256": "1f590b5ada77eb99635172497ad15c1991fd6391601fc3ecdd0683aca3601aab",
+  "ad_features_sha256": "07529e23aa1aa5f532855fcd3534b1959b36944464f7b490cdc0b63571f63faf",
+  "dataset_root": "D:\\I2A\\r2-ycb",
+  "source_mask_contract": "staged500 RGBA alpha > 0 (official YCB clean segmentation)",
+  "calibration_zip_sha256": "0fbc46b31adf8fa4bb5bb576306dac3fe39611f86416679c7a4065868c4a44c5",
+  "replay_zip_sha256": "f1841c590c8779271d43f4b9a34f427de638fc28d8c16bb276484b7b3dc46967",
+  "cases": 120,
+  "holdout_accessed": false,
+  "view_direction": "frozen R2.1-A.d mv_best_direction per case",
+  "features": [
+    "part_hole_count_delta",
+    "part_hole_area_delta",
+    "part_endpoint_delta",
+    "part_branch_delta",
+    "part_skeleton_length_log_delta",
+    "part_erosion_area_l1",
+    "part_erosion_component_l1",
+    "part_concavity_delta"
+  ]
+}
