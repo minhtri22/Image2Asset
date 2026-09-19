@@ -1,0 +1,30 @@
+name: R2.4-B lightweight QA
+
+on:
+  push:
+    paths:
+      - "r2_4_b/**"
+      - "contracts/po_dino_mvc_v1.json"
+      - ".github/workflows/r2_4_b_qa.yml"
+  pull_request:
+    paths:
+      - "r2_4_b/**"
+      - "contracts/po_dino_mvc_v1.json"
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: pip install numpy pillow
+      - name: Compile
+        run: |
+          python -m py_compile             r2_4_b/scripts/po_dino_lib.py             r2_4_b/scripts/prepare_assets.py             r2_4_b/scripts/attach_labels.py             r2_4_b/scripts/score_po_dino.py             r2_4_b/scripts/run_r2_4_b.py             r2_4_b/blender/render_neutral_multiview.py             r2_4_b/tests/test_po_dino_lib.py             r2_4_b/tests/test_governance.py
+      - name: Feature-library tests
+        run: python r2_4_b/tests/test_po_dino_lib.py
+      - name: Governance tests
+        run: python r2_4_b/tests/test_governance.py
