@@ -3,6 +3,7 @@ import argparse,csv,json,math
 from pathlib import Path
 from PIL import Image
 from po_dino_lib import crop_square_rgba,image_to_tensor,patch_mask,best_view_score,DIRECTIONS
+from dino_source import validate_local_snapshot
 
 def main():
     ap=argparse.ArgumentParser()
@@ -11,10 +12,12 @@ def main():
     ap.add_argument('--renders-root',required=True)
     ap.add_argument('--model',default='facebook/dino-vitb16')
     ap.add_argument('--revision',default='f010b0593df30cda23c40c5fb62811f21e53f5ec')
+    ap.add_argument('--model-local-dir')
     ap.add_argument('--device',default='auto')
     ap.add_argument('--allow-download',action='store_true')
     ap.add_argument('--out',required=True)
     a=ap.parse_args()
+    if a.model_local_dir and a.allow_download:raise SystemExit('--model-local-dir and --allow-download are mutually exclusive')
     import torch
     from transformers import AutoModel
     if a.device=='auto':
@@ -22,7 +25,14 @@ def main():
         elif torch.cuda.is_available():device='cuda'
         else:device='cpu'
     else:device=a.device
-    model=AutoModel.from_pretrained(a.model,revision=a.revision,local_files_only=not a.allow_download)
+    local_info=None
+    if a.model_local_dir:
+        local_info=validate_local_snapshot(a.model_local_dir)
+        model=AutoModel.from_pretrained(local_info['model_dir'],local_files_only=True)
+        load_mode='local_verified_snapshot'
+    else:
+        model=AutoModel.from_pretrained(a.model,revision=a.revision,local_files_only=not a.allow_download)
+        load_mode='remote_or_hf_cache'
     model.eval().to(device)
     resolved=getattr(model.config,'_commit_hash',None)
     rows=list(csv.DictReader(open(a.case_manifest,encoding='utf-8-sig')))
@@ -55,6 +65,9 @@ def main():
         'model':a.model,
         'requested_revision':a.revision,
         'resolved_commit_hash':resolved,
+        'model_load_mode':load_mode,
+        'local_model_dir':local_info['model_dir'] if local_info else None,
+        'pytorch_model_sha256':local_info['pytorch_model_sha256'] if local_info else None,
         'device':device,
         'cases':len(rows),
         'labels_accessed_during_scoring':False,
