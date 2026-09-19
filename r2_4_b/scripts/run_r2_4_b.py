@@ -17,6 +17,19 @@ def reset_run_outputs(renders,raw,pred,ev):
     for p in (raw,Path(str(raw)+'.provenance.json'),pred):
         if p.exists():p.unlink()
 
+def preflight_dino_model(model,revision,allow_download):
+    code=(
+        "import sys;"
+        "from transformers import AutoModel;"
+        "m=AutoModel.from_pretrained(sys.argv[1],revision=sys.argv[2],"
+        "local_files_only=(sys.argv[3]=='0'));"
+        "print('DINO MODEL PREFLIGHT PASS',getattr(m.config,'_commit_hash',None),flush=True)"
+    )
+    subprocess.run(
+        [sys.executable,'-c',code,model,revision,'1' if allow_download else '0'],
+        check=True,
+    )
+
 def verify_neutral_renders(manifest_path,renders_root):
     items=json.loads(Path(manifest_path).read_text(encoding='utf-8'))
     if len(items)!=120:raise RuntimeError(f'expected 120 R2.4-B cases, got {len(items)}')
@@ -53,6 +66,7 @@ def main():
         if v:cmd += [k,v]
     subprocess.run(cmd,check=True)
     reset_run_outputs(renders,raw,pred,ev)
+    preflight_dino_model(a.model,a.revision,a.allow_download)
     subprocess.run(
         [a.blender,'--background','--python-exit-code','1','--python',str(repo/'r2_4_b/blender/render_neutral_multiview.py'),
          '--','--manifest',str(assets/'manifest.json'),'--out-dir',str(renders)],
