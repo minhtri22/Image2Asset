@@ -14,6 +14,9 @@ def expected_render_names():
         if not (x==0 and y==0 and z==0)
     }
 
+def absolute_path(path):
+    return Path(path).expanduser().resolve()
+
 def model_env(allow_download):
     env=os.environ.copy()
     if allow_download:
@@ -26,11 +29,13 @@ def model_env(allow_download):
         )
     return env
 
-def reset_run_outputs(renders,raw,pred,ev):
-    if renders.exists():shutil.rmtree(renders)
+def reset_scoring_outputs(raw,pred,ev):
     if ev.exists():shutil.rmtree(ev)
     for p in (raw,Path(str(raw)+'.provenance.json'),pred):
         if p.exists():p.unlink()
+
+def reset_generated_renders(renders):
+    if renders.exists():shutil.rmtree(renders)
 
 def preflight_dino_model(model,revision,allow_download,model_local_dir=None):
     if model_local_dir:
@@ -62,23 +67,27 @@ def preflight_dino_model(model,revision,allow_download,model_local_dir=None):
     )
 
 def verify_neutral_renders(manifest_path,renders_root):
-    items=json.loads(Path(manifest_path).read_text(encoding='utf-8'))
+    manifest_path=absolute_path(manifest_path);renders_root=absolute_path(renders_root)
+    items=json.loads(manifest_path.read_text(encoding='utf-8'))
     if len(items)!=120:raise RuntimeError(f'expected 120 R2.4-B cases, got {len(items)}')
     expected=expected_render_names()
     bad=[]
+    total_png=0
     for it in items:
-        od=Path(renders_root)/it['review_id']
+        od=renders_root/it['review_id']
         got={p.name for p in od.glob('*.png')} if od.is_dir() else set()
+        total_png += len(got)
         missing=sorted(expected-got);extra=sorted(got-expected)
         if missing or extra:
             bad.append((it['review_id'],missing,extra))
     if bad:
         rid,missing,extra=bad[0]
         raise RuntimeError(
-            f'render completeness FAIL: {len(bad)} case(s) invalid; '
+            f'render completeness FAIL: root={renders_root} {len(bad)} case(s) invalid; '
             f'first={rid} missing={missing[:3]} extra={extra[:3]}'
         )
-    print('RENDER VERIFY PASS 120/120 x 26 = 3120',flush=True)
+    if total_png!=3120:raise RuntimeError(f'render total mismatch: expected 3120 PNG, got {total_png}')
+    print(f'RENDER VERIFY PASS root={renders_root} 120/120 x 26 = 3120',flush=True)
 
 def main():
     ap=argparse.ArgumentParser()
@@ -86,25 +95,31 @@ def main():
     ap.add_argument('--artifact-root');ap.add_argument('--calibration-zip');ap.add_argument('--replay-zip')
     ap.add_argument('--model',default='facebook/dino-vitb16')
     ap.add_argument('--revision',default='f010b0593df30cda23c40c5fb62811f21e53f5ec')
-    ap.add_argument('--model-local-dir')
+    ap.add_argument('--model-local-dir');ap.add_argument('--existing-renders-dir')
     ap.add_argument('--device',default='auto');ap.add_argument('--allow-download',action='store_true')
     ap.add_argument('--out-dir',required=True);a=ap.parse_args()
     if not (a.artifact_root or a.calibration_zip or a.replay_zip):raise SystemExit('provide --artifact-root and/or evidence ZIP(s)')
     if a.model_local_dir and a.allow_download:raise SystemExit('--model-local-dir and --allow-download are mutually exclusive')
-    repo=Path(a.repo_root);out=Path(a.out_dir);out.mkdir(parents=True,exist_ok=True)
-    assets=out/'assets';renders=out/'renders';raw=out/'po_dino_scores_unlabeled.csv';pred=out/'po_dino_oof.csv';ev=out/'evaluation'
+    repo=absolute_path(a.repo_root);out=absolute_path(a.out_dir);out.mkdir(parents=True,exist_ok=True)
+    assets=out/'assets';generated_renders=out/'renders';raw=out/'po_dino_scores_unlabeled.csv';pred=out/'po_dino_oof.csv';ev=out/'evaluation'
+    renders=absolute_path(a.existing_renders_dir) if a.existing_renders_dir else generated_renders
     frozen=repo/'inputs'/'FROZEN_REVIEW_LABELS_METRICS.csv'
+    print(f'R2.4-B PATHS out={out} renders={renders}',flush=True)
     cmd=[sys.executable,str(repo/'r2_4_b/scripts/prepare_assets.py'),'--frozen-table',str(frozen),'--out-dir',str(assets)]
     for k,v in [('--artifact-root',a.artifact_root),('--calibration-zip',a.calibration_zip),('--replay-zip',a.replay_zip)]:
         if v:cmd += [k,v]
     subprocess.run(cmd,check=True)
-    reset_run_outputs(renders,raw,pred,ev)
+    reset_scoring_outputs(raw,pred,ev)
+    if not a.existing_renders_dir:reset_generated_renders(generated_renders)
     preflight_dino_model(a.model,a.revision,a.allow_download,a.model_local_dir)
-    subprocess.run(
-        [a.blender,'--background','--python-exit-code','1','--python',str(repo/'r2_4_b/blender/render_neutral_multiview.py'),
-         '--','--manifest',str(assets/'manifest.json'),'--out-dir',str(renders)],
-        check=True,
-    )
+    if a.existing_renders_dir:
+        print(f'REUSING EXISTING RENDERS {renders}; Blender skipped',flush=True)
+    else:
+        subprocess.run(
+            [a.blender,'--background','--python-exit-code','1','--python',str(repo/'r2_4_b/blender/render_neutral_multiview.py'),
+             '--','--manifest',str(assets/'manifest.json'),'--out-dir',str(renders)],
+            check=True,
+        )
     verify_neutral_renders(assets/'manifest.json',renders)
     cmd=[sys.executable,str(repo/'r2_4_b/scripts/score_po_dino.py'),'--case-manifest',str(assets/'case_manifest.csv'),'--dataset-root',a.dataset_root,'--renders-root',str(renders),'--model',a.model,'--revision',a.revision,'--device',a.device,'--out',str(raw)]
     if a.model_local_dir:cmd += ['--model-local-dir',a.model_local_dir]
