@@ -10,39 +10,54 @@ param(
 $ErrorActionPreference="Stop"
 $root=Split-Path -Parent $MyInvocation.MyCommand.Path
 
-foreach($p in @($DatasetRoot,$DinoModelDir,$RendersRoot,$CaseManifest,$ArchivedOof,$Python)){
+function Resolve-RepoPath([string]$PathValue) {
+  if([System.IO.Path]::IsPathRooted($PathValue)){
+    return [System.IO.Path]::GetFullPath($PathValue)
+  }
+  return [System.IO.Path]::GetFullPath((Join-Path $root $PathValue))
+}
+
+$datasetAbs=Resolve-RepoPath $DatasetRoot
+$dinoAbs=Resolve-RepoPath $DinoModelDir
+$rendersAbs=Resolve-RepoPath $RendersRoot
+$pythonAbs=Resolve-RepoPath $Python
+$caseManifestAbs=Resolve-RepoPath $CaseManifest
+$archivedOofAbs=Resolve-RepoPath $ArchivedOof
+$out=Resolve-RepoPath $OutDir
+
+foreach($p in @($datasetAbs,$dinoAbs,$rendersAbs,$caseManifestAbs,$archivedOofAbs,$pythonAbs)){
   if(!(Test-Path $p)){throw "Required path not found: $p"}
 }
 
-$renderDirs=(Get-ChildItem $RendersRoot -Directory).Count
-$renderPngs=(Get-ChildItem $RendersRoot -Recurse -Filter *.png).Count
+$renderDirs=(Get-ChildItem $rendersAbs -Directory).Count
+$renderPngs=(Get-ChildItem $rendersAbs -Recurse -Filter *.png).Count
 if($renderDirs -ne 120 -or $renderPngs -ne 3120){
   throw "Frozen render set mismatch: dirs=$renderDirs pngs=$renderPngs expected 120/3120"
 }
 
-$out=[System.IO.Path]::GetFullPath($OutDir)
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 $perView=Join-Path $out "PER_VIEW_SCORES.csv"
 
+Write-Host "FMD PATHS case_manifest=$caseManifestAbs archived_oof=$archivedOofAbs out=$out" -ForegroundColor DarkGray
 Write-Host "=== R2.4-B-FMD LABEL-FREE EXTRACTION ===" -ForegroundColor Cyan
 $extractArgs=@(
-  "--case-manifest", [System.IO.Path]::GetFullPath($CaseManifest),
-  "--dataset-root", [System.IO.Path]::GetFullPath($DatasetRoot),
-  "--renders-root", [System.IO.Path]::GetFullPath($RendersRoot),
-  "--model-local-dir", [System.IO.Path]::GetFullPath($DinoModelDir),
+  "--case-manifest", $caseManifestAbs,
+  "--dataset-root", $datasetAbs,
+  "--renders-root", $rendersAbs,
+  "--model-local-dir", $dinoAbs,
   "--out", $perView
 )
-& $Python (Join-Path $root "r2_4_b\diagnostics\extract_per_view_scores.py") @extractArgs
+& $pythonAbs (Join-Path $root "r2_4_b\diagnostics\extract_per_view_scores.py") @extractArgs
 if($LASTEXITCODE -ne 0){throw "FMD extraction failed rc=$LASTEXITCODE"}
 
 Write-Host "=== R2.4-B-FMD DIAGNOSTIC ANALYSIS (labels allowed only now) ===" -ForegroundColor Cyan
 $analysisArgs=@(
   "--repo-root", $root,
   "--per-view", $perView,
-  "--archived-oof", [System.IO.Path]::GetFullPath($ArchivedOof),
+  "--archived-oof", $archivedOofAbs,
   "--out-dir", $out
 )
-& $Python (Join-Path $root "r2_4_b\diagnostics\analyze_fmd.py") @analysisArgs
+& $pythonAbs (Join-Path $root "r2_4_b\diagnostics\analyze_fmd.py") @analysisArgs
 if($LASTEXITCODE -ne 0){throw "FMD analysis failed rc=$LASTEXITCODE"}
 
 Write-Host "R2.4-B-FMD COMPLETE: $out" -ForegroundColor Green
