@@ -1,0 +1,54 @@
+{
+  "stage": "R2.5-A-SCD",
+  "status": "DIAGNOSTIC_COMPLETE",
+  "hypothesis": "H-SCD1_missing_spatial_coherence_signal",
+  "supported": false,
+  "parent_candidate_remains_closed": true,
+  "consistency": {
+    "tolerance": 1e-06,
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "metrics": {
+    "accept_vs_nonaccept": {
+      "pooled_auc": 0.5132294309532439,
+      "object_balanced_auc": 0.5375611415241789,
+      "object_pair_cells": 165
+    },
+    "reject_vs_nonreject": {
+      "pooled_auc": 0.5069444444444444,
+      "object_balanced_auc": 0.5038943707971764,
+      "object_pair_cells": 200
+    },
+    "ordinal": {
+      "object_balanced_concordance": 0.5127166674907729,
+      "object_pair_cells": 200
+    }
+  },
+  "cluster_bootstrap": {
+    "n_boot": 2000,
+    "seed": 20260921,
+    "accept_ob_auc_ci95": [
+      0.4075755626505503,
+      0.659544860942339
+    ],
+    "reject_ob_auc_ci95": [
+      0.40654781944864204,
+      0.5986150112418931
+    ],
+    "ordinal_ob_concordance_ci95": [
+      0.420039506098733,
+      0.5990684237184856
+    ]
+  },
+  "support_rule": {
+    "reject_lower_ci_gt_0_5": false,
+    "ordinal_lower_ci_gt_0_5": false
+  },
+  "governance": {
+    "candidate_promotion_allowed": false,
+    "new_score_selection_allowed": false,
+    "fresh_identity_confirmation_required_for_any_new_candidate": true,
+    "holdout100": "SEALED"
+  }
+}
