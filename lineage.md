@@ -2233,3 +2233,61 @@ current utility labels    NOT USED
 holdout100                SEALED
 NEXT                      LABEL-FREE XFEAT FEASIBILITY RUN
 ~~~
+
+---
+
+## R2.6-XF0 — workstation attempt 1 — PRE-FEASIBILITY DEPENDENCY MISSING / NO XF0 VERDICT
+
+Date: 2026-09-19.
+
+The first XF0 workstation invocation terminated before representation extraction because the pinned XFeat repository directory was not present.
+
+Observed:
+
+~~~text
+Required path not found:
+D:\I2A\models\xfeat-e92685f
+~~~
+
+Classification:
+
+~~~text
+PRE_FEASIBILITY_DEPENDENCY_MISSING
+NO XF0 VERDICT
+~~~
+
+Scientific boundary:
+
+~~~text
+XFeat source loaded             NO
+XFeat weights loaded            NO
+source/render extraction        NOT STARTED
+pairs processed                 0 / 3120
+review labels accessed          NO
+GT mesh metrics accessed        NO
+holdout100 accessed             NO
+candidate promoted              NO
+~~~
+
+This is expected fail-closed behavior of the workstation wrapper.
+
+No protocol, extraction setting, feasibility rule, or family selection decision is changed.
+
+Required recovery:
+
+~~~text
+clone verlab/accelerated_features
+checkout e92685f57f8318b18725c5c8c0bd28c7fe188d9a
+verify weights/xfeat.pt Git blob SHA1
+9da942e9c7406b8add3746bf98d4b1840233cd92
+rerun the unchanged XF0 workstation command
+~~~
+
+Decision:
+
+~~~text
+R2.6-XF0        PREREGISTERED / NOT YET RUN
+scientific verdict NONE
+holdout100      SEALED
+NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
+~~~
