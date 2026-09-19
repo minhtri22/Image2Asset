@@ -555,3 +555,202 @@ Evidence and reproducible audit code:
 - `docs/R2_1_QUALITY_GATE_STRATEGY_REVIEW_QA.md`
 - `analysis/r2_1_quality_gate_review/`
 - `evidence/r2_1_quality_gate_review/M0_GENERALIZATION_AUDIT.json`
+
+
+---
+
+## R2.2 — Quality-Gate Target / Evaluation Redesign — COMPLETE
+
+Trigger:
+
+~~~text
+R2.1-A silhouette      FAIL / CLOSED
+R2.1-B part-topology   INCONCLUSIVE / NOT PROMOTED
+M0                     offline oracle only
+~~~
+
+No new feature family was introduced.
+No reconstruction was run.
+holdout100 was not accessed.
+
+### Target redesign
+
+The production gate is no longer a forced binary accept/reject classifier.
+
+Frozen target:
+
+~~~text
+ACCEPT       → eligible for automatic publish
+BORDERLINE   → ABSTAIN / manual review / retry / fallback
+REJECT       → must not publish
+~~~
+
+A future candidate emits a scalar utility score u:
+
+~~~text
+u <= tau_reject                  → REJECT
+tau_reject < u < tau_publish     → ABSTAIN
+u >= tau_publish                 → PUBLISH
+~~~
+
+A borderline case auto-published or auto-rejected counts as an error for that side.
+
+### Signal governance
+
+Oracle-only:
+
+- GT-mesh Chamfer
+- GT-mesh surface p95
+- GT-mesh F-score
+- human review label
+- object identity
+- holdout-derived information
+
+Production candidates may use only signals available before the publish decision:
+
+- source image
+- clean segmentation if part of the production preprocessing contract
+- generated 3D asset
+- renders derived from that asset
+- runtime/provenance metadata available at inference time
+
+Therefore:
+
+~~~text
+M0 = OFFLINE RESEARCH ORACLE / DIAGNOSTIC
+M0 ≠ PRODUCTION QUALITY GATE
+~~~
+
+### Data-governance redesign
+
+The previously fixed five-object validation split has been examined repeatedly during R2 and R2.1.
+
+It is therefore reclassified as development-visible.
+
+From R2.2 forward:
+
+~~~text
+current 120 reviewed cases
+= development-visible evidence
+~~~
+
+The historical calibration/validation labels remain for lineage only.
+
+Random row/view CV is forbidden.
+
+Development evaluation must use nested grouping by object identity.
+
+### Primary evaluation
+
+Candidate selection uses outer object-group OOF predictions.
+
+Primary threshold-free metrics:
+
+- object-balanced AUC: ACCEPT vs {BORDERLINE, REJECT}
+- object-balanced AUC: REJECT vs {BORDERLINE, ACCEPT}
+- object-balanced ordinal concordance
+
+Object-pair cells are equally weighted so repeated views from a few object identities cannot dominate the score.
+
+Eligibility gate:
+
+~~~text
+95% object-cluster-bootstrap lower bound > 0.5
+~~~
+
+must hold for all three discrimination metrics.
+
+### Selective risk / coverage
+
+Production operating-point evaluation uses:
+
+~~~text
+publish_error = P(label != ACCEPT | PUBLISH)
+reject_error  = P(label != REJECT | REJECT)
+coverage      = (PUBLISH + REJECT) / all cases
+~~~
+
+The evaluator produces the risk/coverage frontier for tau_reject < tau_publish.
+
+The following product-risk values are intentionally unresolved:
+
+~~~text
+max_publish_error
+max_reject_error
+min_coverage
+~~~
+
+They must be explicitly approved before fresh confirmation. They are not inferred from current data because they represent product policy, not a scientific constant.
+
+### Fresh confirmation
+
+The old five-object validation role is replaced with a prospective confirmation set:
+
+~~~text
+10 new object identities
+x 10 frozen views
+= 100 fresh cases
+~~~
+
+The identities must be absent from all current calibration, validation, and sealed holdout identities.
+
+For approximately the same 100-case review cost, this doubles independent object groups relative to the old five-object design because object/morphology composition is the observed generalization failure mode.
+
+Candidate code, feature schema, model, and thresholds must be frozen before fresh labels are opened.
+
+A changed candidate cannot reuse a failed confirmation set as if it were fresh.
+
+### Holdout opening prerequisites
+
+holdout100 may be opened only after:
+
+1. production-observability audit PASS
+2. candidate implementation frozen by commit SHA
+3. feature schema frozen
+4. nested object-group development discrimination gate PASS
+5. product risk budget approved and versioned
+6. tau_reject / tau_publish frozen from development OOF predictions
+7. fresh 10-object confirmation protocol frozen before data generation
+8. fresh confirmation PASS without tuning
+9. QA and lineage committed
+10. one candidate and one operating point nominated
+
+Then and only then:
+
+~~~text
+holdout100 → one-time final evaluation
+~~~
+
+### Implementation / QA
+
+Machine-readable contract:
+
+- contracts/quality_gate_target_evaluation_v1.json
+
+Evaluator:
+
+- analysis/quality_gate_eval/evaluate_selective_gate.py
+- analysis/quality_gate_eval/test_evaluate_selective_gate.py
+
+Documentation:
+
+- docs/R2_2_QUALITY_GATE_TARGET_EVALUATION_REDESIGN.md
+- docs/R2_2_QUALITY_GATE_TARGET_EVALUATION_QA.md
+
+QA result:
+
+~~~text
+redesign evaluator tests     10/10 PASS
+Python compile                    PASS
+holdout100 access                   NO
+new feature family                  NO
+~~~
+
+Decision:
+
+~~~text
+R2.2 TARGET / EVALUATION REDESIGN = COMPLETE
+HOLDOUT100 = SEALED
+NEXT BLOCKER = EXPLICIT PRODUCT RISK BUDGET
+NEXT RESEARCH CANDIDATE MUST BE PRODUCTION-OBSERVABLE
+~~~
