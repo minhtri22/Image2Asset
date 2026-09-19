@@ -250,14 +250,17 @@ H-FM3 object/morphology confound                     NOT SUPPORTED
 
 Median không cải thiện đáng tin cậy so với max; q25 còn giảm reject/ordinal có ý nghĩa. Vì vậy không có cơ sở đổi aggregator để “cứu” candidate. `PO-DINO-MVC-v1` tiếp tục CLOSED.
 
-Stage hiện tại là **R2.5-A-SCD — Spatial Correspondence Diagnostic**. Đây vẫn là diagnostic-only, chỉ kiểm tra một cơ chế mới: parent nearest-neighbor patch cosine bỏ thông tin vị trí patch trong final matching score.
+R2.5-A-SCD đã chạy hoàn tất và **H-SCD1 NOT SUPPORTED**. Spatial coherence tại frozen parent best-view có REJECT OB-AUC 0.5039 và ordinal 0.5127; cả hai lower 95% CI đều dưới 0.5. Vì vậy hướng cứu DINO patch-correspondence bằng spatial penalty được đóng.
+
+Stage hiện tại là **R2.6-XF0 — XFeat Label-Free Feasibility**. Đây chưa phải production candidate. XFeat được chọn qua representation-family review không dùng 120 utility labels.
 
 ```text
-same encoder / weights / preprocessing
-same frozen parent best-view
-new measurement only: spatial correspondence coherence
-labels forbidden during extraction
-candidate promotion = FORBIDDEN
+new representation family: XFeat local features
+source commit: e92685f57f8318b18725c5c8c0bd28c7fe188d9a
+weight git blob: 9da942e9c7406b8add3746bf98d4b1840233cd92
+120 × 26 = 3120 source/render pairs
+utility labels = FORBIDDEN
+candidate promotion = NO
 holdout100 = SEALED
 ```
 
@@ -272,6 +275,9 @@ Chi tiết:
 - [R2.4-B-FMD Protocol](./docs/R2_4_B_FMD_PROTOCOL.md)
 - [R2.4-B-FMD Result](./docs/R2_4_B_FMD_RESULT.md)
 - [R2.5-A-SCD Protocol](./docs/R2_5_A_SCD_PROTOCOL.md)
+- [R2.5-A-SCD Result](./docs/R2_5_A_SCD_RESULT.md)
+- [R2.6 Representation-Family Selection](./docs/R2_6_REPRESENTATION_FAMILY_SELECTION.md)
+- [R2.6-XF0 Protocol](./docs/R2_6_XF0_PROTOCOL.md)
 
 ---
 
@@ -493,7 +499,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất là **chạy R2.5-A-SCD để kiểm tra spatial correspondence coherence tại frozen parent best-view**. Đây vẫn là diagnostic-only stage; chưa có production candidate mới. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
+Mốc gần nhất là **chạy R2.6-XF0 để kiểm tra label-free feasibility của XFeat trên 3120 source/render pairs**. Đây chưa phải production candidate và không dùng utility labels. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
 
 ---
 
