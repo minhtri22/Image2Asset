@@ -228,29 +228,41 @@ DO NOT PROMOTE
 DO NOT POST-HOC TUNE
 ```
 
-R2.4-B đã được preregister. Workstation attempt 1 ngày 2026-09-19 dừng **trước scoring** do incompatibility tên Eevee trong Blender 5.2 và DINO chưa có trong local cache; đây không phải scientific FAIL. Runtime patch giữ nguyên candidate contract và yêu cầu rerun với `-AllowDownload`.
+R2.4-B đã chạy hoàn tất với frozen candidate `PO-DINO-MVC-v1` và **FAIL_GROUP_DISCRIMINATION_GATE**.
 
-Frozen candidate:
+Kết quả canonical:
 
 ```text
-PO-DINO-MVC-v1
-source RGBA object
-  vs
-26 neutral renders of final.glb
-  via
-frozen DINO patch correspondence
+ACCEPT OB-AUC   0.6441   CI95 [0.5306, 0.7555]   PASS
+REJECT OB-AUC   0.5274   CI95 [0.3906, 0.6412]   FAIL
+ordinal         0.5313   CI95 [0.4018, 0.6301]   FAIL
+```
 
-GT mesh input       NO
-label fitting       NO
-holdout access      NO
+Candidate đã **CLOSED** và không được post-hoc tune trên 120 labels hiện tại. `holdout100` vẫn SEALED.
+
+Failure-mode decomposition cho thấy score phụ thuộc object/morphology mạnh hơn utility label và boundary collapse tập trung ở `BORDERLINE ↔ REJECT`. Tuy nhiên evidence R2.4-B chỉ lưu max-over-26 + best view nên chưa phân biệt được representation insufficiency với max-view opportunism.
+
+Vì vậy stage hiện tại là **R2.4-B-FMD**, diagnostic-only và đã preregister:
+
+```text
+same 120 development-visible cases
+same frozen 26 renders
+same DINO weights / preprocessing / view score
+labels forbidden during per-view extraction
+120 × 26 = 3120 per-view scores
+candidate promotion from FMD = FORBIDDEN
+holdout100 = SEALED
 ```
 
 Chi tiết:
 
 - [R2.3 Evaluation Qualification](./docs/R2_3_EVALUATION_QUALIFICATION.md)
 - [R2.3 Risk-Budget Power](./docs/R2_3_RISK_BUDGET_POWER.md)
-- [R2.4-A PO-META-v0](./docs/R2_4_A_PO_META_V0_RESULT.md)- [R2.4-B PO-DINO-MVC-v1 Plan](./docs/R2_4_B_PO_DINO_MVC_V1_PLAN.md)
+- [R2.4-A PO-META-v0](./docs/R2_4_A_PO_META_V0_RESULT.md)
+- [R2.4-B PO-DINO-MVC-v1 Plan](./docs/R2_4_B_PO_DINO_MVC_V1_PLAN.md)
 - [R2.4-B QA](./docs/R2_4_B_PO_DINO_MVC_V1_QA.md)
+- [R2.4-B Failure-Mode Decomposition](./docs/R2_4_B_FAILURE_MODE_DECOMPOSITION.md)
+- [R2.4-B-FMD Protocol](./docs/R2_4_B_FMD_PROTOCOL.md)
 
 ---
 
@@ -472,7 +484,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất là **chạy R2.4-B PO-DINO-MVC-v1 theo preregistration đã freeze**. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy; fresh confirmation đã được power-review và dự kiến tăng từ 100 lên 200 cases nếu policy này được phê duyệt. `holdout100` vẫn sealed.
+Mốc gần nhất là **chạy R2.4-B-FMD để thu full 26-view score vector và phân biệt failure mechanism**. Đây là diagnostic-only stage, không được promote một aggregator mới trên 120 labels hiện tại. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
 
 ---
 
