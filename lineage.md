@@ -497,7 +497,6 @@ p95       14.74
 F@0.05     6.29
 F@0.10    14.34
 ```
-
 Therefore individual coefficient signs must not be interpreted as stable physical effects.
 
 ### Operational strategy finding
@@ -998,7 +997,6 @@ post-hoc tuning                    = NO
 ~~~
 
 The candidate remains valid because no utility score was produced and no frozen scientific variable was changed after observing a result.
-
 Runtime integrity patch:
 
 - Blender 5.2 Eevee identifier fixed to `BLENDER_EEVEE`;
@@ -1324,4 +1322,86 @@ REUSE C:\r2_4_b_results\renders
 NEXT = SAME VERIFIED DINO SNAPSHOT + EXISTING RENDERS → VERIFY 3120 → SCORE → R2.2 EVALUATION
 CANDIDATE ID = UNCHANGED
 HOLDOUT100 = SEALED
+~~~
+
+---
+
+## R2.4-B — final workstation run — FAIL_GROUP_DISCRIMINATION_GATE
+
+Date: 2026-09-19.
+
+The hardened recovery path reused the completed frozen render set, passed the verified local DINO snapshot checks, completed label-free PO-DINO scoring for all 120 development-visible cases, attached labels only after scores were frozen, and reached the unchanged R2.2 evaluator.
+
+Observed tail:
+
+~~~text
+[119/120] R119 score=0.493694 view=d+0+1+0
+[120/120] R120 score=0.494890 view=d-1+0-1
+LABEL ATTACH PASS 120
+{
+  "group_discrimination_eligible": false,
+  "budget_complete": false,
+  "selected_operating_point": null
+}
+R2.4-B complete
+~~~
+
+This is the first R2.4-B execution to cross the full scientific measurement boundary.
+
+Frozen adjudication:
+
+~~~text
+PO-DINO-MVC-v1 = FAIL_GROUP_DISCRIMINATION_GATE
+~~~
+
+The reason is direct: under QG-TARGET-EVAL-v1.0, candidate eligibility requires the 95% object-cluster-bootstrap lower bound to exceed 0.5 for all three frozen discrimination metrics. The canonical evaluator returned:
+
+~~~text
+group_discrimination_eligible = false
+~~~
+
+The following fields do not alter that verdict:
+
+~~~text
+budget_complete          = false
+selected_operating_point = null
+~~~
+
+because the R2.4-B candidate contract explicitly states that the product risk budget is not required for this discrimination stage.
+
+Governance consequences:
+
+~~~text
+candidate                     CLOSED
+post-hoc tuning               FORBIDDEN on current 120 labels
+DINO model/revision changes   require NEW candidate
+view-set changes              require NEW candidate
+preprocessing changes         require NEW candidate
+patch-threshold changes       require NEW candidate
+view-score changes            require NEW candidate
+case-score changes            require NEW candidate
+holdout100                    SEALED
+~~~
+
+Exact metric values, confidence intervals, and scorer provenance are not present in the console excerpt and must still be ingested from the workstation result files before the evidence package is considered complete:
+
+~~~text
+r2_4_b_results/evaluation/QUALITY_GATE_EVAL.json
+r2_4_b_results/po_dino_scores_unlabeled.csv.provenance.json
+r2_4_b_results/po_dino_scores_unlabeled.csv
+r2_4_b_results/po_dino_oof.csv
+r2_4_b_results/evaluation/RISK_COVERAGE_FRONTIER.csv
+~~~
+
+Those files are required for detailed failure-mode analysis, but they are not required to decide PASS versus FAIL because the frozen evaluator's eligibility boolean already encodes the preregistered gate.
+
+Decision:
+
+~~~text
+R2.4-B = FAIL_GROUP_DISCRIMINATION_GATE
+CLOSE PO-DINO-MVC-v1
+DO NOT TUNE SAME CANDIDATE
+INGEST COMPLETE EVIDENCE
+THEN ANALYZE FAILURE MODES AND DESIGN ANY NEXT CANDIDATE PROSPECTIVELY
+HOLDOUT100 REMAINS SEALED
 ~~~
