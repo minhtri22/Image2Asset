@@ -348,7 +348,6 @@ Historical run artifacts remain backed up on the project workstation.
 
 Future experiments should be committed normally so Git history itself becomes the authoritative implementation history from this point forward.
 
-
 ---
 
 ## R2.1-B — Actual workstation result
@@ -697,7 +696,6 @@ A changed candidate cannot reuse a failed confirmation set as if it were fresh.
 ### Holdout opening prerequisites
 
 holdout100 may be opened only after:
-
 1. production-observability audit PASS
 2. candidate implementation frozen by commit SHA
 3. feature schema frozen
@@ -1047,7 +1045,6 @@ artifact prep → pinned DINO model/revision preflight → Blender 3120 renders 
 Reason:
 
 The first attempt already proved the local DINO cache was missing. Without an early preflight, a network/cache failure under `-AllowDownload` could occur only after the complete neutral-render stage, wasting the run while providing no scientific evidence.
-
 This hardening does not read labels, GT metrics, object utility outcomes, or holdout data. It does not change the DINO model/revision, render views, preprocessing, patch threshold, scoring formula, or evaluation gate.
 
 GitHub Actions verification:
@@ -1141,5 +1138,117 @@ NO SCIENTIFIC VERDICT
 RUNTIME FIX = QA PASS
 NEXT = RERUN SAME CANDIDATE WITH -AllowDownload
 IF PREFLIGHT STILL FAILS = INVESTIGATE EXTERNAL NETWORK / PROXY / FIREWALL
+HOLDOUT100 = SEALED
+~~~
+
+---
+
+## R2.4-B — workstation attempt 3 — EXTERNAL TLS RESET / NO SCIENTIFIC VERDICT
+
+Date: 2026-09-19.
+
+Attempt 3 reran the same frozen candidate after the download-environment patch.
+
+Observed:
+
+~~~text
+ASSET PREP PASS 120/120
+DINO DOWNLOAD POLICY remote enabled
+cleared inherited offline flags:
+  HF_HUB_OFFLINE
+  TRANSFORMERS_OFFLINE
+
+TLS/network request reached huggingface.co
+ConnectionResetError [WinError 10054]
+request aborted before config/model cache population
+Blender stage NOT STARTED
+PO-DINO scoring NOT STARTED
+~~~
+
+This attempt falsified the remaining runner-policy explanation for the download failure. The workstation process was no longer forced offline; the connection was reset on the external TLS/network path.
+
+Scientific interpretation:
+
+~~~text
+PO-DINO-MVC-v1 scientific verdict = NOT YET EVALUATED
+candidate ID                       = UNCHANGED
+encoder identity                   = UNCHANGED
+holdout100                         = SEALED
+score generation                   = NOT REACHED
+R2.2 evaluation                    = NOT REACHED
+post-hoc tuning                    = NO
+~~~
+
+Therefore the next action must not alter model family, revision, preprocessing, views, patch threshold, score, or evaluation.
+
+### Transport-only fallback — verified local snapshot
+
+The frozen Hugging Face file metadata for `facebook/dino-vitb16` at revision
+
+~~~text
+f010b0593df30cda23c40c5fb62811f21e53f5ec
+~~~
+
+identifies `pytorch_model.bin` with SHA256:
+
+~~~text
+a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e
+~~~
+
+A local-snapshot loading path was added solely to remove the network transport dependency.
+
+Required local snapshot:
+
+~~~text
+config.json
+pytorch_model.bin
+~~~
+
+Fail-closed verification:
+
+1. `config.json` must match the frozen ViT-B/16 architecture fields;
+2. `pytorch_model.bin` SHA256 must exactly equal the value above;
+3. preflight verifies the snapshot before Blender;
+4. scoring verifies it again immediately before model load;
+5. local load uses `local_files_only=True`;
+6. provenance continues to record canonical model ID/revision and additionally records local load mode + weights SHA.
+
+This is classified as:
+
+~~~text
+TRANSPORT CHANGE ONLY
+SCIENTIFIC CANDIDATE CHANGE = NO
+~~~
+
+The PowerShell entry point now supports:
+
+~~~text
+-DinoModelDir <verified local snapshot directory>
+~~~
+
+and forbids combining it with `-AllowDownload`.
+
+### QA
+
+During implementation, intermediate commits `83a86ea...` and `cd7ebd9...` failed CI because the old runtime-integrity test still expected the previous preflight function signature. Those engineering integration failures were superseded by the updated test suite.
+
+Final QA:
+
+~~~text
+commit                     ddfe0cad7a4a952ee9bc84d897603357778446d0
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    13/13 PASS
+overall lightweight QA     PASS
+~~~
+
+Decision:
+
+~~~text
+ATTEMPT 3 = PRE_SCORE_EXTERNAL_TLS_RESET
+NO SCIENTIFIC VERDICT
+LOCAL VERIFIED SNAPSHOT PATH = READY
+NEXT = ACQUIRE EXACT PINNED MODEL FILES → VERIFY SHA → RERUN SAME CANDIDATE
 HOLDOUT100 = SEALED
 ~~~
