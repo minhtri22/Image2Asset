@@ -253,6 +253,72 @@ Chi tiết:
 
 ---
 
+
+
+## Chạy R2.4-B — PO-DINO-MVC-v1
+
+Cập nhật source:
+
+```powershell
+git pull origin main
+```
+
+R2.4-B cần:
+
+- `D:\I2A\r2-ycb\staged500\images`;
+- Blender 5.2;
+- Python env có `torch`, `transformers`, `numpy`, `Pillow`;
+- nguồn `final.glb` hiện có, theo một trong hai cách:
+  - `-ArtifactRoot` trỏ vào cây artifact đã extract; hoặc
+  - `-CalibrationZip` / `-ReplayZip` nếu evidence ZIP còn tồn tại.
+
+Ví dụ với artifact root:
+
+```powershell
+.\RUN_R2_4_B_WINDOWS.ps1 `
+  -DatasetRoot "D:\I2A\r2-ycb" `
+  -ArtifactRoot "D:\PATH\TO\EXISTING\ARTIFACTS"
+```
+
+Hoặc với evidence ZIP:
+
+```powershell
+.\RUN_R2_4_B_WINDOWS.ps1 `
+  -DatasetRoot "D:\I2A\r2-ycb" `
+  -CalibrationZip "D:\PATH\TO\calibration400.zip" `
+  -ReplayZip "D:\PATH\TO\replay4.zip"
+```
+
+Candidate dùng revision DINO đã freeze. Nếu model chưa có trong local Hugging Face cache, thêm:
+
+```powershell
+-AllowDownload
+```
+
+Nếu cần tìm lại path artifact đã từng dùng mà không quét cả ổ:
+
+```powershell
+Get-Content (Get-PSReadLineOption).HistorySavePath |
+  Select-String -Pattern "CalibrationZip|ReplayZip|ArtifactRoot|033113|130914" |
+  Select-Object -Last 40
+```
+
+Output quan trọng:
+
+```text
+r2_4_b_results/
+  po_dino_scores_unlabeled.csv
+  po_dino_scores_unlabeled.csv.provenance.json
+  po_dino_oof.csv
+  evaluation/
+    QUALITY_GATE_EVAL.json
+    RISK_COVERAGE_FRONTIER.csv
+```
+
+Gửi lại các file kết quả nhỏ này; không cần gửi render hoặc GLB.
+
+---
+
 ## Scientific / engineering guardrails
 
 Dự án áp dụng một số nguyên tắc cố định:
