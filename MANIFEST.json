@@ -3,7 +3,7 @@
   "current_stage": "R2.6-XF0",
   "current_protocol": "R2.6-XF0 XFeat label-free feasibility protocol",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "PREREGISTERED_LABEL_FREE_FEASIBILITY_READY_FOR_WORKSTATION",
+  "status": "PREREGISTERED_LABEL_FREE_FEASIBILITY_AWAITING_PINNED_XFEAT_REPO",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "clone/pin verlab/accelerated_features at e92685f57f8318b18725c5c8c0bd28c7fe188d9a; verify weights/xfeat.pt blob 9da942e9c7406b8add3746bf98d4b1840233cd92; run RUN_R2_6_XF0_WINDOWS.ps1 label-free on 120x26 pairs",
+  "next_action": "clone verlab/accelerated_features to D:\\I2A\\models\\xfeat-e92685f, checkout e92685f57f8318b18725c5c8c0bd28c7fe188d9a, verify weights/xfeat.pt git blob 9da942e9c7406b8add3746bf98d4b1840233cd92, then rerun RUN_R2_6_XF0_WINDOWS.ps1",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -243,6 +243,15 @@
     "candidate_promoted": false,
     "github_actions_commit": "50478a113b0c70cd7b70456ca18de01729830efd",
     "github_actions": "PASS",
-    "contract_tests": "18/18 PASS"
+    "contract_tests": "18/18 PASS",
+    "workstation_attempt_1": "PRE_FEASIBILITY_DEPENDENCY_MISSING_NO_XF0_VERDICT",
+    "workstation_attempt_1_detail": {
+      "missing_path": "D:\\I2A\\models\\xfeat-e92685f",
+      "extraction_started": false,
+      "pairs_processed": 0,
+      "review_labels_accessed": false,
+      "gt_mesh_metrics_accessed": false,
+      "holdout_accessed": false
+    }
   }
 }
