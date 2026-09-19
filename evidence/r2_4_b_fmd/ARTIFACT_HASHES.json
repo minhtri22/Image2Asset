@@ -1,0 +1,41 @@
+{
+  "stage": "R2.4-B-FMD",
+  "artifacts": {
+    "FMD_RESULT.json": {
+      "size_bytes": 8969,
+      "sha256": "ac9fc40789f675b6b9c7d5570b227ad4121a41470979257826ac137ad1351a91"
+    },
+    "PER_VIEW_SCORES.csv.provenance.json": {
+      "size_bytes": 585,
+      "sha256": "aeb64192df7ac3f43a406fb4d4d85b11b90df19caa220e15c736062ed0a0c6c8"
+    },
+    "PER_VIEW_SCORES.csv": {
+      "size_bytes": 210358,
+      "sha256": "31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf"
+    },
+    "CASE_SUMMARIES_UNLABELED.csv": {
+      "size_bytes": 28641,
+      "sha256": "6ff3c51b24ef6d94dfbf0836fb89c5abfd2a45d11d53511ea147bd923265c882"
+    }
+  },
+  "integrity_checks": {
+    "cases": 120,
+    "directions_per_case": 26,
+    "per_view_rows": 3120,
+    "case_summary_rows": 120,
+    "all_cases_have_exactly_26_rows": true,
+    "unique_view_ids": 26,
+    "case_summary_recomputed_max_abs_diff": {
+      "max": 0.0,
+      "mean": 5.551115123125783e-17,
+      "median": 5.551115123125783e-17,
+      "q25": 5.551115123125783e-17,
+      "q10": 5.551115123125783e-17,
+      "min": 0.0,
+      "std": 1.1102230246251565e-16,
+      "range": 1.5265566588595902e-16,
+      "top1_minus_top2": 1.491862189340054e-16,
+      "top1_minus_median": 1.3877787807814457e-16
+    }
+  }
+}
