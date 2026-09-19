@@ -1,0 +1,95 @@
+{
+  "version": "QG-TARGET-EVAL-v1.0",
+  "status": "FROZEN_PROTOCOL",
+  "scope": "reconstruction-quality-conditioned-on-clean-segmentation",
+  "target": {
+    "type": "three-state selective utility",
+    "labels": {
+      "accept": "safe for automatic publish as preview/generative 3D without major geometry repair",
+      "borderline": "must abstain; manual review, retry, or fallback is required",
+      "reject": "must not publish automatically"
+    },
+    "score_contract": "candidate emits a scalar utility score; higher means more publishable",
+    "decision_policy": {
+      "publish": "score >= tau_publish",
+      "reject": "score <= tau_reject",
+      "abstain": "tau_reject < score < tau_publish",
+      "constraint": "tau_reject < tau_publish"
+    }
+  },
+  "signal_governance": {
+    "oracle_only": [
+      "ground-truth-mesh Chamfer",
+      "ground-truth-mesh surface p95",
+      "ground-truth-mesh F-score",
+      "human review label",
+      "object identity",
+      "holdout-derived information"
+    ],
+    "production_observable_allowed": [
+      "source image",
+      "clean segmentation mask if supplied by the production preprocessing contract",
+      "generated 3D asset",
+      "renders derived from the generated asset",
+      "runtime/provenance metadata available before the publish decision"
+    ],
+    "candidate_rule": "all candidate inputs must be computable at inference time without GT mesh, human label, object identity, or holdout information"
+  },
+  "data_governance": {
+    "current_120": "development-visible; original calibration/validation flags are historical metadata only",
+    "development_method": "nested object-group cross-validation across all development-visible object identities",
+    "row_random_cv": "FORBIDDEN",
+    "fresh_confirmation": {
+      "required": true,
+      "design": "10 new object identities x 10 views = 100 cases",
+      "rationale": "keep approximately the prior 100-case confirmation cost while doubling independent object groups relative to the old five-object validation split",
+      "identity_rule": "identities must be absent from all current calibration, validation, and sealed holdout identities",
+      "sampling": "prospectively freeze identities and views before reconstruction and review",
+      "review": "blind three-state human utility review using the frozen rubric",
+      "reuse_after_failure": "FORBIDDEN for tuning; a changed candidate requires a new fresh confirmation set"
+    },
+    "sealed_holdout": "existing holdout100 remains one-time final confirmation only"
+  },
+  "evaluation": {
+    "primary": "nested object-group out-of-fold predictions on development-visible data",
+    "metrics": [
+      "object-balanced AUC: accept vs non-accept",
+      "object-balanced AUC: reject vs non-reject",
+      "object-balanced ordinal concordance",
+      "selective publish/reject risk versus coverage"
+    ],
+    "group_discrimination_gate": "95% object-cluster-bootstrap lower bound must exceed 0.5 for both boundary AUCs and ordinal concordance",
+    "bootstrap_seed": 20260919,
+    "bootstrap_unit": "object identity",
+    "original_fixed_validation": "secondary descriptive diagnostic only; no longer an independent confirmation set"
+  },
+  "operating_point": {
+    "selection_data": "development nested-group OOF predictions only",
+    "selection_rule": "among points satisfying approved risk budgets, maximize coverage; tie-break by lower max side-risk, then lower total side-risk",
+    "borderline_policy": "a borderline auto-publish or auto-reject counts as an error; abstain is the intended decision",
+    "risk_budget": {
+      "max_publish_error": null,
+      "max_reject_error": null,
+      "min_coverage": null,
+      "status": "REQUIRES_EXPLICIT_PRODUCT_RISK_APPROVAL_BEFORE_FRESH_CONFIRMATION"
+    }
+  },
+  "fresh_confirmation_gate": {
+    "candidate_code_and_feature_schema": "frozen before labels are opened",
+    "thresholds": "frozen before labels are opened",
+    "required_discrimination": "same object-cluster-bootstrap lower-bound > 0.5 rule",
+    "required_operating_point": "object-cluster-bootstrap upper bounds for publish/reject error must satisfy approved budgets; coverage lower bound must satisfy approved minimum",
+    "no_post_result_tuning": true
+  },
+  "holdout_open_prerequisites": [
+    "production-observability audit PASS",
+    "candidate implementation and feature schema frozen by commit SHA",
+    "development nested-group discrimination gate PASS",
+    "product risk budget explicitly approved and versioned",
+    "operating thresholds frozen from development OOF predictions",
+    "fresh 10-object confirmation protocol frozen before data generation",
+    "fresh confirmation PASS without tuning",
+    "QA and lineage committed",
+    "single candidate and single operating point nominated for holdout"
+  ]
+}
