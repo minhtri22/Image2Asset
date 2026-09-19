@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.5-A-SCD",
-  "current_protocol": "R2.5-A spatial correspondence diagnostic",
+  "current_stage": "R2.6-XF0",
+  "current_protocol": "R2.6-XF0 XFeat label-free feasibility protocol",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "R2_5_A_SCD_DIAGNOSTIC_COMPLETE_NOT_SUPPORTED",
+  "status": "PREREGISTERED_LABEL_FREE_FEASIBILITY_READY_FOR_WORKSTATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "close the DINO patch-correspondence rescue family; perform a label-independent representation-family selection review before opening any new candidate",
+  "next_action": "clone/pin verlab/accelerated_features at e92685f57f8318b18725c5c8c0bd28c7fe188d9a; verify weights/xfeat.pt blob 9da942e9c7406b8add3746bf98d4b1840233cd92; run RUN_R2_6_XF0_WINDOWS.ps1 label-free on 120x26 pairs",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -214,5 +214,35 @@
         "SCD_CASES_csv": "240b0d5efee55348788bc41e9543c063ff5f48e1140418f96044e974d28499a9"
       }
     }
+  },
+  "r2_6_representation_family_selection": {
+    "status": "COMPLETE",
+    "labels_used_for_selection": false,
+    "selected_family_for_feasibility": "XFeat",
+    "selected_family_source": "verlab/accelerated_features",
+    "selected_source_commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+    "selected_weight_git_blob_sha1": "9da942e9c7406b8add3746bf98d4b1840233cd92",
+    "production_candidate_opened": false
+  },
+  "r2_6_xf0": {
+    "status": "PREREGISTERED_LABEL_FREE_FEASIBILITY_READY_FOR_WORKSTATION",
+    "source_repo": "verlab/accelerated_features",
+    "source_commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+    "weight_path": "weights/xfeat.pt",
+    "weight_git_blob_sha1": "9da942e9c7406b8add3746bf98d4b1840233cd92",
+    "cases": 120,
+    "views_per_case": 26,
+    "expected_pairs": 3120,
+    "top_k": 1024,
+    "detection_threshold": 0.05,
+    "cosine_cutoff": null,
+    "mechanical_matchability_rule": "at least one of 26 views has >=8 mutual NN correspondences",
+    "review_labels_accessed": false,
+    "gt_mesh_metrics_accessed": false,
+    "holdout100": "SEALED",
+    "candidate_promoted": false,
+    "github_actions_commit": "50478a113b0c70cd7b70456ca18de01729830efd",
+    "github_actions": "PASS",
+    "contract_tests": "18/18 PASS"
   }
 }
