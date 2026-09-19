@@ -3,7 +3,7 @@
   "current_stage": "R2.4-B-FMD",
   "current_protocol": "R2.4-B-FMD diagnostic protocol",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION_RERUN",
+  "status": "R2_4_B_FMD_DIAGNOSTIC_COMPLETE",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,10 +114,10 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "git pull origin main; rerun RUN_R2_4_B_FMD_WINDOWS.ps1 with the same DatasetRoot, DinoModelDir, and RendersRoot; wrapper now resolves CaseManifest/ArchivedOof/OutDir from repo root",
+  "next_action": "preregister and run a diagnostic-only best-view spatial-correspondence probe; do not open a production candidate and do not reuse current labels for candidate promotion",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json",
   "r2_4_b_fmd": {
-    "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
+    "status": "DIAGNOSTIC_COMPLETE",
     "parent_candidate": "PO-DINO-MVC-v1",
     "candidate_promotion_allowed": false,
     "labels_forbidden_during_extraction": true,
@@ -131,6 +131,34 @@
     "holdout100": "SEALED",
     "workstation_attempt_1": "PRE_EXTRACTION_PATH_RESOLUTION_FAILURE_NO_DIAGNOSTIC_VERDICT",
     "path_resolution_fix": "RELATIVE_PATHS_RESOLVE_FROM_REPO_ROOT",
-    "fmd_contract_tests": "14/14 PASS"
+    "fmd_contract_tests": "14/14 PASS",
+    "workstation_final_run": {
+      "extraction": "PASS_120x26_3120",
+      "max_reproduction_pass": true,
+      "max_abs_diff": 0,
+      "hypotheses": {
+        "H_FM1_representation_tested_summary_insufficiency": "SUPPORTED",
+        "H_FM2_max_view_opportunism": "NOT_SUPPORTED",
+        "H_FM3_object_morphology_confound": "NOT_SUPPORTED"
+      },
+      "candidate_promotion_allowed": false,
+      "new_score_selection_allowed": false,
+      "holdout100": "SEALED",
+      "provenance": {
+        "model_id": "facebook/dino-vitb16",
+        "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+        "pytorch_model_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+        "config_sha256": "b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c",
+        "device": "xpu",
+        "labels_accessed_during_extraction": false,
+        "holdout_accessed": false
+      },
+      "artifact_hashes": {
+        "FMD_RESULT_json": "ac9fc40789f675b6b9c7d5570b227ad4121a41470979257826ac137ad1351a91",
+        "PER_VIEW_SCORES_provenance_json": "aeb64192df7ac3f43a406fb4d4d85b11b90df19caa220e15c736062ed0a0c6c8",
+        "PER_VIEW_SCORES_csv": "31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf",
+        "CASE_SUMMARIES_UNLABELED_csv": "6ff3c51b24ef6d94dfbf0836fb89c5abfd2a45d11d53511ea147bd923265c882"
+      }
+    }
   }
 }
