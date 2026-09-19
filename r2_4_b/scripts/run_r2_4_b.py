@@ -1,6 +1,40 @@
 from __future__ import annotations
-import argparse,subprocess,sys
+import argparse,json,shutil,subprocess,sys
 from pathlib import Path
+
+def expected_render_names():
+    return {
+        f"d{x:+d}{y:+d}{z:+d}.png"
+        for x in (-1,0,1)
+        for y in (-1,0,1)
+        for z in (-1,0,1)
+        if not (x==0 and y==0 and z==0)
+    }
+
+def reset_run_outputs(renders,raw,pred,ev):
+    if renders.exists():shutil.rmtree(renders)
+    if ev.exists():shutil.rmtree(ev)
+    for p in (raw,Path(str(raw)+'.provenance.json'),pred):
+        if p.exists():p.unlink()
+
+def verify_neutral_renders(manifest_path,renders_root):
+    items=json.loads(Path(manifest_path).read_text(encoding='utf-8'))
+    if len(items)!=120:raise RuntimeError(f'expected 120 R2.4-B cases, got {len(items)}')
+    expected=expected_render_names()
+    bad=[]
+    for it in items:
+        od=Path(renders_root)/it['review_id']
+        got={p.name for p in od.glob('*.png')} if od.is_dir() else set()
+        missing=sorted(expected-got);extra=sorted(got-expected)
+        if missing or extra:
+            bad.append((it['review_id'],missing,extra))
+    if bad:
+        rid,missing,extra=bad[0]
+        raise RuntimeError(
+            f'render completeness FAIL: {len(bad)} case(s) invalid; '
+            f'first={rid} missing={missing[:3]} extra={extra[:3]}'
+        )
+    print('RENDER VERIFY PASS 120/120 x 26 = 3120',flush=True)
 
 def main():
     ap=argparse.ArgumentParser()
@@ -18,7 +52,13 @@ def main():
     for k,v in [('--artifact-root',a.artifact_root),('--calibration-zip',a.calibration_zip),('--replay-zip',a.replay_zip)]:
         if v:cmd += [k,v]
     subprocess.run(cmd,check=True)
-    subprocess.run([a.blender,'--background','--python',str(repo/'r2_4_b/blender/render_neutral_multiview.py'),'--','--manifest',str(assets/'manifest.json'),'--out-dir',str(renders)],check=True)
+    reset_run_outputs(renders,raw,pred,ev)
+    subprocess.run(
+        [a.blender,'--background','--python-exit-code','1','--python',str(repo/'r2_4_b/blender/render_neutral_multiview.py'),
+         '--','--manifest',str(assets/'manifest.json'),'--out-dir',str(renders)],
+        check=True,
+    )
+    verify_neutral_renders(assets/'manifest.json',renders)
     cmd=[sys.executable,str(repo/'r2_4_b/scripts/score_po_dino.py'),'--case-manifest',str(assets/'case_manifest.csv'),'--dataset-root',a.dataset_root,'--renders-root',str(renders),'--model',a.model,'--revision',a.revision,'--device',a.device,'--out',str(raw)]
     if a.allow_download:cmd.append('--allow-download')
     subprocess.run(cmd,check=True)
