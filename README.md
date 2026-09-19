@@ -359,7 +359,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất là **quality-gate target/evaluation redesign**. Review đã xác định M0 không phải production gate vì phụ thuộc GT mesh và validation AUC bị chi phối mạnh bởi object composition. Chỉ khi production-observable candidate + operating rule được freeze mới được mở `holdout100`.
+Mốc gần nhất là **chốt product risk budget rồi mới thiết kế candidate production-observable theo R2.2**. Chỉ khi candidate qua nested object-group development gate, operating point được freeze và fresh 10-object confirmation PASS mới được mở `holdout100`.
 
 ---
 
