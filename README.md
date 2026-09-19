@@ -80,7 +80,7 @@ Single-image reconstruction không thể đảm bảo hình học mặt khuất 
 | R2 — replay4 | **PASS 4/4** | bổ sung đủ quality matrix, không rewrite reliability lịch sử |
 | R2 — reviewed utility labels | **FROZEN** | 120 cases: 31 accept / 17 borderline / 72 reject |
 | R2.1-A — global silhouette | **FAIL / CLOSED** | Không tạo incremental value so với baseline |
-| R2.1-B — visible part-topology | **CURRENT** | Code + QA PASS, chờ/đang chạy workstation experiment |
+| R2.1-B — visible part-topology | **INCONCLUSIVE** | Không đạt preregistered PASS/FAIL gate; không promote |
 | holdout100 | **SEALED** | Chưa được phép mở |
 
 Chi tiết số liệu và chronology: **[lineage.md](./lineage.md)**.
@@ -109,13 +109,15 @@ có thể không bị phạt đủ mạnh bởi global surface metrics.
 
 R2.1-A đã thử giải quyết bằng global silhouette nhưng **không cải thiện baseline** và đã được đóng lại.
 
-R2.1-B hiện kiểm tra giả thuyết hẹp hơn:
+R2.1-B đã kiểm tra giả thuyết hẹp hơn:
 
 > **Local visible part / topology preservation** có bắt được các reject-worthy failure mà global surface metrics bỏ lọt hay không?
 
+Kết quả workstation là **INCONCLUSIVE**: topology-only generalize yếu; model kết hợp tăng reject recall nhưng làm giảm balanced accuracy và object-level LOOO. Vì vậy feature family này **không được promote**.
+
 ---
 
-## R2.1-B — experiment hiện tại
+## R2.1-B — kết quả workstation
 
 R2.1-B giữ nguyên:
 
@@ -157,7 +159,28 @@ FAIL_PART_TOPOLOGY
 INCONCLUSIVE
 ```
 
-Nếu R2.1-B fail, experiment **dừng để review lại chiến lược quality gate**. Không tự động mở thêm metric family khác.
+Kết quả thực tế:
+
+```text
+M0 validation AUC            0.8846
+M1b topology validation AUC  0.5769
+M2b combined validation AUC  0.9000
+
+M2b-M0 validation AUC       +0.0154
+M2b-M0 calibration LOOO     -0.1122
+M2b-M0 balanced accuracy    -0.1173
+M2b-M0 reject recall        +0.1500
+```
+
+Verdict:
+
+```text
+R2.1-B = INCONCLUSIVE
+DO NOT PROMOTE
+STOP FOR EXPLICIT QUALITY-GATE STRATEGY REVIEW
+```
+
+Chi tiết evidence: [evidence/r2_1_b/](./evidence/r2_1_b/) và [lineage.md](./lineage.md).
 
 ---
 
@@ -313,7 +336,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất để tiến thêm về production quality gate là hoàn tất R2.1-B và chỉ khi một candidate rule được freeze mới được mở `holdout100`.
+Mốc gần nhất là **explicit quality-gate strategy review sau R2.1-B INCONCLUSIVE**. Chỉ khi một candidate rule được freeze mới được mở `holdout100`.
 
 ---
 
