@@ -3,7 +3,7 @@
   "current_stage": "R2.4-B",
   "current_protocol": "QG-TARGET-EVAL-v1.0",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "POST_RENDER_PATH_FIX_READY_REUSE_EXISTING_RENDERS",
+  "status": "R2_4_B_FAIL_GROUP_DISCRIMINATION_GATE",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -60,9 +60,20 @@
       "render_completion_attempt_4": "120/120 x 26 completed under C:\\\\r2_4_b_results\\\\renders",
       "absolute_cross_process_paths": true,
       "existing_renders_recovery": true
+    },
+    "final_run": {
+      "completed": true,
+      "label_attach": "120/120 PASS",
+      "group_discrimination_eligible": false,
+      "budget_complete": false,
+      "selected_operating_point": null,
+      "verdict": "FAIL_GROUP_DISCRIMINATION_GATE",
+      "exact_metric_json_ingest": "PENDING",
+      "scientific_candidate_closed": true,
+      "post_hoc_tuning_forbidden": true
     }
   },
   "holdout100": "SEALED",
-  "next_action": "git pull origin main; rerun with the same verified -DinoModelDir plus -ExistingRendersDir C:\\\\r2_4_b_results\\\\renders; verifier must pass 3120/3120 then continue to scoring/evaluation",
+  "next_action": "ingest exact QUALITY_GATE_EVAL.json and score provenance from workstation; then analyze failure modes without tuning PO-DINO-MVC-v1 on current labels",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json"
 }
