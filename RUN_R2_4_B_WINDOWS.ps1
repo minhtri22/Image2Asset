@@ -4,6 +4,7 @@ param(
   [string]$CalibrationZip,
   [string]$ReplayZip,
   [string]$DinoModelDir,
+  [string]$ExistingRendersDir,
   [string]$Blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe",
   [string]$Python = "D:\I2A\r1-xpu\venv\Scripts\python.exe",
   [string]$OutDir = ".\r2_4_b_results",
@@ -18,6 +19,7 @@ if($ArtifactRoot -and !(Test-Path $ArtifactRoot)){throw "ArtifactRoot not found:
 if($CalibrationZip -and !(Test-Path $CalibrationZip)){throw "CalibrationZip not found: $CalibrationZip"}
 if($ReplayZip -and !(Test-Path $ReplayZip)){throw "ReplayZip not found: $ReplayZip"}
 if($DinoModelDir -and !(Test-Path $DinoModelDir)){throw "DinoModelDir not found: $DinoModelDir"}
+if($ExistingRendersDir -and !(Test-Path $ExistingRendersDir)){throw "ExistingRendersDir not found: $ExistingRendersDir"}
 if($DinoModelDir -and $AllowDownload){throw "-DinoModelDir and -AllowDownload are mutually exclusive"}
 & $Python -c "import torch,transformers,numpy,PIL; print('python ok'); print('torch',torch.__version__); print('transformers',transformers.__version__); print('xpu', hasattr(torch,'xpu') and torch.xpu.is_available())"
 if($LASTEXITCODE -ne 0){throw "Python preflight failed"}
@@ -26,6 +28,7 @@ if($ArtifactRoot){$args += @("--artifact-root",$ArtifactRoot)}
 if($CalibrationZip){$args += @("--calibration-zip",$CalibrationZip)}
 if($ReplayZip){$args += @("--replay-zip",$ReplayZip)}
 if($DinoModelDir){$args += @("--model-local-dir",$DinoModelDir)}
+if($ExistingRendersDir){$args += @("--existing-renders-dir",$ExistingRendersDir)}
 if($AllowDownload){$args += "--allow-download"}
 & $Python (Join-Path $root "r2_4_b\scripts\run_r2_4_b.py") @args
 if($LASTEXITCODE -ne 0){throw "R2.4-B failed rc=$LASTEXITCODE"}
