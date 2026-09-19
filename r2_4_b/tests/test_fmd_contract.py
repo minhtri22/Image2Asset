@@ -15,6 +15,7 @@ def main():
     extractor=(DIAG/'extract_per_view_scores.py').read_text(encoding='utf-8')
     analyzer_src=(DIAG/'analyze_fmd.py').read_text(encoding='utf-8')
     protocol=(ROOT.parent/'docs'/'R2_4_B_FMD_PROTOCOL.md').read_text(encoding='utf-8')
+    wrapper=(ROOT.parent/'RUN_R2_4_B_FMD_WINDOWS.ps1').read_text(encoding='utf-8')
 
     assert 'review_label' not in extractor
     assert 'FROZEN_REVIEW_LABELS' not in extractor
@@ -22,6 +23,10 @@ def main():
     assert "'labels_accessed_during_extraction':False" in extractor
     assert 'PREREGISTERED_DIAGNOSTIC_NOT_RUN' in protocol
     assert 'candidate_promotion_allowed' in analyzer_src
+    assert 'function Resolve-RepoPath' in wrapper
+    assert '$caseManifestAbs=Resolve-RepoPath $CaseManifest' in wrapper
+    assert '$archivedOofAbs=Resolve-RepoPath $ArchivedOof' in wrapper
+    assert '[System.IO.Path]::GetFullPath($CaseManifest)' not in wrapper
 
     mod=load_analyzer()
     assert len(mod.expected_view_ids())==26
@@ -41,6 +46,6 @@ def main():
     except RuntimeError as e:assert 'max reproduction FAIL' in str(e)
     else:raise AssertionError('max mismatch was not rejected')
 
-    print('10/10 FMD contract tests PASS')
+    print('14/14 FMD contract tests PASS')
 
 if __name__=='__main__':main()
