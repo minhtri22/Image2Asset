@@ -1,0 +1,78 @@
+{
+  "stage": "R2.1-A.d",
+  "objective": "remove source-vs-canonical viewpoint mismatch and retest silhouette incremental value",
+  "status": "FAIL_SILHOUETTE_FAMILY",
+  "scope": {
+    "reviewed_cases": 120,
+    "binary_cases": 103,
+    "calibration_binary": 70,
+    "validation_binary": 33,
+    "holdout_used": false
+  },
+  "predecessor_R2_1_A_c": {
+    "M1_validation_auc": 0.6307692307692307,
+    "M1_calibration_looo_auc": 0.5747863247863247,
+    "M2_validation_auc": 0.8384615384615385
+  },
+  "models": [
+    {
+      "name": "M0_baseline_3d",
+      "features": ["icp_aligned_chamfer","icp_surface_p95","icp_fscore_0_05","icp_fscore_0_10"],
+      "threshold_from_calibration": 0.2974938018958234,
+      "calibration_auc": 0.7884615384615384,
+      "validation_auc": 0.8846153846153846,
+      "calibration_balanced_accuracy": 0.7735042735042735,
+      "validation_balanced_accuracy": 0.8480769230769231,
+      "validation_reject_recall": 0.85,
+      "validation_reject_precision": 0.8947368421052632,
+      "validation_confusion": {"TP":11,"TN":17,"FP":3,"FN":2},
+      "calibration_looo_auc": 0.6891025641025641
+    },
+    {
+      "name": "M1d_multiview_silhouette",
+      "features": ["mv_best_iou","mv_contour_chamfer","mv_aspect_log_delta","mv_fill_ratio_delta","mv_solidity_delta"],
+      "threshold_from_calibration": 0.3016662182281068,
+      "calibration_auc": 0.7948717948717948,
+      "validation_auc": 0.5,
+      "calibration_balanced_accuracy": 0.7638888888888888,
+      "validation_balanced_accuracy": 0.5576923076923077,
+      "validation_reject_recall": 0.5,
+      "validation_reject_precision": 0.6666666666666666,
+      "validation_confusion": {"TP":8,"TN":10,"FP":10,"FN":5},
+      "calibration_looo_auc": 0.5705128205128205
+    },
+    {
+      "name": "M2d_combined",
+      "features": ["icp_aligned_chamfer","icp_surface_p95","icp_fscore_0_05","icp_fscore_0_10","mv_best_iou","mv_contour_chamfer","mv_aspect_log_delta","mv_fill_ratio_delta","mv_solidity_delta"],
+      "threshold_from_calibration": 0.2543542901289261,
+      "calibration_auc": 0.8824786324786325,
+      "validation_auc": 0.8538461538461538,
+      "calibration_balanced_accuracy": 0.829059829059829,
+      "validation_balanced_accuracy": 0.7980769230769231,
+      "validation_reject_recall": 0.75,
+      "validation_reject_precision": 0.8823529411764706,
+      "validation_confusion": {"TP":11,"TN":15,"FP":5,"FN":2},
+      "calibration_looo_auc": 0.6794871794871795
+    }
+  ],
+  "view_normalization_delta": {
+    "M1_validation_auc": -0.13076923076923075,
+    "M1_calibration_looo_auc": -0.004273504273504258
+  },
+  "incremental_M2d_minus_M0": {
+    "validation_auc": -0.03076923076923077,
+    "calibration_looo_auc": -0.009615384615384581,
+    "validation_balanced_accuracy": -0.04999999999999993,
+    "validation_reject_recall": -0.09999999999999998
+  },
+  "hypotheses": {
+    "H_viewpoint_confound_supported": false,
+    "H_incremental_value_supported": false
+  },
+  "decision": "reject silhouette family for current quality gate and move to one salient-part-sensitive hypothesis",
+  "frozen_gate": {
+    "H_view": "M1d validation AUC and calibration LOOO AUC each improve >=0.05 over R2.1-A.c canonical silhouette",
+    "H_incremental": "M2d-M0 validation AUC >=0.03; calibration LOOO >=0.02; and val balanced accuracy >=0.03 or reject recall >=0.10",
+    "fail_family": "both view-normalization and incremental AUC gains <=0.01 on validation and calibration LOOO"
+  }
+}
