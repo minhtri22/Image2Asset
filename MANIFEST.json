@@ -3,7 +3,7 @@
   "current_stage": "R2.4-B-FMD",
   "current_protocol": "R2.4-B-FMD diagnostic protocol",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
+  "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION_RERUN",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "git pull origin main; run RUN_R2_4_B_FMD_WINDOWS.ps1 using the existing 3120 frozen renders and verified local DINO snapshot; return FMD_RESULT.json and PER_VIEW_SCORES.csv.provenance.json",
+  "next_action": "git pull origin main; rerun RUN_R2_4_B_FMD_WINDOWS.ps1 with the same DatasetRoot, DinoModelDir, and RendersRoot; wrapper now resolves CaseManifest/ArchivedOof/OutDir from repo root",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
@@ -126,8 +126,11 @@
     "expected_rows": 3120,
     "bootstrap_seed": 20260920,
     "bootstrap_resamples": 2000,
-    "github_actions_commit": "4d71f113f656482e0c075462e5f87ad3904ed70b",
+    "github_actions_commit": "661f4615edca11251f58a709e08cff73a623e6f1",
     "github_actions": "PASS",
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "workstation_attempt_1": "PRE_EXTRACTION_PATH_RESOLUTION_FAILURE_NO_DIAGNOSTIC_VERDICT",
+    "path_resolution_fix": "RELATIVE_PATHS_RESOLVE_FROM_REPO_ROOT",
+    "fmd_contract_tests": "14/14 PASS"
   }
 }
