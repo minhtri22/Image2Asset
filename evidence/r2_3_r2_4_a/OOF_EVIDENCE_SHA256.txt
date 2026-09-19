@@ -1,0 +1,4 @@
+75e35afe37245488d20b0809e06e686705a284836945e1ac84f09ac2c88d5cb6  m0_oracle_oof.csv
+7456167fbbff1df849eb32d5858d93a76eed88b6d374d4bdbd94af41fb621c14  po_meta_oof.csv
+
+These OOF score files were used for the R2.3 evaluator qualification and R2.4-A PO-META-v0 analysis. The full small CSVs are preserved in the active research workspace; this file records their exact content identities in Git lineage.
