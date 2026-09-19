@@ -1,30 +1,42 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.2",
+  "current_stage": "R2.4-B",
   "current_protocol": "QG-TARGET-EVAL-v1.0",
-  "status": "QUALITY_GATE_TARGET_EVALUATION_REDESIGN_COMPLETE",
+  "candidate": "PO-DINO-MVC-v1",
+  "status": "PREREGISTERED_QA_PASS_READY_FOR_WORKSTATION_RUN",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
-    "M0_OFFLINE_ORACLE_ONLY"
+    "M0_OFFLINE_ORACLE_ONLY",
+    "R2.3 EVALUATOR_QUALIFIED",
+    "R2.4-A PO-META-v0 FAIL_GROUP_DISCRIMINATION_GATE"
   ],
-  "target": "three-state selective utility: publish / abstain / reject",
-  "development_data": "current 120 reviewed cases are development-visible",
-  "primary_generalization_unit": "object_id",
-  "row_random_cv": "FORBIDDEN",
-  "fresh_confirmation": "10 new object identities x 10 views",
-  "holdout100": "SEALED",
-  "next_blocker": "EXPLICIT_PRODUCT_RISK_BUDGET",
-  "required_risk_budget_fields": [
-    "max_publish_error",
-    "max_reject_error",
-    "min_coverage"
-  ],
-  "qa": {
-    "redesign_evaluator_tests": "10/10 PASS",
-    "python_compile": "PASS",
-    "holdout_accessed": false,
-    "new_feature_family_added": false
+  "risk_budget": {
+    "status": "PROVISIONAL_AWAITING_OWNER_APPROVAL",
+    "max_publish_error": 0.05,
+    "max_reject_error": 0.10,
+    "min_coverage": 0.50
   },
-  "canonical_contract": "contracts/quality_gate_target_evaluation_v1.json"
+  "fresh_confirmation": {
+    "previous_design": "10 object identities x 10 views = 100",
+    "provisional_revised_design": "20 object identities x 10 views = 200",
+    "reason": "100 cases underpowered for proposed 5%/10% side-risk policy at 50% coverage"
+  },
+  "r2_4_b": {
+    "encoder": "facebook/dino-vitb16",
+    "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+    "fine_tuning": false,
+    "views": 26,
+    "label_fitting": false,
+    "gt_mesh_features": false,
+    "pre_run_qa": {
+      "feature_library_tests": "6/6 PASS",
+      "governance_tests": "4/4 PASS",
+      "python_compile": "PASS",
+      "real_blender_dino_run": "NOT VERIFIED"
+    }
+  },
+  "holdout100": "SEALED",
+  "next_action": "workstation run R2.4-B then ingest R2.2 evaluator result",
+  "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json"
 }
