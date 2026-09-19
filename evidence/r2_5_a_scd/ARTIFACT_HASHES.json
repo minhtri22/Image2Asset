@@ -1,0 +1,22 @@
+{
+  "stage": "R2.5-A-SCD",
+  "artifacts": {
+    "SCD_RESULT.json": {
+      "sha256": "5a344058d590d7f751986873352d0941c9a6ec9339f9758eee82dbc9a6d19137"
+    },
+    "SCD_CASES.csv.provenance.json": {
+      "sha256": "f094c466f674619a535405cc585cfce2660982078be63b4b2b7d1e3d734becb5"
+    },
+    "SCD_CASES.csv": {
+      "sha256": "240b0d5efee55348788bc41e9543c063ff5f48e1140418f96044e974d28499a9"
+    }
+  },
+  "integrity": {
+    "rows": 120,
+    "unique_review_ids": 120,
+    "unique_case_ids": 120,
+    "unique_object_ids": 20,
+    "missing_values": 0,
+    "max_parent_reproduction_abs_diff": 0.0
+  }
+}
