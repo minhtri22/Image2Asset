@@ -249,3 +249,42 @@ overall lightweight QA     PASS
 ```
 
 Frozen scientific variables remain unchanged.
+
+
+## 2026-09-19 final workstation run — scientific gate reached
+
+The recovery run completed the full frozen path:
+
+```text
+PO-DINO scoring       120/120
+LABEL ATTACH          PASS 120
+R2.2 evaluator        completed
+```
+
+Evaluator summary:
+
+```json
+{
+  "group_discrimination_eligible": false,
+  "budget_complete": false,
+  "selected_operating_point": null
+}
+```
+
+Frozen adjudication:
+
+```text
+R2.4-B / PO-DINO-MVC-v1 = FAIL_GROUP_DISCRIMINATION_GATE
+```
+
+Reason: the preregistered candidate is eligible only when all three object-balanced discrimination metrics have 95% object-cluster-bootstrap lower bounds strictly above 0.5. The canonical evaluator returned `group_discrimination_eligible=false`.
+
+`budget_complete=false` and `selected_operating_point=null` are not alternate failure reasons at this stage; the frozen candidate contract explicitly states that a product risk budget is not required for the R2.4-B discrimination gate.
+
+Governance consequence:
+
+- close `PO-DINO-MVC-v1`;
+- do not tune DINO model/revision, view set, preprocessing, patch threshold, view score, or max-over-view case score on the current 120 reviewed labels;
+- any changed signal definition requires a new candidate ID and preregistration;
+- `holdout100` remains sealed;
+- exact metric values/CIs and scorer provenance still need to be ingested from the workstation result files for complete evidence archival.
