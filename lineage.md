@@ -430,3 +430,128 @@ HOLDOUT100 REMAINS SEALED
 Small evidence snapshots are committed under `evidence/r2_1_b/`.
 
 The local full calibration ZIP path is not required to interpret this completed experiment. Its content identity is preserved by SHA256 above. If a future reproduction requires the original asset bundle and it is no longer present, recovery must be treated as a separate artifact-reconstruction task rather than silently substituting another ZIP.
+
+
+---
+
+## R2.1 Quality-Gate Strategy Review — COMPLETE
+
+Trigger:
+
+```text
+R2.1-A silhouette      FAIL / CLOSED
+R2.1-B part-topology   INCONCLUSIVE / NOT PROMOTED
+```
+
+No new feature family was introduced.
+No reconstruction was run.
+`holdout100` was not accessed.
+
+The review reproduced M0 exactly from the frozen 120-case table:
+
+```text
+M0 calibration AUC           0.7885
+M0 validation AUC            0.8846
+M0 calibration LOOO AUC      0.6891
+mixed-object-fold macro AUC   0.6270
+```
+
+### Pair decomposition
+
+Validation:
+
+```text
+within-object AUC     0.7879
+within pairs          33
+cross-object AUC      0.8987
+cross pairs           227
+cross-pair fraction   0.873
+```
+
+Calibration leave-one-object-out:
+
+```text
+within-object AUC     0.7547
+cross-object AUC      0.6852
+cross-pair fraction   0.943
+```
+
+Interpretation:
+
+The fixed validation AUC is dominated by cross-object comparisons. The five validation identities line up favorably with the learned M0 score, while unseen calibration identities expose weaker transfer.
+
+Concrete mixed-label held-out failures include:
+
+```text
+013_apple    AUC 0.50
+016_pear     AUC 0.00
+048_hammer   AUC 0.17
+```
+
+The aggregate metric direction is not invariant across objects. In both calibration and validation, human ACCEPT rows have higher median Chamfer/p95 and lower median F-scores than REJECT rows. This is opposite to a simple universal geometric-quality interpretation.
+
+M0 does not receive object identity explicitly, but its GT metric vector encodes object morphology / reconstruction difficulty strongly enough to behave as an object-conditioned proxy.
+
+### Collinearity
+
+Approximate VIF on calibration:
+
+```text
+Chamfer   26.99
+p95       14.74
+F@0.05     6.29
+F@0.10    14.34
+```
+
+Therefore individual coefficient signs must not be interpreted as stable physical effects.
+
+### Operational strategy finding
+
+M0 depends on GT mesh:
+
+- Chamfer
+- surface p95
+- F-score
+
+A production user supplies an image, not a ground-truth mesh.
+
+Therefore:
+
+```text
+M0 ROLE = OFFLINE RESEARCH ORACLE / DIAGNOSTIC ONLY
+M0 MUST NOT BE FROZEN AS THE PRODUCTION QUALITY GATE
+```
+
+### Strategy decision
+
+```text
+R2.1-A silhouette       CLOSED / DO NOT PROMOTE
+R2.1-B part-topology    INCONCLUSIVE / DO NOT PROMOTE
+M0                      OFFLINE ORACLE ONLY
+holdout100              REMAINS SEALED
+```
+
+Do not open another feature family yet.
+
+The next scientific task is:
+
+```text
+QUALITY-GATE TARGET / EVALUATION REDESIGN
+```
+
+This redesign must freeze, before any new feature experiment:
+
+1. offline-oracle-only signals;
+2. production-observable signals;
+3. object-group generalization as a primary selection gate;
+4. secondary fixed-validation use;
+5. abstain / borderline policy;
+6. operating-point selection rule;
+7. exact prerequisites for opening `holdout100`.
+
+Evidence and reproducible audit code:
+
+- `docs/R2_1_QUALITY_GATE_STRATEGY_REVIEW.md`
+- `docs/R2_1_QUALITY_GATE_STRATEGY_REVIEW_QA.md`
+- `analysis/r2_1_quality_gate_review/`
+- `evidence/r2_1_quality_gate_review/M0_GENERALIZATION_AUDIT.json`
