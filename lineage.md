@@ -350,3 +350,83 @@ The Git commit history starts from the R2.1-B bootstrap because complete earlier
 Historical run artifacts remain backed up on the project workstation.
 
 Future experiments should be committed normally so Git history itself becomes the authoritative implementation history from this point forward.
+
+
+---
+
+## R2.1-B — Actual workstation result
+
+Evidence bundle:
+
+```text
+r2_1_b_results.zip
+SHA256 8ad7c6d4a31dfcb9b153974bd91a099959c7ccb5bb7a1a747d49d3697c629f02
+```
+
+Feature provenance preserved:
+
+```text
+calibration artifact SHA256
+0fbc46b31adf8fa4bb5bb576306dac3fe39611f86416679c7a4065868c4a44c5
+
+replay4 artifact SHA256
+f1841c590c8779271d43f4b9a34f427de638fc28d8c16bb276484b7b3dc46967
+
+cases                120
+artifact origin       118 calibration400 + 2 replay4
+holdout accessed      NO
+```
+
+Frozen verdict:
+
+```text
+INCONCLUSIVE
+```
+
+Observed:
+
+```text
+M0 baseline validation AUC       0.8846
+M0 calibration LOOO AUC          0.6891
+M0 validation balanced accuracy  0.8481
+M0 validation reject recall      0.8500
+
+M1b topology validation AUC      0.5769
+M1b calibration LOOO AUC         0.4455
+
+M2b combined validation AUC      0.9000
+M2b calibration LOOO AUC         0.5769
+M2b validation balanced accuracy 0.7308
+M2b validation reject recall     1.0000
+```
+
+Incremental M2b minus M0:
+
+```text
+validation AUC              +0.0154
+calibration LOOO AUC        -0.1122
+validation balanced accuracy -0.1173
+validation reject recall    +0.1500
+```
+
+Interpretation:
+
+- the preregistered PASS gate was not met;
+- the preregistered FAIL gate was not met;
+- part-topology alone generalized weakly;
+- the combined model increased reject recall on the fixed validation split, but this came with substantially lower balanced accuracy and materially worse object-level calibration LOOO AUC;
+- therefore the part-topology family is **not promoted** into the production quality gate;
+- no additional feature family is opened automatically.
+
+Decision:
+
+```text
+R2.1-B = INCONCLUSIVE
+DO NOT PROMOTE M1b/M2b
+STOP FOR EXPLICIT QUALITY-GATE STRATEGY REVIEW
+HOLDOUT100 REMAINS SEALED
+```
+
+Small evidence snapshots are committed under `evidence/r2_1_b/`.
+
+The local full calibration ZIP path is not required to interpret this completed experiment. Its content identity is preserved by SHA256 above. If a future reproduction requires the original asset bundle and it is no longer present, recovery must be treated as a separate artifact-reconstruction task rather than silently substituting another ZIP.
