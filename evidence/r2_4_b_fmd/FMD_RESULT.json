@@ -1,0 +1,313 @@
+{
+  "stage": "R2.4-B-FMD",
+  "status": "DIAGNOSTIC_COMPLETE",
+  "parent_candidate": "PO-DINO-MVC-v1",
+  "parent_candidate_remains_closed": true,
+  "max_reproduction": {
+    "tolerance": 1e-06,
+    "max_abs_diff": 0.0,
+    "pass": true
+  },
+  "diagnostic_summaries": {
+    "max": {
+      "metrics": {
+        "accept_vs_nonaccept": {
+          "pooled_auc": 0.6495106922798115,
+          "object_balanced_auc": 0.6441320518185532,
+          "object_pair_cells": 165
+        },
+        "reject_vs_nonreject": {
+          "pooled_auc": 0.6073495370370371,
+          "object_balanced_auc": 0.5273598768066027,
+          "object_pair_cells": 200
+        },
+        "ordinal": {
+          "object_balanced_concordance": 0.5313070954862011,
+          "object_pair_cells": 200
+        }
+      },
+      "cluster_bootstrap": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "accept_ob_auc_ci95": [
+          0.5334702702528487,
+          0.7505007113587218
+        ],
+        "reject_ob_auc_ci95": [
+          0.39451458976317383,
+          0.6349701365083785
+        ],
+        "ordinal_ob_concordance_ci95": [
+          0.40401964928203676,
+          0.6241024448788026
+        ]
+      }
+    },
+    "mean": {
+      "metrics": {
+        "accept_vs_nonaccept": {
+          "pooled_auc": 0.5770206596592968,
+          "object_balanced_auc": 0.5638108949768679,
+          "object_pair_cells": 165
+        },
+        "reject_vs_nonreject": {
+          "pooled_auc": 0.5254629629629629,
+          "object_balanced_auc": 0.4527865680405917,
+          "object_pair_cells": 200
+        },
+        "ordinal": {
+          "object_balanced_concordance": 0.46186024121676555,
+          "object_pair_cells": 200
+        }
+      },
+      "cluster_bootstrap": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "accept_ob_auc_ci95": [
+          0.4191248172470014,
+          0.70647658219892
+        ],
+        "reject_ob_auc_ci95": [
+          0.320264508853898,
+          0.5826123409704148
+        ],
+        "ordinal_ob_concordance_ci95": [
+          0.33560345623820886,
+          0.5811212851145692
+        ]
+      }
+    },
+    "median": {
+      "metrics": {
+        "accept_vs_nonaccept": {
+          "pooled_auc": 0.5889815150416817,
+          "object_balanced_auc": 0.5781592540235365,
+          "object_pair_cells": 165
+        },
+        "reject_vs_nonreject": {
+          "pooled_auc": 0.5558449074074074,
+          "object_balanced_auc": 0.47627523233071534,
+          "object_pair_cells": 200
+        },
+        "ordinal": {
+          "object_balanced_concordance": 0.47760384737370304,
+          "object_pair_cells": 200
+        }
+      },
+      "cluster_bootstrap": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "accept_ob_auc_ci95": [
+          0.4269004723398967,
+          0.7136308446786706
+        ],
+        "reject_ob_auc_ci95": [
+          0.3357513074642359,
+          0.6094668535263082
+        ],
+        "ordinal_ob_concordance_ci95": [
+          0.3428217749750274,
+          0.5931818048311934
+        ]
+      }
+    },
+    "q25": {
+      "metrics": {
+        "accept_vs_nonaccept": {
+          "pooled_auc": 0.42587894164552376,
+          "object_balanced_auc": 0.4249691305620184,
+          "object_pair_cells": 165
+        },
+        "reject_vs_nonreject": {
+          "pooled_auc": 0.3463541666666667,
+          "object_balanced_auc": 0.3335439260311932,
+          "object_pair_cells": 200
+        },
+        "ordinal": {
+          "object_balanced_concordance": 0.3575186586343176,
+          "object_pair_cells": 200
+        }
+      },
+      "cluster_bootstrap": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "accept_ob_auc_ci95": [
+          0.29369691167035133,
+          0.581590216072638
+        ],
+        "reject_ob_auc_ci95": [
+          0.2345180398549638,
+          0.4320981585898255
+        ],
+        "ordinal_ob_concordance_ci95": [
+          0.25773181436245085,
+          0.4611282543840319
+        ]
+      }
+    },
+    "q10": {
+      "metrics": {
+        "accept_vs_nonaccept": {
+          "pooled_auc": 0.4436389996375498,
+          "object_balanced_auc": 0.4464108960417371,
+          "object_pair_cells": 165
+        },
+        "reject_vs_nonreject": {
+          "pooled_auc": 0.3570601851851852,
+          "object_balanced_auc": 0.354334640768206,
+          "object_pair_cells": 200
+        },
+        "ordinal": {
+          "object_balanced_concordance": 0.3771742599518646,
+          "object_pair_cells": 200
+        }
+      },
+      "cluster_bootstrap": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "accept_ob_auc_ci95": [
+          0.3226266433478456,
+          0.5907586725693776
+        ],
+        "reject_ob_auc_ci95": [
+          0.262438253682867,
+          0.4519321590291724
+        ],
+        "ordinal_ob_concordance_ci95": [
+          0.28098549239204335,
+          0.4737336531329316
+        ]
+      }
+    }
+  },
+  "paired_max_vs_robust": {
+    "median": {
+      "reject": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "point_difference": -0.05108464447588734,
+        "ci95": [
+          -0.1202022077501479,
+          0.01967269446750427
+        ]
+      },
+      "ordinal": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "point_difference": -0.0537032481124981,
+        "ci95": [
+          -0.12065332309595986,
+          0.011498902906869725
+        ]
+      }
+    },
+    "q25": {
+      "reject": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "point_difference": -0.19381595077540947,
+        "ci95": [
+          -0.31510478417955484,
+          -0.05238838660420235
+        ]
+      },
+      "ordinal": {
+        "n_boot": 2000,
+        "seed": 20260920,
+        "point_difference": -0.17378843685188355,
+        "ci95": [
+          -0.2714636255404494,
+          -0.04650842250955916
+        ]
+      }
+    }
+  },
+  "hypotheses": {
+    "H-FM1_representation_tested_summary_insufficiency": {
+      "supported": true
+    },
+    "H-FM2_max_view_opportunism": {
+      "supported": false
+    },
+    "H-FM3_object_morphology_confound": {
+      "supported": false,
+      "summaries": {
+        "max": {
+          "eta_squared": {
+            "object_id": 0.4335495555345926,
+            "review_label": 0.05595028084751002
+          },
+          "reject_cells": {
+            "within_cell_count": 16,
+            "within_cell_mean": 0.43547867063492063,
+            "cross_cell_count": 184,
+            "cross_cell_mean": 0.535349546908488
+          },
+          "ordinal_cells": {
+            "within_cell_count": 16,
+            "within_cell_mean": 0.3898051209543145,
+            "cross_cell_count": 184,
+            "cross_cell_mean": 0.543611615010713
+          },
+          "conditions": {
+            "object_eta_gt_label_eta": true,
+            "reject_within_lt_cross": true,
+            "ordinal_within_lt_cross": true
+          }
+        },
+        "median": {
+          "eta_squared": {
+            "object_id": 0.38001297900023484,
+            "review_label": 0.02259225395016957
+          },
+          "reject_cells": {
+            "within_cell_count": 16,
+            "within_cell_mean": 0.47212301587301586,
+            "cross_cell_count": 184,
+            "cross_cell_mean": 0.4766362946313849
+          },
+          "ordinal_cells": {
+            "within_cell_count": 16,
+            "within_cell_mean": 0.4185312671199768,
+            "cross_cell_count": 184,
+            "cross_cell_mean": 0.4827405934827227
+          },
+          "conditions": {
+            "object_eta_gt_label_eta": true,
+            "reject_within_lt_cross": true,
+            "ordinal_within_lt_cross": true
+          }
+        },
+        "q25": {
+          "eta_squared": {
+            "object_id": 0.519978855390922,
+            "review_label": 0.0871201625459057
+          },
+          "reject_cells": {
+            "within_cell_count": 16,
+            "within_cell_mean": 0.33296130952380953,
+            "cross_cell_count": 184,
+            "cross_cell_mean": 0.3335945883361831
+          },
+          "ordinal_cells": {
+            "within_cell_count": 16,
+            "within_cell_mean": 0.3803136379749283,
+            "cross_cell_count": 184,
+            "cross_cell_mean": 0.3555364865177427
+          },
+          "conditions": {
+            "object_eta_gt_label_eta": true,
+            "reject_within_lt_cross": true,
+            "ordinal_within_lt_cross": false
+          }
+        }
+      }
+    }
+  },
+  "governance": {
+    "candidate_promotion_allowed": false,
+    "new_score_selection_allowed": false,
+    "fresh_identity_confirmation_required_for_any_new_candidate": true,
+    "holdout100": "SEALED"
+  }
+}
