@@ -1,0 +1,43 @@
+{
+  "stage": "R2.1-B",
+  "objective": "test whether local visible part/topology preservation adds utility-predictive value beyond global 3D metrics",
+  "status": "INCONCLUSIVE",
+  "scope": {
+    "reviewed_cases": 120,
+    "binary_cases": 103,
+    "calibration_binary": 70,
+    "validation_binary": 33,
+    "excluded_borderline": 17,
+    "holdout_used": false
+  },
+  "models": [
+    {
+      "name": "M0_baseline_3d",
+      "validation_auc": 0.8846153846153846,
+      "calibration_looo_auc": 0.6891025641025641,
+      "validation_balanced_accuracy": 0.8480769230769231,
+      "validation_reject_recall": 0.85
+    },
+    {
+      "name": "M1b_part_topology",
+      "validation_auc": 0.5769230769230769,
+      "calibration_looo_auc": 0.44551282051282054,
+      "validation_balanced_accuracy": 0.5307692307692308,
+      "validation_reject_recall": 0.6
+    },
+    {
+      "name": "M2b_combined",
+      "validation_auc": 0.9,
+      "calibration_looo_auc": 0.5769230769230769,
+      "validation_balanced_accuracy": 0.7307692307692308,
+      "validation_reject_recall": 1.0
+    }
+  ],
+  "incremental_M2b_minus_M0": {
+    "validation_auc": 0.015384615384615441,
+    "calibration_looo_auc": -0.11217948717948723,
+    "validation_balanced_accuracy": -0.11730769230769222,
+    "validation_reject_recall": 0.15000000000000002
+  },
+  "decision": "do not promote; stop for explicit review before any further feature family"
+}
