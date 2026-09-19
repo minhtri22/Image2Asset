@@ -1,0 +1,31 @@
+# Local datasets and model/runtime caches
+r2-ycb/
+models/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Large experiment artifacts
+runs/
+results/
+r2_1_*_results/
+*.glb
+*.obj
+*.ply
+*.zip
+*.tgz
+*.tar.gz
+
+# Generated local outputs
+*.log
+.coverage
+.pytest_cache/
+dist/
+build/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
