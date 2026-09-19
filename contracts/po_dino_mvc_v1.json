@@ -1,0 +1,57 @@
+{
+  "candidate_id": "PO-DINO-MVC-v1",
+  "stage": "R2.4-B",
+  "status": "PREREGISTERED_NOT_RUN",
+  "purpose": "test a new production-observable image-to-render representation signal after PO-META-v0 failed",
+  "production_observable_only": true,
+  "forbidden_inputs": [
+    "ground-truth mesh",
+    "GT Chamfer/p95/F-score",
+    "human label during feature extraction",
+    "object_id as model input",
+    "holdout-derived information"
+  ],
+  "source_contract": {
+    "image": "staged500 RGBA source image",
+    "mask": "alpha > 0",
+    "crop_margin_fraction": 0.1,
+    "square_pad_value": 128,
+    "convert_to_grayscale_rgb": true,
+    "image_size": 224
+  },
+  "render_contract": {
+    "mesh": "existing final.glb",
+    "view_set": "all 26 non-zero vectors in {-1,0,+1}^3",
+    "material": "neutral diffuse white; source texture/material ignored",
+    "background": "transparent, then composited to RGB128",
+    "camera": "orthographic",
+    "lighting": "fixed camera-relative key + fill",
+    "image_size": 224
+  },
+  "encoder": {
+    "model_id": "facebook/dino-vitb16",
+    "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+    "library": "transformers AutoModel",
+    "architecture": "DINO ViT-B/16",
+    "weights_policy": "reuse the already-pinned TripoSR image encoder revision when available; runtime records resolved commit hash",
+    "fine_tuning": false
+  },
+  "score": {
+    "patch_foreground_threshold": 0.25,
+    "view_score": "mean of source-to-render and render-to-source nearest-neighbor cosine patch similarity",
+    "case_score": "maximum view_score over the frozen 26 views",
+    "training_on_labels": false,
+    "orientation": "higher score means more publishable"
+  },
+  "evaluation": {
+    "protocol": "QG-TARGET-EVAL-v1.0",
+    "outer_fold": "object_id (score is label-free so no fitting occurs)",
+    "pass_gate": "95% object-cluster-bootstrap lower bound > 0.5 for accept boundary, reject boundary, and ordinal concordance",
+    "risk_budget_required_for_this_stage": false,
+    "holdout100": "SEALED"
+  },
+  "decision": {
+    "on_pass": "candidate becomes eligible for selective operating-point analysis after product risk budget approval",
+    "on_fail": "close PO-DINO-MVC-v1; do not tune model/view set/score on current labels"
+  }
+}
