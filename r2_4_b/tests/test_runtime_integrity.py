@@ -15,6 +15,8 @@ def main():
     runner=(ROOT/'scripts'/'run_r2_4_b.py').read_text(encoding='utf-8')
     assert "sc.render.engine='BLENDER_EEVEE'" in renderer
     assert "'--python-exit-code','1'" in runner
+    assert 'preflight_dino_model(a.model,a.revision,a.allow_download)' in runner
+    assert runner.index('preflight_dino_model(a.model,a.revision,a.allow_download)') < runner.index("[a.blender,'--background'")
     mod=load_runner()
     assert len(mod.expected_render_names())==26
     with tempfile.TemporaryDirectory() as td:
@@ -30,5 +32,5 @@ def main():
         try:mod.verify_neutral_renders(manifest,renders)
         except RuntimeError as e:assert 'render completeness FAIL' in str(e)
         else:raise AssertionError('missing render was not rejected')
-    print('5/5 runtime-integrity tests PASS')
+    print('6/6 runtime-integrity tests PASS')
 if __name__=='__main__':main()
