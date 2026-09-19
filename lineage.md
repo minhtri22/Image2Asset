@@ -997,8 +997,7 @@ Runtime integrity patch:
 - Blender 5.2 Eevee identifier fixed to `BLENDER_EEVEE`;
 - Blender launched with `--python-exit-code 1`;
 - stale render/score/evaluation outputs removed before rerun;
-- render completeness gate requires exactly 120 cases × 26 frozen views = 3120 PNGs before scoring;
-- runtime-integrity self-test added; deleting one expected render must fail the gate;
+- render completeness gate requires exactly 120 cases × 26 frozen views = 3120 PNGs before scoring;- runtime-integrity self-test added; deleting one expected render must fail the gate;
 - DINO model/revision, view set, preprocessing, patch occupancy threshold, scoring formula, max-view rule, label isolation, and R2.2 evaluation contract remain unchanged.
 
 Static post-patch QA:
@@ -1985,3 +1984,128 @@ candidate     NONE NEW
 holdout100    SEALED
 NEXT          RUN LABEL-FREE SCD EXTRACTION → FROZEN H-SCD1 ADJUDICATION
 ~~~
+
+---
+
+## R2.5-A-SCD — FINAL DIAGNOSTIC RESULT — H-SCD1 NOT SUPPORTED
+
+Date: 2026-09-19.
+
+The workstation run completed the preregistered label-free spatial-correspondence extraction and the frozen diagnostic adjudicator.
+
+Integrity:
+
+~~~text
+120 SCD case rows
+120 unique review IDs
+20 object identities
+missing values = 0
+parent cosine max_abs_diff = 0.0
+consistency gate = PASS
+labels during extraction = false
+holdout accessed = false
+~~~
+
+Provenance:
+
+~~~text
+model                  facebook/dino-vitb16
+revision               f010b0593df30cda23c40c5fb62811f21e53f5ec
+weights SHA256         a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e
+config SHA256          b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c
+frozen per-view SHA256 31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf
+device                 XPU
+~~~
+
+Canonical diagnostic metrics:
+
+~~~text
+ACCEPT OB-AUC
+point 0.537561
+CI95 [0.407576, 0.659545]
+
+REJECT OB-AUC
+point 0.503894
+CI95 [0.406548, 0.598615]
+
+ordinal concordance
+point 0.512717
+CI95 [0.420040, 0.599068]
+~~~
+
+Frozen H-SCD1 support rule required:
+
+~~~text
+REJECT lower 95% CI > 0.5
+AND
+ordinal lower 95% CI > 0.5
+~~~
+
+Observed:
+
+~~~text
+REJECT lower CI = 0.406548
+ordinal lower CI = 0.420040
+~~~
+
+Therefore:
+
+~~~text
+H-SCD1 = NOT SUPPORTED
+~~~
+
+This is a scientific negative result, not an engineering failure.
+
+The negative result is particularly informative because the SCD negative-control test had already shown that the new spatial diagnostic measures information mechanically distinct from the parent unordered cosine scalar: parent cosine is invariant to a permutation of already-encoded patch token order, while the spatial distortion changes.
+
+Nevertheless, that newly measured spatial information does not establish reject/ordinal utility discrimination under the frozen object-balanced bootstrap rule.
+
+### Family-level consequence
+
+The immediate DINO patch-correspondence rescue chain is now closed:
+
+~~~text
+PO-DINO-MVC-v1 parent max scalar       FAIL_GROUP_DISCRIMINATION_GATE
+R2.4-B-FMD robust summaries            H-FM1 SUPPORTED / H-FM2 NOT SUPPORTED
+R2.5-A-SCD spatial coherence           H-SCD1 NOT SUPPORTED
+~~~
+
+Decision:
+
+~~~text
+DO NOT tune another aggregator
+DO NOT add another spatial penalty
+DO NOT combine cosine + SCD on current labels
+DO NOT reopen PO-DINO-MVC-v1
+DO NOT open holdout100
+~~~
+
+The next scientific action must move to a different representation family.
+
+Before implementing a new candidate, perform a label-independent representation-family selection review based on:
+
+~~~text
+architectural fit to structural-quality target
+production-observable inputs only
+license suitability
+inference feasibility on available hardware
+reproducibility / pinned checkpoints
+ability to separate geometric correspondence from semantic similarity
+independence from current 120 labels
+~~~
+
+The current 120 labels must not be used to rank or select among the next representation families.
+
+Exact artifacts are archived under:
+
+~~~text
+evidence/r2_5_a_scd/
+  SCD_RESULT.json
+  SCD_CASES.provenance.json
+  SCD_CASES.csv
+  ARTIFACT_HASHES.json
+~~~
+
+PO-DINO-MVC-v1 remains CLOSED.
+
+holdout100 remains SEALED.
