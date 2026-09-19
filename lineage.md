@@ -798,7 +798,6 @@ DO NOT PROMOTE~~~
 A post-hoc inverted silhouette score numerically looked stronger, but this is diagnostic-only because the orientation was chosen after seeing results and R2.1-A had already closed the silhouette family.
 
 ### R2.3-C — Risk-budget power qualification
-
 The prospective product-risk policy under review is:
 
 ~~~text
@@ -1597,8 +1596,7 @@ Compile                    PASS
 Feature-library tests      PASS
 Governance tests           PASS
 Runtime-integrity tests    PASS
-FMD contract tests         PASS
-overall lightweight QA     PASS
+FMD contract tests         PASSoverall lightweight QA     PASS
 ~~~
 
 Decision:
@@ -1688,4 +1686,163 @@ NO MODEL CHANGE
 NO AGGREGATOR CHANGE
 NO LABEL USE DURING EXTRACTION
 HOLDOUT100 = SEALED
+~~~
+
+---
+
+## R2.4-B-FMD — FINAL DIAGNOSTIC RESULT
+
+Date: 2026-09-19.
+
+The rerun completed the preregistered label-free extraction and the frozen diagnostic adjudicator.
+
+Extraction:
+
+~~~text
+120 cases × 26 frozen views = 3120 rows
+labels accessed during extraction = false
+holdout accessed = false
+~~~
+
+Model provenance:
+
+~~~text
+facebook/dino-vitb16
+revision f010b0593df30cda23c40c5fb62811f21e53f5ec
+weights SHA256 a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e
+config SHA256  b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c
+device XPU
+~~~
+
+Consistency gate:
+
+~~~text
+archived R2.4-B max vs regenerated FMD max
+max_abs_diff = 0.0
+tolerance    = 1e-6
+PASS
+~~~
+
+Exact artifacts were committed under:
+
+~~~text
+evidence/r2_4_b_fmd/
+  FMD_RESULT.json
+  PER_VIEW_SCORES.provenance.json
+  PER_VIEW_SCORES.csv
+  CASE_SUMMARIES_UNLABELED.csv
+  ARTIFACT_HASHES.json
+~~~
+
+### H-FM1 — representation / tested-summary insufficiency
+
+Frozen verdict:
+
+~~~text
+SUPPORTED
+~~~
+
+All preregistered summaries fail to establish both REJECT discrimination and ordinal concordance with lower 95% object-cluster-bootstrap CI > 0.5.
+
+~~~text
+summary    reject OB-AUC CI95          ordinal CI95
+max        [0.3945, 0.6350]            [0.4040, 0.6241]
+mean       [0.3203, 0.5826]            [0.3356, 0.5811]
+median     [0.3358, 0.6095]            [0.3428, 0.5932]
+q25        [0.2345, 0.4321]            [0.2577, 0.4611]
+q10        [0.2624, 0.4519]            [0.2810, 0.4737]
+~~~
+
+Claim boundary:
+
+This supports insufficiency of the tested DINO patch-similarity view-score summary family for the reject/ordinal target. It does not claim that all DINO representations are useless.
+
+### H-FM2 — max-view opportunism
+
+Frozen verdict:
+
+~~~text
+NOT SUPPORTED
+~~~
+
+Paired object-cluster-bootstrap differences versus max:
+
+~~~text
+median - max
+  reject   -0.0511  CI95 [-0.1202,  0.0197]
+  ordinal  -0.0537  CI95 [-0.1207,  0.0115]
+
+q25 - max
+  reject   -0.1938  CI95 [-0.3151, -0.0524]
+  ordinal  -0.1738  CI95 [-0.2715, -0.0465]
+~~~
+
+Median does not reliably improve on max and q25 is significantly worse on both target dimensions.
+
+Therefore replacing max with a lower-tail / robust aggregator is not supported as the explanation or fix.
+
+### H-FM3 — object/morphology confound
+
+Frozen verdict:
+
+~~~text
+NOT SUPPORTED under the preregistered conjunction
+~~~
+
+Object identity remains a strong descriptive source of variance:
+
+~~~text
+summary    eta² object    eta² label
+max        0.43355        0.05595
+median     0.38001        0.02259
+q25        0.51998        0.08712
+~~~
+
+However q25 violates the required ordinal condition:
+
+~~~text
+q25 ordinal within-object = 0.380314
+q25 ordinal cross-object  = 0.355536
+
+required for H-FM3:
+within-object < cross-object
+
+observed:
+within-object > cross-object
+~~~
+
+Therefore the earlier max-only morphology pattern remains a useful descriptive warning but is not promoted into the frozen H-FM3 mechanism claim.
+
+### Scientific interpretation
+
+The FMD result rules out the most immediate rescue path:
+
+~~~text
+DO NOT replace max with mean/median/q25/q10
+DO NOT reopen PO-DINO-MVC-v1
+DO NOT fit a new scalar aggregator on the same 120 labels
+~~~
+
+The evidence instead points to a deeper limitation of the tested patch-similarity representation/score family.
+
+The current symmetric patch nearest-neighbor cosine score uses foreground token embeddings as unordered sets during final matching. Permuting already-encoded patch-token order leaves the score unchanged because row/column maxima of the cosine matrix are permutation invariant.
+
+This identifies a specific capability gap worth mechanistic testing:
+
+~~~text
+spatial arrangement / correspondence coherence is discarded by the final matching score
+~~~
+
+This architectural property is not yet claimed as the cause of the observed utility failure.
+
+Decision:
+
+~~~text
+R2.4-B-FMD     COMPLETE
+H-FM1          SUPPORTED
+H-FM2          NOT SUPPORTED
+H-FM3          NOT SUPPORTED
+PO-DINO-MVC-v1 CLOSED
+holdout100     SEALED
+NEXT           diagnostic-only spatial-correspondence mechanism probe
 ~~~
