@@ -3,7 +3,7 @@
   "current_stage": "R2.4-B",
   "current_protocol": "QG-TARGET-EVAL-v1.0",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "PREREGISTERED_QA_PASS_READY_FOR_WORKSTATION_RUN",
+  "status": "PRE_SCORE_RUNTIME_FIX_COMMITTED_RERUN_REQUIRED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -14,8 +14,8 @@
   "risk_budget": {
     "status": "PROVISIONAL_AWAITING_OWNER_APPROVAL",
     "max_publish_error": 0.05,
-    "max_reject_error": 0.10,
-    "min_coverage": 0.50
+    "max_reject_error": 0.1,
+    "min_coverage": 0.5
   },
   "fresh_confirmation": {
     "previous_design": "10 object identities x 10 views = 100",
@@ -33,10 +33,13 @@
       "feature_library_tests": "6/6 PASS",
       "governance_tests": "4/4 PASS",
       "python_compile": "PASS",
-      "real_blender_dino_run": "NOT VERIFIED"
+      "real_blender_dino_run": "NOT VERIFIED - RERUN REQUIRED",
+      "workstation_attempt_1": "PRE_SCORE_INFRA_FAILURE_NO_SCIENTIFIC_VERDICT",
+      "runtime_integrity_tests": "5/5 PASS",
+      "blender_5_2_engine_id": "BLENDER_EEVEE"
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation run R2.4-B then ingest R2.2 evaluator result",
+  "next_action": "git pull origin main; rerun R2.4-B with -AllowDownload; then audit frozen R2.2 evaluator result",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json"
 }
