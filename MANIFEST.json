@@ -35,8 +35,11 @@
       "python_compile": "PASS",
       "real_blender_dino_run": "NOT VERIFIED - RERUN REQUIRED",
       "workstation_attempt_1": "PRE_SCORE_INFRA_FAILURE_NO_SCIENTIFIC_VERDICT",
-      "runtime_integrity_tests": "5/5 PASS",
-      "blender_5_2_engine_id": "BLENDER_EEVEE"
+      "runtime_integrity_tests": "6/6 PASS",
+      "blender_5_2_engine_id": "BLENDER_EEVEE",
+      "dino_preflight_before_blender": true,
+      "github_actions_commit": "107d08bcf8e183549b91f5df0926e4ddb5961c5e",
+      "github_actions": "PASS"
     }
   },
   "holdout100": "SEALED",
