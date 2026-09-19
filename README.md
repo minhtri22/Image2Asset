@@ -1,57 +1,250 @@
-# Image2Asset R2.1-B — Visible Part-Topology Adequacy
+# Image2Asset
 
-R2.1-A is closed: global silhouette features did not improve the current quality gate.
+**Image2Asset** là dự án nghiên cứu + kỹ thuật nhằm biến **một ảnh 2D thành tài sản 3D có thể kiểm chứng, tái lập và tiến tới sử dụng trong production**.
 
-R2.1-B tests one new hypothesis only:
+Mục tiêu của dự án không chỉ là tạo ra một file `GLB` “trông có vẻ đúng”, mà là xây dựng một pipeline có thể trả lời được hai câu hỏi:
 
-> Local visible part/topology preservation can detect reject-worthy failures such as missing handles, holes, protrusions, branches, or thin parts that global surface metrics miss.
+1. **Có tạo được asset 3D ổn định trên phần cứng phổ thông không?**
+2. **Kết quả nào đủ tốt để giao cho người dùng, và kết quả nào phải reject / retry?**
 
-## Repository workflow
+> North Star: *Biến một ảnh 2D thành tài sản 3D có thể kiểm chứng, tái lập và hướng tới triển khai production trên phần cứng phổ thông — không đánh đổi độ tin cậy lấy một demo “trông có vẻ chạy”.*
 
-This repository is now the canonical source handoff point from **R2.1-B forward**.
+Toàn bộ chuỗi nghiên cứu, các giả thuyết đã thử, các failure, replay, quyết định PASS/FAIL và lý do chuyển bước được ghi append-only tại:
 
-Initial clone:
+**[→ Xem Research Lineage đầy đủ](./lineage.md)**
 
-```powershell
-git clone https://github.com/minhtri22/Image2Asset.git
-cd Image2Asset
+---
+
+## Dự án đang giải quyết bài toán gì?
+
+Pipeline mục tiêu của Image2Asset:
+
+```text
+2D image
+   ↓
+image-to-3D reconstruction
+   ↓
+Blender headless post-processing
+   ↓
+structural validation
+   ↓
+quality evaluation
+   ↓
+PASS → publish asset
+FAIL → reject / retry / fallback
 ```
 
-For later experiment packages and fixes:
+Một pipeline 3D chạy thành công về mặt kỹ thuật chưa đủ để trở thành sản phẩm.
 
-```powershell
-git pull origin main
+Ví dụ:
+
+```text
+GLB được tạo thành công
+≠
+GLB đủ tốt để giao cho người dùng
 ```
 
-Large datasets, model caches, GLBs, historical run ZIPs, and local evidence remain outside Git. See `docs/REPOSITORY_SYNC_STATUS.md`.
+Vì vậy Image2Asset đang tách riêng ba lớp bằng chứng:
 
-## Frozen inputs
+- **Architecture / reliability** — pipeline có chạy đúng và tái lập được không?
+- **Performance** — có chạy thực tế trên workstation phổ thông không?
+- **Quality** — asset tạo ra có đủ tốt theo utility thực tế không?
 
-- same 120 reviewed cases;
-- same 4 global 3D metrics;
-- same calibration/validation split;
-- same existing `final.glb` artifacts;
-- exact `mv_best_direction` per case from the completed R2.1-A.d;
-- holdout100 remains sealed.
+---
 
-## Added features
+## Kiến trúc hiện tại
+
+Image2Asset hiện dùng:
+
+- **TripoSR** cho image-to-3D reconstruction;
+- **Blender headless** cho post-processing / canonicalization / asset preparation;
+- validation cấu trúc và artifact provenance;
+- các metric 3D như ICP-aligned Chamfer, surface p95, F-score;
+- visual/geometry quality research để xây dựng production quality gate;
+- Windows + Intel Arc XPU làm một trong các workstation target thực nghiệm.
+
+Single-image reconstruction không thể đảm bảo hình học mặt khuất hoặc độ chính xác CAD. Vì vậy mục tiêu thực tế của dự án là **preview / generative 3D asset có kiểm soát chất lượng**, không tuyên bố reconstruct CAD chính xác từ một ảnh.
+
+---
+
+## Trạng thái thực tế
+
+| Giai đoạn | Trạng thái | Kết quả chính |
+|---|---|---|
+| R1 — Real model integration | **PASS** | TripoSR chạy thật end-to-end |
+| R1 — controlled24 | **PASS** | 24/24 cases hoàn thành |
+| R1 — preprocessing A/B | **DONE** | Không có systematic preprocessing uplift |
+| R1 — Intel Arc XPU | **PASS** | ~3.19× median model speedup, practical geometry parity |
+| R2 — Real500 staging | **PASS** | 500 YCB cases, split theo object identity |
+| R2 — calibration400 | **PASS với reliability lịch sử 396/400** | 4 transient failures được replay riêng |
+| R2 — replay4 | **PASS 4/4** | bổ sung đủ quality matrix, không rewrite reliability lịch sử |
+| R2 — reviewed utility labels | **FROZEN** | 120 cases: 31 accept / 17 borderline / 72 reject |
+| R2.1-A — global silhouette | **FAIL / CLOSED** | Không tạo incremental value so với baseline |
+| R2.1-B — visible part-topology | **CURRENT** | Code + QA PASS, chờ/đang chạy workstation experiment |
+| holdout100 | **SEALED** | Chưa được phép mở |
+
+Chi tiết số liệu và chronology: **[lineage.md](./lineage.md)**.
+
+---
+
+## Một phát hiện quan trọng của R2
+
+Bốn metric global hiện tại:
+
+- ICP-aligned Chamfer;
+- surface p95;
+- F@0.05;
+- F@0.10;
+
+có khả năng phân biệt nhất định, nhưng không phản ánh hoàn toàn utility mà người review nhìn thấy.
+
+Các lỗi thực tế như:
+
+- mất tay cầm;
+- mất vòi / phần nhô;
+- mất đầu hoặc thin part;
+- collapse local geometry;
+
+có thể không bị phạt đủ mạnh bởi global surface metrics.
+
+R2.1-A đã thử giải quyết bằng global silhouette nhưng **không cải thiện baseline** và đã được đóng lại.
+
+R2.1-B hiện kiểm tra giả thuyết hẹp hơn:
+
+> **Local visible part / topology preservation** có bắt được các reject-worthy failure mà global surface metrics bỏ lọt hay không?
+
+---
+
+## R2.1-B — experiment hiện tại
+
+R2.1-B giữ nguyên:
+
+- 120 reviewed labels;
+- 4 baseline 3D metrics;
+- calibration / validation split;
+- existing `final.glb`;
+- best-view direction đã frozen từ R2.1-A.d;
+- `holdout100` tiếp tục sealed.
+
+Chỉ thay đổi **measurement feature family**.
+
+### Feature family
+
+R2.1-B đo:
 
 - hole-count delta;
 - hole-area delta;
 - skeleton endpoint delta;
 - skeleton branch delta;
 - normalized skeleton-length delta;
-- multi-scale erosion area-survival delta;
-- multi-scale erosion component delta;
+- multi-scale erosion survival;
+- erosion component delta;
 - concavity delta.
 
-## Models
+### Model comparison
 
-- M0: 4 global 3D metrics.
-- M1b: part-topology only.
-- M2b: combined.
+```text
+M0  = 4 global 3D metrics
+M1b = visible part-topology only
+M2b = M0 + part-topology
+```
 
-## Run
+Verdict đã preregister:
+
+```text
+PASS_PROMOTE
+FAIL_PART_TOPOLOGY
+INCONCLUSIVE
+```
+
+Nếu R2.1-B fail, experiment **dừng để review lại chiến lược quality gate**. Không tự động mở thêm metric family khác.
+
+---
+
+## Scientific / engineering guardrails
+
+Dự án áp dụng một số nguyên tắc cố định:
+
+- **Evidence before scale**
+- **Architecture ≠ Quality ≠ Performance**
+- **One variable at a time**
+- **Fail closed**
+- **Reproducibility over convenience**
+- **No arbitrary quality threshold**
+- **Scale only after controlled proof**
+- lineage là **append-only**
+- failure cũ không được rewrite thành PASS
+- holdout không được dùng để fit hoặc điều chỉnh threshold
+
+Xem đầy đủ tại **[Research Lineage](./lineage.md)**.
+
+---
+
+## Repository này chứa gì?
+
+Repository Git hiện được bootstrap từ **R2.1-B v2.2.0**.
+
+Canonical trong Git từ thời điểm này:
+
+```text
+README.md
+lineage.md
+MANIFEST.json
+RUN_R2_1_B_WINDOWS.ps1
+
+docs/
+  R2_1_A_D_ACTUAL_RESULT.md
+  R2_1_B_PLAN.md
+  R2_1_B_QA_REPORT.md
+  REPOSITORY_SYNC_STATUS.md
+
+inputs/
+  FROZEN_REVIEW_LABELS_METRICS.csv
+  R2_1_A_D_MULTIVIEW_FEATURES_FROZEN.csv
+  R2_1_A_D_VERDICT_FROZEN.json
+
+r2_1_b/
+  scripts/
+  tests/
+```
+
+Các dataset, model cache, GLB, full historical run ZIP và artifact lớn **không commit vào Git**.
+
+Lịch sử run đầy đủ trước thời điểm bootstrap vẫn được giữ ở workstation làm evidence backup.
+
+Chi tiết boundary này: **[docs/REPOSITORY_SYNC_STATUS.md](./docs/REPOSITORY_SYNC_STATUS.md)**.
+
+---
+
+## Clone / cập nhật
+
+Clone lần đầu:
+
+```powershell
+git clone https://github.com/minhtri22/Image2Asset.git
+cd Image2Asset
+```
+
+Các vòng tiếp theo:
+
+```powershell
+git pull origin main
+```
+
+Từ R2.1-B trở đi, GitHub là canonical source handoff giữa các vòng nghiên cứu.
+
+---
+
+## Chạy R2.1-B
+
+Yêu cầu local:
+
+- dataset YCB R2 đã staged;
+- calibration400 evidence ZIP;
+- replay4 evidence ZIP;
+- Python environment có `numpy`, `Pillow`, `trimesh`.
+
+Ví dụ:
 
 ```powershell
 .\RUN_R2_1_B_WINDOWS.ps1 `
@@ -60,32 +253,86 @@ Large datasets, model caches, GLBs, historical run ZIPs, and local evidence rema
   -ReplayZip "D:\WORK\RESEARCH\7.Image2Asset\runs\image2asset_implementation_v2.0.4-r2\r2-results-20260918-130914-xpu-replay4.zip"
 ```
 
-No TripoSR inference is run.
+Run này:
 
-## Evidence returned after a workstation run
+- **không chạy lại TripoSR**;
+- đọc `final.glb` đã tồn tại;
+- dùng official staged RGBA alpha mask;
+- dùng exact orthographic triangle-union projection;
+- không truy cập `holdout100`.
 
-Expected small result files:
+---
 
-- `part_topology_features.csv`
-- `feature_provenance.json`
-- `model_comparison.csv`
-- `univariate_diagnostics.csv`
-- `R2_1_B_VERDICT.json`
-- `R2_1_B_ANALYSIS.md`
-- `lineage_append_r2_1_b.md`
+## QA hiện tại của R2.1-B
 
-These can be sent back in chat or committed as a small evidence snapshot. Do not commit large GLB/dataset/model artifacts.
+Trước workstation run:
 
-If R2.1-B fails, the package deliberately stops. It does not automatically open another metric family.
+```text
+Self-test                    7/7 PASS
+Synthetic integration       24/24 PASS
+Real replay4 GLB smoke       2/2 PASS
+Final QA                    32/32 PASS
+holdout100 accessed             NO
+```
 
-## Rasterization contract
+QA đã bắt và loại hai implementation confound trước khi freeze package:
 
-Part-topology is measured from exact orthographic triangle-union silhouettes of `final.glb`; no stochastic surface sampling is used.
+1. stochastic surface-point rasterization có thể tạo false topology holes;
+2. RGB-derived source mask có thể tạo false internal holes.
 
-## Source-mask contract
+Final contract dùng:
 
-The source silhouette is **not re-segmented from RGB**. It is read from the alpha channel of:
+```text
+source mask = staged500 RGBA alpha
+mesh mask   = exact triangle-union silhouette
+```
 
-`<DatasetRoot>\staged500\images\<case_id>.png`
+Xem chi tiết: **[docs/R2_1_B_QA_REPORT.md](./docs/R2_1_B_QA_REPORT.md)**.
 
-This is the same official YCB clean-segmentation contract used by R2 staging. RGB thresholding is forbidden because it can create false holes when object pixels resemble the neutral background.
+---
+
+## Production readiness
+
+Image2Asset **chưa được tuyên bố production-ready về quality gate**.
+
+Những gì đã có bằng chứng:
+
+- reconstruction pipeline chạy thật;
+- Blender processing chạy thật;
+- controlled reliability đã được kiểm tra;
+- Intel Arc XPU path đã chứng minh practical speedup;
+- real-image staging và calibration workflow đã chạy;
+- reviewed utility labels đã frozen;
+- một số metric family đã được falsify thay vì giữ lại vì “trông hợp lý”.
+
+Những gì **chưa được phép tuyên bố**:
+
+- production quality threshold cuối cùng;
+- generalization trên sealed `holdout100`;
+- hidden-surface accuracy;
+- CAD-grade reconstruction;
+- production HA/load/soak/security/legal readiness toàn hệ thống.
+
+Mốc gần nhất để tiến thêm về production quality gate là hoàn tất R2.1-B và chỉ khi một candidate rule được freeze mới được mở `holdout100`.
+
+---
+
+## Research history
+
+README chỉ mô tả trạng thái hiện tại.
+
+Để xem đầy đủ:
+
+- hypothesis nào đã được thử;
+- experiment nào PASS / FAIL / INCONCLUSIVE;
+- tại sao một hướng bị đóng;
+- các lỗi protocol đã phát hiện và sửa;
+- các số liệu R1/R2;
+- lý do holdout vẫn sealed;
+- bước hiện tại xuất phát từ evidence nào;
+
+hãy đọc:
+
+# **[→ lineage.md — Full Research Lineage](./lineage.md)**
+
+---
