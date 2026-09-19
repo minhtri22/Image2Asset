@@ -33,7 +33,7 @@
       "feature_library_tests": "6/6 PASS",
       "governance_tests": "4/4 PASS",
       "python_compile": "PASS",
-      "real_blender_dino_run": "NOT VERIFIED - RERUN REQUIRED",
+      "real_blender_dino_run": "VERIFIED - FINAL RUN COMPLETE",
       "workstation_attempt_1": "PRE_SCORE_INFRA_FAILURE_NO_SCIENTIFIC_VERDICT",
       "runtime_integrity_tests": "17/17 PASS",
       "blender_5_2_engine_id": "BLENDER_EEVEE",
