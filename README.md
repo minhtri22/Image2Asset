@@ -228,7 +228,9 @@ DO NOT PROMOTE
 DO NOT POST-HOC TUNE
 ```
 
-R2.4-B hiện đã được preregister:
+R2.4-B đã được preregister. Workstation attempt 1 ngày 2026-09-19 dừng **trước scoring** do incompatibility tên Eevee trong Blender 5.2 và DINO chưa có trong local cache; đây không phải scientific FAIL. Runtime patch giữ nguyên candidate contract và yêu cầu rerun với `-AllowDownload`.
+
+Frozen candidate:
 
 ```text
 PO-DINO-MVC-v1
@@ -247,8 +249,7 @@ Chi tiết:
 
 - [R2.3 Evaluation Qualification](./docs/R2_3_EVALUATION_QUALIFICATION.md)
 - [R2.3 Risk-Budget Power](./docs/R2_3_RISK_BUDGET_POWER.md)
-- [R2.4-A PO-META-v0](./docs/R2_4_A_PO_META_V0_RESULT.md)
-- [R2.4-B PO-DINO-MVC-v1 Plan](./docs/R2_4_B_PO_DINO_MVC_V1_PLAN.md)
+- [R2.4-A PO-META-v0](./docs/R2_4_A_PO_META_V0_RESULT.md)- [R2.4-B PO-DINO-MVC-v1 Plan](./docs/R2_4_B_PO_DINO_MVC_V1_PLAN.md)
 - [R2.4-B QA](./docs/R2_4_B_PO_DINO_MVC_V1_QA.md)
 
 ---
@@ -289,7 +290,7 @@ Hoặc với evidence ZIP:
   -ReplayZip "D:\PATH\TO\replay4.zip"
 ```
 
-Candidate dùng revision DINO đã freeze. Nếu model chưa có trong local Hugging Face cache, thêm:
+Candidate dùng revision DINO đã freeze. Sau workstation attempt 1, runtime đã được fail-closed thêm bằng `--python-exit-code 1` và verifier bắt buộc đủ `120 × 26 = 3120` render trước scoring. Nếu model chưa có trong local Hugging Face cache, thêm:
 
 ```powershell
 -AllowDownload
