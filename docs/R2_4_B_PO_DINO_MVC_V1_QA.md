@@ -95,3 +95,40 @@ overall lightweight QA     PASS
 ```
 
 The runtime-integrity suite is now 6/6, including the requirement that the pinned DINO model is preflighted before Blender rendering.
+
+
+## 2026-09-19 workstation attempt 2 — DINO download policy/environment failure
+
+Attempt 2 used `-AllowDownload` and reached the early DINO preflight before Blender.
+
+Observed:
+
+```text
+ASSET PREP PASS 120/120
+allow-download argument reached the child process
+facebook/dino-vitb16 still failed before cache population
+LocalEntryNotFoundError / outgoing traffic disabled or unavailable
+no Blender render stage started
+no PO-DINO score produced
+```
+
+The pinned revision was independently verified to exist on Hugging Face. Therefore this is not a bad-revision failure and remains **pre-score infrastructure**, not a scientific candidate failure.
+
+Runtime hardening after attempt 2:
+
+- `-AllowDownload` now removes inherited `HF_HUB_OFFLINE` and `TRANSFORMERS_OFFLINE` from the DINO subprocess environment only;
+- the same environment policy is applied both to the preflight and the later scoring subprocess;
+- without `-AllowDownload`, inherited offline flags are preserved;
+- if the preflight still fails after this patch, the remaining cause is external connectivity/proxy/firewall rather than the runner's local-only policy.
+
+GitHub Actions on commit `f3f3d4f11fde25958cd198b183df1b4bd81bf4a2` completed successfully.
+
+```text
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    8/8 PASS
+overall lightweight QA     PASS
+```
+
+Frozen scientific variables remain unchanged.
