@@ -297,8 +297,7 @@ Surface-point sampling is forbidden for topology extraction because QA showed th
 
 RGB re-segmentation is forbidden because neutral-background-colored object pixels can create false internal holes.
 
-Features:- hole-count delta;
-- hole-area delta;
+Features:- hole-count delta;- hole-area delta;
 - skeleton endpoint delta;
 - skeleton branch-cluster delta;
 - normalized skeleton-length log delta;
@@ -597,8 +596,7 @@ A borderline case auto-published or auto-rejected counts as an error for that si
 
 Oracle-only:
 - GT-mesh Chamfer- GT-mesh surface p95
-- GT-mesh F-score
-- human review label
+- GT-mesh F-score- human review label
 - object identity
 - holdout-derived information
 
@@ -897,7 +895,6 @@ Scientific consequence:
 
 Cheap runtime / size / legacy observable metadata is insufficient. The next candidate must add genuinely new production-observable information.
 ---
-
 ## R2.4-B — PO-DINO-MVC-v1 — PREREGISTERED / READY FOR WORKSTATION RUN
 
 New signal family:
@@ -1072,4 +1069,77 @@ runtime hardening          PASS
 workstation rerun          REQUIRED
 rerun flag                 -AllowDownload
 holdout100                 SEALED
+~~~
+
+---
+
+## R2.4-B — workstation attempt 2 — PRE-SCORE DOWNLOAD ENVIRONMENT FAILURE / NO SCIENTIFIC VERDICT
+
+Date: 2026-09-19.
+
+Attempt 2 used the hardened preflight path and explicitly supplied `-AllowDownload`.
+
+Observed:
+
+~~~text
+ASSET PREP PASS 120/120
+DINO preflight executed before Blender
+allow-download argument reached child process
+facebook/dino-vitb16 cache missing
+LocalEntryNotFoundError: outgoing traffic disabled or unavailable
+Blender rendering did not start
+no PO-DINO score produced
+~~~
+
+Independent repository verification confirmed that the frozen Hugging Face revision
+
+~~~text
+facebook/dino-vitb16
+f010b0593df30cda23c40c5fb62811f21e53f5ec
+~~~
+
+exists and contains the expected model files. Therefore the failure is not attributable to an invalid frozen revision.
+
+Scientific interpretation:
+
+~~~text
+PO-DINO-MVC-v1 scientific verdict = NOT YET EVALUATED
+candidate ID                       = UNCHANGED
+holdout100                         = SEALED
+score generation                   = NOT REACHED
+R2.2 evaluation                    = NOT REACHED
+post-hoc tuning                    = NO
+~~~
+
+The failure occurred entirely before the scientific measurement boundary.
+
+### Download-environment hardening
+
+The runtime now gives `-AllowDownload` explicit subprocess semantics:
+
+- when `-AllowDownload` is present, inherited `HF_HUB_OFFLINE` and `TRANSFORMERS_OFFLINE` are removed from the DINO subprocess environment;
+- the same environment is used for the early model preflight and the later score-generation process;
+- when `-AllowDownload` is absent, inherited offline flags remain untouched;
+- no label, GT metric, holdout information, model parameter, render view, preprocessing rule, patch threshold, or score rule changes.
+
+GitHub Actions verification:
+
+~~~text
+commit                     f3f3d4f11fde25958cd198b183df1b4bd81bf4a2
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    8/8 PASS
+overall lightweight QA     PASS
+~~~
+
+Decision:
+
+~~~text
+ATTEMPT 2 = PRE_SCORE_DOWNLOAD_ENV_FAILURE
+NO SCIENTIFIC VERDICT
+RUNTIME FIX = QA PASS
+NEXT = RERUN SAME CANDIDATE WITH -AllowDownload
+IF PREFLIGHT STILL FAILS = INVESTIGATE EXTERNAL NETWORK / PROXY / FIREWALL
+HOLDOUT100 = SEALED
 ~~~
