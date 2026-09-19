@@ -66,7 +66,8 @@ The attempt also exposed an execution-integrity bug: Blender can terminate after
 2. invokes Blender with `--python-exit-code 1`;
 3. removes stale render/score/evaluation outputs before rerun;
 4. requires exactly 120 cases × 26 expected PNG views before DINO scoring;
-5. adds a runtime-integrity test that deliberately removes one render and requires fail-closed behavior.
+5. adds a runtime-integrity test that deliberately removes one render and requires fail-closed behavior;
+6. preflights the exact pinned DINO model/revision before Blender so cache/network failure occurs before the 3120-render stage.
 
 No frozen scientific variable changed: DINO model/revision, 26-view set, preprocessing, patch threshold, view score, case score, label isolation, and evaluation gate are unchanged.
 
@@ -75,8 +76,22 @@ The DINO cache miss is handled by rerunning with `-AllowDownload`; it is not a c
 Post-patch static QA:
 
 ```text
-runtime-integrity tests       5/5 PASS
+runtime-integrity tests       6/6 PASS
 Python syntax / AST               PASS
 real Blender/DINO rerun       REQUIRED
 holdout100 access                  NO
 ```
+
+## Pre-rerun hardening verification
+
+GitHub Actions on commit `107d08bcf8e183549b91f5df0926e4ddb5961c5e` completed successfully.
+
+```text
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    PASS
+overall lightweight QA     PASS
+```
+
+The runtime-integrity suite is now 6/6, including the requirement that the pinned DINO model is preflighted before Blender rendering.
