@@ -1,0 +1,61 @@
+{
+  "candidate": "PO-DINO-MVC-v1",
+  "verdict": "FAIL_GROUP_DISCRIMINATION_GATE",
+  "canonical_metrics": {
+    "accept_object_balanced_auc": 0.6441320518185532,
+    "accept_ci95": [0.5306386186939693, 0.7554714101614848],
+    "reject_object_balanced_auc": 0.5273598768066027,
+    "reject_ci95": [0.39060679438601725, 0.6411529817606638],
+    "ordinal_object_balanced_concordance": 0.5313070954862011,
+    "ordinal_ci95": [0.40182410127773344, 0.6300704505282356]
+  },
+  "diagnostic_findings": {
+    "label_score_means": {
+      "accept": 0.4889447717897354,
+      "borderline": 0.46619972411323995,
+      "reject": 0.46502911754780346
+    },
+    "object_balanced_pairwise_ordering": {
+      "accept_gt_borderline": 0.6780307477675899,
+      "accept_gt_reject": 0.6432831631207582,
+      "borderline_gt_reject": 0.4668371459319735
+    },
+    "within_object_metric_means": {
+      "accept_auc": 0.4889033189033189,
+      "reject_auc": 0.43547867063492063,
+      "ordinal": 0.3898051209543145
+    },
+    "cross_object_cell_means": {
+      "accept_auc": 0.6552198184553556,
+      "reject_auc": 0.535349546908488,
+      "ordinal": 0.543611615010713
+    },
+    "eta_squared": {
+      "object_id": 0.4335495555345926,
+      "review_label": 0.05595028084751002
+    },
+    "highest_score_case": {
+      "review_id": "R012",
+      "case_id": "024_bowl__v12",
+      "label": "reject",
+      "score": 0.6140215396881104
+    },
+    "low_accept_case": {
+      "review_id": "R063",
+      "case_id": "008_pudding_box__v09",
+      "label": "accept",
+      "score": 0.3861587643623352
+    },
+    "provisional_5_10_50_frontier_points": 0,
+    "provisional_budget_operationalized": false
+  },
+  "mechanism_status": {
+    "boundary_collapse": "SUPPORTED: concentrated at BORDERLINE vs REJECT",
+    "object_morphology_confound": "SUPPORTED DESCRIPTIVELY",
+    "max_view_opportunism": "UNRESOLVED",
+    "representation_vs_aggregation": "UNRESOLVED"
+  },
+  "next_stage": "R2.4-B-FMD",
+  "new_candidate_opened": false,
+  "holdout100": "SEALED"
+}
