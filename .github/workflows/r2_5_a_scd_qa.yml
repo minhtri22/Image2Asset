@@ -1,0 +1,31 @@
+name: R2.5-A SCD lightweight QA
+
+on:
+  push:
+    paths:
+      - "r2_5_a_scd/**"
+      - "docs/R2_5_A_SCD_PROTOCOL.md"
+      - "RUN_R2_5_A_SCD_WINDOWS.ps1"
+      - ".github/workflows/r2_5_a_scd_qa.yml"
+  pull_request:
+    paths:
+      - "r2_5_a_scd/**"
+      - "docs/R2_5_A_SCD_PROTOCOL.md"
+      - "RUN_R2_5_A_SCD_WINDOWS.ps1"
+      - ".github/workflows/r2_5_a_scd_qa.yml"
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: pip install numpy pillow
+      - name: Compile
+        run: |
+          python -m py_compile             r2_5_a_scd/spatial_lib.py             r2_5_a_scd/extract_scd.py             r2_5_a_scd/analyze_scd.py             r2_5_a_scd/test_scd_contract.py
+      - name: SCD contract tests
+        run: python r2_5_a_scd/test_scd_contract.py
