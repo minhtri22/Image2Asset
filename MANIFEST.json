@@ -3,7 +3,7 @@
   "current_stage": "R2.4-B",
   "current_protocol": "QG-TARGET-EVAL-v1.0",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "PRE_SCORE_RUNTIME_FIX_COMMITTED_RERUN_REQUIRED",
+  "status": "PRE_SCORE_DOWNLOAD_ENV_FIX_COMMITTED_RERUN_REQUIRED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -35,14 +35,19 @@
       "python_compile": "PASS",
       "real_blender_dino_run": "NOT VERIFIED - RERUN REQUIRED",
       "workstation_attempt_1": "PRE_SCORE_INFRA_FAILURE_NO_SCIENTIFIC_VERDICT",
-      "runtime_integrity_tests": "6/6 PASS",
+      "runtime_integrity_tests": "8/8 PASS",
       "blender_5_2_engine_id": "BLENDER_EEVEE",
       "dino_preflight_before_blender": true,
-      "github_actions_commit": "107d08bcf8e183549b91f5df0926e4ddb5961c5e",
-      "github_actions": "PASS"
+      "github_actions_commit": "f3f3d4f11fde25958cd198b183df1b4bd81bf4a2",
+      "github_actions": "PASS",
+      "workstation_attempt_2": "PRE_SCORE_DOWNLOAD_ENV_FAILURE_NO_SCIENTIFIC_VERDICT",
+      "allow_download_clears_inherited_offline_flags": [
+        "HF_HUB_OFFLINE",
+        "TRANSFORMERS_OFFLINE"
+      ]
     }
   },
   "holdout100": "SEALED",
-  "next_action": "git pull origin main; rerun R2.4-B with -AllowDownload; then audit frozen R2.2 evaluator result",
+  "next_action": "git pull origin main; rerun R2.4-B with -AllowDownload; if DINO preflight still fails, inspect external network/proxy/firewall without changing candidate",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json"
 }
