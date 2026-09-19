@@ -6,6 +6,25 @@ R2.1-B tests one new hypothesis only:
 
 > Local visible part/topology preservation can detect reject-worthy failures such as missing handles, holes, protrusions, branches, or thin parts that global surface metrics miss.
 
+## Repository workflow
+
+This repository is now the canonical source handoff point from **R2.1-B forward**.
+
+Initial clone:
+
+```powershell
+git clone https://github.com/minhtri22/Image2Asset.git
+cd Image2Asset
+```
+
+For later experiment packages and fixes:
+
+```powershell
+git pull origin main
+```
+
+Large datasets, model caches, GLBs, historical run ZIPs, and local evidence remain outside Git. See `docs/REPOSITORY_SYNC_STATUS.md`.
+
 ## Frozen inputs
 
 - same 120 reviewed cases;
@@ -43,11 +62,10 @@ R2.1-B tests one new hypothesis only:
 
 No TripoSR inference is run.
 
-## Return
+## Evidence returned after a workstation run
 
-Zip and send back `r2_1_b_results`.
+Expected small result files:
 
-Expected files:
 - `part_topology_features.csv`
 - `feature_provenance.json`
 - `model_comparison.csv`
@@ -55,6 +73,8 @@ Expected files:
 - `R2_1_B_VERDICT.json`
 - `R2_1_B_ANALYSIS.md`
 - `lineage_append_r2_1_b.md`
+
+These can be sent back in chat or committed as a small evidence snapshot. Do not commit large GLB/dataset/model artifacts.
 
 If R2.1-B fails, the package deliberately stops. It does not automatically open another metric family.
 
