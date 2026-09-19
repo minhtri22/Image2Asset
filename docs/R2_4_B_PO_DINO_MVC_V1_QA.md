@@ -195,3 +195,57 @@ overall lightweight QA     PASS
 ```
 
 Intermediate CI failures on commits `83a86ea...` and `cd7ebd9...` occurred while the implementation had landed but the old runtime-integrity test still expected the previous function signature. They were superseded by the updated tests and final PASS above; they are engineering integration failures, not experiment results.
+
+
+## 2026-09-20 workstation attempt 4 — completed renders written to a different relative-path root
+
+Attempt 4 successfully passed the verified local DINO preflight and completed Blender rendering for all 120 development-visible cases:
+
+```text
+[120/120] R120 rendered 26 views
+Blender quit
+```
+
+The failure occurred immediately afterward at the render-completeness verifier.
+
+Observed path evidence:
+
+```text
+Blender saved renders under:
+C:\r2_4_b_results\renders\...
+
+the Python orchestrator was launched from the repository on D:
+and the relative out-dir was interpreted independently by the two processes
+```
+
+Therefore all 120 cases appeared missing to the verifier even though Blender had completed the frozen 26-view render set. This is classified as:
+
+```text
+POST_RENDER_PRE_SCORE_PATH_RESOLUTION_FAILURE
+NO SCIENTIFIC VERDICT
+```
+
+No PO-DINO score or R2.2 evaluation had been produced.
+
+### Path-resolution and render-reuse fix
+
+The runner now:
+
+1. resolves `repo-root`, `out-dir`, render roots, and verifier paths to absolute paths before cross-process use;
+2. prints the absolute output/render roots at run start;
+3. supports `--existing-renders-dir` / PowerShell `-ExistingRendersDir`;
+4. when existing renders are supplied, preserves them, skips Blender, verifies exactly 120 × 26 = 3120 expected PNGs, then continues to DINO scoring;
+5. keeps score/evaluation reset separate from render reset so recovery cannot accidentally delete completed renders.
+
+GitHub Actions verification:
+
+```text
+commit                     a2e7bc460a69bc856b6e98c923c2d3741cee936f
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    17/17 PASS
+overall lightweight QA     PASS
+```
+
+Frozen scientific variables remain unchanged.
