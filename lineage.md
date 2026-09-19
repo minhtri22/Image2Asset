@@ -297,8 +297,7 @@ Surface-point sampling is forbidden for topology extraction because QA showed th
 
 RGB re-segmentation is forbidden because neutral-background-colored object pixels can create false internal holes.
 
-Features:
-- hole-count delta;
+Features:- hole-count delta;
 - hole-area delta;
 - skeleton endpoint delta;
 - skeleton branch-cluster delta;
@@ -597,8 +596,7 @@ A borderline case auto-published or auto-rejected counts as an error for that si
 ### Signal governance
 
 Oracle-only:
-- GT-mesh Chamfer
-- GT-mesh surface p95
+- GT-mesh Chamfer- GT-mesh surface p95
 - GT-mesh F-score
 - human review label
 - object identity
@@ -898,7 +896,6 @@ DO NOT POST-HOC TUNE ON CURRENT 120 LABELS
 Scientific consequence:
 
 Cheap runtime / size / legacy observable metadata is insufficient. The next candidate must add genuinely new production-observable information.
-
 ---
 
 ## R2.4-B — PO-DINO-MVC-v1 — PREREGISTERED / READY FOR WORKSTATION RUN
@@ -1032,4 +1029,47 @@ Next action:
 git pull origin main
 rerun the same R2.4-B candidate with -AllowDownload
 audit provenance and apply the frozen R2.2 gate only after the run completes
+~~~
+
+---
+
+## R2.4-B — pre-rerun runtime hardening — QA PASS
+
+Date: 2026-09-19.
+
+After the pre-score workstation failure was recorded, one additional execution-order risk was removed before rerun:
+
+~~~text
+previous order:
+artifact prep → Blender 3120 renders → DINO load
+
+hardened order:
+artifact prep → pinned DINO model/revision preflight → Blender 3120 renders → score
+~~~
+
+Reason:
+
+The first attempt already proved the local DINO cache was missing. Without an early preflight, a network/cache failure under `-AllowDownload` could occur only after the complete neutral-render stage, wasting the run while providing no scientific evidence.
+
+This hardening does not read labels, GT metrics, object utility outcomes, or holdout data. It does not change the DINO model/revision, render views, preprocessing, patch threshold, scoring formula, or evaluation gate.
+
+GitHub Actions verification:
+
+~~~text
+commit                     107d08bcf8e183549b91f5df0926e4ddb5961c5e
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    PASS
+runtime-integrity count    6/6 PASS
+~~~
+
+Current state:
+
+~~~text
+PO-DINO-MVC-v1             NOT YET SCIENTIFICALLY EVALUATED
+runtime hardening          PASS
+workstation rerun          REQUIRED
+rerun flag                 -AllowDownload
+holdout100                 SEALED
 ~~~
