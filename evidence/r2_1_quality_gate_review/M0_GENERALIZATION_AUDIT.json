@@ -1,0 +1,54 @@
+{
+  "stage": "R2.1-QUALITY-GATE-STRATEGY-REVIEW",
+  "scope": {
+    "reviewed_rows": 120,
+    "binary_calibration": 70,
+    "binary_validation": 33,
+    "holdout_used": false,
+    "new_feature_family_added": false
+  },
+  "m0_reproduction": {
+    "calibration_auc": 0.7884615384615384,
+    "validation_auc": 0.8846153846153846,
+    "calibration_looo_auc": 0.6891025641025641,
+    "standardized_weights": [
+      -1.2763452108313136,
+      0.31486577318154213,
+      0.16549497196749907,
+      0.6286762691611012,
+      -1.0653575763082264
+    ]
+  },
+  "validation_pair_decomposition": {
+    "within_object_auc": 0.7878787878787878,
+    "within_object_pairs": 33,
+    "cross_object_auc": 0.8986784140969163,
+    "cross_object_pairs": 227,
+    "cross_object_pair_fraction": 0.8730769230769231
+  },
+  "looo_pair_decomposition": {
+    "within_object_auc": 0.7547169811320755,
+    "within_object_pairs": 53,
+    "cross_object_auc": 0.6851642129105323,
+    "cross_object_pairs": 883,
+    "cross_object_pair_fraction": 0.9433760683760684
+  },
+  "feature_vif": {
+    "icp_aligned_chamfer": 26.99495917916694,
+    "icp_surface_p95": 14.744965685698542,
+    "icp_fscore_0_05": 6.293630559656747,
+    "icp_fscore_0_10": 14.337171750439712
+  },
+  "root_cause_assessment": {
+    "primary": "object/morphology-conditioned metric-label relationship; pooled validation is dominated by favorable between-object comparisons",
+    "secondary": "global GT metrics are highly collinear and their aggregate direction is not invariant across object identities",
+    "operational": "M0 depends on GT mesh, so it is an offline research diagnostic, not a deployable production quality gate"
+  },
+  "strategy_decision": {
+    "m0_role": "offline oracle/diagnostic only; do not freeze as production gate",
+    "silhouette_role": "closed; do not promote",
+    "part_topology_role": "inconclusive; do not promote",
+    "holdout100": "remain sealed",
+    "next_step": "redesign quality-gate target/evaluation around object-group generalization and production-observable signals before any holdout opening"
+  }
+}
