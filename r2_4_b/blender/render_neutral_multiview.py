@@ -51,7 +51,9 @@ def look(obj,target=Vector((0,0,0))):
 
 def setup():
     sc=bpy.context.scene
-    sc.render.engine='BLENDER_EEVEE_NEXT'
+    # Blender 5.2 exposes Eevee as BLENDER_EEVEE. Keep this explicit so the
+    # preregistered renderer fails closed instead of silently switching engines.
+    sc.render.engine='BLENDER_EEVEE'
     sc.render.resolution_x=224;sc.render.resolution_y=224;sc.render.resolution_percentage=100
     sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGBA';sc.render.image_settings.color_depth='8'
     sc.render.film_transparent=True
