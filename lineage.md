@@ -498,7 +498,6 @@ F@0.05     6.29
 F@0.10    14.34
 ```
 Therefore individual coefficient signs must not be interpreted as stable physical effects.
-
 ### Operational strategy finding
 
 M0 depends on GT mesh:
@@ -998,7 +997,6 @@ post-hoc tuning                    = NO
 
 The candidate remains valid because no utility score was produced and no frozen scientific variable was changed after observing a result.
 Runtime integrity patch:
-
 - Blender 5.2 Eevee identifier fixed to `BLENDER_EEVEE`;
 - Blender launched with `--python-exit-code 1`;
 - stale render/score/evaluation outputs removed before rerun;
@@ -1404,4 +1402,214 @@ DO NOT TUNE SAME CANDIDATE
 INGEST COMPLETE EVIDENCE
 THEN ANALYZE FAILURE MODES AND DESIGN ANY NEXT CANDIDATE PROSPECTIVELY
 HOLDOUT100 REMAINS SEALED
+~~~
+
+---
+
+## R2.4-B — final evidence ingest and failure-mode decomposition — COMPLETE
+
+Date: 2026-09-19.
+
+The complete workstation evidence bundle was ingested after the frozen R2.2 evaluator had already adjudicated PO-DINO-MVC-v1 as FAIL_GROUP_DISCRIMINATION_GATE.
+
+Original uploaded bundle:
+
+~~~text
+R2_4_B_FINAL_EVIDENCE.zip
+SHA256 6fd3eb784ce555b3e32d21548e1e521ec9448592b28d27134a7a4f635a34ff65
+~~~
+
+Canonical evaluator result:
+
+~~~text
+ACCEPT vs non-ACCEPT object-balanced AUC
+point 0.6441320518
+95% CI [0.5306386187, 0.7554714102]
+gate PASS
+
+REJECT vs non-REJECT object-balanced AUC
+point 0.5273598768
+95% CI [0.3906067944, 0.6411529818]
+gate FAIL
+
+ordinal object-balanced concordance
+point 0.5313070955
+95% CI [0.4018241013, 0.6300704505]
+gate FAIL
+~~~
+
+The exact frozen gate requires all three lower bounds > 0.5. Therefore the existing verdict remains immutable:
+
+~~~text
+PO-DINO-MVC-v1 = FAIL_GROUP_DISCRIMINATION_GATE
+~~~
+
+### Provenance audit
+
+Observed:
+
+~~~text
+model                  facebook/dino-vitb16
+requested revision     f010b0593df30cda23c40c5fb62811f21e53f5ec
+load mode              local_verified_snapshot
+weights SHA256          a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e
+device                 xpu
+cases                  120
+labels during scoring  false
+holdout accessed       false
+~~~
+
+The local loader reports resolved_commit_hash = null, which is expected for a direct local path. The archived provenance does not include exact config.json SHA256. Runtime did validate frozen ViT-B/16 architecture fields, so the completed run is retained, but future local-snapshot stages must record config hash explicitly.
+
+Repository evidence snapshots are normalized UTF-8 text copies. Original byte identities are frozen in:
+
+~~~text
+evidence/r2_4_b/final/EVIDENCE_HASHES.json
+~~~
+
+### Failure-mode decomposition
+
+Label score means:
+
+~~~text
+ACCEPT       0.488945
+BORDERLINE   0.466200
+REJECT       0.465029
+~~~
+
+Object-balanced pairwise ordering:
+
+~~~text
+ACCEPT > BORDERLINE    0.678031
+ACCEPT > REJECT        0.643283
+BORDERLINE > REJECT    0.466837
+~~~
+
+Therefore the failure is concentrated at the BORDERLINE ↔ REJECT boundary. ACCEPT-side separation is materially stronger, while borderline and reject scores nearly collapse and are slightly inverted under the object-balanced pairwise diagnostic.
+
+Descriptive variance decomposition:
+
+~~~text
+eta²(object_id)     0.433550
+eta²(review_label)  0.055950
+~~~
+
+Cross-object vs within-object cell means:
+
+~~~text
+                    within      cross
+ACCEPT AUC          0.488903    0.655220
+REJECT AUC          0.435479    0.535350
+ordinal             0.389805    0.543612
+~~~
+
+This supports a strong object/morphology confound interpretation. The scalar varies much more with object identity than with utility label, and within-object quality ordering is weak.
+
+Severe rank inversions also exist:
+
+~~~text
+highest score:
+R012 / 024_bowl__v12 / REJECT / 0.614022
+
+low ACCEPT example:
+R063 / 008_pudding_box__v09 / ACCEPT / 0.386159
+~~~
+
+The stored frontier is poor as a diagnostic as well: no point satisfies the provisional 5% publish / 10% reject / 50% coverage numbers. Those values remain non-operational because the owner risk budget is not approved and they are not used to reinterpret the frozen gate.
+
+### Unresolved mechanism
+
+The R2.4-B archive stores only the final max-over-26 score and best_view. It does not store the complete 26-view score vector.
+
+Therefore the evidence does not yet distinguish:
+
+~~~text
+H-FM1  representation / tested-summary insufficiency
+H-FM2  max-view opportunism
+H-FM3  object/morphology confound
+~~~
+
+H-FM3 already has strong descriptive support, but representation-vs-aggregation remains unresolved.
+
+---
+
+## R2.4-B-FMD — preregistered diagnostic stage OPEN
+
+R2.4-B-FMD is opened strictly as a diagnostic stage.
+
+It does not reopen PO-DINO-MVC-v1 and does not create PO-DINO-MVC-v2.
+
+Frozen extraction:
+
+~~~text
+same 120 development-visible cases
+same staged500 sources
+same frozen 26 neutral renders
+same DINO model / weights / preprocessing / view score
+labels forbidden during extraction
+120 × 26 = 3120 per-view rows
+holdout100 SEALED
+~~~
+
+Frozen label-blind case summaries:
+
+~~~text
+max
+mean
+median
+q25
+q10
+min
+population std
+range
+top1-minus-top2
+top1-minus-median
+~~~
+
+The regenerated max must reproduce the archived R2.4-B score for every case within 1e-6 before diagnostic analysis is allowed.
+
+Diagnostic hypothesis rules are frozen in:
+
+~~~text
+docs/R2_4_B_FMD_PROTOCOL.md
+~~~
+
+Governance:
+
+~~~text
+candidate promotion from FMD      FORBIDDEN
+new score selection on 120 labels FORBIDDEN
+new candidate                     NOT YET OPEN
+fresh identities                  REQUIRED for any later confirmatory candidate
+holdout100                        SEALED
+~~~
+
+Implementation:
+
+~~~text
+r2_4_b/diagnostics/extract_per_view_scores.py
+r2_4_b/diagnostics/analyze_fmd.py
+RUN_R2_4_B_FMD_WINDOWS.ps1
+~~~
+
+GitHub Actions on commit 4d71f113f656482e0c075462e5f87ad3904ed70b:
+
+~~~text
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    PASS
+FMD contract tests         PASS
+overall lightweight QA     PASS
+~~~
+
+Decision:
+
+~~~text
+R2.4-B                   CLOSED / FAIL_GROUP_DISCRIMINATION_GATE
+PO-DINO-MVC-v1           CLOSED
+R2.4-B-FMD               PREREGISTERED / READY FOR WORKSTATION
+PO-DINO-MVC-v2           NOT OPEN
+holdout100               SEALED
+NEXT                      EXTRACT 3120 PER-VIEW SCORES → RUN FROZEN FMD ADJUDICATOR
 ~~~
