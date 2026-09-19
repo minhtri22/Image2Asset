@@ -35,6 +35,8 @@ def main():
     assert runner.index('preflight_dino_model(a.model,a.revision,a.allow_download,a.model_local_dir)') < runner.index("[a.blender,'--background'")
     assert "'--model-local-dir',a.model_local_dir" in runner
     assert "load_mode='local_verified_snapshot'" in scorer
+    assert "--existing-renders-dir" in runner
+    assert "REUSING EXISTING RENDERS" in runner
     mod=load_runner()
     from dino_source import validate_config,validate_local_snapshot,sha256_file,PYTORCH_MODEL_SHA256
     old={k:os.environ.get(k) for k in mod.OFFLINE_ENV_KEYS}
@@ -49,6 +51,15 @@ def main():
             if v is None:os.environ.pop(k,None)
             else:os.environ[k]=v
     assert len(mod.expected_render_names())==26
+    assert mod.absolute_path('.').is_absolute()
+    with tempfile.TemporaryDirectory() as td:
+        td=Path(td);renders=td/'renders';renders.mkdir();sentinel=renders/'keep.png';sentinel.write_bytes(b'keep')
+        raw=td/'raw.csv';raw.write_text('x',encoding='utf-8')
+        pred=td/'pred.csv';pred.write_text('x',encoding='utf-8')
+        prov=Path(str(raw)+'.provenance.json');prov.write_text('{}',encoding='utf-8')
+        ev=td/'evaluation';ev.mkdir();(ev/'x').write_text('x',encoding='utf-8')
+        mod.reset_scoring_outputs(raw,pred,ev)
+        assert sentinel.exists() and not raw.exists() and not pred.exists() and not prov.exists() and not ev.exists()
     with tempfile.TemporaryDirectory() as td:
         td=Path(td)
         cfg=td/'config.json';cfg.write_text(json.dumps(good_config()),encoding='utf-8')
@@ -77,5 +88,5 @@ def main():
         try:mod.verify_neutral_renders(manifest,renders)
         except RuntimeError as e:assert 'render completeness FAIL' in str(e)
         else:raise AssertionError('missing render was not rejected')
-    print('13/13 runtime-integrity tests PASS')
+    print('17/17 runtime-integrity tests PASS')
 if __name__=='__main__':main()
