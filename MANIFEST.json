@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.4-B-FMD",
-  "current_protocol": "R2.4-B-FMD diagnostic protocol",
+  "current_stage": "R2.5-A-SCD",
+  "current_protocol": "R2.5-A spatial correspondence diagnostic",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "R2_4_B_FMD_DIAGNOSTIC_COMPLETE",
+  "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "preregister and run a diagnostic-only best-view spatial-correspondence probe; do not open a production candidate and do not reuse current labels for candidate promotion",
+  "next_action": "git pull origin main; run RUN_R2_5_A_SCD_WINDOWS.ps1 with existing dataset, local DINO snapshot, and frozen renders; return SCD_RESULT.json and SCD_CASES.csv.provenance.json",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -160,5 +160,29 @@
         "CASE_SUMMARIES_UNLABELED_csv": "6ff3c51b24ef6d94dfbf0836fb89c5abfd2a45d11d53511ea147bd923265c882"
       }
     }
+  },
+  "r2_5_a_scd": {
+    "status": "PREREGISTERED_DIAGNOSTIC_READY_FOR_WORKSTATION",
+    "parent_stage": "R2.4-B-FMD",
+    "parent_candidate": "PO-DINO-MVC-v1",
+    "parent_candidate_closed": true,
+    "purpose": "diagnostic_only",
+    "changed_variable": "spatial coherence measurement at frozen parent best-view only",
+    "encoder": "facebook/dino-vitb16",
+    "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+    "frozen_per_view_scores_sha256": "31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf",
+    "cases": 120,
+    "best_view_selection": "frozen parent max only",
+    "labels_forbidden_during_extraction": true,
+    "bootstrap_seed": 20260921,
+    "bootstrap_resamples": 2000,
+    "hypothesis": "H-SCD1_missing_spatial_coherence_signal",
+    "support_rule": "reject lower 95% CI > 0.5 AND ordinal lower 95% CI > 0.5",
+    "candidate_promotion_allowed": false,
+    "fresh_identity_confirmation_required_for_any_new_candidate": true,
+    "github_actions_commit": "ef90d79cbac75aec7c444a19f64609aa1fc0c2b9",
+    "github_actions": "PASS",
+    "scd_contract_tests": "14/14 PASS",
+    "holdout100": "SEALED"
   }
 }
