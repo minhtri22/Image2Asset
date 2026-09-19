@@ -240,17 +240,24 @@ ordinal         0.5313   CI95 [0.4018, 0.6301]   FAIL
 
 Candidate đã **CLOSED** và không được post-hoc tune trên 120 labels hiện tại. `holdout100` vẫn SEALED.
 
-Failure-mode decomposition cho thấy score phụ thuộc object/morphology mạnh hơn utility label và boundary collapse tập trung ở `BORDERLINE ↔ REJECT`. Tuy nhiên evidence R2.4-B chỉ lưu max-over-26 + best view nên chưa phân biệt được representation insufficiency với max-view opportunism.
-
-Vì vậy stage hiện tại là **R2.4-B-FMD**, diagnostic-only và đã preregister:
+R2.4-B-FMD đã chạy hoàn tất 120 × 26 = 3120 per-view scores và adjudicate theo protocol freeze:
 
 ```text
-same 120 development-visible cases
-same frozen 26 renders
-same DINO weights / preprocessing / view score
-labels forbidden during per-view extraction
-120 × 26 = 3120 per-view scores
-candidate promotion from FMD = FORBIDDEN
+H-FM1 representation / tested-summary insufficiency  SUPPORTED
+H-FM2 max-view opportunism                           NOT SUPPORTED
+H-FM3 object/morphology confound                     NOT SUPPORTED
+```
+
+Median không cải thiện đáng tin cậy so với max; q25 còn giảm reject/ordinal có ý nghĩa. Vì vậy không có cơ sở đổi aggregator để “cứu” candidate. `PO-DINO-MVC-v1` tiếp tục CLOSED.
+
+Stage hiện tại là **R2.5-A-SCD — Spatial Correspondence Diagnostic**. Đây vẫn là diagnostic-only, chỉ kiểm tra một cơ chế mới: parent nearest-neighbor patch cosine bỏ thông tin vị trí patch trong final matching score.
+
+```text
+same encoder / weights / preprocessing
+same frozen parent best-view
+new measurement only: spatial correspondence coherence
+labels forbidden during extraction
+candidate promotion = FORBIDDEN
 holdout100 = SEALED
 ```
 
@@ -263,6 +270,8 @@ Chi tiết:
 - [R2.4-B QA](./docs/R2_4_B_PO_DINO_MVC_V1_QA.md)
 - [R2.4-B Failure-Mode Decomposition](./docs/R2_4_B_FAILURE_MODE_DECOMPOSITION.md)
 - [R2.4-B-FMD Protocol](./docs/R2_4_B_FMD_PROTOCOL.md)
+- [R2.4-B-FMD Result](./docs/R2_4_B_FMD_RESULT.md)
+- [R2.5-A-SCD Protocol](./docs/R2_5_A_SCD_PROTOCOL.md)
 
 ---
 
@@ -484,7 +493,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất là **chạy R2.4-B-FMD để thu full 26-view score vector và phân biệt failure mechanism**. Đây là diagnostic-only stage, không được promote một aggregator mới trên 120 labels hiện tại. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
+Mốc gần nhất là **chạy R2.5-A-SCD để kiểm tra spatial correspondence coherence tại frozen parent best-view**. Đây vẫn là diagnostic-only stage; chưa có production candidate mới. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
 
 ---
 
