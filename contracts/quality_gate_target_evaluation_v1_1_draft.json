@@ -1,0 +1,32 @@
+{
+  "version": "QG-TARGET-EVAL-v1.1-DRAFT",
+  "status": "PROVISIONAL_RESEARCH_POLICY_AWAITING_OWNER_APPROVAL",
+  "supersedes_if_approved": "QG-TARGET-EVAL-v1.0",
+  "unchanged": [
+    "three-state selective utility target",
+    "GT-mesh metrics are oracle-only",
+    "production-observable candidate rule",
+    "object-group development evaluation",
+    "object-balanced boundary AUCs and ordinal concordance",
+    "holdout100 remains sealed"
+  ],
+  "provisional_risk_budget": {
+    "max_publish_error": 0.05,
+    "max_reject_error": 0.10,
+    "min_coverage": 0.50,
+    "rationale": "publish errors are more costly than false rejects because reject can retry/manual-fallback; 50% minimum coverage prevents abstain-all behavior"
+  },
+  "fresh_confirmation_revision": {
+    "old_design": "10 new object identities x 10 views = 100 cases",
+    "new_design": "20 new object identities x 10 views = 200 cases",
+    "reason": "100 cases is underpowered for a 5% publish / 10% reject risk budget at useful selective coverage",
+    "minimum_zero_error_side_counts_at_one_sided_95pct": {
+      "publish_decisions": 59,
+      "reject_decisions": 29,
+      "total_side_decisions": 88
+    },
+    "minimum_coverage_count_at_200_cases": 100,
+    "note": "count feasibility is necessary but not sufficient; object-cluster confidence bounds remain the formal PASS gate"
+  },
+  "approval_rule": "risk budget values must be explicitly approved before thresholds are frozen or fresh confirmation begins"
+}
