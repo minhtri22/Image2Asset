@@ -1,6 +1,8 @@
 from __future__ import annotations
-import argparse,json,shutil,subprocess,sys
+import argparse,json,os,shutil,subprocess,sys
 from pathlib import Path
+
+OFFLINE_ENV_KEYS=('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE')
 
 def expected_render_names():
     return {
@@ -10,6 +12,18 @@ def expected_render_names():
         for z in (-1,0,1)
         if not (x==0 and y==0 and z==0)
     }
+
+def model_env(allow_download):
+    env=os.environ.copy()
+    if allow_download:
+        removed=[k for k in OFFLINE_ENV_KEYS if k in env]
+        for k in OFFLINE_ENV_KEYS:env.pop(k,None)
+        print(
+            'DINO DOWNLOAD POLICY remote enabled; cleared inherited offline flags: '
+            + (','.join(removed) if removed else 'none'),
+            flush=True,
+        )
+    return env
 
 def reset_run_outputs(renders,raw,pred,ev):
     if renders.exists():shutil.rmtree(renders)
@@ -28,6 +42,7 @@ def preflight_dino_model(model,revision,allow_download):
     subprocess.run(
         [sys.executable,'-c',code,model,revision,'1' if allow_download else '0'],
         check=True,
+        env=model_env(allow_download),
     )
 
 def verify_neutral_renders(manifest_path,renders_root):
@@ -75,7 +90,7 @@ def main():
     verify_neutral_renders(assets/'manifest.json',renders)
     cmd=[sys.executable,str(repo/'r2_4_b/scripts/score_po_dino.py'),'--case-manifest',str(assets/'case_manifest.csv'),'--dataset-root',a.dataset_root,'--renders-root',str(renders),'--model',a.model,'--revision',a.revision,'--device',a.device,'--out',str(raw)]
     if a.allow_download:cmd.append('--allow-download')
-    subprocess.run(cmd,check=True)
+    subprocess.run(cmd,check=True,env=model_env(a.allow_download))
     subprocess.run([sys.executable,str(repo/'r2_4_b/scripts/attach_labels.py'),'--scores',str(raw),'--frozen-table',str(frozen),'--out',str(pred)],check=True)
     subprocess.run([sys.executable,str(repo/'analysis/quality_gate_eval/evaluate_selective_gate.py'),'--predictions',str(pred),'--contract',str(repo/'contracts/quality_gate_target_evaluation_v1.json'),'--out-dir',str(ev)],check=True)
     print(f'R2.4-B complete: {out}')
