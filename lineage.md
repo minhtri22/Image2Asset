@@ -754,3 +754,217 @@ HOLDOUT100 = SEALED
 NEXT BLOCKER = EXPLICIT PRODUCT RISK BUDGET
 NEXT RESEARCH CANDIDATE MUST BE PRODUCTION-OBSERVABLE
 ~~~
+
+
+---
+
+## R2.3 — Evaluation qualification and confirmation-power review — COMPLETE
+
+R2.2 redesigned the target and evaluator. R2.3 checked whether that evaluator is scientifically usable before investing in a new production candidate.
+
+### R2.3-A — Oracle qualification
+
+M0 was regenerated as object-held-out OOF scores across all 20 development-visible identities.
+
+M0 remains GT-mesh-dependent and therefore oracle-only.
+
+Observed under the redesigned object-balanced evaluator:
+
+~~~text
+ACCEPT vs non-ACCEPT OB-AUC      0.6898
+95% object-bootstrap CI          [0.5279, 0.8284]
+
+REJECT vs non-REJECT OB-AUC      0.6665
+95% object-bootstrap CI          [0.5222, 0.7895]
+
+ordinal concordance              0.6552
+95% object-bootstrap CI          [0.5205, 0.7624]
+~~~
+
+All lower bounds exceed 0.5.
+
+Decision:
+
+~~~text
+R2.2 EVALUATOR = QUALIFIED BY ORACLE REFERENCE
+M0 ROLE = OFFLINE ORACLE ONLY
+~~~
+
+### R2.3-B — Legacy observable diagnostics
+
+The already-existing production-observable diagnostics were tested in their original higher-is-better orientation:
+
+- observable_fidelity
+- silhouette_iou
+- color_consistency
+- edge_consistency
+
+None passed the redesigned discrimination gate.
+
+Decision:
+
+~~~text
+LEGACY OBSERVABLE v1 = FAIL
+DO NOT PROMOTE
+~~~
+
+A post-hoc inverted silhouette score numerically looked stronger, but this is diagnostic-only because the orientation was chosen after seeing results and R2.1-A had already closed the silhouette family.
+
+### R2.3-C — Risk-budget power qualification
+
+The prospective product-risk policy under review is:
+
+~~~text
+max_publish_error = 5%
+max_reject_error  = 10%
+min_coverage      = 50%
+~~~
+
+Zero-error one-sided 95% feasibility requires at least:
+
+~~~text
+publish decisions >= 59
+reject decisions  >= 29
+total side decisions >= 88
+~~~
+
+The previous 100-case fresh-confirmation design is underpowered for this policy at 50% minimum coverage.
+
+Prospective revision:
+
+~~~text
+20 new object identities
+x 10 frozen views
+= 200 fresh confirmation cases
+~~~
+
+Status:
+
+~~~text
+RISK BUDGET = PROVISIONAL / AWAITING EXPLICIT OWNER APPROVAL
+FRESH CONFIRMATION SIZE = PROVISIONALLY REVISED TO 200
+HOLDOUT100 = SEALED
+~~~
+
+---
+
+## R2.4-A — PO-META-v0 — FAIL
+
+First preregistered production-observable candidate after R2.2.
+
+Inputs were restricted to already-available production-time metadata / diagnostic observables:
+
+- observable_fidelity
+- silhouette_iou
+- color_consistency
+- edge_consistency
+- model runtime
+- total runtime
+- triangle count
+- GLB bytes
+
+No GT mesh metric and no object identity was used as model input.
+
+Fixed model:
+
+~~~text
+ridge ordinal regression
+L2 = 1.0
+REJECT=0, BORDERLINE=1, ACCEPT=2
+outer evaluation = leave-one-object-out
+no hyperparameter search
+~~~
+
+Observed:
+
+~~~text
+ACCEPT boundary OB-AUC       0.6614
+95% CI                       [0.5134, 0.7989]
+
+REJECT boundary OB-AUC       0.6032
+95% CI                       [0.4926, 0.7014]
+
+ordinal concordance          0.6141
+95% CI                       [0.5076, 0.7089]
+~~~
+
+The reject-boundary lower confidence bound fails the >0.5 eligibility gate.
+
+Decision:
+
+~~~text
+PO-META-v0 = FAIL_GROUP_DISCRIMINATION_GATE
+DO NOT PROMOTE
+DO NOT POST-HOC TUNE ON CURRENT 120 LABELS
+~~~
+
+Scientific consequence:
+
+Cheap runtime / size / legacy observable metadata is insufficient. The next candidate must add genuinely new production-observable information.
+
+---
+
+## R2.4-B — PO-DINO-MVC-v1 — PREREGISTERED / READY FOR WORKSTATION RUN
+
+New signal family:
+
+~~~text
+source image
+vs
+neutral multi-view renders of generated final.glb
+using frozen DINO patch representation correspondence
+~~~
+
+Frozen before execution:
+
+~~~text
+encoder        facebook/dino-vitb16
+revision       f010b0593df30cda23c40c5fb62811f21e53f5ec
+fine-tuning    NO
+
+source         staged RGBA alpha crop
+preprocess     grayscale RGB, 224x224
+views          fixed 26 directions
+render         neutral geometry-only Blender render
+patch mask     foreground occupancy >= 0.25
+view score     symmetric nearest-neighbor cosine patch similarity
+case score     max over 26 frozen views
+label fitting  NO
+~~~
+
+Scientific hygiene:
+
+- score generation receives a label-free case manifest;
+- human labels are attached only after score generation;
+- GT-mesh metrics are not read;
+- object identity is metadata/grouping only, not a scoring feature;
+- holdout100 remains sealed.
+
+Pre-run QA:
+
+~~~text
+feature-library tests   6/6 PASS
+governance tests        4/4 PASS
+Python compile          PASS
+real Blender/DINO run   NOT YET VERIFIED
+~~~
+
+Pass gate remains exactly R2.2:
+
+~~~text
+95% object-cluster-bootstrap lower bound > 0.5
+for:
+  ACCEPT boundary OB-AUC
+  REJECT boundary OB-AUC
+  ordinal concordance
+~~~
+
+If R2.4-B fails, the DINO model, view set, patch threshold, score definition, or preprocessing must not be tuned on the current labels under the same candidate ID.
+
+Current state:
+
+~~~text
+R2.4-B = READY FOR WORKSTATION RUN
+RISK BUDGET = STILL PROVISIONAL
+HOLDOUT100 = SEALED
+~~~
