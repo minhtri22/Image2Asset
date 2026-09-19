@@ -1,0 +1,15 @@
+{
+  "stage": "R2.5-A-SCD",
+  "purpose": "diagnostic_only",
+  "parent_candidate": "PO-DINO-MVC-v1",
+  "parent_fmd": "R2.4-B-FMD",
+  "model_id": "facebook/dino-vitb16",
+  "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+  "pytorch_model_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+  "config_sha256": "b87c0270b97db085fd82cf114a761fd0f62ae7914fbd407c752a2260646b689c",
+  "frozen_per_view_scores_sha256": "31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf",
+  "device": "xpu",
+  "cases": 120,
+  "labels_accessed_during_extraction": false,
+  "holdout_accessed": false
+}
