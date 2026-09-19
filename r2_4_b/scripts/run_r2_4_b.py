@@ -1,6 +1,7 @@
 from __future__ import annotations
 import argparse,json,os,shutil,subprocess,sys
 from pathlib import Path
+from dino_source import validate_local_snapshot
 
 OFFLINE_ENV_KEYS=('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE')
 
@@ -31,7 +32,22 @@ def reset_run_outputs(renders,raw,pred,ev):
     for p in (raw,Path(str(raw)+'.provenance.json'),pred):
         if p.exists():p.unlink()
 
-def preflight_dino_model(model,revision,allow_download):
+def preflight_dino_model(model,revision,allow_download,model_local_dir=None):
+    if model_local_dir:
+        info=validate_local_snapshot(model_local_dir)
+        print(
+            'DINO LOCAL SNAPSHOT VERIFY PASS '
+            f"{info['model_id']}@{info['revision']} sha256={info['pytorch_model_sha256']}",
+            flush=True,
+        )
+        code=(
+            "import sys;"
+            "from transformers import AutoModel;"
+            "m=AutoModel.from_pretrained(sys.argv[1],local_files_only=True);"
+            "print('DINO MODEL PREFLIGHT PASS local_verified_snapshot',flush=True)"
+        )
+        subprocess.run([sys.executable,'-c',code,info['model_dir']],check=True,env=model_env(False))
+        return
     code=(
         "import sys;"
         "from transformers import AutoModel;"
@@ -70,9 +86,11 @@ def main():
     ap.add_argument('--artifact-root');ap.add_argument('--calibration-zip');ap.add_argument('--replay-zip')
     ap.add_argument('--model',default='facebook/dino-vitb16')
     ap.add_argument('--revision',default='f010b0593df30cda23c40c5fb62811f21e53f5ec')
+    ap.add_argument('--model-local-dir')
     ap.add_argument('--device',default='auto');ap.add_argument('--allow-download',action='store_true')
     ap.add_argument('--out-dir',required=True);a=ap.parse_args()
     if not (a.artifact_root or a.calibration_zip or a.replay_zip):raise SystemExit('provide --artifact-root and/or evidence ZIP(s)')
+    if a.model_local_dir and a.allow_download:raise SystemExit('--model-local-dir and --allow-download are mutually exclusive')
     repo=Path(a.repo_root);out=Path(a.out_dir);out.mkdir(parents=True,exist_ok=True)
     assets=out/'assets';renders=out/'renders';raw=out/'po_dino_scores_unlabeled.csv';pred=out/'po_dino_oof.csv';ev=out/'evaluation'
     frozen=repo/'inputs'/'FROZEN_REVIEW_LABELS_METRICS.csv'
@@ -81,7 +99,7 @@ def main():
         if v:cmd += [k,v]
     subprocess.run(cmd,check=True)
     reset_run_outputs(renders,raw,pred,ev)
-    preflight_dino_model(a.model,a.revision,a.allow_download)
+    preflight_dino_model(a.model,a.revision,a.allow_download,a.model_local_dir)
     subprocess.run(
         [a.blender,'--background','--python-exit-code','1','--python',str(repo/'r2_4_b/blender/render_neutral_multiview.py'),
          '--','--manifest',str(assets/'manifest.json'),'--out-dir',str(renders)],
@@ -89,6 +107,7 @@ def main():
     )
     verify_neutral_renders(assets/'manifest.json',renders)
     cmd=[sys.executable,str(repo/'r2_4_b/scripts/score_po_dino.py'),'--case-manifest',str(assets/'case_manifest.csv'),'--dataset-root',a.dataset_root,'--renders-root',str(renders),'--model',a.model,'--revision',a.revision,'--device',a.device,'--out',str(raw)]
+    if a.model_local_dir:cmd += ['--model-local-dir',a.model_local_dir]
     if a.allow_download:cmd.append('--allow-download')
     subprocess.run(cmd,check=True,env=model_env(a.allow_download))
     subprocess.run([sys.executable,str(repo/'r2_4_b/scripts/attach_labels.py'),'--scores',str(raw),'--frozen-table',str(frozen),'--out',str(pred)],check=True)
