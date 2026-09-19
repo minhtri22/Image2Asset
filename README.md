@@ -63,6 +63,10 @@ Image2Asset hiện dùng:
 - visual/geometry quality research để xây dựng production quality gate;
 - Windows + Intel Arc XPU làm một trong các workstation target thực nghiệm.
 
+### Nguyên tắc kiến trúc từ R2.7
+
+Image2Asset ưu tiên **nhiều specialist model rẻ/miễn phí**, mỗi model tạo một evidence channel có contract rõ ràng; evidence được composition và chạy theo **conditional compute**. Dự án không phụ thuộc vào một monolithic model làm tất cả và không mặc định dùng weighted ensemble hậu nghiệm.
+
 Single-image reconstruction không thể đảm bảo hình học mặt khuất hoặc độ chính xác CAD. Vì vậy mục tiêu thực tế của dự án là **preview / generative 3D asset có kiểm soát chất lượng**, không tuyên bố reconstruct CAD chính xác từ một ảnh.
 
 ---
@@ -81,6 +85,7 @@ Single-image reconstruction không thể đảm bảo hình học mặt khuất 
 | R2 — reviewed utility labels | **FROZEN** | 120 cases: 31 accept / 17 borderline / 72 reject |
 | R2.1-A — global silhouette | **FAIL / CLOSED** | Không tạo incremental value so với baseline |
 | R2.1-B — visible part-topology | **INCONCLUSIVE** | Không đạt preregistered PASS/FAIL gate; không promote |
+| R2.6-XF0 — XFeat feasibility | **PASS / FEASIBLE** | 120/120 cases mechanically matchable; 3120 pairs; label-free |
 | holdout100 | **SEALED** | Chưa được phép mở |
 
 Chi tiết số liệu và chronology: **[lineage.md](./lineage.md)**.
@@ -252,16 +257,33 @@ Median không cải thiện đáng tin cậy so với max; q25 còn giảm rejec
 
 R2.5-A-SCD đã chạy hoàn tất và **H-SCD1 NOT SUPPORTED**. Spatial coherence tại frozen parent best-view có REJECT OB-AUC 0.5039 và ordinal 0.5127; cả hai lower 95% CI đều dưới 0.5. Vì vậy hướng cứu DINO patch-correspondence bằng spatial penalty được đóng.
 
-Stage hiện tại là **R2.6-XF0 — XFeat Label-Free Feasibility**. Đây chưa phải production candidate. XFeat được chọn qua representation-family review không dùng 120 utility labels.
+R2.6-XF0 đã chạy hoàn tất:
 
 ```text
-new representation family: XFeat local features
-source commit: e92685f57f8318b18725c5c8c0bd28c7fe188d9a
-weight git blob: 9da942e9c7406b8add3746bf98d4b1840233cd92
-120 × 26 = 3120 source/render pairs
-utility labels = FORBIDDEN
-candidate promotion = NO
-holdout100 = SEALED
+verdict: FEASIBLE_FOR_CANDIDATE_DESIGN
+mechanically matchable: 120 / 120 cases
+source/render pairs: 3120
+review labels accessed: NO
+GT mesh metrics accessed: NO
+holdout accessed: NO
+candidate promoted: NO
+```
+
+Từ **R2.7**, Image2Asset áp dụng nguyên tắc kiến trúc:
+
+```text
+specialist models
+evidence composition
+conditional compute
+no monolithic-model dependency
+```
+
+Thứ tự nghiên cứu đã khóa:
+
+```text
+1. hoàn thành XFeat-alone candidate
+2. nghiên cứu DINO–XFeat complementarity matrix
+3. chỉ khi có complementarity mới thiết kế explainable fusion / gating
 ```
 
 Chi tiết:
@@ -499,7 +521,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất là **chạy R2.6-XF0 để kiểm tra label-free feasibility của XFeat trên 3120 source/render pairs**. Đây chưa phải production candidate và không dùng utility labels. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
+Mốc gần nhất là **R2.7 — hoàn thành XFeat-alone candidate một cách độc lập**. Sau đó mới nghiên cứu **DINO–XFeat complementarity matrix**; fusion/gating chỉ được mở khi có evidence về complementarity. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
 
 ---
 
