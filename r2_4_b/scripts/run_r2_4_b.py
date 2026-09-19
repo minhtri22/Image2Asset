@@ -1,0 +1,28 @@
+from __future__ import annotations
+import argparse,subprocess,sys
+from pathlib import Path
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--repo-root',required=True);ap.add_argument('--dataset-root',required=True);ap.add_argument('--blender',required=True)
+    ap.add_argument('--artifact-root');ap.add_argument('--calibration-zip');ap.add_argument('--replay-zip')
+    ap.add_argument('--model',default='facebook/dino-vitb16')
+    ap.add_argument('--revision',default='f010b0593df30cda23c40c5fb62811f21e53f5ec')
+    ap.add_argument('--device',default='auto');ap.add_argument('--allow-download',action='store_true')
+    ap.add_argument('--out-dir',required=True);a=ap.parse_args()
+    if not (a.artifact_root or a.calibration_zip or a.replay_zip):raise SystemExit('provide --artifact-root and/or evidence ZIP(s)')
+    repo=Path(a.repo_root);out=Path(a.out_dir);out.mkdir(parents=True,exist_ok=True)
+    assets=out/'assets';renders=out/'renders';raw=out/'po_dino_scores_unlabeled.csv';pred=out/'po_dino_oof.csv';ev=out/'evaluation'
+    frozen=repo/'inputs'/'FROZEN_REVIEW_LABELS_METRICS.csv'
+    cmd=[sys.executable,str(repo/'r2_4_b/scripts/prepare_assets.py'),'--frozen-table',str(frozen),'--out-dir',str(assets)]
+    for k,v in [('--artifact-root',a.artifact_root),('--calibration-zip',a.calibration_zip),('--replay-zip',a.replay_zip)]:
+        if v:cmd += [k,v]
+    subprocess.run(cmd,check=True)
+    subprocess.run([a.blender,'--background','--python',str(repo/'r2_4_b/blender/render_neutral_multiview.py'),'--','--manifest',str(assets/'manifest.json'),'--out-dir',str(renders)],check=True)
+    cmd=[sys.executable,str(repo/'r2_4_b/scripts/score_po_dino.py'),'--case-manifest',str(assets/'case_manifest.csv'),'--dataset-root',a.dataset_root,'--renders-root',str(renders),'--model',a.model,'--revision',a.revision,'--device',a.device,'--out',str(raw)]
+    if a.allow_download:cmd.append('--allow-download')
+    subprocess.run(cmd,check=True)
+    subprocess.run([sys.executable,str(repo/'r2_4_b/scripts/attach_labels.py'),'--scores',str(raw),'--frozen-table',str(frozen),'--out',str(pred)],check=True)
+    subprocess.run([sys.executable,str(repo/'analysis/quality_gate_eval/evaluate_selective_gate.py'),'--predictions',str(pred),'--contract',str(repo/'contracts/quality_gate_target_evaluation_v1.json'),'--out-dir',str(ev)],check=True)
+    print(f'R2.4-B complete: {out}')
+if __name__=='__main__':main()
