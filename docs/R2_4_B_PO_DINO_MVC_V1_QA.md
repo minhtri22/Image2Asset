@@ -197,7 +197,7 @@ overall lightweight QA     PASS
 Intermediate CI failures on commits `83a86ea...` and `cd7ebd9...` occurred while the implementation had landed but the old runtime-integrity test still expected the previous function signature. They were superseded by the updated tests and final PASS above; they are engineering integration failures, not experiment results.
 
 
-## 2026-09-20 workstation attempt 4 — completed renders written to a different relative-path root
+## 2026-09-19 workstation attempt 4 — completed renders written to a different relative-path root
 
 Attempt 4 successfully passed the verified local DINO preflight and completed Blender rendering for all 120 development-visible cases:
 
