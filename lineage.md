@@ -397,7 +397,6 @@ M2b validation reject recall     1.0000
 ```
 
 Incremental M2b minus M0:
-
 ```text
 validation AUC              +0.0154
 calibration LOOO AUC        -0.1122
@@ -797,8 +796,7 @@ Decision:
 
 ~~~text
 LEGACY OBSERVABLE v1 = FAIL
-DO NOT PROMOTE
-~~~
+DO NOT PROMOTE~~~
 
 A post-hoc inverted silhouette score numerically looked stronger, but this is diagnostic-only because the orientation was chosen after seeing results and R2.1-A had already closed the silhouette family.
 
@@ -1198,7 +1196,6 @@ a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e
 A local-snapshot loading path was added solely to remove the network transport dependency.
 
 Required local snapshot:
-
 ~~~text
 config.json
 pytorch_model.bin
@@ -1250,5 +1247,81 @@ ATTEMPT 3 = PRE_SCORE_EXTERNAL_TLS_RESET
 NO SCIENTIFIC VERDICT
 LOCAL VERIFIED SNAPSHOT PATH = READY
 NEXT = ACQUIRE EXACT PINNED MODEL FILES → VERIFY SHA → RERUN SAME CANDIDATE
+HOLDOUT100 = SEALED
+~~~
+
+---
+
+## R2.4-B — workstation attempt 4 — POST-RENDER PATH RESOLUTION FAILURE / NO SCIENTIFIC VERDICT
+
+Date: 2026-09-19.
+
+Attempt 4 used the verified local DINO snapshot path and progressed through the full frozen neutral-render stage.
+
+Observed:
+
+~~~text
+[120/120] R120 rendered 26 views
+Blender quit
+
+example Blender output path:
+C:\r2_4_b_results\renders\R120\d+1+1+1.png
+~~~
+
+Immediately afterward, the verifier reported all 120 cases missing expected renders.
+
+Root-cause analysis:
+
+The run still passed a relative `out-dir` across the Python → Blender process boundary. Blender resolved the relative render root onto drive C:, while the Python orchestrator/verifier resolved its own relative path from the repository process on drive D:. The render job itself completed; the verifier was looking at a different filesystem root.
+
+Classification:
+
+~~~text
+ATTEMPT 4 = POST_RENDER_PRE_SCORE_PATH_RESOLUTION_FAILURE
+SCIENTIFIC VERDICT = NONE
+PO-DINO SCORING = NOT REACHED
+R2.2 EVALUATION = NOT REACHED
+HOLDOUT100 = SEALED
+~~~
+
+No scientific candidate variable changed.
+
+### Path fix and completed-render recovery
+
+The runtime now:
+
+1. resolves repository, output, render, and verifier paths to absolute paths before cross-process use;
+2. prints the resolved output and render roots at run start;
+3. supports `--existing-renders-dir` / PowerShell `-ExistingRendersDir`;
+4. preserves existing renders and skips Blender when that recovery input is supplied;
+5. requires exactly 120 cases × 26 frozen PNGs = 3120 files before scoring;
+6. separates score/evaluation cleanup from render cleanup, so recovery cannot delete completed renders.
+
+The completed attempt-4 renders under:
+
+~~~text
+C:\r2_4_b_results\renders
+~~~
+
+are therefore eligible for reuse, subject to the same exact 3120-file verifier.
+
+QA:
+
+~~~text
+commit                     a2e7bc460a69bc856b6e98c923c2d3741cee936f
+Compile                    PASS
+Feature-library tests      PASS
+Governance tests           PASS
+Runtime-integrity tests    17/17 PASS
+overall lightweight QA     PASS
+~~~
+
+Decision:
+
+~~~text
+DO NOT RENDER AGAIN
+REUSE C:\r2_4_b_results\renders
+NEXT = SAME VERIFIED DINO SNAPSHOT + EXISTING RENDERS → VERIFY 3120 → SCORE → R2.2 EVALUATION
+CANDIDATE ID = UNCHANGED
 HOLDOUT100 = SEALED
 ~~~
