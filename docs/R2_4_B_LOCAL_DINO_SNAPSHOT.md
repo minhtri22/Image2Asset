@@ -44,3 +44,25 @@ Workstation invocation:
 ```
 
 Do not add `-AllowDownload` when `-DinoModelDir` is supplied.
+
+
+## Recovery after completed Blender render
+
+If Blender already completed all 120 × 26 views but a previous relative-path bug caused the verifier to look elsewhere, reuse the completed frozen renders instead of rendering again:
+
+```powershell
+.\RUN_R2_4_B_WINDOWS.ps1 `
+  -DatasetRoot "D:\I2A\r2-ycb" `
+  -CalibrationZip $cal `
+  -ReplayZip $rep `
+  -DinoModelDir $Dino `
+  -ExistingRendersDir "C:\r2_4_b_results\renders"
+```
+
+With `-ExistingRendersDir`:
+
+- Blender is skipped;
+- existing render files are not deleted;
+- the runner requires exactly the frozen 3120 PNGs before scoring;
+- score/evaluation outputs are reset independently;
+- all paths are normalized to absolute paths before cross-process use.
