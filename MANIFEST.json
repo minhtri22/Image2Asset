@@ -3,7 +3,7 @@
   "current_stage": "R2.4-B",
   "current_protocol": "QG-TARGET-EVAL-v1.0",
   "candidate": "PO-DINO-MVC-v1",
-  "status": "EXTERNAL_HF_TLS_BLOCKER_LOCAL_VERIFIED_SNAPSHOT_READY",
+  "status": "POST_RENDER_PATH_FIX_READY_REUSE_EXISTING_RENDERS",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -35,10 +35,10 @@
       "python_compile": "PASS",
       "real_blender_dino_run": "NOT VERIFIED - RERUN REQUIRED",
       "workstation_attempt_1": "PRE_SCORE_INFRA_FAILURE_NO_SCIENTIFIC_VERDICT",
-      "runtime_integrity_tests": "13/13 PASS",
+      "runtime_integrity_tests": "17/17 PASS",
       "blender_5_2_engine_id": "BLENDER_EEVEE",
       "dino_preflight_before_blender": true,
-      "github_actions_commit": "ddfe0cad7a4a952ee9bc84d897603357778446d0",
+      "github_actions_commit": "a2e7bc460a69bc856b6e98c923c2d3741cee936f",
       "github_actions": "PASS",
       "workstation_attempt_2": "PRE_SCORE_DOWNLOAD_ENV_FAILURE_NO_SCIENTIFIC_VERDICT",
       "allow_download_clears_inherited_offline_flags": [
@@ -55,10 +55,14 @@
         "pytorch_model_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
         "model_load_mode": "local_verified_snapshot",
         "scientific_contract_change": false
-      }
+      },
+      "workstation_attempt_4": "POST_RENDER_PRE_SCORE_PATH_RESOLUTION_FAILURE_NO_SCIENTIFIC_VERDICT",
+      "render_completion_attempt_4": "120/120 x 26 completed under C:\\\\r2_4_b_results\\\\renders",
+      "absolute_cross_process_paths": true,
+      "existing_renders_recovery": true
     }
   },
   "holdout100": "SEALED",
-  "next_action": "obtain exact pinned DINO config.json + pytorch_model.bin locally, verify SHA256, then rerun R2.4-B with -DinoModelDir and without -AllowDownload",
+  "next_action": "git pull origin main; rerun with the same verified -DinoModelDir plus -ExistingRendersDir C:\\\\r2_4_b_results\\\\renders; verifier must pass 3120/3120 then continue to scoring/evaluation",
   "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json"
 }
