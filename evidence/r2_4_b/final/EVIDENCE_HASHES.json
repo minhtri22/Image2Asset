@@ -1,0 +1,32 @@
+{
+  "bundle": {
+    "name": "R2_4_B_FINAL_EVIDENCE.zip",
+    "size_bytes": 11863,
+    "sha256": "6fd3eb784ce555b3e32d21548e1e521ec9448592b28d27134a7a4f635a34ff65"
+  },
+  "files": {
+    "QUALITY_GATE_EVAL.json": {
+      "size_bytes": 1142,
+      "sha256": "ecc216a71892dd60b0fd55cf18b6fafd1bf0afd3334fcddb108d9922670c4728"
+    },
+    "po_dino_scores_unlabeled.csv.provenance.json": {
+      "size_bytes": 493,
+      "sha256": "db36f0577d7e09f3d48f28c0219c1116b9ae9de036c36bd35dc0cfd535816e66"
+    },
+    "po_dino_scores_unlabeled.csv": {
+      "size_bytes": 9875,
+      "sha256": "6dd733ad7da1c942ce71e6a9b43cdc6d00a5ace9e28def02afec7df77573607d"
+    },
+    "po_dino_oof.csv": {
+      "size_bytes": 10796,
+      "sha256": "bd78fd70cb5566ac14481f173c58201715b7dae3466292be1489ca061cdb9096"
+    },
+    "RISK_COVERAGE_FRONTIER.csv": {
+      "size_bytes": 34242,
+      "sha256": "ccb4c3316043675c52056dd8b0fc9015967977ffa10f776e5a8791307a2f4865"
+    }
+  },
+  "derived_identity_check": {
+    "po_dino_scores_unlabeled_equals_po_dino_oof_after_dropping_review_label": true
+  }
+}
