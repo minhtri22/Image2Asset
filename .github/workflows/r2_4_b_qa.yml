@@ -23,10 +23,12 @@ jobs:
       - run: pip install numpy pillow
       - name: Compile
         run: |
-          python -m py_compile             r2_4_b/scripts/dino_source.py             r2_4_b/scripts/po_dino_lib.py             r2_4_b/scripts/prepare_assets.py             r2_4_b/scripts/attach_labels.py             r2_4_b/scripts/score_po_dino.py             r2_4_b/scripts/run_r2_4_b.py             r2_4_b/blender/render_neutral_multiview.py             r2_4_b/tests/test_po_dino_lib.py             r2_4_b/tests/test_governance.py             r2_4_b/tests/test_runtime_integrity.py
+          python -m py_compile             r2_4_b/scripts/dino_source.py             r2_4_b/scripts/po_dino_lib.py             r2_4_b/scripts/prepare_assets.py             r2_4_b/scripts/attach_labels.py             r2_4_b/scripts/score_po_dino.py             r2_4_b/scripts/run_r2_4_b.py             r2_4_b/diagnostics/extract_per_view_scores.py             r2_4_b/diagnostics/analyze_fmd.py             r2_4_b/blender/render_neutral_multiview.py             r2_4_b/tests/test_po_dino_lib.py             r2_4_b/tests/test_governance.py             r2_4_b/tests/test_runtime_integrity.py             r2_4_b/tests/test_fmd_contract.py
       - name: Feature-library tests
         run: python r2_4_b/tests/test_po_dino_lib.py
       - name: Governance tests
         run: python r2_4_b/tests/test_governance.py
       - name: Runtime-integrity tests
         run: python r2_4_b/tests/test_runtime_integrity.py
+      - name: FMD contract tests
+        run: python r2_4_b/tests/test_fmd_contract.py
