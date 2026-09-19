@@ -997,7 +997,8 @@ Runtime integrity patch:
 - Blender 5.2 Eevee identifier fixed to `BLENDER_EEVEE`;
 - Blender launched with `--python-exit-code 1`;
 - stale render/score/evaluation outputs removed before rerun;
-- render completeness gate requires exactly 120 cases × 26 frozen views = 3120 PNGs before scoring;- runtime-integrity self-test added; deleting one expected render must fail the gate;- DINO model/revision, view set, preprocessing, patch occupancy threshold, scoring formula, max-view rule, label isolation, and R2.2 evaluation contract remain unchanged.
+- render completeness gate requires exactly 120 cases × 26 frozen views = 3120 PNGs before scoring;- runtime-integrity self-test added; deleting one expected render must fail the gate;
+- DINO model/revision, view set, preprocessing, patch occupancy threshold, scoring formula, max-view rule, label isolation, and R2.2 evaluation contract remain unchanged.
 
 Static post-patch QA:
 
@@ -1996,7 +1997,8 @@ Integrity:
 ~~~text
 120 SCD case rows
 120 unique review IDs
-20 object identitiesmissing values = 0
+20 object identities
+missing values = 0
 parent cosine max_abs_diff = 0.0
 consistency gate = PASS
 labels during extraction = false
@@ -2289,6 +2291,7 @@ scientific verdict NONE
 holdout100      SEALED
 NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 ~~~
+
 
 ---
 
