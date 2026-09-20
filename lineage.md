@@ -2588,3 +2588,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - D0 zero-reconstruction collector + local contract tests + PowerShell wrapper frozen; input manifest SHA must equal 706f2a2e...551d7 before inventory.
 - Collector only inventories/hashes historical source/config/checkpoint/archive provenance in bounded workstation roots; it does not extract archives, load/run TripoSR, read labels/GT/holdout, or authorize reconstruction.
 - Next: workstation D0 inventory → independent adjudication exact-reuse vs incomplete vs changed-pipeline; holdout100 SEALED.
+
+
+---
+
+## 2026-09-20 — R2.10-D0 adjudication / D0.1 open
+
+- D0 inventory completed at SHA-256 `5dd00bde...b5ff`; fresh manifest integrity PASS and zero-reconstruction governance intact.
+- Historical pipeline identity recovered: TripoSR commit `4feebafc...793de`, checkpoint expected SHA `429e2c6b...970ee`, XPU, mc=256, chunk=4096, foreground_ratio=0.85; worker SHA `6f2f6bda...44810` is unchanged across R2.0.0→R2.0.4.
+- D0 model-root coverage was incomplete: it scanned `D:\I2A\models`, while historical R1/R2 reused `D:\I2A\r1\models`; therefore actual TripoSR checkpoint bytes were not fingerprinted. Verdict = **HISTORICAL_PIPELINE_PROVENANCE_INCOMPLETE (repairable)**, not a reconstruction failure.
+- D0.1 exact historical pipeline fingerprint opened; reconstruction remains forbidden and holdout100 SEALED.
