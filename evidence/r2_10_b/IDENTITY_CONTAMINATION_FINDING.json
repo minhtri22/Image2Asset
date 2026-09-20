@@ -1,0 +1,17 @@
+{
+  "stage": "R2.10-B",
+  "finding": "R2.10-A fresh-development identity allocation contained historical pilot exposure",
+  "source": "staged500 manifest holdout_repair",
+  "historical_pilot_only_excluded_objects": [
+    "010_potted_meat_can",
+    "014_lemon",
+    "015_peach",
+    "017_orange",
+    "021_bleach_cleanser"
+  ],
+  "reason": "v2.0.2 pilot25 observed one inference/quality result from every original identity, including the original five holdout identities; these were excluded from the threshold corpus in v2.0.3",
+  "affected_r2_10_a_allocation_count": 5,
+  "fresh_cases_generated_before_detection": 0,
+  "labels_collected_before_detection": 0,
+  "scientific_consequence": "R2.10-A identity allocation invalidated before use; R2.10-C must reallocate prospectively excluding these identities"
+}

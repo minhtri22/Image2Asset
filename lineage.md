@@ -2441,3 +2441,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Workstation attempt stopped before evidence: missing `Path.GetRelativePath`; **NO VERDICT**.
 - Replaced with PowerShell-5.1-compatible URI relative-path helper; QA 15/15 PASS; protocol unchanged.
 - Next: rerun R2.10-B; fresh generation still forbidden.
+
+---
+
+## 2026-09-20 — R2.10-B complete
+
+- **SOURCE_VIEW_CONTRACT_RECONSTRUCTED**: 500/500 staged cases/SHAs reconcile; `v00..v19` = 5 cameras × angles 0/90/180/267; explicit `025_mug` N-vs-NP prefix exception.
+- Found 5 R2.10-A identities had historical pilot exposure; allocation **invalidated before use**. Fresh cases/labels generated = 0.
+- Next: R2.10-C clean reallocation + frozen 10-view rule; holdout100 SEALED.

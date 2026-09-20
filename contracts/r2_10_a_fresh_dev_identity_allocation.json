@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-A",
   "purpose": "fresh-development identity allocation; not product confirmation",
-  "status": "IDENTITIES_FROZEN_SOURCE_VIEW_CONTRACT_NOT_YET_FROZEN",
+  "status": "INVALIDATED_BEFORE_USE_HISTORICAL_PILOT_EXPOSURE",
   "inventory_source": {
     "repository": "kwonathan/ycb_urdfs",
     "commit": "8439cc67e8d8fb580ed9d25bf3a54dab8e9f92ea",
@@ -64,5 +64,19 @@
     "generation_or_review_authorized": false,
     "reason": "source-view contract is not yet frozen"
   },
-  "future_confirmation": "must use a distinct identity set and 200-case power-qualified confirmation protocol under PRODUCT-RISK-BUDGET-v1.0"
+  "future_confirmation": "must use a distinct identity set and 200-case power-qualified confirmation protocol under PRODUCT-RISK-BUDGET-v1.0",
+  "invalidated_on": "2026-09-20",
+  "invalidation": {
+    "affected_identities": [
+      "010_potted_meat_can",
+      "014_lemon",
+      "015_peach",
+      "017_orange",
+      "021_bleach_cleanser"
+    ],
+    "source": "R2.10-B reconstruction of staged500 manifest holdout_repair",
+    "fresh_cases_generated": 0,
+    "labels_collected": 0,
+    "consequence": "replace allocation prospectively before any data generation"
+  }
 }

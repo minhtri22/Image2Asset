@@ -1,0 +1,160 @@
+{
+  "stage": "R2.10-B",
+  "status": "ADJUDICATED",
+  "verdict": "SOURCE_VIEW_CONTRACT_RECONSTRUCTED",
+  "artifact": {
+    "original_file": "r2_10_b_source_contract_reconstruction.json",
+    "sha256": "5ea9444a13483be315f7a42f68bcfaa3429ca3357647c63b620901e7766a82c2",
+    "size_bytes": 1342830
+  },
+  "staged500_manifest_sha256": "b969572d36a8a4af0a0ff36a9ab4fc71a5c04d2e2cc0f983794208cafa920a0f",
+  "download_provenance_sha256": "ce8a740ca6397353c2febaa67c0a458c043246e0fd4fb5d68c5ed3607d71f49a",
+  "integrity": {
+    "staged_pngs": 500,
+    "manifest_cases": 500,
+    "exact_case_id_alignment": true,
+    "staged_vs_manifest_sha256_mismatches": 0,
+    "object_count": 25,
+    "views_per_object": 20
+  },
+  "reconstructed_view_rule": {
+    "cameras": [
+      "NP1",
+      "NP2",
+      "NP3",
+      "NP4",
+      "NP5"
+    ],
+    "angles": [
+      0,
+      90,
+      180,
+      267
+    ],
+    "index_formula": "view_index = 4*(camera_number-1) + angle_slot; angle_slot=[0,90,180,267] -> [0,1,2,3]",
+    "mapping": [
+      {
+        "view_id": "v00",
+        "camera": "NP1",
+        "angle": 0
+      },
+      {
+        "view_id": "v01",
+        "camera": "NP1",
+        "angle": 90
+      },
+      {
+        "view_id": "v02",
+        "camera": "NP1",
+        "angle": 180
+      },
+      {
+        "view_id": "v03",
+        "camera": "NP1",
+        "angle": 267
+      },
+      {
+        "view_id": "v04",
+        "camera": "NP2",
+        "angle": 0
+      },
+      {
+        "view_id": "v05",
+        "camera": "NP2",
+        "angle": 90
+      },
+      {
+        "view_id": "v06",
+        "camera": "NP2",
+        "angle": 180
+      },
+      {
+        "view_id": "v07",
+        "camera": "NP2",
+        "angle": 267
+      },
+      {
+        "view_id": "v08",
+        "camera": "NP3",
+        "angle": 0
+      },
+      {
+        "view_id": "v09",
+        "camera": "NP3",
+        "angle": 90
+      },
+      {
+        "view_id": "v10",
+        "camera": "NP3",
+        "angle": 180
+      },
+      {
+        "view_id": "v11",
+        "camera": "NP3",
+        "angle": 267
+      },
+      {
+        "view_id": "v12",
+        "camera": "NP4",
+        "angle": 0
+      },
+      {
+        "view_id": "v13",
+        "camera": "NP4",
+        "angle": 90
+      },
+      {
+        "view_id": "v14",
+        "camera": "NP4",
+        "angle": 180
+      },
+      {
+        "view_id": "v15",
+        "camera": "NP4",
+        "angle": 267
+      },
+      {
+        "view_id": "v16",
+        "camera": "NP5",
+        "angle": 0
+      },
+      {
+        "view_id": "v17",
+        "camera": "NP5",
+        "angle": 90
+      },
+      {
+        "view_id": "v18",
+        "camera": "NP5",
+        "angle": 180
+      },
+      {
+        "view_id": "v19",
+        "camera": "NP5",
+        "angle": 267
+      }
+    ],
+    "explicit_exception": {
+      "object_id": "025_mug",
+      "camera_prefix": "N instead of NP",
+      "mapping_explicit_in_manifest": true,
+      "angles_unchanged": true
+    }
+  },
+  "input_contract": {
+    "dataset": "YCB-real500-v2",
+    "license": "CC BY 4.0",
+    "source": "real RGB + official YCB PBM mask",
+    "pbm_background_value": 255,
+    "foreground_rule": "pixel != 255",
+    "output": "RGBA",
+    "mask_selection_policy": "reject only degenerate masks before deterministic view selection; do not threshold by occupancy"
+  },
+  "governance": {
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false,
+    "generation_performed": false,
+    "fresh_generation_authorized": false
+  }
+}
