@@ -3,7 +3,7 @@
   "current_stage": "R2.7-A",
   "current_protocol": "PO-XFEAT-MVC-v1 frozen candidate evaluation",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "PREREGISTERED_QA_PASS_READY_FOR_WORKSTATION",
+  "status": "PASS_GROUP_DISCRIMINATION_GATE",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "git pull origin main; run RUN_R2_7_A_WINDOWS.ps1 using existing r2_6_xf0_results; return R2_7_A_RESULT.json plus po_xfeat_scores_unlabeled.csv.provenance.json; do not start DINO-XFeat complementarity before adjudication",
+  "next_action": "preregister DINO-XFeat complementarity matrix diagnostic using frozen DINO and XFeat evidence; no fusion candidate; holdout100 remains sealed",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -266,7 +266,7 @@
     }
   },
   "r2_7_a": {
-    "status": "PREREGISTERED_QA_PASS_READY_FOR_WORKSTATION",
+    "status": "ADJUDICATED_PASS_GROUP_DISCRIMINATION_GATE",
     "candidate_id": "PO-XFEAT-MVC-v1",
     "parent_stage": "R2.6-XF0",
     "xfeat_only": true,
@@ -288,6 +288,45 @@
       "contract_tests": "20/20 PASS",
       "existing_evaluator_tests": "PASS",
       "overall": "PASS"
+    },
+    "workstation_final_run": {
+      "verdict": "PASS_GROUP_DISCRIMINATION_GATE",
+      "group_discrimination_eligible": true,
+      "metrics": {
+        "accept_object_balanced_auc": 0.6561115873335355,
+        "accept_ci95": [
+          0.5273486564920622,
+          0.777823247044596
+        ],
+        "reject_object_balanced_auc": 0.6062399326632758,
+        "reject_ci95": [
+          0.5049016538542721,
+          0.707007330111506
+        ],
+        "ordinal_object_balanced_concordance": 0.6033520256310357,
+        "ordinal_ci95": [
+          0.5078905154282967,
+          0.6989331592561391
+        ]
+      },
+      "bootstrap": {
+        "resamples": 2000,
+        "seed": 20260919
+      },
+      "independent_audit": "PASS_EXACT_RECOMPUTE",
+      "risk_budget_complete": false,
+      "selected_operating_point": null,
+      "candidate_closed": false,
+      "fresh_confirmation_planning_eligible": true,
+      "fusion_candidate_allowed": false,
+      "holdout100": "SEALED",
+      "artifact_sha256": {
+        "po_xfeat_oof_csv": "62c84e8ca8d651d1bfc43a89bb7aed3f893026abd6fddec4e47cc5a5c6dd6135",
+        "po_xfeat_pair_scores_unlabeled_csv": "0a8c4f5669cce333d9d7242765cf97e61fe81a50132a79a946c84bb8f74364dc",
+        "po_xfeat_scores_unlabeled_csv": "37b8c40948806c8a6f24b046acb38fe75e4316743be21aa217ba3d47b83f53c6",
+        "provenance_json": "d23879ebd79bf7e10e8db150c53a2e6adb9bef388f41817c8d0b80316d54d483",
+        "result_json": "33502c2368c6ff1c956edb732befc1d41493a49476fdcee33c6b4acb1ed89813"
+      }
     }
   }
 }

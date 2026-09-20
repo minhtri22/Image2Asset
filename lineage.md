@@ -2310,3 +2310,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - QA: compile PASS, contract 20/20 PASS, existing evaluator tests PASS; score contract unchanged after one static-test fix.
 - DINO fusion not used; holdout100 SEALED.
 - Next: workstation adjudication, then DINO–XFeat complementarity study.
+
+---
+
+## 2026-09-20 — R2.7-A PASS
+
+- **PO-XFEAT-MVC-v1 = PASS_GROUP_DISCRIMINATION_GATE**; independent recompute matched exactly.
+- Lower CI: ACCEPT 0.5273, REJECT 0.5049, ordinal 0.5079. Risk budget incomplete; no operating point; holdout100 SEALED.
+- Next: preregister DINO–XFeat complementarity matrix; fusion remains forbidden.

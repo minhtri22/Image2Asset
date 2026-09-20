@@ -22,5 +22,7 @@
       "sha256": "33502c2368c6ff1c956edb732befc1d41493a49476fdcee33c6b4acb1ed89813",
       "size_bytes": 1257
     }
-  }
+  },
+  "archive_note": "Repository CSV/JSON snapshots are stored as normalized UTF-8 text through the GitHub connector. SHA256 values above identify the original workstation-uploaded byte artifacts.",
+  "independent_audit": "PASS_EXACT_RECOMPUTE"
 }
