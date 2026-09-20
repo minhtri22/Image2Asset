@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D1",
-  "current_protocol": "fresh 100 reconstruction execution freeze / zero-reconstruction preflight",
+  "current_stage": "R2.10-D2-A",
+  "current_protocol": "one-shot label-free neutral render materialization over formally closed fresh100 reconstruction corpus",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D1_FORMALLY_CLOSED_D2_PREFLIGHT_REQUIRED",
+  "status": "R2_10_D2_PREFLIGHT_PASS_D2_A_AUTHORIZED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_PREFLIGHT_WINDOWS.ps1; if XFeat path is unresolved pass -XFeatRepoDir; return D2 preflight report SHA; do not render or score yet",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_A_NEUTRAL_RENDER_WINDOWS.ps1 exactly once; return D2-A report SHA + render_set_sha256; do not rerun on failure",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "PREFLIGHT_REQUIRED",
+    "status": "PREFLIGHT_PASS_D2_A_AUTHORIZED",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1279,7 +1279,7 @@
     "wrapper": "RUN_R2_10_D2_PREFLIGHT_WINDOWS.ps1",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
-    "rendering_authorized": false,
+    "rendering_authorized": true,
     "dino_scoring_authorized": false,
     "xfeat_scoring_authorized": false,
     "rank_transform_authorized": false,
@@ -1287,6 +1287,18 @@
     "labels_access_authorized": false,
     "gt_utility_metrics_access_authorized": false,
     "threshold_selection_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "preflight_report_sha256": "ff8609c04d3775d4b1f6f42f8625cf064e6fd528dd653e48b7e75e9aa805e0f4",
+    "preflight_verdict": "D2_PREFLIGHT_PASS",
+    "preflight_checks_passed": 8,
+    "preflight_checks_failed": 0,
+    "d2_contract_sha256": "e6e4bd1baf4c6a72007bbaaed989a284699e78b0893e4a697009e6e9de5e5bc4",
+    "render_authorization": "contracts/r2_10_d2_a_render_authorization.json",
+    "render_runner": "r2_10_d2/run_d2_a_neutral_render.py",
+    "render_tests": "r2_10_d2/test_d2_a_neutral_render.py",
+    "render_wrapper": "RUN_R2_10_D2_A_NEUTRAL_RENDER_WINDOWS.ps1",
+    "render_expected_cases": 100,
+    "render_views_per_case": 26,
+    "render_expected_pngs": 2600
   }
 }
