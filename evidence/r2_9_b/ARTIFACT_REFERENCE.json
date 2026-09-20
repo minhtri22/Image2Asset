@@ -1,0 +1,10 @@
+{
+  "stage": "R2.9-B",
+  "github_actions": {
+    "run_id": 35480743971,
+    "commit": "d2b0fe824b20fe57a1619aab7bdac0fa15cc5525",
+    "artifact_id": 10595044103,
+    "artifact_name": "r2-9-b-failure-decomposition",
+    "zip_sha256": "ac1eff5a0260ef01a5f88b47222e490ddd92257fefbcb8764e5e74ba910f3a08"
+  }
+}

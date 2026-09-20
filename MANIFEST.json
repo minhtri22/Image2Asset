@@ -3,7 +3,7 @@
   "current_stage": "R2.9-B",
   "current_protocol": "operating-point failure decomposition",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+  "status": "PUBLISH_SIDE_STRUCTURAL_BLOCKER",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.9-B failure decomposition; no threshold/budget/candidate tuning",
+  "next_action": "freeze a new prospective specialist-composition candidate without evaluating it on the exhausted current 120 labels; fresh confirmation for PO-XFEAT-MVC-v1 remains forbidden",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -330,7 +330,10 @@
         "provenance_json": "d23879ebd79bf7e10e8db150c53a2e6adb9bef388f41817c8d0b80316d54d483",
         "result_json": "33502c2368c6ff1c956edb732befc1d41493a49476fdcee33c6b4acb1ed89813"
       }
-    }
+    },
+    "product_risk_qualification": "FAILED_PUBLISH_SIDE_STRUCTURAL_BLOCKER",
+    "fresh_confirmation_planning_eligible": false,
+    "candidate_closed_for_product_risk": true
   },
   "r2_8_a": {
     "status": "ADJUDICATED_MULTI_TARGET_COMPLEMENTARITY",
@@ -473,11 +476,25 @@
     }
   },
   "r2_9_b": {
-    "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+    "status": "COMPLETE_PUBLISH_SIDE_STRUCTURAL_BLOCKER",
     "diagnostic_only": true,
     "candidate_id": "PO-XFEAT-MVC-v1",
     "risk_budget_version": "PRODUCT-RISK-BUDGET-v1.0",
     "fresh_confirmation_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "final_run": {
+      "github_actions_run_id": 35480743971,
+      "classification": "PUBLISH_SIDE_STRUCTURAL_BLOCKER",
+      "threshold_pairs": 7140,
+      "min_publish_error_any": 0.6,
+      "min_publish_error_cov50": 0.6,
+      "min_reject_error_any": 0,
+      "min_reject_error_cov50": 0,
+      "publish_side_ok": 0,
+      "reject_side_ok": 585,
+      "both_side_risks_ok": 0,
+      "full_budget_ok": 0,
+      "holdout100": "SEALED"
+    }
   }
 }

@@ -521,7 +521,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-R2.9-A đã hoàn tất: **`PO-XFEAT-MVC-v1 = OPERATING_POINT_NOT_QUALIFIED`** dưới `PRODUCT-RISK-BUDGET-v1.0` (publish ≤5%, reject ≤10%, coverage ≥50%). Discrimination vẫn PASS nhưng không có selected operating point, vì vậy fresh confirmation 20×10 **chưa được phép mở**. `holdout100` vẫn SEALED. Stage hiện tại là **R2.9-B — Operating-Point Failure Decomposition**, diagnostic-only để xác định blocker; không chọn threshold mới, không nới budget.
+R2.9-B đã xác định **PUBLISH_SIDE_STRUCTURAL_BLOCKER** cho `PO-XFEAT-MVC-v1`: trong 7,140 threshold pairs, không có điểm nào đạt publish error ≤5%; publish error tốt nhất vẫn 60%, trong khi reject-side có 585 điểm đạt ≤10%. Vì vậy candidate giữ kết quả discrimination PASS nhưng **đóng ở product-risk qualification** và không được fresh-confirm. Current 120 labels không được dùng để gate-shopping tiếp; `holdout100` vẫn SEALED.
 
 ---
 

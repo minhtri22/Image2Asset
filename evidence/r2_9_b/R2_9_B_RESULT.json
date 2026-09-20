@@ -1,0 +1,68 @@
+{
+  "stage": "R2.9-B",
+  "status": "COMPLETE",
+  "classification": "PUBLISH_SIDE_STRUCTURAL_BLOCKER",
+  "threshold_pairs": 7140,
+  "risk_budget": {
+    "max_publish_error": 0.05,
+    "max_reject_error": 0.1,
+    "min_coverage": 0.5
+  },
+  "min_publish_error_any": 0.6,
+  "min_publish_error_cov50": 0.6,
+  "min_reject_error_any": 0,
+  "min_reject_error_cov50": 0,
+  "counts": {
+    "publish_side_ok": 0,
+    "reject_side_ok": 585,
+    "both_side_risks_ok": 0,
+    "full_budget_ok": 0
+  },
+  "canonical_topk": {
+    "1": {
+      "accept": 0,
+      "borderline": 0,
+      "reject": 1,
+      "publish_error": 1
+    },
+    "5": {
+      "accept": 0,
+      "borderline": 2,
+      "reject": 3,
+      "publish_error": 1
+    },
+    "10": {
+      "accept": 2,
+      "borderline": 3,
+      "reject": 5,
+      "publish_error": 0.8
+    },
+    "20": {
+      "accept": 6,
+      "borderline": 4,
+      "reject": 10,
+      "publish_error": 0.7
+    },
+    "40": {
+      "accept": 15,
+      "borderline": 6,
+      "reject": 19,
+      "publish_error": 0.625
+    },
+    "60": {
+      "accept": 23,
+      "borderline": 9,
+      "reject": 28,
+      "publish_error": 0.6166666666666667
+    },
+    "120": {
+      "accept": 31,
+      "borderline": 17,
+      "reject": 72,
+      "publish_error": 0.7416666666666667
+    }
+  },
+  "fresh_confirmation_authorized": false,
+  "candidate_or_budget_tuning_allowed": false,
+  "holdout100": "SEALED"
+}

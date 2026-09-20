@@ -2394,3 +2394,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Preregistered diagnostic-only operating-point failure decomposition over all 7140 threshold pairs.
 - No threshold selection, budget change, candidate tuning, or fresh confirmation.
 - Next: classify blocker; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.9-B complete
+
+- **PUBLISH_SIDE_STRUCTURAL_BLOCKER**: 0/7140 threshold pairs meet publish ≤5%; best publish error = 60%. Reject side can reach 0%.
+- PO-XFEAT-MVC-v1 closes for product-risk qualification; fresh confirmation forbidden; current 120 labels exhausted for gate search.
+- holdout100 SEALED. Next: prospective new specialist-composition candidate on independent data.
