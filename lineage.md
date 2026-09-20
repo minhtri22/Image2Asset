@@ -2698,3 +2698,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - First D2 workstation invocation stopped before Python preflight because the wrapper could not resolve the local XFeat checkout; no D2 preflight report, render, model load, scoring, labels, GT or holdout access occurred.
 - Repository lineage already records the historical pinned XFeat dependency path `D:\\I2A\\models\\xfeat-e92685f`; the D2 wrapper candidate list had omitted that canonical path.
 - Repaired wrapper discovery only by adding the historical path first. Scientific contract, XFeat commit `e92685f57f8318b18725c5c8c0bd28c7fe188d9a`, weight blob `9da942e9c7406b8add3746bf98d4b1840233cd92`, DINO/renderer identities and all downstream gates are unchanged.
+
+
+---
+
+## 2026-09-21 — R2.10-D2 preflight PASS / D2-A authorized
+
+- Workstation D2 zero-execution preflight PASS: report SHA-256 `ff8609c04d3775d4b1f6f42f8625cf064e6fd528dd653e48b7e75e9aa805e0f4`; 8/8 checks PASS; exact D1 corpus, D2 contract, source blobs, Blender 5.2.1, DINO snapshot, XFeat commit/weights and Python/Torch/XPU runtime identities all verified.
+- Independent adjudication PASS. Preflight performed no model load/render/scoring/labels/GT/threshold/ECDF/joint-score/holdout access.
+- Authorized exactly one D2-A materialization attempt: 100 verified GLBs × 26 frozen neutral views = 2,600 PNGs, using the exact historical renderer. Fresh `case_id` is used only as the renderer's technical `review_id` directory key.
+- D2-A is one-shot and writes a run-start marker before Blender; failure cannot be rerun under the same authorization. DINO/XFeat scoring, ECDF/joint score, labels, GT, thresholds and holdout100 remain locked.
