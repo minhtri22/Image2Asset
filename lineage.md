@@ -2570,3 +2570,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Workstation result reports **FRESH_RGBA_MATERIALIZATION_PASS**: 100 cases / 100 PNGs; source-hash mismatches = 0; degenerate masks = 0; reopen mismatch pixels = 0; no reconstruction/scoring/labels/GT/holdout access.
 - Result SHA-256 = `179b262f3c5abe43a307ed5524d1dc8b3798197fd42719bfc3fa2b5b72e6d0fc`; reported fresh manifest SHA-256 = `706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7`.
 - Independent manifest-content audit is still pending; C4-B is not formal-closed and reconstruction remains forbidden. Next: audit exact fresh manifest; holdout100 SEALED.
+
+
+---
+
+## 2026-09-20 — R2.10-C4-B formal close / R2.10-D open
+
+- Independent manifest audit PASS: workstation manifest SHA-256 = `706f2a2e...551d7`; exact 10 repaired identities × 10 frozen views = 100 unique cases; materializer/integrity/governance contract intact.
+- 200/200 C4-B RGB/PBM source hashes reconcile with C3; canonical digest on both sides = `5199d908b4f786503d8e4b1d0780487b427420e8702cb2b341ac208f39c0b239`. **R2.10-C4-B = FORMAL CLOSED PASS**.
+- R2.10-D opened as execution-freeze only. Git lacks the historical R1/R2 reconstruction source snapshot by design, so exact TripoSR/checkpoint/backend provenance must be recovered from workstation artifacts before any fresh reconstruction. holdout100 SEALED.
