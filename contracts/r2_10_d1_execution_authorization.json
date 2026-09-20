@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D1-AUTHORIZATION",
-  "status": "SUSPENDED_AFTER_FIRST_RUNTIME_FAILURE",
+  "status": "SUPERSEDED_BY_RESUME95_AUTHORIZATION",
   "authorized": false,
   "authorization_token": "R2.10-D1-AUTH-be8c7ed1-256d55c1-100",
   "contract_path": "contracts/r2_10_d1_reconstruction_execution.json",
@@ -46,5 +46,6 @@
     "failed_worker_rc_decimal": 3221227274,
     "failed_worker_rc_hex": "0xC000070A",
     "retry_authorized": false
-  }
+  },
+  "superseded_by": "contracts/r2_10_d1_resume95_authorization.json"
 }
