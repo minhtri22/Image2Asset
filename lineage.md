@@ -2553,3 +2553,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - C4-A: **RGBA_MATERIALIZER_QUALIFIED** — 500/500 historical cases; global policy `preserve_source_rgb`; all SHA/alpha/RGB/fraction/full-RGBA mismatch counts = 0.
 - C4-B frozen: verify C3 source hashes, materialize exactly 100 frozen RGBA PNGs; no substitution/post-view filtering/reconstruction/scoring/labels.
 - Next: workstation C4-B; only PASS opens reconstruction execution freeze; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C4-B QA runner failure
+
+- GitHub C4-B QA failed before any step: **INFRASTRUCTURE_FAILURE / NO QA VERDICT**.
+- Frozen C4-B contract/code unchanged; workstation runner performs mandatory compile + contract tests before materialization.
+- Next: local C4-B run; holdout100 SEALED.

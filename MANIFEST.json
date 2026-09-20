@@ -3,7 +3,7 @@
   "current_stage": "R2.10-C4-B",
   "current_protocol": "fresh 100 RGBA materialization",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "PREREGISTERED_NOT_RUN",
+  "status": "R2_10_C4_B_GITHUB_RUNNER_INFRA_FAILURE_READY_FOR_WORKSTATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_C4_B_WINDOWS.ps1; only FRESH_RGBA_MATERIALIZATION_PASS may authorize R2.10-D reconstruction execution freeze",
+  "next_action": "workstation: git pull; run RUN_R2_10_C4_B_WINDOWS.ps1; local compile + contract tests are mandatory before materialization",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1041,7 +1041,7 @@
     "holdout_accessed": false
   },
   "r2_10_c4_b": {
-    "status": "PREREGISTERED_NOT_RUN",
+    "status": "GITHUB_RUNNER_ALLOCATION_INFRASTRUCTURE_FAILURE_READY_FOR_WORKSTATION",
     "case_count": 100,
     "identities": 10,
     "views_per_identity": 10,
@@ -1051,6 +1051,13 @@
     "post_view_filtering_allowed": false,
     "reconstruction_authorized": false,
     "scoring_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "qa": {
+      "github_actions_run_id": 35494889209,
+      "job_id": 106036001630,
+      "steps": [],
+      "verdict": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
+      "scientific_contract_changed": false
+    }
   }
 }
