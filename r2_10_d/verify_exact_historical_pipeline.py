@@ -117,7 +117,7 @@ def main()->int:
                    "status":"PASS" if head==EXPECTED_TRIPOSR_COMMIT else ("MISSING" if head is None else "COMMIT_MISMATCH")})
     commit_file=runtime/"TRIPOSR_COMMIT.txt"
     if commit_file.exists():
-        val=commit_file.read_text(encoding="utf-8",errors="replace").strip().lower()
+        val=commit_file.read_text(encoding="utf-8",errors="replace").lstrip("\ufeff").strip().lower()
         checks.append({"check":"runtime_commit_marker","path":str(commit_file),"actual":val,
                        "expected":EXPECTED_TRIPOSR_COMMIT,"status":"PASS" if val==EXPECTED_TRIPOSR_COMMIT else "CONTENT_MISMATCH"})
     else:
