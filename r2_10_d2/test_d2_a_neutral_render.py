@@ -17,7 +17,7 @@ ok(m.EXPECTED_ARTIFACT_SET_SHA=="3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c
 ok(m.EXPECTED_CASES==100 and m.EXPECTED_VIEWS==26 and m.EXPECTED_PNGS==2600,"scope")
 ok(len(m.VIEW_IDS)==26 and len(set(m.VIEW_IDS))==26,"view set")
 rows=[{"case_id":"a","artifact_sha256":"1"},{"case_id":"b","artifact_sha256":"2"}]
-expected=hashlib.sha256("a\\x001\\nb\\x002\\n".encode()).hexdigest()
+expected=hashlib.sha256(b"a"+b"\x00"+b"1\n"+b"b"+b"\x00"+b"2\n").hexdigest()
 ok(m.artifact_set_digest(rows)==expected,"artifact digest")
 src=TARGET.read_text(encoding="utf-8")
 ok("review_id\":x[\"case_id\"]" in src,"technical review_id mapping")
