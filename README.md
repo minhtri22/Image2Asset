@@ -521,7 +521,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-R2.8-A xác nhận **MULTI_TARGET_COMPLEMENTARITY**, nhưng R2.8-B = **MARGIN_GATE_NOT_QUALIFIED** nên không gate-shopping tiếp. Product owner đã phê duyệt và freeze **PRODUCT-RISK-BUDGET-v1.0**: publish error ≤5%, reject error ≤10%, coverage ≥50%. Stage hiện tại là **R2.9-A — Development Operating-Point Qualification** cho `PO-XFEAT-MVC-v1`; chỉ khi tìm được operating point theo rule frozen mới được freeze cohort fresh 20×10. `holdout100` vẫn SEALED.
+R2.9-A đã hoàn tất: **`PO-XFEAT-MVC-v1 = OPERATING_POINT_NOT_QUALIFIED`** dưới `PRODUCT-RISK-BUDGET-v1.0` (publish ≤5%, reject ≤10%, coverage ≥50%). Discrimination vẫn PASS nhưng không có selected operating point, vì vậy fresh confirmation 20×10 **chưa được phép mở**. `holdout100` vẫn SEALED.
 
 ---
 

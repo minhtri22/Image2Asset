@@ -3,7 +3,7 @@
   "current_stage": "R2.9-A",
   "current_protocol": "development operating-point qualification under owner-approved product risk budget",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "OWNER_RISK_BUDGET_APPROVED_R2_9_A_PREREGISTERED",
+  "status": "OPERATING_POINT_NOT_QUALIFIED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.9-A operating-point qualification on frozen development OOF; only PASS may authorize 20x10 fresh cohort freeze",
+  "next_action": "R2.9-B diagnostic-only operating-point failure decomposition; fresh confirmation remains blocked",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -454,12 +454,22 @@
     }
   },
   "r2_9_a": {
-    "status": "PREREGISTERED_NOT_RUN",
+    "status": "ADJUDICATED_OPERATING_POINT_NOT_QUALIFIED",
     "candidate_id": "PO-XFEAT-MVC-v1",
     "evaluation_contract": "QG-TARGET-EVAL-v1.1",
     "risk_budget_version": "PRODUCT-RISK-BUDGET-v1.0",
     "pass_rule": "discrimination PASS and selected_operating_point != null",
     "threshold_hand_selection": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "final_run": {
+      "github_actions_run_id": 35480563621,
+      "commit": "4f422663073903726057c10d57b149e7cd802934",
+      "verdict": "OPERATING_POINT_NOT_QUALIFIED",
+      "group_discrimination_eligible": true,
+      "selected_operating_point": null,
+      "fresh_confirmation_eligible": false,
+      "risk_budget_version": "PRODUCT-RISK-BUDGET-v1.0",
+      "holdout100": "SEALED"
+    }
   }
 }

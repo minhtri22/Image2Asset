@@ -1,0 +1,17 @@
+{
+  "stage": "R2.9-A",
+  "candidate_id": "PO-XFEAT-MVC-v1",
+  "status": "ADJUDICATED",
+  "verdict": "OPERATING_POINT_NOT_QUALIFIED",
+  "group_discrimination_eligible": true,
+  "risk_budget_version": "PRODUCT-RISK-BUDGET-v1.0",
+  "risk_budget": {
+    "max_publish_error": 0.05,
+    "max_reject_error": 0.1,
+    "min_coverage": 0.5
+  },
+  "selected_operating_point": null,
+  "fresh_confirmation_eligible": false,
+  "holdout100": "SEALED",
+  "candidate_or_budget_tuning_allowed": false
+}

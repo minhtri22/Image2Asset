@@ -1,0 +1,10 @@
+{
+  "stage": "R2.9-A",
+  "github_actions": {
+    "run_id": 35480563621,
+    "commit": "4f422663073903726057c10d57b149e7cd802934",
+    "artifact_id": 10595662120,
+    "artifact_name": "r2-9-a-operating-point",
+    "zip_sha256": "d05f6db294ef33a2564700058ef36859e7d8e336ac7327f2b8e48df2c389e76a"
+  }
+}

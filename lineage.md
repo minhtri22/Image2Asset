@@ -2378,3 +2378,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Owner approved **PRODUCT-RISK-BUDGET-v1.0**: publish ≤5%, reject ≤10%, coverage ≥50%.
 - Frozen **QG-TARGET-EVAL-v1.1**; fresh design = 20 identities × 10 views = 200, but cohort not yet authorized.
 - Next: qualify one development OOF operating point; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.9-A FAIL
+
+- **OPERATING_POINT_NOT_QUALIFIED** under PRODUCT-RISK-BUDGET-v1.0; discrimination still PASS.
+- No selected operating point; fresh-200 blocked; no candidate/budget tuning allowed.
+- holdout100 SEALED. Next: diagnostic-only operating-point failure decomposition.
