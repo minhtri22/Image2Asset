@@ -1,0 +1,633 @@
+{
+  "stage": "R2.10-D1",
+  "status": "FROZEN_PREFLIGHT_REQUIRED",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "d0_1": {
+    "canonical_report_sha256": "8ca5d0cb9762faccd341d8a1ce3c3f6a8e598b64ec794351d1f047ac0a468fcf",
+    "required_verdict": "HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE",
+    "prior_false_positive_report_sha256": "bbf884041611ba3be248809f9649773fedd159c8de9fcd4bd90ad47b8205b36e"
+  },
+  "inputs": {
+    "workstation_manifest": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\manifest.json",
+    "manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+    "case_count": 100,
+    "substitutions_allowed": false,
+    "post_view_filtering_allowed": false,
+    "cases": [
+      {
+        "id": "022_windex_bottle__v00",
+        "input_png": "images/022_windex_bottle__v00.png",
+        "png_sha256": "90648f1bbcdc841487f17eb8f6cfc47b973f1732438072d9e41ef3c641a08dd8"
+      },
+      {
+        "id": "022_windex_bottle__v02",
+        "input_png": "images/022_windex_bottle__v02.png",
+        "png_sha256": "80813214ee18e1704f473ff8edc59b3da12e8d7015d2ec7fa9263aecdcf6a764"
+      },
+      {
+        "id": "022_windex_bottle__v04",
+        "input_png": "images/022_windex_bottle__v04.png",
+        "png_sha256": "7f4b049e2dda370a3ebf8f84d72cdad883f4e0a6eecdce86a086828ee2d84b2f"
+      },
+      {
+        "id": "022_windex_bottle__v06",
+        "input_png": "images/022_windex_bottle__v06.png",
+        "png_sha256": "34a7c79f2038d94a6bfeca62768d72fa48d7ac4d1255fad3ef1c3f28443ed208"
+      },
+      {
+        "id": "022_windex_bottle__v08",
+        "input_png": "images/022_windex_bottle__v08.png",
+        "png_sha256": "19b9256238ecb9355cb974b0e1ce0d4f7cfa382346d53c59195c26db602520a6"
+      },
+      {
+        "id": "022_windex_bottle__v10",
+        "input_png": "images/022_windex_bottle__v10.png",
+        "png_sha256": "547d3adcf7dbcce77c02088bd3ee083357496e5061661f32d58f9bccb8058895"
+      },
+      {
+        "id": "022_windex_bottle__v12",
+        "input_png": "images/022_windex_bottle__v12.png",
+        "png_sha256": "514ba5b162d3d6dc5f6cd0f25624dd084d8066a269ac18868861138feab3aefa"
+      },
+      {
+        "id": "022_windex_bottle__v14",
+        "input_png": "images/022_windex_bottle__v14.png",
+        "png_sha256": "18608607d60f150402ff4eca9893ac1e57d6c51e19bf2df250eed7c889b96fb9"
+      },
+      {
+        "id": "022_windex_bottle__v16",
+        "input_png": "images/022_windex_bottle__v16.png",
+        "png_sha256": "8c65aeb2b3869d35791323f041d868eaa66b3a8027f290fc90b45e28ef06d362"
+      },
+      {
+        "id": "022_windex_bottle__v18",
+        "input_png": "images/022_windex_bottle__v18.png",
+        "png_sha256": "5ae3f030fdcd68a6739c2e4c3b730180d64e5098c5703490c7c308fd76ed84fd"
+      },
+      {
+        "id": "030_fork__v00",
+        "input_png": "images/030_fork__v00.png",
+        "png_sha256": "0dfbdd3afabf4a6f1743940acc6b69957a6c516932987fa4ed097cd8f624f08d"
+      },
+      {
+        "id": "030_fork__v02",
+        "input_png": "images/030_fork__v02.png",
+        "png_sha256": "aa268049d1bfca83cac6db8b733ed7ed5131352b1e20c437a3e229bbe19cca0e"
+      },
+      {
+        "id": "030_fork__v04",
+        "input_png": "images/030_fork__v04.png",
+        "png_sha256": "9d87d8e25b3e0fc084f544a7da6cf8d59e00d4f560b8ad41ae0c61891227c475"
+      },
+      {
+        "id": "030_fork__v06",
+        "input_png": "images/030_fork__v06.png",
+        "png_sha256": "3a5359e04dbb0ce014e199664d64d2eb1c7e3e84c1183dbe5e32b9d45d724377"
+      },
+      {
+        "id": "030_fork__v08",
+        "input_png": "images/030_fork__v08.png",
+        "png_sha256": "f64ae7a878ce736feb827bb3e001fca0660b4ffbab23c099229051f1ee79525d"
+      },
+      {
+        "id": "030_fork__v10",
+        "input_png": "images/030_fork__v10.png",
+        "png_sha256": "45073495cdd017ff363913e12c524c753f14f861c71a57dc3031e5627fb2e92a"
+      },
+      {
+        "id": "030_fork__v12",
+        "input_png": "images/030_fork__v12.png",
+        "png_sha256": "67b67b6b969f9c65e04e9f021c94ee6e8f30b35279f008b618ce239bcff5e56a"
+      },
+      {
+        "id": "030_fork__v14",
+        "input_png": "images/030_fork__v14.png",
+        "png_sha256": "7c15c408f0cf301ccef57b094e2f38027d500cc7683ba0ef79758a87e82be22f"
+      },
+      {
+        "id": "030_fork__v16",
+        "input_png": "images/030_fork__v16.png",
+        "png_sha256": "dd23fac1c2b091070a719d020ed99a3d2e051689148a0dfdf573bddbaa65cf7c"
+      },
+      {
+        "id": "030_fork__v18",
+        "input_png": "images/030_fork__v18.png",
+        "png_sha256": "4691d51a81d689616eecb2fc4c04b47cc65e5b165945d58871f4a302bedb1614"
+      },
+      {
+        "id": "031_spoon__v00",
+        "input_png": "images/031_spoon__v00.png",
+        "png_sha256": "a6a6a09b93bfd67aee5b02fef50d89ef05e0d3912f3d1b6389ca0136ed9c5cc2"
+      },
+      {
+        "id": "031_spoon__v02",
+        "input_png": "images/031_spoon__v02.png",
+        "png_sha256": "9645b77ecfa3042f048ef2f3a1861d17b55302744438fca0ba11306ed96683ff"
+      },
+      {
+        "id": "031_spoon__v04",
+        "input_png": "images/031_spoon__v04.png",
+        "png_sha256": "8946da3c772e5cfeb7931991302f8d3a817bf16d292b1bba68176f24bd318535"
+      },
+      {
+        "id": "031_spoon__v06",
+        "input_png": "images/031_spoon__v06.png",
+        "png_sha256": "726d182299a747a99f3a7b27b8b5dd6c0c7c79e00a88604e2cc10143f44905d4"
+      },
+      {
+        "id": "031_spoon__v08",
+        "input_png": "images/031_spoon__v08.png",
+        "png_sha256": "79a1bc60911c39bcf683ad870eb1c85ba8a68159f17056af5e476b0e9c06999f"
+      },
+      {
+        "id": "031_spoon__v10",
+        "input_png": "images/031_spoon__v10.png",
+        "png_sha256": "5e47c0703dfdb0cd5469bf9fe913f8068c0fe0518a635d5da3c40aa61bb20654"
+      },
+      {
+        "id": "031_spoon__v12",
+        "input_png": "images/031_spoon__v12.png",
+        "png_sha256": "6d7d504879684fc86f20228317f72404d1cad49311a28fb91bbbb1437a4340a1"
+      },
+      {
+        "id": "031_spoon__v14",
+        "input_png": "images/031_spoon__v14.png",
+        "png_sha256": "c925276a451a54aa88c9301e4a75164a870b023f58f2698502dd991ca8ca3e16"
+      },
+      {
+        "id": "031_spoon__v16",
+        "input_png": "images/031_spoon__v16.png",
+        "png_sha256": "0efa347a7201b613e4bb82ad87de19961650b99937dc91ba9e2a4345424f3043"
+      },
+      {
+        "id": "031_spoon__v18",
+        "input_png": "images/031_spoon__v18.png",
+        "png_sha256": "a6b9de9a23f75a70b4aca792a0687937b52e5c703db4a14741362469b5e918eb"
+      },
+      {
+        "id": "032_knife__v00",
+        "input_png": "images/032_knife__v00.png",
+        "png_sha256": "b5cef75929eed735dcb8f1a64546ab6dfbfbe9988483af83eb6d7848f780c840"
+      },
+      {
+        "id": "032_knife__v02",
+        "input_png": "images/032_knife__v02.png",
+        "png_sha256": "dbca10b7e872571ec2c8248b2aa352a7b286b5849d622f30579b8c3a6c2f7642"
+      },
+      {
+        "id": "032_knife__v04",
+        "input_png": "images/032_knife__v04.png",
+        "png_sha256": "302d28b3a8a331a6277205fbdcad44c3228d881426ee0a60ea1b65921316c0b1"
+      },
+      {
+        "id": "032_knife__v06",
+        "input_png": "images/032_knife__v06.png",
+        "png_sha256": "66f2a57fd680a7395d6d0ab540beea995a91908ad4c6429a2c15915c62af2686"
+      },
+      {
+        "id": "032_knife__v08",
+        "input_png": "images/032_knife__v08.png",
+        "png_sha256": "3e4cd1e2d5a7a44e1fa90eadc3f2160bf8bb0a282c2e306f03c1ea4ead7dc790"
+      },
+      {
+        "id": "032_knife__v10",
+        "input_png": "images/032_knife__v10.png",
+        "png_sha256": "a400834b4f07d4ebd7b8898d7de88f9f30ea634e5f7fe66e5cfccff6ff398e86"
+      },
+      {
+        "id": "032_knife__v12",
+        "input_png": "images/032_knife__v12.png",
+        "png_sha256": "513c27a326a9a96fbffc530e7ac6ed7538bf60e33f48843d4e794607bb8415f9"
+      },
+      {
+        "id": "032_knife__v14",
+        "input_png": "images/032_knife__v14.png",
+        "png_sha256": "6f769f92cf6bd3b7469e23b8f2fd530197956228f4894fd5e07b41125147fe6d"
+      },
+      {
+        "id": "032_knife__v16",
+        "input_png": "images/032_knife__v16.png",
+        "png_sha256": "e01d9f9a6cbe06c94086259e8bea2cd2dfce0cdc3783c5dc3c2988f83e75fade"
+      },
+      {
+        "id": "032_knife__v18",
+        "input_png": "images/032_knife__v18.png",
+        "png_sha256": "8594595af89f22d6a13bd7570abcd0cba5a84f17116306b31c75e3bfc58d6832"
+      },
+      {
+        "id": "033_spatula__v00",
+        "input_png": "images/033_spatula__v00.png",
+        "png_sha256": "90a68d527409f7a59c3467a31306517ced35315c06c3668812c56f265eea8d4b"
+      },
+      {
+        "id": "033_spatula__v02",
+        "input_png": "images/033_spatula__v02.png",
+        "png_sha256": "c81224a2732383cb8a0dfa75ed6e1b31cdb808489c80bd1a93e5ca0f51087ded"
+      },
+      {
+        "id": "033_spatula__v04",
+        "input_png": "images/033_spatula__v04.png",
+        "png_sha256": "cefc73e20a6f8132ddc33db92b9c5b7999a1dd04c71b4086ca5a6e54583bdeb6"
+      },
+      {
+        "id": "033_spatula__v06",
+        "input_png": "images/033_spatula__v06.png",
+        "png_sha256": "54ad4d4e32243b00d7e4a90f42d94bfb3b383c902f9deff12626b2729ad7cefa"
+      },
+      {
+        "id": "033_spatula__v08",
+        "input_png": "images/033_spatula__v08.png",
+        "png_sha256": "360bac73f5dea7440f453ddc744a831ae46a94ff4e08774151f617436709107a"
+      },
+      {
+        "id": "033_spatula__v10",
+        "input_png": "images/033_spatula__v10.png",
+        "png_sha256": "8503e793bc8cc73f6d69cdb27eec417536819570556592b2828f3f9d3f7a3d99"
+      },
+      {
+        "id": "033_spatula__v12",
+        "input_png": "images/033_spatula__v12.png",
+        "png_sha256": "9dc51db19bda07be668933f93106f21e29a54d0c7d20ea04c0a233d69985950e"
+      },
+      {
+        "id": "033_spatula__v14",
+        "input_png": "images/033_spatula__v14.png",
+        "png_sha256": "a5cc0e135697372813d13c3ab01082e82f0640d32ddc9908137abfc4030686cd"
+      },
+      {
+        "id": "033_spatula__v16",
+        "input_png": "images/033_spatula__v16.png",
+        "png_sha256": "cb72488a4d5c92a4e724959d1b276d3066a20e5ab9cf8a51394651479f2d7f59"
+      },
+      {
+        "id": "033_spatula__v18",
+        "input_png": "images/033_spatula__v18.png",
+        "png_sha256": "748459de05b654fc6397182424b69657083722e5d62183ed9240f4b55cbb3f47"
+      },
+      {
+        "id": "038_padlock__v00",
+        "input_png": "images/038_padlock__v00.png",
+        "png_sha256": "f4dfbb7342001d85fc5b72439bcaf06219d1a74fbe87b4ed1362bca7c399a6ed"
+      },
+      {
+        "id": "038_padlock__v02",
+        "input_png": "images/038_padlock__v02.png",
+        "png_sha256": "b7164938e4c1a8b74cef487cc3ea1624decd261f707a38c36fa4f71b7d1d8743"
+      },
+      {
+        "id": "038_padlock__v04",
+        "input_png": "images/038_padlock__v04.png",
+        "png_sha256": "8c4a8c394e34cfe7e45d5d204ceba537f9805a76c5c4ca855b87a4eb23b31e8b"
+      },
+      {
+        "id": "038_padlock__v06",
+        "input_png": "images/038_padlock__v06.png",
+        "png_sha256": "9df14c62c973fc8d35bbcfcdcc19ceb0647e6d678784907d64c1640713b9f5a2"
+      },
+      {
+        "id": "038_padlock__v08",
+        "input_png": "images/038_padlock__v08.png",
+        "png_sha256": "8719795a5b4d00a6eb460331df63157a848f19f61474d47de609effb7d1dcb10"
+      },
+      {
+        "id": "038_padlock__v10",
+        "input_png": "images/038_padlock__v10.png",
+        "png_sha256": "b04254d557a508882ab2b1df556eb14f46a1280f0fd2979cb75fbe7fb900249a"
+      },
+      {
+        "id": "038_padlock__v12",
+        "input_png": "images/038_padlock__v12.png",
+        "png_sha256": "6169404ef7bd991a6b89f65656f887847a406fec7777395d6e0c2646bb7d9b86"
+      },
+      {
+        "id": "038_padlock__v14",
+        "input_png": "images/038_padlock__v14.png",
+        "png_sha256": "e2c4c05bcc51188d78ed2cc396107e02276136ad5c62feac52c0064250521b00"
+      },
+      {
+        "id": "038_padlock__v16",
+        "input_png": "images/038_padlock__v16.png",
+        "png_sha256": "b85611e6f908057f6ae3f5ae25138031515bbac6798fd3e14d27dbf97f9548e2"
+      },
+      {
+        "id": "038_padlock__v18",
+        "input_png": "images/038_padlock__v18.png",
+        "png_sha256": "4e21eb063d41da044dfd66b732d5c02d9fea0abdbd0943f68db4ae822ee08462"
+      },
+      {
+        "id": "040_large_marker__v00",
+        "input_png": "images/040_large_marker__v00.png",
+        "png_sha256": "29198bde2958d11773bafa55a2827c0e20108f3aeccd4061de95cb606a5a45ad"
+      },
+      {
+        "id": "040_large_marker__v02",
+        "input_png": "images/040_large_marker__v02.png",
+        "png_sha256": "d7d5d867b8c2612065c798992a7cdf40dd28517d813c59041d0d64b7c4dd8738"
+      },
+      {
+        "id": "040_large_marker__v04",
+        "input_png": "images/040_large_marker__v04.png",
+        "png_sha256": "67c95e45d9654c5cba4595e017785610655a7b795b0ff36e14f1877152d979b5"
+      },
+      {
+        "id": "040_large_marker__v06",
+        "input_png": "images/040_large_marker__v06.png",
+        "png_sha256": "10a525dfe5a80181cbf6dffefaba087e4d6665b366e2cf193295098df43cc2ce"
+      },
+      {
+        "id": "040_large_marker__v08",
+        "input_png": "images/040_large_marker__v08.png",
+        "png_sha256": "f33834867280aeb1704e475ad1cbf97cfb8d3b3c702ad20541ab270fcbae15bc"
+      },
+      {
+        "id": "040_large_marker__v10",
+        "input_png": "images/040_large_marker__v10.png",
+        "png_sha256": "ddcea5a21cdd3009901922595636a674d1e477d5ead7686be46800b52ca8166c"
+      },
+      {
+        "id": "040_large_marker__v12",
+        "input_png": "images/040_large_marker__v12.png",
+        "png_sha256": "bad9aeef79e58b2b1aec7339c4f236f570d35acd315f0af7139da86c8f8e85ed"
+      },
+      {
+        "id": "040_large_marker__v14",
+        "input_png": "images/040_large_marker__v14.png",
+        "png_sha256": "dc34d1c53dd7a0ab09f9da57dd373f86b690148c9b844d4d6ca943532dc91d16"
+      },
+      {
+        "id": "040_large_marker__v16",
+        "input_png": "images/040_large_marker__v16.png",
+        "png_sha256": "1873e132ea4eef6a33a23d35ec72e89f47560ec03348d2e3b5a005a8ed023e87"
+      },
+      {
+        "id": "040_large_marker__v18",
+        "input_png": "images/040_large_marker__v18.png",
+        "png_sha256": "da367e9f1d9d781968ce497738fb1768619d1d4ae43a51bcd6d48a43ed4c6b41"
+      },
+      {
+        "id": "042_adjustable_wrench__v00",
+        "input_png": "images/042_adjustable_wrench__v00.png",
+        "png_sha256": "f3e20e7ffac57c47ec0d22a8f634e813a65c7c93768840fe9caeaeee6d6c7aa0"
+      },
+      {
+        "id": "042_adjustable_wrench__v02",
+        "input_png": "images/042_adjustable_wrench__v02.png",
+        "png_sha256": "712d1b8820a5eaf0190786d0188ee689c869be358028b3f11458b116718735c6"
+      },
+      {
+        "id": "042_adjustable_wrench__v04",
+        "input_png": "images/042_adjustable_wrench__v04.png",
+        "png_sha256": "6135a41df6a087db38231f38d35a26bc40f9ebcdf7e233839f23c181be3bb6f8"
+      },
+      {
+        "id": "042_adjustable_wrench__v06",
+        "input_png": "images/042_adjustable_wrench__v06.png",
+        "png_sha256": "24ac23c4bac7fecbaa5f4ff4109d311ce013e24c6c900d93102e0aa7684bdda2"
+      },
+      {
+        "id": "042_adjustable_wrench__v08",
+        "input_png": "images/042_adjustable_wrench__v08.png",
+        "png_sha256": "39a5cf61ddc43ae41e4f8671a953d6e9540f0fc218566d86a0767b19aa2a4612"
+      },
+      {
+        "id": "042_adjustable_wrench__v10",
+        "input_png": "images/042_adjustable_wrench__v10.png",
+        "png_sha256": "b18865d72d2a3c04a9c3660a18ba6fce47cccfa7616d6806ce32542ac55aa9b4"
+      },
+      {
+        "id": "042_adjustable_wrench__v12",
+        "input_png": "images/042_adjustable_wrench__v12.png",
+        "png_sha256": "f106f1b6ad384d3d8a1a0315e700c1fcfeec0e17f33ba3f9440356cb5b633a2c"
+      },
+      {
+        "id": "042_adjustable_wrench__v14",
+        "input_png": "images/042_adjustable_wrench__v14.png",
+        "png_sha256": "5c451e7cb7c91f403ece38f4b9600cf62e83ebf665c305ca933c5f76fa44d9d9"
+      },
+      {
+        "id": "042_adjustable_wrench__v16",
+        "input_png": "images/042_adjustable_wrench__v16.png",
+        "png_sha256": "81537a5238d482d0b959d6709cf420581e99d7de7b233bb8eb512c31d99aa62b"
+      },
+      {
+        "id": "042_adjustable_wrench__v18",
+        "input_png": "images/042_adjustable_wrench__v18.png",
+        "png_sha256": "c364290f99a1a684f48be763b66475d5afc9058bf9bed2d5494aa7d8e851e337"
+      },
+      {
+        "id": "043_phillips_screwdriver__v00",
+        "input_png": "images/043_phillips_screwdriver__v00.png",
+        "png_sha256": "8d74eaf5432e8b344227fd8e20ee4d52143845cd8b5172beb404cdb59805f3ff"
+      },
+      {
+        "id": "043_phillips_screwdriver__v02",
+        "input_png": "images/043_phillips_screwdriver__v02.png",
+        "png_sha256": "289b5306e332cdc2df06eecc5017d9306ba4f9556fc37cb8b71415532a403e6f"
+      },
+      {
+        "id": "043_phillips_screwdriver__v04",
+        "input_png": "images/043_phillips_screwdriver__v04.png",
+        "png_sha256": "63611a384a0ab0b969d66d22c99f8eb7500781a199773f871c2a6a308abcea62"
+      },
+      {
+        "id": "043_phillips_screwdriver__v06",
+        "input_png": "images/043_phillips_screwdriver__v06.png",
+        "png_sha256": "17cee269aa816375ea53a96295c21d1433ce73468abd2bf6b36e4e5edfce7061"
+      },
+      {
+        "id": "043_phillips_screwdriver__v08",
+        "input_png": "images/043_phillips_screwdriver__v08.png",
+        "png_sha256": "361d0c541304c637c02d1c3884b9b6c2472c1c23032f9d9b7e4783718bb266ab"
+      },
+      {
+        "id": "043_phillips_screwdriver__v10",
+        "input_png": "images/043_phillips_screwdriver__v10.png",
+        "png_sha256": "b7dae20ccc1abbc54e90188ca230ead98500933a5dba8cc89900c306f1ceff53"
+      },
+      {
+        "id": "043_phillips_screwdriver__v12",
+        "input_png": "images/043_phillips_screwdriver__v12.png",
+        "png_sha256": "7aa8f18ad7005b7a3188959bc3b94cea63546ccd7cfdd0bbecd530378012ef44"
+      },
+      {
+        "id": "043_phillips_screwdriver__v14",
+        "input_png": "images/043_phillips_screwdriver__v14.png",
+        "png_sha256": "eea655438a1533d1ab4ec42a2be40633c9b994a4aca6a5ce384a0f2c1b9487a8"
+      },
+      {
+        "id": "043_phillips_screwdriver__v16",
+        "input_png": "images/043_phillips_screwdriver__v16.png",
+        "png_sha256": "a52d2f45647623be1fc06a3d9ce2da77c11b1493c1eb9f3253efb03b9185910f"
+      },
+      {
+        "id": "043_phillips_screwdriver__v18",
+        "input_png": "images/043_phillips_screwdriver__v18.png",
+        "png_sha256": "bb0d2f2c44252d186238bda472aab093555ed7976fa27f803a735ede25657c8c"
+      },
+      {
+        "id": "044_flat_screwdriver__v00",
+        "input_png": "images/044_flat_screwdriver__v00.png",
+        "png_sha256": "00431f08ebaad825c52179392e0f6395031059801c36f94628eff22ea6c4e244"
+      },
+      {
+        "id": "044_flat_screwdriver__v02",
+        "input_png": "images/044_flat_screwdriver__v02.png",
+        "png_sha256": "3dbda3016f1bcd62e6c42fe4ed7b3c165c684fb979827dd4483be0ae97791a32"
+      },
+      {
+        "id": "044_flat_screwdriver__v04",
+        "input_png": "images/044_flat_screwdriver__v04.png",
+        "png_sha256": "93a3551235fbfc4787064502389e70336f3decfdda6487ff8c7b570c266cc0a1"
+      },
+      {
+        "id": "044_flat_screwdriver__v06",
+        "input_png": "images/044_flat_screwdriver__v06.png",
+        "png_sha256": "5a45869da20d01402d98bae6877109be87d3e344dbc98a76ac71e654cd07d588"
+      },
+      {
+        "id": "044_flat_screwdriver__v08",
+        "input_png": "images/044_flat_screwdriver__v08.png",
+        "png_sha256": "034efca75f3464bee785a8ecfe27e06c3279d5b23c895bcd07e01cda8729a8cb"
+      },
+      {
+        "id": "044_flat_screwdriver__v10",
+        "input_png": "images/044_flat_screwdriver__v10.png",
+        "png_sha256": "bdd75bda5b4a298667634d9633261fc29d6a7ce949bc7e9a08e5f35f53df2215"
+      },
+      {
+        "id": "044_flat_screwdriver__v12",
+        "input_png": "images/044_flat_screwdriver__v12.png",
+        "png_sha256": "26c22abc12bb44e3af51c0c0e3da2ab12c724a17dfc46990c94895bca4394897"
+      },
+      {
+        "id": "044_flat_screwdriver__v14",
+        "input_png": "images/044_flat_screwdriver__v14.png",
+        "png_sha256": "d43cfd7a5e88ac6385ba85e8407f572e9124a4ad12a44b1ccba2c879df7d40dc"
+      },
+      {
+        "id": "044_flat_screwdriver__v16",
+        "input_png": "images/044_flat_screwdriver__v16.png",
+        "png_sha256": "e99fcb140e10c8e8894c075851403ba77c3c85c5cea2def56a2fd1d18481d07f"
+      },
+      {
+        "id": "044_flat_screwdriver__v18",
+        "input_png": "images/044_flat_screwdriver__v18.png",
+        "png_sha256": "9f67552bbeabbd39290976b26076763e2c90dbe2ff4f6a325760f722c2239b6c"
+      }
+    ]
+  },
+  "historical_pipeline": {
+    "package_root": "D:\\WORK\\RESEARCH\\7.Image2Asset\\Archive\\runs\\image2asset_implementation_v2.0.4-r2",
+    "runtime_root": "D:\\I2A\\r1-xpu",
+    "models_root": "D:\\I2A\\r1\\models",
+    "worker_python": "D:\\I2A\\r1-xpu\\venv\\Scripts\\python.exe",
+    "triposr_repo": "D:\\I2A\\r1-xpu\\TripoSR",
+    "triposr_commit": "4feebafc0d09fb7006deec09d25a978b03e793de",
+    "checkpoint": "D:\\I2A\\r1\\models\\triposr-model\\model.ckpt",
+    "checkpoint_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
+    "package_hashes": {
+      "RUN_R2_WINDOWS.ps1": "c411561fbcb235d604bb16b74c7b7646df8a7b40a347848957c0c378c56cb678",
+      "r1\\workers\\triposr_worker.py": "6f2f6bdaee5bb1d0e0377f361e6c5159ce2ac2f01b0d2ed45d2c28b2cab44810",
+      "r1\\scripts\\SETUP_TRIPOSR_WINDOWS.ps1": "388717c59dc6b229176b2f226eafdffdaf781caca591a041dd11e7426ee1d5fd",
+      "r1\\scripts\\patch_triposr_local_dino.py": "78164e5e33a0efcaba73873bf41c99e74a6594933139222e99d317764ac70cc6",
+      "r2\\scripts\\run_real_staging.py": "c95fb2ab87ce24505d4512e3ec9029d1acef6ec9e5a078e65a1b20695e0f2bb4",
+      "src\\image2asset\\models.py": "a0b29f7afd0ac552877eebaba9104a29f4a0514b1ffc4d8eccbb31f5fbb9657d",
+      "src\\image2asset\\domain.py": "15d92b3e5cd8c345b18f352270df4c294d66eabfa11362d3dcb9cbd9f2a70e49"
+    },
+    "runtime_hashes": {
+      "run.py": "9ed62b3e863bd1479282348407f4185f6d77a464abf8bf6883a6663e21298abe",
+      "tsr\\system.py": "7aec93e421394ad7c746b6d63a0189532b57b26af9a199fc75ac3bb7c993c94f",
+      "tsr\\models\\isosurface.py": "b3b87333264b87ff53ea1cd6b853ec9f3eb03f50d5f5c87d567638b2f41b5f1f",
+      "tsr\\models\\tokenizers\\image.py": "7dd6c414497b4a5ba6ac406c6aff8af405623d95197c0cc83536e604e0437216"
+    },
+    "runtime_contract": {
+      "python": "3.12.10",
+      "torch_prefix": "2.13.0",
+      "observed_torch": "2.13.0+xpu",
+      "device": "xpu",
+      "expected_device_name": "Intel(R) Arc(TM) 140V GPU (16GB)",
+      "mc_resolution": 256,
+      "chunk_size": 4096,
+      "foreground_ratio": 0.85,
+      "hf_hub_offline": "1",
+      "transformers_offline": "1"
+    },
+    "preprocessing": [
+      "fresh C4-B RGBA input is used unchanged as source artifact",
+      "historical worker computes alpha bounding box deterministically",
+      "foreground longest side is fit to ratio 0.85",
+      "worker composites onto RGB(128,128,128)",
+      "pinned TripoSR is invoked with --no-remove-bg"
+    ],
+    "invocation_contract": {
+      "adapter": "image2asset.models.ProcessReconstructionAdapter",
+      "adapter_ctor": "ProcessReconstructionAdapter([worker_python, triposr_worker.py], timeout_s=1200)",
+      "worker_cli_template": [
+        "<worker_python>",
+        "<historical_package>\\r1\\workers\\triposr_worker.py",
+        "--manifest",
+        "<case_dir>\\request.json",
+        "--result",
+        "<case_dir>\\result.json"
+      ],
+      "reconstruct_payload_keys": [
+        "normalized_path",
+        "normalized_uri",
+        "input_sha256"
+      ],
+      "normalized_uri_template": "ycb://<case_id>",
+      "timeout_s": 1200,
+      "model_id": "triposr",
+      "model_version": "r2-5b521936",
+      "model_registry_policy": "same R2 staging/calibration ModelRegistry metadata; weight_digest = frozen checkpoint SHA-256",
+      "result_contract": "result.json must identify artifact_path; seed/warnings may be present; runtime metadata is preserved"
+    },
+    "determinism_policy": {
+      "orchestration_rng": "none",
+      "seed_injection": "none beyond exact historical worker behavior",
+      "preprocessing": "deterministic",
+      "result_seed": "record worker result seed if present",
+      "parameter_tuning": false
+    }
+  },
+  "execution": {
+    "planned_output_root": "D:\\I2A\\r2_10_d1_reconstruction",
+    "case_layout": "<output_root>\\<case_id>\\reconstruction\\",
+    "concurrency": 1,
+    "per_case_timeout_s": 1200,
+    "free_disk_floor_bytes": 10737418240,
+    "retry_policy": "same immutable input/pipeline only; retry attempts must be recorded; no parameter/device/checkpoint changes",
+    "resume_policy": "skip only when prior success record, input SHA and artifact SHA are all valid under the same D1 contract",
+    "per_case_evidence": [
+      "case_id",
+      "input_png",
+      "input_sha256",
+      "request.json",
+      "result.json",
+      "artifact_path",
+      "artifact_sha256",
+      "artifact_bytes",
+      "runtime.elapsed_ms",
+      "runtime.device_name",
+      "runtime.torch",
+      "worker warnings",
+      "attempt_count",
+      "status"
+    ],
+    "aggregate_evidence": "r2_10_d1_reconstruction_result.json",
+    "execution_authorized": false,
+    "authorization_token": null
+  },
+  "governance": {
+    "reconstruction_preflight_only": true,
+    "model_load_during_preflight": false,
+    "reconstruction_during_preflight": false,
+    "blender_processing_authorized": false,
+    "dino_scoring_authorized": false,
+    "xfeat_scoring_authorized": false,
+    "review_labels_access_authorized": false,
+    "gt_utility_metrics_access_authorized": false,
+    "threshold_selection_authorized": false,
+    "holdout100": "SEALED"
+  }
+}
