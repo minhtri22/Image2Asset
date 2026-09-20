@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "OPEN_HISTORICAL_PIPELINE_PROVENANCE_REQUIRED",
+    "status": "D0_IMPLEMENTED_READY_FOR_WORKSTATION_ZERO_RECONSTRUCTION",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1121,6 +1121,18 @@
     "scoring_authorized": false,
     "review_labels_access_authorized": false,
     "gt_utility_metrics_access_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "d0": {
+      "protocol": "docs/R2_10_D0_HISTORICAL_PIPELINE_PROVENANCE_AUDIT.md",
+      "collector": "r2_10_d/collect_historical_pipeline_provenance.py",
+      "contract_tests": "r2_10_d/test_r2_10_d0_contract.py",
+      "workstation_wrapper": "RUN_R2_10_D0_HISTORICAL_PIPELINE_AUDIT_WINDOWS.ps1",
+      "expected_input_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+      "reconstruction_performed": false,
+      "model_loaded": false,
+      "review_labels_accessed": false,
+      "gt_utility_metrics_accessed": false,
+      "holdout_accessed": false
+    }
   }
 }
