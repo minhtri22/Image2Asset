@@ -2708,3 +2708,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Independent adjudication PASS. Preflight performed no model load/render/scoring/labels/GT/threshold/ECDF/joint-score/holdout access.
 - Authorized exactly one D2-A materialization attempt: 100 verified GLBs × 26 frozen neutral views = 2,600 PNGs, using the exact historical renderer. Fresh `case_id` is used only as the renderer's technical `review_id` directory key.
 - D2-A is one-shot and writes a run-start marker before Blender; failure cannot be rerun under the same authorization. DINO/XFeat scoring, ECDF/joint score, labels, GT, thresholds and holdout100 remain locked.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-A pre-execution test-fixture repair
+
+- First D2-A workstation invocation stopped in the contract-test phase before the D2-A runner was invoked. Therefore no D2-A run-start marker, Blender render, model load, scoring, labels, GT, threshold, ECDF/joint score or holdout access occurred; the one-shot scientific authorization was not consumed.
+- Root cause was a test-only digest fixture: expected bytes encoded literal `\\x00` / `\\n` text while production `artifact_set_digest()` correctly uses a NUL separator and real newline, matching the canonical D1 artifact-set definition.
+- Repaired only `test_d2_a_neutral_render.py` to construct the expected digest from explicit bytes. D2-A runner, authorization, D2 frozen contract, preflight evidence, renderer identity and scientific scope are unchanged.
