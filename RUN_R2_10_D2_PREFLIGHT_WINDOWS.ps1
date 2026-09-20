@@ -9,13 +9,17 @@ $ErrorActionPreference="Stop"
 $root=Split-Path -Parent $MyInvocation.MyCommand.Path
 if([string]::IsNullOrWhiteSpace($XFeatRepoDir)){
   $candidates=@(
+    "D:\I2A\models\xfeat-e92685f",
     "D:\I2A\accelerated_features",
     "D:\I2A\xfeat\accelerated_features",
     "D:\I2A\models\accelerated_features"
   )
   foreach($c in $candidates){
+    Write-Host ("Probe XFeat candidate: " + $c) -ForegroundColor DarkGray
     if((Test-Path (Join-Path $c ".git")) -and (Test-Path (Join-Path $c "weights\xfeat.pt"))){
-      $XFeatRepoDir=$c; break
+      $XFeatRepoDir=$c
+      Write-Host ("Resolved XFeat repo: " + $XFeatRepoDir) -ForegroundColor Green
+      break
     }
   }
 }
