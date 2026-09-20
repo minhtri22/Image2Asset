@@ -1041,7 +1041,7 @@
     "holdout_accessed": false
   },
   "r2_10_c4_b": {
-    "status": "WORKSTATION_RESULT_PASS_MANIFEST_AUDIT_PENDING",
+    "status": "ADJUDICATED_FRESH_RGBA_MATERIALIZATION_PASS_FORMAL_CLOSED",
     "case_count": 100,
     "identities": 10,
     "views_per_identity": 10,
@@ -1059,8 +1059,8 @@
       "verdict": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
       "scientific_contract_changed": false
     },
-    "formal_close_authorized": false,
-    "manifest_audit_complete": false,
+    "formal_close_authorized": true,
+    "manifest_audit_complete": true,
     "final_result": {
       "stage": "R2.10-C4-B",
       "verdict": "FRESH_RGBA_MATERIALIZATION_PASS_REPORTED",
@@ -1078,6 +1078,49 @@
       "gt_utility_metrics_accessed": false,
       "holdout_accessed": false,
       "independent_manifest_audit": "PENDING_MANIFEST_BYTES"
+    },
+    "verdict": "FRESH_RGBA_MATERIALIZATION_PASS",
+    "formal_close": true,
+    "reconstruction_execution_freeze_authorized": true,
+    "formal_audit": {
+      "workstation_result_sha256": "179b262f3c5abe43a307ed5524d1dc8b3798197fd42719bfc3fa2b5b72e6d0fc",
+      "workstation_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+      "manifest_sha_match": true,
+      "identities_exact": true,
+      "views_exact": true,
+      "case_count": 100,
+      "unique_case_ids": true,
+      "exact_cartesian_cohort": true,
+      "c3_source_record_count": 200,
+      "c4_source_hash_digest": "5199d908b4f786503d8e4b1d0780487b427420e8702cb2b341ac208f39c0b239",
+      "c3_source_hash_digest": "5199d908b4f786503d8e4b1d0780487b427420e8702cb2b341ac208f39c0b239",
+      "source_hash_reconciliation": "PASS_200_OF_200",
+      "background_rgb_policy": "preserve_source_rgb",
+      "reconstruction_performed": false,
+      "scoring_performed": false,
+      "review_labels_accessed": false,
+      "gt_utility_metrics_accessed": false,
+      "holdout_accessed": false,
+      "threshold_selection_performed": false
     }
+  },
+  "r2_10_d": {
+    "stage": "R2.10-D",
+    "status": "OPEN_HISTORICAL_PIPELINE_PROVENANCE_REQUIRED",
+    "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+    "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+    "input_case_count": 100,
+    "input_png_hashes_frozen": true,
+    "historical_pipeline_exact_reuse_required": true,
+    "d0_allowed_verdicts": [
+      "HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE",
+      "HISTORICAL_PIPELINE_PROVENANCE_INCOMPLETE",
+      "HISTORICAL_PIPELINE_CHANGED_REQUIRES_QUALIFICATION"
+    ],
+    "reconstruction_authorized": false,
+    "scoring_authorized": false,
+    "review_labels_access_authorized": false,
+    "gt_utility_metrics_access_authorized": false,
+    "holdout100": "SEALED"
   }
 }
