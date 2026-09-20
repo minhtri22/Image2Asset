@@ -2659,3 +2659,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Failure localization: exact frozen input/contract/preflight/model request; prepared input exists; no result.json; empty stdout; stderr stops at TripoSR model initialization; Windows Application Error records python.exe/ntdll.dll exception `0xC000070A`; post-failure Torch 2.13.0+xpu / Arc 140V probe PASS.
 - Independent classification: `PROCESS_RUNTIME_CRASH_BEFORE_INFERENCE / TRANSIENT-HYPOTHESIS`. This does not prove Intel driver root cause and does not establish transience until replay.
 - Exactly one discriminating replay is authorized for `022_windex_bottle__v08`, attempt 2, exact frozen pipeline, separate output root, no automatic retry and no other case. Full D1 resume remains suspended; Blender/scoring/labels/GT/threshold/holdout remain forbidden.
+
+
+---
+
+## 2026-09-20 — R2.10-D1-F1 replay PASS / resume95
+
+- Single replay `022_windex_bottle__v08` attempt 2 SUCCESS under exact frozen identity; report SHA-256 `fe2a56a3c387432f156fd5192576dbde0e664f3137c6f875830e7388953ce07d`; raw GLB SHA-256 `7358fd634a1840145fb2e3bbeac7bd2fe039b07840576530b294b0fcfb919e87`.
+- Pre-replay/runtime worker identity matched Python 3.12.10, Torch 2.13.0+xpu, Arc 140V, TripoSR commit `4feebafc...793de`, mc=256, chunk=4096. No downstream/holdout access.
+- F1 adjudication advanced to `REPLAY_RESOLVED_TRANSIENT_RUNTIME_EVENT`; bounded to this event, not a population XPU reliability estimate or driver-root-cause claim.
+- One-replay authorization consumed and disabled. New resume95 authorization permits only the 95 never-executed cases. Original four successes + replay success are immutable and cannot execute again. Any newly failed resume case stops the run and cannot be retried under the same authorization.
