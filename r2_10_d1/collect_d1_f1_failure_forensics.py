@@ -153,7 +153,7 @@ def main()->int:
     failed_case_ok=bool(failed_case and failed_case.get("status")=="FAILED" and failed_case.get("attempt_count")==1)
     checks.append({"check":"failed_D1_CASE","status":"PASS" if failed_case_ok else "INCOMPLETE",
                    "exists":failed_evidence.exists(),
-                   "status":failed_case.get("status") if failed_case else None,
+                   "case_status":failed_case.get("status") if failed_case else None,
                    "attempt_count":failed_case.get("attempt_count") if failed_case else None})
 
     success_snapshots=[]
