@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D0_ADJUDICATED_INCOMPLETE_D0_1_READY_FOR_WORKSTATION",
+    "status": "D0_1_VERIFIER_BOM_FIX_COMMITTED_RERUN_REQUIRED",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1151,7 +1151,12 @@
       "runtime_root": "D:\\I2A\\r1-xpu",
       "models_root": "D:\\I2A\\r1\\models",
       "reconstruction_performed": false,
-      "model_loaded": false
+      "model_loaded": false,
+      "prior_report_sha256": "bbf884041611ba3be248809f9649773fedd159c8de9fcd4bd90ad47b8205b36e",
+      "prior_verdict": "HISTORICAL_PIPELINE_CHANGED_REQUIRES_QUALIFICATION",
+      "prior_verdict_invalidated_reason": "verifier false positive: UTF-8 BOM U+FEFF in TRIPOSR_COMMIT.txt was compared as content",
+      "observed_marker_after_bom_normalization": "4feebafc0d09fb7006deec09d25a978b03e793de",
+      "rerun_required_for_canonical_adjudication": true
     }
   }
 }
