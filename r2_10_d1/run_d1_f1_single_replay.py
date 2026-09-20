@@ -15,6 +15,7 @@ EXPECTED_CKPT_SHA="429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd97
 EXPECTED_HIST_RUNNER_SHA="c95fb2ab87ce24505d4512e3ec9029d1acef6ec9e5a078e65a1b20695e0f2bb4"
 EXPECTED_HIST_MODELS_SHA="a0b29f7afd0ac552877eebaba9104a29f4a0514b1ffc4d8eccbb31f5fbb9657d"
 EXPECTED_WORKER_SHA="6f2f6bdaee5bb1d0e0377f361e6c5159ce2ac2f01b0d2ed45d2c28b2cab44810"
+EXPECTED_RUNTIME_RUN_SHA="9ed62b3e863bd1479282348407f4185f6d77a464abf8bf6883a6663e21298abe"
 
 def sha256_file(p:Path)->str:
     h=hashlib.sha256()
@@ -102,7 +103,21 @@ def main()->int:
     verify_hash(hist/"r2/scripts/run_real_staging.py",EXPECTED_HIST_RUNNER_SHA,"historical runner")
     verify_hash(hist/"src/image2asset/models.py",EXPECTED_HIST_MODELS_SHA,"historical adapter")
     verify_hash(hist/"r1/workers/triposr_worker.py",EXPECTED_WORKER_SHA,"historical worker")
+    verify_hash(runtime/"TripoSR/run.py",EXPECTED_RUNTIME_RUN_SHA,"preserved TripoSR run.py")
     verify_hash(models/"triposr-model/model.ckpt",EXPECTED_CKPT_SHA,"checkpoint")
+    worker_python=runtime/"venv/Scripts/python.exe"
+    require(worker_python.exists(),"worker python missing")
+    probe_code=("import json,platform,torch;"
+                "x=bool(hasattr(torch,'xpu') and torch.xpu.is_available());"
+                "print(json.dumps({'python':platform.python_version(),'torch':torch.__version__,"
+                "'xpu_available':x,'xpu_count':torch.xpu.device_count() if x else 0,"
+                "'xpu_name':torch.xpu.get_device_name(0) if x else None}))")
+    probe=json.loads(subprocess.run([str(worker_python),"-c",probe_code],capture_output=True,text=True,
+                                    check=True,timeout=60).stdout.strip())
+    require(probe.get("python")=="3.12.10","Python runtime drift")
+    require(str(probe.get("torch","")).startswith("2.13.0"),"Torch runtime drift")
+    require(probe.get("xpu_available") is True and probe.get("xpu_count",0)>=1,"XPU unavailable")
+    require(probe.get("xpu_name")=="Intel(R) Arc(TM) 140V GPU (16GB)","XPU identity drift")
     head=subprocess.run(["git","-C",str(runtime/"TripoSR"),"rev-parse","HEAD"],
                         capture_output=True,text=True,check=True,timeout=10).stdout.strip().lower()
     require(head==EXPECTED_TRIPOSR_COMMIT,"TripoSR HEAD drift")
@@ -123,7 +138,6 @@ def main()->int:
     spec=importlib.util.spec_from_file_location("i2a_r2_0_4_replay",hp)
     require(spec is not None and spec.loader is not None,"cannot load historical runner")
     mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
-    worker_python=runtime/"venv/Scripts/python.exe"
     worker=hist/"r1/workers/triposr_worker.py"
     recon=mod.ProcessReconstructionAdapter([str(worker_python.resolve()),str(worker.resolve())],timeout_s=1200)
     reg=mod.registry(EXPECTED_CKPT_SHA)
@@ -156,6 +170,7 @@ def main()->int:
       "artifact_path":str(art) if art else None,
       "artifact_sha256":artifact_sha,
       "artifact_bytes":art.stat().st_size if art else None,
+      "pre_replay_runtime_probe":probe,
       "worker_result_runtime":result_json.get("runtime",{}),
       "error":error,"elapsed_s":time.time()-t0,
       "interpretation":"REPLAY_RESOLVED_RUNTIME_EVENT_CANDIDATE" if status=="SUCCESS" else "REPEATABLE_FAILURE_CANDIDATE",
