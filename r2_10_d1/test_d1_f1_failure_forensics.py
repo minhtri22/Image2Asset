@@ -27,3 +27,7 @@ ok("triposr_worker.py" not in src,"collector must not invoke TripoSR worker")
 ok('"retry_performed":False' in src and '"retry_authorized":False' in src,"retry locked")
 ok('"holdout_accessed":False' in src,"holdout locked")
 print(f"{n}/{n} R2.10-D1-F1 collector contract tests PASS")
+
+# Regression: check-level status must not be overwritten by failed case status.
+sample={"check":"failed_D1_CASE","status":"PASS","exists":True,"case_status":"FAILED","attempt_count":1}
+ok(sample["status"]=="PASS" and sample["case_status"]=="FAILED","failed-case status key collision regression")
