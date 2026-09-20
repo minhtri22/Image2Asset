@@ -2505,3 +2505,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Compile PASS; contract 12/12 PASS. Frozen targets/source family unchanged.
 - Ready for remote URL/size probe only; no archive download/extraction/labels.
 - Next: verify 10/10 Berkeley RGB-D archives + compressed sizes; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C2 FAIL / C2.1 repair
+
+- C2: **REMOTE_ACQUISITION_PREFLIGHT_FAIL** — 9/10 reachable; only `028_skillet_lid` 404; no archive downloaded.
+- Official YCB source marks 028 RGBD = N/A. Frozen repair: source eligibility requires official RGBD; replace 028 with next canonical eligible `044_flat_screwdriver`.
+- View/candidate rules unchanged. Next: GitHub-hosted repaired 10/10 remote probe; holdout100 SEALED.

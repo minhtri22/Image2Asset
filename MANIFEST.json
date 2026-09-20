@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-C2",
-  "current_protocol": "remote Berkeley RGB-D acquisition preflight",
+  "current_stage": "R2.10-C2.1",
+  "current_protocol": "canonical RGBD source-eligibility repair",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_C2_QA_PASS_READY_FOR_REMOTE_PREFLIGHT",
+  "status": "PREREGISTERED_REPAIRED_REMOTE_PREFLIGHT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull origin main; run python r2_10_c2/remote_acquisition_preflight.py --dataset-root D:\\I2A\\r2-ycb --out r2_10_c2_remote_acquisition_preflight.json; no archive download",
+  "next_action": "run GitHub-hosted R2.10-C2.1 repaired remote preflight; only 10/10 PASS may authorize selective acquisition C3",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -870,7 +870,7 @@
     }
   },
   "r2_10_c2": {
-    "status": "QA_PASS_READY_FOR_REMOTE_PREFLIGHT",
+    "status": "ADJUDICATED_REMOTE_ACQUISITION_PREFLIGHT_FAIL",
     "acquisition_targets": [
       "022_windex_bottle",
       "028_skillet_lid",
@@ -893,6 +893,40 @@
       "compile": "PASS",
       "contract_tests": "12/12 PASS",
       "overall": "PASS"
+    },
+    "final_result": {
+      "verdict": "REMOTE_ACQUISITION_PREFLIGHT_FAIL",
+      "reachable_with_positive_size": 9,
+      "archive_count": 10,
+      "failed_identity": "028_skillet_lid",
+      "failure": "HTTP 404 HEAD and range GET",
+      "artifact_sha256": "9d5571ffe456d239d3a8c9aaeef1e6c390d59d3a5b5fb9b37e2bf2dd158d8900",
+      "free_space_bytes": 60741980160,
+      "archive_download_performed": false,
+      "extraction_performed": false,
+      "generation_performed": false,
+      "review_labels_accessed": false,
+      "holdout_accessed": false
     }
+  },
+  "r2_10_c2_1": {
+    "status": "PREREGISTERED_NOT_RUN",
+    "repair_reason": "028_skillet_lid official YCB RGBD = N/A",
+    "repaired_targets": [
+      "022_windex_bottle",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver",
+      "044_flat_screwdriver"
+    ],
+    "view_rule_changed": false,
+    "candidate_changed": false,
+    "archive_download_authorized": false,
+    "holdout100": "SEALED"
   }
 }

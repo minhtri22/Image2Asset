@@ -1,0 +1,42 @@
+{
+  "stage": "R2.10-C2",
+  "status": "COMPLETE",
+  "verdict": "REMOTE_ACQUISITION_PREFLIGHT_FAIL",
+  "source_family": "berkeley_rgbd",
+  "base_url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/",
+  "objects": [
+    "022_windex_bottle",
+    "028_skillet_lid",
+    "030_fork",
+    "031_spoon",
+    "032_knife",
+    "033_spatula",
+    "038_padlock",
+    "040_large_marker",
+    "042_adjustable_wrench",
+    "043_phillips_screwdriver"
+  ],
+  "probes": [
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/022_windex_bottle/022_windex_bottle_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/022_windex_bottle/022_windex_bottle_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":661259024,"probe_method":"HEAD","error":null,"object_id":"022_windex_bottle"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/028_skillet_lid/028_skillet_lid_berkeley_rgbd.tgz","final_url":null,"http_status":null,"content_length_bytes":null,"probe_method":"FAILED","error":"HEAD=HTTPError: HTTP Error 404: Not Found; RANGE=HTTPError: HTTP Error 404: Not Found","object_id":"028_skillet_lid"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/030_fork/030_fork_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/030_fork/030_fork_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":631705375,"probe_method":"HEAD","error":null,"object_id":"030_fork"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/031_spoon/031_spoon_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/031_spoon/031_spoon_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":631801800,"probe_method":"HEAD","error":null,"object_id":"031_spoon"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/032_knife/032_knife_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/032_knife/032_knife_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":631855781,"probe_method":"HEAD","error":null,"object_id":"032_knife"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/033_spatula/033_spatula_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/033_spatula/033_spatula_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":654707358,"probe_method":"HEAD","error":null,"object_id":"033_spatula"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/038_padlock/038_padlock_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/038_padlock/038_padlock_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":653438298,"probe_method":"HEAD","error":null,"object_id":"038_padlock"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/040_large_marker/040_large_marker_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/040_large_marker/040_large_marker_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":631064792,"probe_method":"HEAD","error":null,"object_id":"040_large_marker"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/042_adjustable_wrench/042_adjustable_wrench_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/042_adjustable_wrench/042_adjustable_wrench_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":656231520,"probe_method":"HEAD","error":null,"object_id":"042_adjustable_wrench"},
+    {"requested_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/043_phillips_screwdriver/043_phillips_screwdriver_berkeley_rgbd.tgz","final_url":"http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/043_phillips_screwdriver/043_phillips_screwdriver_berkeley_rgbd.tgz","http_status":200,"content_length_bytes":654157238,"probe_method":"HEAD","error":null,"object_id":"043_phillips_screwdriver"}
+  ],
+  "reachable_with_positive_size": 9,
+  "archive_count": 10,
+  "total_compressed_bytes": null,
+  "max_single_archive_bytes": 661259024,
+  "dataset_root": "D:\\I2A\\r2-ycb",
+  "free_space_bytes": 60741980160,
+  "archive_download_performed": false,
+  "extraction_performed": false,
+  "generation_performed": false,
+  "review_labels_accessed": false,
+  "holdout_accessed": false
+}

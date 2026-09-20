@@ -1,0 +1,29 @@
+name: R2.10-C2.1 Repaired Remote Preflight
+on:
+  push:
+    paths:
+      - "contracts/r2_10_c2_1_source_eligibility_repair.json"
+      - "docs/R2_10_C2_1_SOURCE_ELIGIBILITY_REPAIR.md"
+      - "r2_10_c2_1/**"
+      - ".github/workflows/r2_10_c2_1_repaired_preflight.yml"
+jobs:
+  repaired-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m py_compile r2_10_c2_1/remote_acquisition_preflight.py r2_10_c2_1/test_r2_10_c2_1_contract.py
+      - name: Contract tests
+        run: python r2_10_c2_1/test_r2_10_c2_1_contract.py
+      - name: Probe repaired 10-archive set
+        run: python r2_10_c2_1/remote_acquisition_preflight.py --dataset-root . --out r2_10_c2_1_result.json
+      - name: Result
+        run: cat r2_10_c2_1_result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r2-10-c2-1-repaired-preflight
+          path: r2_10_c2_1_result.json

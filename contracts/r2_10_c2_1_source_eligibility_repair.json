@@ -1,0 +1,63 @@
+{
+  "stage": "R2.10-C2.1",
+  "name": "Canonical RGBD Source-Eligibility Repair",
+  "status": "PREREGISTERED_NOT_RUN",
+  "purpose": "repair the acquisition target allocation after discovering that 028_skillet_lid has no official YCB RGBD archive",
+  "parent": {
+    "c2_verdict": "REMOTE_ACQUISITION_PREFLIGHT_FAIL",
+    "reachable_archives": 9,
+    "archive_count": 10,
+    "only_failed_identity": "028_skillet_lid",
+    "failure": "HTTP 404 on both HEAD and range GET"
+  },
+  "source_eligibility_rule": {
+    "authority": "official YCB Object and Model Set download index",
+    "criterion": "identity must expose an RGBD (.tgz) download in the official YCB index",
+    "independent_of_labels": true,
+    "independent_of_candidate_scores": true,
+    "applied_before_any_archive_download": true,
+    "finding": {
+      "excluded_identity": "028_skillet_lid",
+      "official_rgbd_status": "N/A",
+      "replacement_identity": "044_flat_screwdriver",
+      "replacement_official_rgbd_status": "available"
+    }
+  },
+  "deterministic_reselection": {
+    "rule": "among scientifically eligible singleton identities that also have official RGBD availability, sort by canonical numeric ID and take first 10",
+    "repaired_targets": [
+      "022_windex_bottle",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver",
+      "044_flat_screwdriver"
+    ],
+    "changed_positions": {
+      "removed": "028_skillet_lid",
+      "added": "044_flat_screwdriver"
+    },
+    "view_rule_changed": false,
+    "candidate_changed": false,
+    "labels_used": false
+  },
+  "validation": {
+    "action": "probe all 10 repaired RGBD URLs using the same HEAD/range fallback as R2.10-C2",
+    "pass_rule": "10/10 reachable with positive content length",
+    "verdicts": [
+      "REPAIRED_REMOTE_PREFLIGHT_PASS",
+      "REPAIRED_REMOTE_PREFLIGHT_FAIL"
+    ]
+  },
+  "governance": {
+    "archive_download_performed": false,
+    "extraction_performed": false,
+    "generation_performed": false,
+    "review_labels_accessed": false,
+    "holdout_accessed": false
+  }
+}
