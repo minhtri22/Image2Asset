@@ -1,0 +1,128 @@
+{
+  "stage": "R2.10-C3",
+  "name": "Selective Berkeley RGB-D Acquisition",
+  "status": "PREREGISTERED_NOT_RUN",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "parent": {
+    "c2_1_verdict": "REPAIRED_REMOTE_PREFLIGHT_PASS",
+    "artifact_sha256": "eb2c68d7dcb77057832400beb0554654e4982652d559b3958eab83382fa3915c",
+    "reachable_archives": 10,
+    "total_compressed_bytes": 6460481421,
+    "max_single_archive_bytes": 661259024,
+    "workstation_free_space_bytes": 60741689344
+  },
+  "source": {
+    "family": "berkeley_rgbd",
+    "base_url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/",
+    "url_template": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/{object}/{object}_berkeley_rgbd.tgz",
+    "expected_compressed_bytes": {
+      "022_windex_bottle": 661259024,
+      "030_fork": 631705375,
+      "031_spoon": 631801800,
+      "032_knife": 631855781,
+      "033_spatula": 654707358,
+      "038_padlock": 653438298,
+      "040_large_marker": 631064792,
+      "042_adjustable_wrench": 656231520,
+      "043_phillips_screwdriver": 654157238,
+      "044_flat_screwdriver": 654260235
+    }
+  },
+  "identities": [
+    "022_windex_bottle",
+    "030_fork",
+    "031_spoon",
+    "032_knife",
+    "033_spatula",
+    "038_padlock",
+    "040_large_marker",
+    "042_adjustable_wrench",
+    "043_phillips_screwdriver",
+    "044_flat_screwdriver"
+  ],
+  "frozen_views": [
+    {
+      "view_id": "v00",
+      "camera": "NP1",
+      "angle": 0
+    },
+    {
+      "view_id": "v02",
+      "camera": "NP1",
+      "angle": 180
+    },
+    {
+      "view_id": "v04",
+      "camera": "NP2",
+      "angle": 0
+    },
+    {
+      "view_id": "v06",
+      "camera": "NP2",
+      "angle": 180
+    },
+    {
+      "view_id": "v08",
+      "camera": "NP3",
+      "angle": 0
+    },
+    {
+      "view_id": "v10",
+      "camera": "NP3",
+      "angle": 180
+    },
+    {
+      "view_id": "v12",
+      "camera": "NP4",
+      "angle": 0
+    },
+    {
+      "view_id": "v14",
+      "camera": "NP4",
+      "angle": 180
+    },
+    {
+      "view_id": "v16",
+      "camera": "NP5",
+      "angle": 0
+    },
+    {
+      "view_id": "v18",
+      "camera": "NP5",
+      "angle": 180
+    }
+  ],
+  "acquisition_algorithm": [
+    "process identities sequentially in frozen order",
+    "download exactly one archive at a time",
+    "require HTTP success and exact downloaded byte count equal to C2.1 frozen content length",
+    "compute SHA256 of downloaded archive",
+    "open archive and locate exactly one member for each frozen JPG and exactly one PBM mask member",
+    "member path must contain the frozen object_id; PBM member parent directory must be masks",
+    "extract only the 20 frozen members to exact raw/<object>/<object>/ destinations",
+    "SHA256 every extracted file",
+    "delete archive after successful extraction; delete partial archive on failure",
+    "after all objects, verify 100 RGB + 100 PBM exist and match recorded hashes"
+  ],
+  "resumption": {
+    "allowed": true,
+    "rule": "skip an identity only when its per-object evidence exists and all 20 extracted files still match recorded SHA256 values",
+    "otherwise": "reacquire that identity from source"
+  },
+  "pass_rule": "all 10 identities acquired; every archive size matches frozen C2.1 size; 200 selected members uniquely resolved/extracted/hashed; all temporary archives deleted",
+  "verdicts": [
+    "SELECTIVE_ACQUISITION_PASS",
+    "SELECTIVE_ACQUISITION_FAIL"
+  ],
+  "governance": {
+    "rgba_generation_authorized": false,
+    "reconstruction_authorized": false,
+    "scoring_authorized": false,
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false,
+    "source_view_rule_changed": false,
+    "candidate_changed": false
+  },
+  "next_if_pass": "R2.10-C4 materialize exact 100 RGBA inputs using frozen PBM foreground rule, before any reconstruction or candidate scoring"
+}

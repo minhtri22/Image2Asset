@@ -2521,3 +2521,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Two GitHub attempts failed before runner allocation: `runner_id=0`, no steps/logs; **INFRASTRUCTURE_FAILURE / NO C2.1 VERDICT**.
 - Repaired targets/source rule unchanged; no archive download occurred.
 - Next: run exact repaired 10-URL probe on workstation; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C2.1 PASS / C3 open
+
+- **REPAIRED_REMOTE_PREFLIGHT_PASS**: 10/10 archives reachable; 6,460,481,421 compressed bytes total; no download/extraction/labels. Wrapper rc=2 was obsolete-verdict implementation bug only.
+- R2.10-C3 frozen: sequential one-archive acquisition, exact C2.1 byte-size check, archive/extracted SHA256, extract only 100 RGB + 100 PBM frozen members, delete archives.
+- Next: C3 QA then selective acquisition; no RGBA/reconstruction/scoring; holdout100 SEALED.

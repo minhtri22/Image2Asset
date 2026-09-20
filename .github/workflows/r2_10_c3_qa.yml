@@ -1,0 +1,21 @@
+name: R2.10-C3 Selective Acquisition QA
+on:
+  push:
+    paths:
+      - "contracts/r2_10_c3_selective_acquisition.json"
+      - "docs/R2_10_C3_SELECTIVE_ACQUISITION.md"
+      - "r2_10_c3/**"
+      - "RUN_R2_10_C3_SELECTIVE_ACQUISITION_WINDOWS.ps1"
+      - ".github/workflows/r2_10_c3_qa.yml"
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m py_compile r2_10_c3/selective_acquisition.py r2_10_c3/test_r2_10_c3_contract.py
+      - name: Contract tests
+        run: python r2_10_c3/test_r2_10_c3_contract.py

@@ -81,7 +81,7 @@ def main():
     }
     Path(a.out).write_text(json.dumps(out,indent=2),encoding="utf-8")
     print(json.dumps({k:v for k,v in out.items() if k!="probes"},indent=2))
-    if verdict!="REMOTE_ACQUISITION_PREFLIGHT_PASS":
+    if verdict!="REPAIRED_REMOTE_PREFLIGHT_PASS":
         raise SystemExit(2)
 
 if __name__=="__main__": main()
