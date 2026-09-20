@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D",
-  "status": "D0_1_FORMAL_CLOSED_D1_PREFLIGHT_REQUIRED",
+  "status": "D1_PREFLIGHT_PASS_EXECUTION_AUTHORIZED",
   "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
   "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
   "input_case_count": 100,
@@ -11,7 +11,7 @@
     "HISTORICAL_PIPELINE_PROVENANCE_INCOMPLETE",
     "HISTORICAL_PIPELINE_CHANGED_REQUIRES_QUALIFICATION"
   ],
-  "reconstruction_authorized": false,
+  "reconstruction_authorized": true,
   "scoring_authorized": false,
   "review_labels_access_authorized": false,
   "gt_utility_metrics_access_authorized": false,
@@ -25,7 +25,12 @@
     "contract": "contracts/r2_10_d1_reconstruction_execution.json",
     "preflight": "r2_10_d1/preflight_d1_execution.py",
     "wrapper": "RUN_R2_10_D1_PREFLIGHT_WINDOWS.ps1",
-    "execution_authorized": false,
-    "independent_preflight_review_required": true
+    "execution_authorized": true,
+    "independent_preflight_review_required": true,
+    "preflight_verdict": "D1_PREFLIGHT_PASS",
+    "preflight_report_sha256": "be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e",
+    "frozen_contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
+    "authorization_artifact": "contracts/r2_10_d1_execution_authorization.json",
+    "execution_scope": "TripoSR reconstruction only"
   }
 }
