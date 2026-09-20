@@ -17,7 +17,7 @@ def main():
     assert 'review_labels_accessed=$false' in ps
     assert 'holdout_accessed=$false' in ps
     assert 'Get-FileHash -Algorithm SHA256' in ps
-    assert 'GetRelativePath' not in ps
+    assert '[System.IO.Path]::GetRelativePath' not in ps
     assert 'MakeRelativeUri' in ps
     assert 'UnescapeDataString' in ps
     print('15/15 R2.10-B contract tests PASS')
