@@ -2679,3 +2679,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Local aggregate inspection found 100 unique case IDs and 100 recorded artifact SHA-256 values. The aggregate run itself completed in ~5 s because the 95 resume artifacts were already represented by valid existing resume evidence; therefore aggregate completion alone is not used to formal-close D1.
 - Resume95 authorization is consumed and disabled. No further reconstruction is authorized.
 - Independent zero-inference audit is now required to re-hash 100 inputs, 100 GLBs and per-case evidence; validate GLB structure/runtime provenance; and emit a canonical ordered `artifact_set_sha256`. Downstream scoring/labels/GT/threshold/holdout remain forbidden.
+
+
+---
+
+## 2026-09-20 — R2.10-D1 formal close / D2 preflight opened
+
+- Independent D1 evidence audit PASS: report SHA-256 `a1b987027ee7a0911d95237a1afff36834bee242c5ccdf3ca4dc4c3aadd6ff8b`; 209/209 checks PASS; 100/100 GLBs verified; 100 unique artifact hashes; 59,567,720 bytes total.
+- Canonical reconstruction corpus locked as `artifact_set_sha256=3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0`. D1 is formally closed; all reconstruction authorizations remain consumed.
+- Opened R2.10-D2 only as `PREFLIGHT_REQUIRED`. D2 exact-reuses the historical neutral renderer, pinned DINO ViT-B/16 and pinned XFeat implementation. No Blender render or specialist scoring is yet authorized.
+- D2 scope is raw label-free specialist score generation only. ECDF application, conjunctive joint score, labels, GT utility, threshold selection and holdout100 remain forbidden/SEALED.
