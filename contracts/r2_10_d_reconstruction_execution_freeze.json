@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D",
-  "status": "D1_F1_SINGLE_REPLAY_AUTHORIZED_FULL_RESUME_SUSPENDED",
+  "status": "D1_F1_REPLAY_RESOLVED_RESUME95_AUTHORIZED",
   "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
   "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
   "input_case_count": 100,
@@ -32,7 +32,7 @@
     "frozen_contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
     "authorization_artifact": "contracts/r2_10_d1_execution_authorization.json",
     "execution_scope": "TripoSR reconstruction only",
-    "execution_suspended": true,
+    "execution_suspended": false,
     "partial_success_count": 4,
     "failed_count": 1,
     "failed_case_id": "022_windex_bottle__v08",
@@ -40,11 +40,17 @@
     "failed_worker_rc_hex": "0xC000070A",
     "retry_authorized": false,
     "forensics_protocol": "docs/R2_10_D1_F1_FAILURE_FORENSICS_PROTOCOL.md",
-    "f1_adjudication": "PROCESS_RUNTIME_CRASH_BEFORE_INFERENCE / TRANSIENT-HYPOTHESIS",
+    "f1_adjudication": "REPLAY_RESOLVED_TRANSIENT_RUNTIME_EVENT",
     "f1_single_replay_authorization": "contracts/r2_10_d1_f1_replay_authorization.json",
     "f1_single_replay_case": "022_windex_bottle__v08",
     "f1_single_replay_attempt_number": 2,
-    "f1_single_replay_authorized": true,
-    "full_resume_authorized": false
+    "f1_single_replay_authorized": false,
+    "full_resume_authorized": false,
+    "f1_single_replay_consumed": true,
+    "replay_report_sha256": "fe2a56a3c387432f156fd5192576dbde0e664f3137c6f875830e7388953ce07d",
+    "replay_artifact_sha256": "7358fd634a1840145fb2e3bbeac7bd2fe039b07840576530b294b0fcfb919e87",
+    "resume95_authorization": "contracts/r2_10_d1_resume95_authorization.json",
+    "resume95_authorized": true,
+    "remaining_case_count": 95
   }
 }
