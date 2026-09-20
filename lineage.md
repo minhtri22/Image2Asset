@@ -2418,3 +2418,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Compile PASS; contract 10/10 PASS; label-free ECDF reference frozen/archived.
 - Fresh generation/review still forbidden; source-view contract unresolved.
 - Next: workstation staged500 provenance audit; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-A provenance audit
+
+- Inventory PASS: 500 PNG = 25 objects × 20 views `v00..v19`; no labels/holdout/generation.
+- Source-view mapping still unresolved; manifest + download provenance identified on workstation.
+- Next: R2.10-B reconstruct exact `vNN → raw source/frame`; fresh generation remains forbidden.

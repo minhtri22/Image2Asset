@@ -1,0 +1,21 @@
+name: R2.10-B Source-View Reconstruction QA
+on:
+  push:
+    paths:
+      - "contracts/r2_10_b_source_view_reconstruction.json"
+      - "docs/R2_10_B_SOURCE_VIEW_RECONSTRUCTION_PROTOCOL.md"
+      - "RUN_R2_10_B_SOURCE_VIEW_RECONSTRUCTION_WINDOWS.ps1"
+      - "r2_10_b/**"
+      - ".github/workflows/r2_10_b_qa.yml"
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile tests
+        run: python -m py_compile r2_10_b/test_r2_10_b_contract.py
+      - name: Contract tests
+        run: python r2_10_b/test_r2_10_b_contract.py

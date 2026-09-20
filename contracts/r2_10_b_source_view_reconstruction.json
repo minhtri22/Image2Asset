@@ -1,0 +1,64 @@
+{
+  "stage": "R2.10-B",
+  "name": "Source-View Contract Reconstruction",
+  "status": "PREREGISTERED_NOT_RUN",
+  "purpose": "reconstruct how staged500 v00..v19 map to original YCB source frames/views before any fresh-development generation",
+  "parent_audit": {
+    "artifact": "evidence/r2_10_a/SOURCE_PROVENANCE_AUDIT.json",
+    "observed_pngs": 500,
+    "observed_objects": 25,
+    "observed_views_per_object": 20,
+    "observed_view_ids": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04",
+      "v05",
+      "v06",
+      "v07",
+      "v08",
+      "v09",
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17",
+      "v18",
+      "v19"
+    ],
+    "labels_accessed": false,
+    "holdout_accessed": false,
+    "generation_performed": false
+  },
+  "required_sources": [
+    "D:\\I2A\\r2-ycb\\staged500\\manifest.json",
+    "D:\\I2A\\r2-ycb\\DOWNLOAD_PROVENANCE.json",
+    "raw completion metadata for the frozen R2.10-A fresh-development identities"
+  ],
+  "pass_requirements": [
+    "staged500 manifest parses successfully",
+    "download provenance parses successfully",
+    "all 500 staged cases are represented or exactly reconcilable with the manifest",
+    "each staged case can be traced to an original raw source frame/image or an exact deterministic source-frame rule",
+    "the v00..v19 mapping is invariant/reproducible across object identities or any object-specific mapping is fully explicit",
+    "no review label, GT utility metric, or sealed-holdout evidence is used"
+  ],
+  "verdicts": [
+    "SOURCE_VIEW_CONTRACT_RECONSTRUCTED",
+    "SOURCE_VIEW_PROVENANCE_INSUFFICIENT",
+    "SOURCE_VIEW_PROVENANCE_INCONSISTENT"
+  ],
+  "governance": {
+    "fresh_case_generation_authorized": false,
+    "human_review_authorized": false,
+    "candidate_evaluation_authorized": false,
+    "no_view_rule_invention": true,
+    "holdout100": "SEALED"
+  },
+  "next_if_pass": "freeze a deterministic 10-view subset/rule prospectively, then authorize fresh-development case generation",
+  "next_if_fail": "do not generate fresh cases; define a new source-view acquisition contract prospectively on a new dataset lineage"
+}
