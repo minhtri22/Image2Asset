@@ -14,10 +14,11 @@
     },
     "dino_per_view": {
       "path": "evidence/r2_4_b_fmd/PER_VIEW_SCORES.csv",
-      "git_blob_sha": "86cb8ba407d03e0910947118338e09ea162b5fcd",
+      "git_blob_sha": "23c1a5c6f57b40209165c360eb5a3b255c62150e",
       "archive_repair": {
-        "reason": "previous repository snapshot was truncated during archival; restored from original 3121-line workstation upload before any R2.8-A label attachment",
+        "reason": "previous repository snapshot lost newlines at connector chunk boundaries; restored from original 3121-line workstation upload before any R2.8-A label attachment",
         "original_workstation_sha256": "31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf",
+        "restored_git_blob_sha": "23c1a5c6f57b40209165c360eb5a3b255c62150e",
         "scientific_contract_change": false
       }
     },
@@ -28,7 +29,13 @@
     },
     "xfeat_pair_scores": {
       "path": "evidence/r2_7_a/po_xfeat_pair_scores_unlabeled.csv",
-      "git_blob_sha": "4f6b46c61e135581dbf2368f3486733480273ce1"
+      "git_blob_sha": "997f1f9e2a320ee1ea99d945ce4147a25c894d38",
+      "archive_repair": {
+        "reason": "previous repository snapshot lost newlines at connector chunk boundaries; restored from original 3121-line workstation upload before any R2.8-A label attachment",
+        "original_workstation_sha256": "0a8c4f5669cce333d9d7242765cf97e61fe81a50132a79a946c84bb8f74364dc",
+        "restored_git_blob_sha": "997f1f9e2a320ee1ea99d945ce4147a25c894d38",
+        "scientific_contract_change": false
+      }
     },
     "labels": {
       "path": "inputs/FROZEN_REVIEW_LABELS_METRICS.csv",

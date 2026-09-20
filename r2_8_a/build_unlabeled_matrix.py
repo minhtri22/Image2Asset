@@ -5,9 +5,9 @@ from pathlib import Path
 
 PINS={
 'evidence/r2_4_b_fmd/CASE_SUMMARIES_UNLABELED.csv':'dfd906b0739a516b72e7b0e4400e7f889c58ec20',
-'evidence/r2_4_b_fmd/PER_VIEW_SCORES.csv':'86cb8ba407d03e0910947118338e09ea162b5fcd',
+'evidence/r2_4_b_fmd/PER_VIEW_SCORES.csv':'23c1a5c6f57b40209165c360eb5a3b255c62150e',
 'evidence/r2_7_a/po_xfeat_scores_unlabeled.csv':'ccfb907b534c30c7c391f542de4396ecd24188b1',
-'evidence/r2_7_a/po_xfeat_pair_scores_unlabeled.csv':'4f6b46c61e135581dbf2368f3486733480273ce1',
+'evidence/r2_7_a/po_xfeat_pair_scores_unlabeled.csv':'997f1f9e2a320ee1ea99d945ce4147a25c894d38',
 }
 
 def git_blob(path):
