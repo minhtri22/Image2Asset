@@ -43,6 +43,9 @@ def check_file(path:Path, expected:str)->dict:
     return {"path":str(path),"exists":True,"expected_sha256":expected,"actual_sha256":actual,
             "status":"PASS" if actual==expected else "HASH_MISMATCH"}
 
+def normalize_commit_marker(text:str)->str:
+    return text.lstrip("\ufeff").strip().lower()
+
 def git_head(repo:Path)->str|None:
     try:
         q=subprocess.run(["git","-C",str(repo),"rev-parse","HEAD"],capture_output=True,text=True,check=True,timeout=10)
@@ -117,7 +120,7 @@ def main()->int:
                    "status":"PASS" if head==EXPECTED_TRIPOSR_COMMIT else ("MISSING" if head is None else "COMMIT_MISMATCH")})
     commit_file=runtime/"TRIPOSR_COMMIT.txt"
     if commit_file.exists():
-        val=commit_file.read_text(encoding="utf-8",errors="replace").lstrip("\ufeff").strip().lower()
+        val=normalize_commit_marker(commit_file.read_text(encoding="utf-8",errors="replace"))
         checks.append({"check":"runtime_commit_marker","path":str(commit_file),"actual":val,
                        "expected":EXPECTED_TRIPOSR_COMMIT,"status":"PASS" if val==EXPECTED_TRIPOSR_COMMIT else "CONTENT_MISMATCH"})
     else:
