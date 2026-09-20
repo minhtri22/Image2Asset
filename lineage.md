@@ -2327,3 +2327,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Target support: lower 95% CI of oracle gain over better single model > 0; bootstrap 2000, seed 20260922.
 - No weighted fusion, no candidate promotion, holdout100 SEALED.
 - Next: GitHub-hosted diagnostic run.
+
+---
+
+## 2026-09-20 — R2.8-A attempt 1
+
+- Pre-label build stopped: archived DINO per-view CSV was truncated; **NO DIAGNOSTIC VERDICT**.
+- Restored full 3120-row workstation artifact; protocol/support rule unchanged.
+- Next: rerun R2.8-A.

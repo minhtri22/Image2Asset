@@ -3,7 +3,7 @@
   "current_stage": "R2.8-A",
   "current_protocol": "DINO-XFeat complementarity matrix diagnostic",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+  "status": "PREREGISTERED_DIAGNOSTIC_REPAIRED_RERUN_PENDING",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.8-A complementarity diagnostic in GitHub Actions; archive result; no fusion candidate regardless of this diagnostic run",
+  "next_action": "rerun unchanged R2.8-A complementarity diagnostic after restoring full DINO per-view evidence archive",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -343,6 +343,15 @@
       "unit": "object identity"
     },
     "target_support_rule": "lower 95% CI of oracle_gain > 0",
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "workstation_or_ci_attempt_1": "PRE_LABEL_INPUT_ARCHIVE_TRUNCATION_NO_DIAGNOSTIC_VERDICT",
+    "archive_repair": {
+      "artifact": "evidence/r2_4_b_fmd/PER_VIEW_SCORES.csv",
+      "original_workstation_rows": 3120,
+      "original_workstation_sha256": "31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf",
+      "restored_git_blob_sha": "86cb8ba407d03e0910947118338e09ea162b5fcd",
+      "labels_accessed_before_failure": false,
+      "scientific_contract_change": false
+    }
   }
 }

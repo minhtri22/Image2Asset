@@ -14,7 +14,12 @@
     },
     "dino_per_view": {
       "path": "evidence/r2_4_b_fmd/PER_VIEW_SCORES.csv",
-      "git_blob_sha": "7bfdda8b2142a815057eebc390cff596fa0d85bc"
+      "git_blob_sha": "86cb8ba407d03e0910947118338e09ea162b5fcd",
+      "archive_repair": {
+        "reason": "previous repository snapshot was truncated during archival; restored from original 3121-line workstation upload before any R2.8-A label attachment",
+        "original_workstation_sha256": "31a5d72c6cb3022cda279cff1491b9853725e910271703275758a3d9b4852fcf",
+        "scientific_contract_change": false
+      }
     },
     "xfeat_case_scores": {
       "path": "evidence/r2_7_a/po_xfeat_scores_unlabeled.csv",
