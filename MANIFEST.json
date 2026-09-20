@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-C3",
-  "current_protocol": "selective Berkeley RGB-D acquisition",
+  "current_stage": "R2.10-C4-A",
+  "current_protocol": "historical RGBA materializer qualification",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_C3_GITHUB_RUNNER_INFRA_FAILURE_READY_FOR_LOCAL_QA",
+  "status": "PREREGISTERED_NOT_RUN",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_C3_QA_WINDOWS.ps1; only local QA PASS may authorize RUN_R2_10_C3_SELECTIVE_ACQUISITION_WINDOWS.ps1",
+  "next_action": "workstation: git pull; run RUN_R2_10_C4_A_WINDOWS.ps1; only RGBA_MATERIALIZER_QUALIFIED may authorize C4-B fresh 100-case RGBA materialization",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -963,7 +963,7 @@
     }
   },
   "r2_10_c3": {
-    "status": "GITHUB_RUNNER_ALLOCATION_INFRASTRUCTURE_FAILURE_READY_FOR_LOCAL_QA",
+    "status": "ADJUDICATED_SELECTIVE_ACQUISITION_PASS",
     "identities": [
       "022_windex_bottle",
       "030_fork",
@@ -1000,6 +1000,30 @@
       "steps": [],
       "verdict": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
       "scientific_contract_changed": false
+    },
+    "final_result": {
+      "verdict": "SELECTIVE_ACQUISITION_PASS",
+      "artifact_sha256": "292f425bbc4b2ec2fd91a49a5eec88e30aec6a59ccf9925ce76a3a1c5edb10c3",
+      "artifact_size_bytes": 91917,
+      "completed_objects": 10,
+      "rgb_count": 100,
+      "mask_count": 100,
+      "temporary_archives_remaining": [],
+      "rgba_generation_performed": false,
+      "reconstruction_performed": false,
+      "scoring_performed": false,
+      "review_labels_accessed": false,
+      "gt_utility_metrics_accessed": false,
+      "holdout_accessed": false,
+      "local_qa": "11/11 PASS"
     }
+  },
+  "r2_10_c4_a": {
+    "status": "PREREGISTERED_NOT_RUN",
+    "historical_cases": 500,
+    "manifest_sha256": "b969572d36a8a4af0a0ff36a9ab4fc71a5c04d2e2cc0f983794208cafa920a0f",
+    "qualification": "derive one global historical RGBA policy and require 500/500 pixel-exact parity",
+    "fresh_rgba_materialization_authorized": false,
+    "holdout100": "SEALED"
   }
 }

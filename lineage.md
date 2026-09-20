@@ -2537,3 +2537,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - GitHub C3 QA failed before runner allocation: no steps executed; **INFRASTRUCTURE_FAILURE / NO QA VERDICT**.
 - C3 contract/acquisition code unchanged. Added mandatory workstation compile + 11/11 contract-test wrapper.
 - Next: local C3 QA; only PASS authorizes selective download; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C3 PASS / C4-A open
+
+- C3 local QA 11/11 PASS; **SELECTIVE_ACQUISITION_PASS**: 10/10 objects, 100 RGB + 100 PBM, zero temporary archives; no RGBA/reconstruction/scoring/labels.
+- C4-A frozen: derive historical RGBA pixel rule from 500 staged cases; require 500/500 pixel-exact parity under one global policy.
+- Next: workstation C4-A qualification; fresh RGBA remains forbidden; holdout100 SEALED.

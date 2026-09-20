@@ -1,0 +1,2230 @@
+{
+  "stage": "R2.10-C3",
+  "status": "COMPLETE",
+  "verdict": "SELECTIVE_ACQUISITION_PASS",
+  "objects": [
+    "022_windex_bottle",
+    "030_fork",
+    "031_spoon",
+    "032_knife",
+    "033_spatula",
+    "038_padlock",
+    "040_large_marker",
+    "042_adjustable_wrench",
+    "043_phillips_screwdriver",
+    "044_flat_screwdriver"
+  ],
+  "frozen_views": [
+    {
+      "view_id": "v00",
+      "camera": "NP1",
+      "angle": 0
+    },
+    {
+      "view_id": "v02",
+      "camera": "NP1",
+      "angle": 180
+    },
+    {
+      "view_id": "v04",
+      "camera": "NP2",
+      "angle": 0
+    },
+    {
+      "view_id": "v06",
+      "camera": "NP2",
+      "angle": 180
+    },
+    {
+      "view_id": "v08",
+      "camera": "NP3",
+      "angle": 0
+    },
+    {
+      "view_id": "v10",
+      "camera": "NP3",
+      "angle": 180
+    },
+    {
+      "view_id": "v12",
+      "camera": "NP4",
+      "angle": 0
+    },
+    {
+      "view_id": "v14",
+      "camera": "NP4",
+      "angle": 180
+    },
+    {
+      "view_id": "v16",
+      "camera": "NP5",
+      "angle": 0
+    },
+    {
+      "view_id": "v18",
+      "camera": "NP5",
+      "angle": 180
+    }
+  ],
+  "expected_archive_bytes": {
+    "022_windex_bottle": 661259024,
+    "030_fork": 631705375,
+    "031_spoon": 631801800,
+    "032_knife": 631855781,
+    "033_spatula": 654707358,
+    "038_padlock": 653438298,
+    "040_large_marker": 631064792,
+    "042_adjustable_wrench": 656231520,
+    "043_phillips_screwdriver": 654157238,
+    "044_flat_screwdriver": 654260235
+  },
+  "completed_objects": [
+    "022_windex_bottle",
+    "030_fork",
+    "031_spoon",
+    "032_knife",
+    "033_spatula",
+    "038_padlock",
+    "040_large_marker",
+    "042_adjustable_wrench",
+    "043_phillips_screwdriver",
+    "044_flat_screwdriver"
+  ],
+  "object_evidence": [
+    {
+      "stage": "R2.10-C3",
+      "object_id": "022_windex_bottle",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/022_windex_bottle/022_windex_bottle_berkeley_rgbd.tgz",
+        "bytes": 661259024,
+        "sha256": "f29cab1f244ac96e07f4bb458db2bed87a7046a154182ab23769f5ace49dbf52"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP1_0.jpg",
+          "archive_member_size": 1005454,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP1_0.jpg",
+          "sha256": "31789681034319614fb736159d7f787627230495b785eb12da8c4ffc7f234623"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP1_0_mask.pbm",
+          "sha256": "44fe02375c7a81944c44eb608fca7e5715d334a2affe2e346441fdbd7aa7c2b9"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP1_180.jpg",
+          "archive_member_size": 1020876,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP1_180.jpg",
+          "sha256": "0d60059602448a30d31a616ea63ba5f3d10471ae38171f382cfd599ded9fa83a"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP1_180_mask.pbm",
+          "sha256": "df2c5c445dba49b561c951a7575eeac45857a0e49fbd99f3a5704401842dbc56"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP2_0.jpg",
+          "archive_member_size": 1012872,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP2_0.jpg",
+          "sha256": "a1e6416587ca0319d10b1d32abd27aa476a9d5167c26b3e9fe912e5d09fa0a38"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP2_0_mask.pbm",
+          "sha256": "9bdf3fd436ed33e45224f52d7664390c604865741657bab6852c69e1b43983e7"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP2_180.jpg",
+          "archive_member_size": 1021651,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP2_180.jpg",
+          "sha256": "057a3ad0e813d99e650e2d661b062029285da7495d9a319a6a9cbcfd8c9a7ba2"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP2_180_mask.pbm",
+          "sha256": "7a6baa2d828a65999e170a9fb1ae3294addcf640e4b54cbfcc87c1d1ce5029cf"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP3_0.jpg",
+          "archive_member_size": 1025928,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP3_0.jpg",
+          "sha256": "dd474384eaea718e4eed62191f3d48afd77972615af4ac4b6c3a3655b103f939"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP3_0_mask.pbm",
+          "sha256": "c93560295d888f738526fff123d66f9ec8288fb8552d411116faf96e9a575c11"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP3_180.jpg",
+          "archive_member_size": 1030925,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP3_180.jpg",
+          "sha256": "aff9d4e6db626e671d02021a1da7652b1847308ae024102d8e410992fe645df5"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP3_180_mask.pbm",
+          "sha256": "d8707220d38c79b9ab1651bd90cae2ed7aed510e286b722b6d475f08cb599cae"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP4_0.jpg",
+          "archive_member_size": 1004249,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP4_0.jpg",
+          "sha256": "2745c51f914d43237ff85978e1d9ba4d5bec3228e362c909a957d760851ab7e3"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP4_0_mask.pbm",
+          "sha256": "a0c5c9d75f108493773a6592afd1ca4d28643f174fe9583f54156a92d38af5ac"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP4_180.jpg",
+          "archive_member_size": 1001424,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP4_180.jpg",
+          "sha256": "c6d9309b2a7c1fc28dd3651420dd6d20b75cea5b218341a51c593b46a52a9fdb"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP4_180_mask.pbm",
+          "sha256": "9ff12a74238d7e506a47a8a16279749af10bd959b8ab8bd0b9f7ede95f0543ee"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP5_0.jpg",
+          "archive_member_size": 960974,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP5_0.jpg",
+          "sha256": "8f818d933cbedbe157d8cb074ac6e8e8eb9ac76a0ea3c3616dcb64663d226e17"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP5_0_mask.pbm",
+          "sha256": "232a78c13316cd08dbbfc5abff227004f63d91d23e8ae0c60a1317523dc3c30f"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "022_windex_bottle/NP5_180.jpg",
+          "archive_member_size": 945355,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\NP5_180.jpg",
+          "sha256": "ffe8b073cefded6500819b9df31076dbb2bd70295e6b0599d0061edfa0124dda"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "022_windex_bottle/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\022_windex_bottle\\022_windex_bottle\\masks\\NP5_180_mask.pbm",
+          "sha256": "51a5dc121c0687a5aba6196693b7e6e6652c9023f8de71f65f5f9417d0a5c0d2"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "030_fork",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/030_fork/030_fork_berkeley_rgbd.tgz",
+        "bytes": 631705375,
+        "sha256": "5e78c74eb2f04516808b9d152a470e74b92ea3f41c2fe207b4c9b26bbe4a89c6"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP1_0.jpg",
+          "archive_member_size": 970289,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP1_0.jpg",
+          "sha256": "d6dac9a81c6d5c47c016dc213df6ba40c2384a2d10b671f1fb49454e4dcc290d"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP1_0_mask.pbm",
+          "sha256": "564cadc0cf001796b6a829d9bec1364689c5140f9aedb3193b40d365ddd106f6"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP1_180.jpg",
+          "archive_member_size": 989940,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP1_180.jpg",
+          "sha256": "d96bad54f4b5dd8234e46ec0ae07af5c4c262fd4c2faec262a52dcba1748ca04"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP1_180_mask.pbm",
+          "sha256": "315954c04e4e26cebe3b9f385b9ebee90c4460b6771cb03c28902de3ff8cd9f3"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP2_0.jpg",
+          "archive_member_size": 994281,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP2_0.jpg",
+          "sha256": "1821f4e2a17acdeb28d378e786f403da6190c387055b2ff643705dec032e51de"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP2_0_mask.pbm",
+          "sha256": "9240d403f44c727bf80ca36a321be51bd3a258dc0c3bdc46ef6e6aaa98fd65f3"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP2_180.jpg",
+          "archive_member_size": 1003339,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP2_180.jpg",
+          "sha256": "6c3365e459f9410ab9d191e8ca19d066ea1fba74c782d7a08db867f096193b9a"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP2_180_mask.pbm",
+          "sha256": "4bd506ba42d149b065cd260a7949b8a575c42ed10ba6ffd3127cee88ca721958"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP3_0.jpg",
+          "archive_member_size": 992423,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP3_0.jpg",
+          "sha256": "e22ed27f9d1412e003c6dfcb7cbca8d99eb066df599e6d22730b541598eb399a"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP3_0_mask.pbm",
+          "sha256": "11371801d5339e5426d7f0840d34cd59ba7a584a1d0983d5a916757f985971b9"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP3_180.jpg",
+          "archive_member_size": 989644,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP3_180.jpg",
+          "sha256": "ce87094db509fa518e7395c70b0191ded258ebce19914f52bf74a2a0ecd1db00"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP3_180_mask.pbm",
+          "sha256": "2120e80696920d98ec2cb8da5f3fef15fc143c731762d036b372982a4142e93e"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP4_0.jpg",
+          "archive_member_size": 979019,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP4_0.jpg",
+          "sha256": "f21a09816f1a1ca334c5dc9ea450120fb93ed6c28d961cffa73f723152a60521"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP4_0_mask.pbm",
+          "sha256": "7b013e28804f5729fc04afcf269eff2a41a958f46dba046a9bc96cf2c1ce554b"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP4_180.jpg",
+          "archive_member_size": 987036,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP4_180.jpg",
+          "sha256": "debe9c4293f9e8b823b4e7e277ffffa2214a2b11030cee0bc8cc7b776dfc3c50"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP4_180_mask.pbm",
+          "sha256": "6bbad1e469e8be0166df9f0a32d149c5a1fc157cc259ba748f9f6e34c411fdaf"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "030_fork/NP5_0.jpg",
+          "archive_member_size": 867506,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP5_0.jpg",
+          "sha256": "0c903c65328e57cc3e2de053347899da559a12557d62584150311767d3f33f52"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP5_0_mask.pbm",
+          "sha256": "c9bd0d907e7a89e7aaffbeb9465550ef2d45f5e8de487964573f5276399c1b7b"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,          "kind": "rgb",
+          "archive_member": "030_fork/NP5_180.jpg",
+          "archive_member_size": 869068,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\NP5_180.jpg",
+          "sha256": "ea0daf1639e718ee13fd65f2fc1b51598b6e64fb6cc9cf06707be11076416576"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "030_fork/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\030_fork\\030_fork\\masks\\NP5_180_mask.pbm",
+          "sha256": "7b27cb62c631d818447babb6e1fff0eee49b7ea4a277cb231caaf8fdcf704697"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "031_spoon",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/031_spoon/031_spoon_berkeley_rgbd.tgz",
+        "bytes": 631801800,
+        "sha256": "ffa5049c69288123a3118bfbfc24b27318678ac3fdf68fbbf5758af3940cee32"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP1_0.jpg",
+          "archive_member_size": 970629,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP1_0.jpg",
+          "sha256": "8f4efe60a2724ac9cb25bb202878598c6b95d6c92ada9380d1e9ffb563c0f9c8"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP1_0_mask.pbm",
+          "sha256": "d85b80c26c442d8400df0dde553c1a1e6b300eed51be9835d3edc5b379177509"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP1_180.jpg",
+          "archive_member_size": 989852,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP1_180.jpg",
+          "sha256": "70246c47515995c942a9dfe0cda1b023e76dfc3eaa1c96eaa50ae75e8875e0d9"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP1_180_mask.pbm",
+          "sha256": "7301004b9f791c057e221c340dad1787aaaafb43a1d519db864014e20d55426e"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP2_0.jpg",
+          "archive_member_size": 981944,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP2_0.jpg",
+          "sha256": "d9c3ef353c33d89646d2885cc268baed4d0bcfb01b5389444f2373695d1927fb"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP2_0_mask.pbm",
+          "sha256": "e3f29f0a65c128af6398f82999f0979870e3866c97251df912048063ec43944b"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP2_180.jpg",
+          "archive_member_size": 1003665,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP2_180.jpg",
+          "sha256": "a5284a3efe6423c2145a0a4806bf66d8a16a2ccb7d9dbb74f74d7d8e1aee8e94"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP2_180_mask.pbm",
+          "sha256": "01a0a749c115b0d142d12f20d5e91400cb6096b396d2f30a91395199fde7d82f"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP3_0.jpg",
+          "archive_member_size": 991898,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP3_0.jpg",
+          "sha256": "b3f80007dfad660fad8b6c9dfe5111c198d9512c42b8134e46f89e7f1ec6734f"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP3_0_mask.pbm",
+          "sha256": "fa1d20136481123822a07c232ea5147be4d7579b1df38c97f512d4c1e41f0489"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP3_180.jpg",
+          "archive_member_size": 990069,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP3_180.jpg",
+          "sha256": "b310a312c33cee53fa07afa6ebce2185674febada5e2782b4335f88b59166a57"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP3_180_mask.pbm",
+          "sha256": "1e0e25d60e959ee0c5848b55a3dcddfd6ae0577752dccd871b859d3be18e0ebc"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP4_0.jpg",
+          "archive_member_size": 980121,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP4_0.jpg",
+          "sha256": "910c0191fb7ed4f436e3463a6134eb52baf824b962fe4d67cf9220511c0ec09f"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP4_0_mask.pbm",
+          "sha256": "5211e5f340da36a87cbf2865ee0a618b6e0e66d1d370137f4048debd8474b754"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP4_180.jpg",
+          "archive_member_size": 987945,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP4_180.jpg",
+          "sha256": "b914dd23794136a1dca736a93f5c28b387fa6302a8bbf1a404a18d38a28074a4"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP4_180_mask.pbm",
+          "sha256": "8851bd7bb66c519e9734f5d59c3969852d19833958b2fda84f7b3a3ef0ad97e8"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP5_0.jpg",
+          "archive_member_size": 876676,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP5_0.jpg",
+          "sha256": "713adf9c77213b184b11ee9e79bd3e3ab913b1364d67766a16fa069e07490eb2"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP5_0_mask.pbm",
+          "sha256": "11d5f6e7447048789951df5dcba827c21eec4939904fee4df2e0370dc302cc20"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "031_spoon/NP5_180.jpg",
+          "archive_member_size": 869578,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\NP5_180.jpg",
+          "sha256": "7e31e8b6489c522f81d62e62da3a79aea173c6b0c10bd5bf9999c01a228054f1"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "031_spoon/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\031_spoon\\031_spoon\\masks\\NP5_180_mask.pbm",
+          "sha256": "c4db872d157889cda3d06b987d87b2ff872853116b3b80333e130c876eec3833"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "032_knife",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/032_knife/032_knife_berkeley_rgbd.tgz",
+        "bytes": 631855781,
+        "sha256": "57d467ebda87543ec12c89d601c0aa29c6437fe9a3791e3156304ba569b5270f"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP1_0.jpg",
+          "archive_member_size": 969782,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP1_0.jpg",
+          "sha256": "04f58427b55b262ff691433d65bec4c34e55e04d7f4becb49aa56a86605dd26d"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP1_0_mask.pbm",
+          "sha256": "30e029b018d17ae5046edf69640f812f5043e9550de3eef2f178017b33ed6e80"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP1_180.jpg",
+          "archive_member_size": 991073,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP1_180.jpg",
+          "sha256": "85741cd336754a68a9d8b1e03b365e20c199448310acd45f08979c2da84ae9b0"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP1_180_mask.pbm",
+          "sha256": "f7fdcb2b59b9f0471abc7d326efa41eecbc64a6f530bbe0ee1a5a6f35f818f29"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP2_0.jpg",
+          "archive_member_size": 980386,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP2_0.jpg",
+          "sha256": "9a18bea3b4fcfac566ce1db51b0182b593c5ab9757ed01d5bf48fed42054f4be"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP2_0_mask.pbm",
+          "sha256": "f556d54a985b6aeb389bd35506b746118675f1b35b9b1a8e2f8608b5d7e81eae"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP2_180.jpg",
+          "archive_member_size": 1004990,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP2_180.jpg",
+          "sha256": "b43a5e41fda01db9d8229004ed93b6ae6b04608399fab2d2aabfec972af4bbd9"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP2_180_mask.pbm",
+          "sha256": "3a391a704efeae63658a595c9e8b2fcc07c02d35afa7c904246b1deb6a0ff015"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP3_0.jpg",
+          "archive_member_size": 993247,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP3_0.jpg",
+          "sha256": "ae30cee358b487d307134e9e230bea0694badf6cb4c2a5f6d0c100508a52e067"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP3_0_mask.pbm",
+          "sha256": "379d599ef4637d3e7fcac84c048b6ea98eb35e15feda2b0887b963168453e089"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP3_180.jpg",
+          "archive_member_size": 992754,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP3_180.jpg",
+          "sha256": "c8e1ece9b364b7820ce95b04f7f9d81829bea795c87c16a8c1da1a449442e9ec"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP3_180_mask.pbm",
+          "sha256": "d48af0a55177961f642824086b24a61583d910e81fe208fd3c282919dc6edc88"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP4_0.jpg",
+          "archive_member_size": 981280,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP4_0.jpg",
+          "sha256": "a66c7ec926ad9f8548b524663664779d5e983f394f12a5cbc63c0f9694f78e6e"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP4_0_mask.pbm",
+          "sha256": "5a0673a4cd0c3facece0b3c217f3e879f52f273f343e5022de3a342ca5a40454"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP4_180.jpg",
+          "archive_member_size": 988998,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP4_180.jpg",
+          "sha256": "53e4c0d1568ec1c9e28afe587c3388baeb8458031a4da2e70658203a660ea6f0"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP4_180_mask.pbm",
+          "sha256": "65f6c660311ae24015a8d4b6ed179aa74f4548d18c39c5f5766d4b548d00c343"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP5_0.jpg",
+          "archive_member_size": 874270,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP5_0.jpg",
+          "sha256": "bafb533322646af5166fdb7ac8369d138e20738220db2544e9b9fc8548a9466e"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP5_0_mask.pbm",
+          "sha256": "6ff9f6719d665a9092855fd0dfd007c26156336cfa3579c19e2d6acb78f613cd"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "032_knife/NP5_180.jpg",
+          "archive_member_size": 870401,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\NP5_180.jpg",
+          "sha256": "259d80a71b79bfa544422f3e463bcb65322608d8f090302ff67cd3637baf7048"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "032_knife/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\032_knife\\032_knife\\masks\\NP5_180_mask.pbm",
+          "sha256": "523446a47db2de7360a83ecf39a449829cb8e69be2b21c73c40ed30b0444b0d0"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "033_spatula",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/033_spatula/033_spatula_berkeley_rgbd.tgz",
+        "bytes": 654707358,
+        "sha256": "84ba002a08b2fa18344f4ba9a0762b8fc3934c7d21129fca8f566e7a70fdf390"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP1_0.jpg",
+          "archive_member_size": 986684,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP1_0.jpg",
+          "sha256": "064de386b242ea0e417c456466eb32240f8f44139fd148d8ae156b620df430d7"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP1_0_mask.pbm",
+          "sha256": "ef2f3c65e63db3c82fd2da1b89c562e509009e659cf631d1ed8eac4db811389c"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP1_180.jpg",
+          "archive_member_size": 999709,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP1_180.jpg",
+          "sha256": "006ec32d47671bc79c054fcb0c189b330f0565aadc5ad0423d8f8cae9f21cdbc"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP1_180_mask.pbm",
+          "sha256": "7783f6fcc2b58b93a35191577662e82a761af2f60424c63aea7c1af9c0e9feb2"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",          "archive_member": "033_spatula/NP2_0.jpg",
+          "archive_member_size": 1002860,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP2_0.jpg",
+          "sha256": "94fb650de03547852e89aaf4df0e74bc87f7b6fe53b863a2d8f5e816eaa4631a"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP2_0_mask.pbm",
+          "sha256": "c6a8da00f41fb7c770517df09d4c372f3c2fe0aa85e6dc8ce0d1ad466833e2c1"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP2_180.jpg",
+          "archive_member_size": 1004131,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP2_180.jpg",
+          "sha256": "4b8224f923c25a828a77443ce1c4ff227f4078a93cb10957865f096d44774292"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP2_180_mask.pbm",
+          "sha256": "ea0b0a8c90ee42f6709626101ede22b47a708589720b7c47cf3510a0452c8736"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP3_0.jpg",
+          "archive_member_size": 1016646,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP3_0.jpg",
+          "sha256": "11d91da6e6e5ef3438367612118fa913a0addab83fbdcf02f1f9ab700095e39b"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP3_0_mask.pbm",
+          "sha256": "c7f81e503d80011675d246ce94144af974e4419d32c56adaff9415db0fdc74c4"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP3_180.jpg",
+          "archive_member_size": 1014897,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP3_180.jpg",
+          "sha256": "fb1a577bb879b776a8a8a1a6246ffd72fc5e008cd9c6ccf661e33cc4010c4845"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP3_180_mask.pbm",
+          "sha256": "86ada9c11a88637b975d7d44ddfd0d4423102cb11697d6c1b9189bd63987c363"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP4_0.jpg",
+          "archive_member_size": 1000375,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP4_0.jpg",
+          "sha256": "8b335e5cb545b4446d60550fec72ae4ed537fefd04f91ddcb6e6e64c335e8445"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP4_0_mask.pbm",
+          "sha256": "b5d7266691b41b3b59ac0f94b920fb906ce2c9bf7a4ed78b0c2e6e5475bba33f"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP4_180.jpg",
+          "archive_member_size": 994879,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP4_180.jpg",
+          "sha256": "0bffeafac9e8ca4417e8bb8e0f1bee8431d9cfaecba65aca24481e32b87957f9"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP4_180_mask.pbm",
+          "sha256": "df1457e1252d2ff508f2d6177bb899a969b95d74b8aca93883098d5561ab29e2"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP5_0.jpg",
+          "archive_member_size": 945782,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP5_0.jpg",
+          "sha256": "6a83571122ce051121746c2289c19fb0d764c859fb44d4d9b0134cc03921253e"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP5_0_mask.pbm",
+          "sha256": "96c605cc0e558b43601bb1c00d82c0d64d133a0aa00ebfb52d1a01800c0c5f53"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "033_spatula/NP5_180.jpg",
+          "archive_member_size": 937446,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\NP5_180.jpg",
+          "sha256": "6d4fba0332719368ae3dca8f57fd1a84b9b2a4b965fd819c467615f0bdbe55b2"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "033_spatula/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\033_spatula\\033_spatula\\masks\\NP5_180_mask.pbm",
+          "sha256": "8b85411ee58d4fd6950e819d80d083a6020331b7c7bca9c4130921ada34b2651"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "038_padlock",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/038_padlock/038_padlock_berkeley_rgbd.tgz",
+        "bytes": 653438298,
+        "sha256": "9bf05838ba224689d4dc4ef4f5f3308e0d82d2218258cb90f6670ffbadd35cbc"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP1_0.jpg",
+          "archive_member_size": 987522,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP1_0.jpg",
+          "sha256": "57355d33a4c2ee4e8840d637928473fbca44b5c4d5039f75c1bc31c83b8ef29d"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP1_0_mask.pbm",
+          "sha256": "02d3b7763e048b72e82aa7ce1bafe675b6f5ffc04021bc4f87b6110fde8ccb20"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP1_180.jpg",
+          "archive_member_size": 999040,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP1_180.jpg",
+          "sha256": "31df422f58e34e7779db72cd921c8efd3cf4ae0f51aa9e1a3889705f91294844"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP1_180_mask.pbm",
+          "sha256": "b4dd870da7b2dd9dd5b21b887aaf37cb04ab62d56148f25751df5e48a54589b0"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP2_0.jpg",
+          "archive_member_size": 1002109,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP2_0.jpg",
+          "sha256": "3be80f622717269353a132402852f5e763014acab7924492507ab4cb60d413e7"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP2_0_mask.pbm",
+          "sha256": "7ac29e80407570f2eeb0c9d17d5aa1476a3a2a9cd2be150b565d68c7c31f3467"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP2_180.jpg",
+          "archive_member_size": 1005959,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP2_180.jpg",
+          "sha256": "fb25f0e049d0de25fe59eab8788a34c4633e8127616f2b9c5787b887012a4813"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP2_180_mask.pbm",
+          "sha256": "ef0c083b57a62767ac35ccf0de7fa1109c057b79facfb4fc7bd2a020907dc249"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP3_0.jpg",
+          "archive_member_size": 1020528,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP3_0.jpg",
+          "sha256": "d0cbcfe260ca6ad334a3211944cb8aa1b45677ee01d841aaae8cb61ebf85914a"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP3_0_mask.pbm",
+          "sha256": "48ddae46681d4cecdb6fbb7c342a2c42ad5fc5762e34b8eaf88573a1f5084e6d"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP3_180.jpg",
+          "archive_member_size": 1012896,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP3_180.jpg",
+          "sha256": "90d7df8a9e2fff78303a728fd4c9b82528f63a06afea8428666398e9898e9e6d"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP3_180_mask.pbm",
+          "sha256": "e8aa17b010465176db632241d661597c56046379e33b7b3bc8904788c531d225"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP4_0.jpg",
+          "archive_member_size": 996815,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP4_0.jpg",
+          "sha256": "ae3f864cf27b4577d04013eed1512e9f119a1a8c272a8d11f722ad5d11b0882c"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP4_0_mask.pbm",
+          "sha256": "2f631dcd3276479743369b7302d47c9d10974576268901b160893789c8644c79"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP4_180.jpg",
+          "archive_member_size": 993399,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP4_180.jpg",
+          "sha256": "29acbd62de085753f379f57ff00d2bbc3cb83c4b7252edae752020d300bb8ace"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP4_180_mask.pbm",
+          "sha256": "a79527df03ce5535411569feab8ed2f99f6a73f6caa83b2d1960b830f451c886"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP5_0.jpg",
+          "archive_member_size": 944484,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP5_0.jpg",
+          "sha256": "47e84492339299141ef1bf9c47efeec65b5070e87cd4eecd807c4c2e320483ae"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP5_0_mask.pbm",
+          "sha256": "9e0e4f6336548742467ee5d66c45721e3be1fa300fbf1de51d619ff09379fc06"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "038_padlock/NP5_180.jpg",
+          "archive_member_size": 937597,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\NP5_180.jpg",
+          "sha256": "851067e4e40cdc913d27d4415515420364b76d5a1d80d7fa8bf68df6e803f926"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "038_padlock/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\038_padlock\\038_padlock\\masks\\NP5_180_mask.pbm",
+          "sha256": "6432a4786f7978784971b1f380899af3482dcda8188f55a3cf8bca3ed6e9a012"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "040_large_marker",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/040_large_marker/040_large_marker_berkeley_rgbd.tgz",
+        "bytes": 631064792,
+        "sha256": "75b3d44b0206ecb5ff2630bcb4c0a408fe179847e426c0e8731109bfc666f687"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP1_0.jpg",
+          "archive_member_size": 966968,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP1_0.jpg",
+          "sha256": "f9245e5cac13ce9402babead8b076cfd7cfb1be07dca51f63da028c44dfaa4b1"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP1_0_mask.pbm",
+          "sha256": "e392aea78101c7e532d22c10e81c153217aac7e8986d4c7f7f448f895775e2bf"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP1_180.jpg",
+          "archive_member_size": 990131,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP1_180.jpg",
+          "sha256": "2dca1bed714a648ed2b826c67c578a8f523d89a28d146f482d14cd302a1453b5"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP1_180_mask.pbm",
+          "sha256": "5b056ffa4134d2fe470c37f5b8ecb728ffc0e294ca5de897b77488a999e3ed40"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP2_0.jpg",
+          "archive_member_size": 982758,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP2_0.jpg",
+          "sha256": "744ae3ae4a089d49b6a226333703d509ab3babfdfeae800c92940d0c07e3264b"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP2_0_mask.pbm",
+          "sha256": "26a4a846d559675beefe63656f708d5a9e840077198b7ed5d4073c510ce69500"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP2_180.jpg",
+          "archive_member_size": 1002359,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP2_180.jpg",
+          "sha256": "220581a882c9f1fe0de806de3bbd7c2b49418f61d3b28b76f534a873211601a1"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP2_180_mask.pbm",
+          "sha256": "29a8272739d5934265e0138531772de10c22d7ff542a0c07b8c8d5a94a25d03c"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP3_0.jpg",
+          "archive_member_size": 992233,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP3_0.jpg",
+          "sha256": "b8863dc092e7bdc2262def621a3e981b0c64b4ebb84319fcf50b253a98fed1cb"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP3_0_mask.pbm",
+          "sha256": "bad20d44bcf001b86d1bb841d7c57df159b8b9582b8dbb61c6d1b0f5b14241e2"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP3_180.jpg",
+          "archive_member_size": 991198,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP3_180.jpg",
+          "sha256": "e5909ac4a19d85dad93350d6ad9e992f9b668ced24bf585e247b2b1c1614591c"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP3_180_mask.pbm",
+          "sha256": "74cb2e8a6f03e7103730bd3d4ba9d6c3d1855e964735cbf7472d8b52a2725c2c"        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP4_0.jpg",
+          "archive_member_size": 980587,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP4_0.jpg",
+          "sha256": "03e0411d65324cc7acc4081834b000b5b77a3143b2ee7fe032d995021e61bec4"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP4_0_mask.pbm",
+          "sha256": "8b4f2cebeb080a31468cee1fb72e00e96e4996d622a72c9c1678394926e86514"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP4_180.jpg",
+          "archive_member_size": 988548,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP4_180.jpg",
+          "sha256": "e301899351ceffbfe97d8213f16f393b800fec1cce676f530bf4ba2e7c6953a7"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP4_180_mask.pbm",
+          "sha256": "9c8ce510a8809c88c8a808fe673b0cc4268ae18ef48903a78a7f06a07f7df55f"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP5_0.jpg",
+          "archive_member_size": 877075,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP5_0.jpg",
+          "sha256": "64a8fe7c9c0dc2c652caa0bf22a9c67621da07185c131dfb6e35efd5985bcba2"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP5_0_mask.pbm",
+          "sha256": "ad8a1cd94a0d85a62ea7962958c24ca28b5e04892a3c900b432269b2a5a0165b"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "040_large_marker/NP5_180.jpg",
+          "archive_member_size": 869430,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\NP5_180.jpg",
+          "sha256": "7ec274fcdb943dd3f08daf9ef9457c825dbe24ea5739d29f0e56ea562e400489"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "040_large_marker/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\040_large_marker\\040_large_marker\\masks\\NP5_180_mask.pbm",
+          "sha256": "993a21157afaed8b902dc6f102180f076d359bf94eed14b4fd5b789da4096205"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "042_adjustable_wrench",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/042_adjustable_wrench/042_adjustable_wrench_berkeley_rgbd.tgz",
+        "bytes": 656231520,
+        "sha256": "acae6feb8ecfb21690b11d2646954e28aaf51fe8417a1725976fd710c30c4354"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP1_0.jpg",
+          "archive_member_size": 985909,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP1_0.jpg",
+          "sha256": "ffe5f7337d6c5591e77c4143a9cb22a92fc1fe7e82cfbe48f11121ee00dfa76c"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP1_0_mask.pbm",
+          "sha256": "f4e40ea18336df3ef83b3269b78bc8834d7511bd8bf244c76dffd6d92c880c8c"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP1_180.jpg",
+          "archive_member_size": 1001404,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP1_180.jpg",
+          "sha256": "ee817f33b426b98f85231332bd3bbf1f74866edf4480c33d3ee957d03ad9cb2b"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP1_180_mask.pbm",
+          "sha256": "bd1cdfb83367431d3069f67e62a07073a63793040a0c0dd11e4e6305ffdd8dd4"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP2_0.jpg",
+          "archive_member_size": 1003658,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP2_0.jpg",
+          "sha256": "0b6ba8a2f6b344d3359af7149d44e78d80d0ac54bef3d9616032ccd7cbfe6bf3"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP2_0_mask.pbm",
+          "sha256": "9558669f34cb1495207c6eacf3cfac0ad3255b98a8c5d541bdc2ba53bf7b9c6c"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP2_180.jpg",
+          "archive_member_size": 1008281,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP2_180.jpg",
+          "sha256": "c13181e42ca769c15f8c80d796371374cf4ae51b5a1a72d916def051783f9c6b"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP2_180_mask.pbm",
+          "sha256": "e9e8dbe27013b401d34ea75ccab0841c9d57c22397c3f1f381d5f631159c3aa6"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP3_0.jpg",
+          "archive_member_size": 1024446,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP3_0.jpg",
+          "sha256": "4e7b5bf62d68d4d4731a8e2b819cf63fea4caed4d9276eb532aca01b9b0f2dd6"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP3_0_mask.pbm",
+          "sha256": "ded5bb90b68d63ab9196d596266f108210bdf0d03cea1fcad718cb7b5051c7a3"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP3_180.jpg",
+          "archive_member_size": 1020840,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP3_180.jpg",
+          "sha256": "bb7b1d73a7669c80839f24166b35c73baeec10f6a7a2ec07dabcd25d9a7b5656"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP3_180_mask.pbm",
+          "sha256": "9d8747d6801910f1cd17770d63f3be69d861c25993be18efd3933267f481b96d"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP4_0.jpg",
+          "archive_member_size": 1005565,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP4_0.jpg",
+          "sha256": "c82d73729c0bb7f12c18dff0dc02cf3b3c8c0cf21ce89bf54f33ef869e66112d"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP4_0_mask.pbm",
+          "sha256": "57c99eef7fa0c240d8e3bc18f1a5bd0e2b45ad5d338c52962f8f633fdffb3630"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP4_180.jpg",
+          "archive_member_size": 998058,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP4_180.jpg",
+          "sha256": "3da7537b1fe6271c51e3690fd5cb4cdf3c0ad034620e6a5f3dd94b932e0ad2e6"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP4_180_mask.pbm",
+          "sha256": "7b174bd12598ee2587fca36cdfa6cac9ee119e79ab1e6379369ee4eba4cf3c97"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP5_0.jpg",
+          "archive_member_size": 962367,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP5_0.jpg",
+          "sha256": "0521f6a964fc0adeaf1207d3e074e623be83f12789777644988a7eb2f6431b46"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP5_0_mask.pbm",
+          "sha256": "7efbc40553a390bbdfc9af84283beaca01213cb953763666f6bf3b560210d3c7"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "042_adjustable_wrench/NP5_180.jpg",
+          "archive_member_size": 945847,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\NP5_180.jpg",
+          "sha256": "c53b14db48226bb693c656db337045f5cf4562e42032ed27f209249223425989"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "042_adjustable_wrench/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\042_adjustable_wrench\\042_adjustable_wrench\\masks\\NP5_180_mask.pbm",
+          "sha256": "da7b573c44538b2f106c7a816952f1230073e61c28b859da7aff8994055b7701"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "043_phillips_screwdriver",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/043_phillips_screwdriver/043_phillips_screwdriver_berkeley_rgbd.tgz",
+        "bytes": 654157238,
+        "sha256": "2e9c3276d1d911ddda384958fe429f900edc966ee479f345200decddce4bf7ab"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP1_0.jpg",
+          "archive_member_size": 986779,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP1_0.jpg",
+          "sha256": "d804feed9362a4ace071ac2ec42f2ff478c14fca1de89a3fa2618b0b7da331c5"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP1_0_mask.pbm",
+          "sha256": "91163ea28a1681615784fbde67f322ad77f5bae89884abd3931a5dc360f55fc2"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP1_180.jpg",
+          "archive_member_size": 1003655,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP1_180.jpg",
+          "sha256": "e4b8925a2d1856d22b8699bd0bb51df4fe0d41ad5feb19647e0e13d9108d4a33"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP1_180_mask.pbm",
+          "sha256": "59f4e1d2d07345b582b7da966d10cd3bcdda94fb85dfa0b1e5cdd896ea66ba23"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP2_0.jpg",
+          "archive_member_size": 999689,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP2_0.jpg",
+          "sha256": "4fa65471478f8c10f6ffa7f990171dffe8191aebfeec298d87c0c0c76aa6f7b2"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP2_0_mask.pbm",
+          "sha256": "83ca95ec7d21592c2fe3e4f51e4fd43cef49d0f44611280b01be76483ea560ce"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP2_180.jpg",
+          "archive_member_size": 1006457,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP2_180.jpg",
+          "sha256": "bc9c82204ae457d0e81f235b6770cd2dcfa2d5b2521261ce7737e103e68b07cb"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP2_180_mask.pbm",
+          "sha256": "dfb3fabce9e341b918ca2ceaa9d189f3b9e277a6352dc6d304175c43d9f3cb08"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP3_0.jpg",
+          "archive_member_size": 1019914,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP3_0.jpg",
+          "sha256": "321e134811f41b26fc8e73b71f975cbb6ec606776a5f26240a927c0da979dfab"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP3_0_mask.pbm",
+          "sha256": "c1b4f2d4c5f84f7043db9c920796844b13fa2691a1423b015e51a35bf833c5e6"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP3_180.jpg",
+          "archive_member_size": 1014415,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP3_180.jpg",
+          "sha256": "a77cf869085dd316a1f44f58cee893e2a183a5040ffc336e8312e4f0229ca49f"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP3_180_mask.pbm",
+          "sha256": "3afb03dba092c0ce9fa7199823513cc0776c1573de9a842e0d54d1dadb6410e7"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP4_0.jpg",
+          "archive_member_size": 997739,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP4_0.jpg",
+          "sha256": "a6ac3e0a2795e4055a032652ff6f41cdeda8e8f92a9d613bc9b12e2c60ab13c2"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP4_0_mask.pbm",
+          "sha256": "c637c49a34afcaf3c4cda9e416697eacdf78c5839a19d7da18e57ad8ed76f269"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP4_180.jpg",
+          "archive_member_size": 992833,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP4_180.jpg",
+          "sha256": "334db05a00083cf2879f7c5e5023af5c7b9d1cc65f6aea51f499e7698383ac30"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP4_180_mask.pbm",
+          "sha256": "6546ad92ec8bbc4c6f428fdf4f6fec0048b91e2c66e7d7b50962ea3c16bdef1a"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP5_0.jpg",
+          "archive_member_size": 954874,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP5_0.jpg",
+          "sha256": "2799f7c2b8793227ab91945cadc7f3894d2da7682de270e8894c39b22455d528"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP5_0_mask.pbm",
+          "sha256": "e500f5b16a9dd004dce88b21cca85285db42afb010f757952b4c1558a0085867"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "043_phillips_screwdriver/NP5_180.jpg",
+          "archive_member_size": 939016,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\NP5_180.jpg",
+          "sha256": "c10e23fe7e608fb92701f052a9406d9c1614ef0e94de5b2f91465b2a86eae402"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",          "angle": 180,
+          "kind": "mask",
+          "archive_member": "043_phillips_screwdriver/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\043_phillips_screwdriver\\043_phillips_screwdriver\\masks\\NP5_180_mask.pbm",
+          "sha256": "b8496c0ddbd0141cd443b31860662b15323b2d1855e9e708977afe75057fb94f"
+        }
+      ],
+      "resume_verified": false
+    },
+    {
+      "stage": "R2.10-C3",
+      "object_id": "044_flat_screwdriver",
+      "status": "COMPLETE",
+      "archive": {
+        "url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/044_flat_screwdriver/044_flat_screwdriver_berkeley_rgbd.tgz",
+        "bytes": 654260235,
+        "sha256": "10ca14918583bc77a0e058307f331e124d28f9d29d974029299c6f3b66886b0c"
+      },
+      "files": [
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP1_0.jpg",
+          "archive_member_size": 988548,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP1_0.jpg",
+          "sha256": "aa748259d5ca7da4bad1c43e6bacea25767c8d253e5b5e2735cc55ce48ee2f07"
+        },
+        {
+          "view_id": "v00",
+          "camera": "NP1",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP1_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP1_0_mask.pbm",
+          "sha256": "1cb1e40ac8b2524ec5b4cfe95a4f2ccb6e8be995927039bc355857d6daef664d"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP1_180.jpg",
+          "archive_member_size": 1006430,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP1_180.jpg",
+          "sha256": "de1335225ba283bf592eca28c1081a6bc6beecc873186a94e684b90363ca1ad3"
+        },
+        {
+          "view_id": "v02",
+          "camera": "NP1",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP1_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP1_180_mask.pbm",
+          "sha256": "5fddd884fd271ac7b5fad15a8455b0c800df856cca3f5bc3e6cbda8f570ea780"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP2_0.jpg",
+          "archive_member_size": 998433,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP2_0.jpg",
+          "sha256": "114809b04663077f892f7125eb1c0eb68bcf6092614ab48cc9e9b101fb76b866"
+        },
+        {
+          "view_id": "v04",
+          "camera": "NP2",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP2_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP2_0_mask.pbm",
+          "sha256": "1decc658b2ce1a63aad350507845e2b80b835286cf1c36523992549c30d000ec"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP2_180.jpg",
+          "archive_member_size": 1007669,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP2_180.jpg",
+          "sha256": "094eba2a3feaff3495b7fb0e94aa96b61fe534b331ea77b8d9776b87f0be3ca3"
+        },
+        {
+          "view_id": "v06",
+          "camera": "NP2",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP2_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP2_180_mask.pbm",
+          "sha256": "468841c8a936341f709c91dd38437d2cceb0a44903a2321697f34ed13dfd6319"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP3_0.jpg",
+          "archive_member_size": 1019651,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP3_0.jpg",
+          "sha256": "31d4ec85be9a04924004bc2b2cb5e366457803883c727b746aa5c69ad9c72908"
+        },
+        {
+          "view_id": "v08",
+          "camera": "NP3",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP3_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP3_0_mask.pbm",
+          "sha256": "56b33b2e9483a3adb566cfc87d46fe1f21dad6ae904a1e02ac335ec02ba24439"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP3_180.jpg",
+          "archive_member_size": 1014298,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP3_180.jpg",
+          "sha256": "4d6cf1db5b398588505b565aa2045964158daee0e919f1ddf273ef64637f45c6"
+        },
+        {
+          "view_id": "v10",
+          "camera": "NP3",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP3_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP3_180_mask.pbm",
+          "sha256": "6190ed25c92ee83248edf841ba9e93264645352cd92e39cb31844967f703021b"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP4_0.jpg",
+          "archive_member_size": 997458,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP4_0.jpg",
+          "sha256": "791d698216dbe964f837016331835ce649e44355f259e9a3951ad1776acfef87"
+        },
+        {
+          "view_id": "v12",
+          "camera": "NP4",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP4_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP4_0_mask.pbm",
+          "sha256": "f3c69b507316adca86c6069d322a0a8154a74872dba9664d62adbd2b078b9fc4"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP4_180.jpg",
+          "archive_member_size": 992538,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP4_180.jpg",
+          "sha256": "a3ed04c1ab4fd10ad7d1888d772b3e2e30740742ee760e91a5b9d718714212d6"
+        },
+        {
+          "view_id": "v14",
+          "camera": "NP4",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP4_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP4_180_mask.pbm",
+          "sha256": "89837886521b0943c5f09d0a2e76af8d4fdf16231bc8d8d1a1497a32976f043a"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP5_0.jpg",
+          "archive_member_size": 954917,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP5_0.jpg",
+          "sha256": "540b93bd207d239ada5ea358eaf335a20b221279712ccba9c9d96fc10d971612"
+        },
+        {
+          "view_id": "v16",
+          "camera": "NP5",
+          "angle": 0,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP5_0_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP5_0_mask.pbm",
+          "sha256": "92a0b262c08467ab14ffb96fd4006eec6e8467edb66b85db2cb498f8d33853c0"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "rgb",
+          "archive_member": "044_flat_screwdriver/NP5_180.jpg",
+          "archive_member_size": 939555,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\NP5_180.jpg",
+          "sha256": "bbab8d97af8af99c802dadb1ec1848d2fddbb500897287ba7e33c42f877b587d"
+        },
+        {
+          "view_id": "v18",
+          "camera": "NP5",
+          "angle": 180,
+          "kind": "mask",
+          "archive_member": "044_flat_screwdriver/masks/NP5_180_mask.pbm",
+          "archive_member_size": 163853,
+          "destination": "D:\\I2A\\r2-ycb\\raw\\044_flat_screwdriver\\044_flat_screwdriver\\masks\\NP5_180_mask.pbm",
+          "sha256": "e42615a546752f645faa6484f39bf26fd88681bfd9d984356a6bd89911cb0b9f"
+        }
+      ],
+      "resume_verified": false
+    }
+  ],
+  "rgb_count": 100,
+  "mask_count": 100,
+  "temporary_archives_remaining": [],
+  "rgba_generation_performed": false,
+  "reconstruction_performed": false,
+  "scoring_performed": false,
+  "review_labels_accessed": false,
+  "gt_utility_metrics_accessed": false,
+  "holdout_accessed": false
+}

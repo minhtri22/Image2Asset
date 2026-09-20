@@ -1,0 +1,11 @@
+{
+  "stage": "R2.10-C3",
+  "original_workstation_artifact": "r2_10_c3_selective_acquisition.json",
+  "original_sha256": "292f425bbc4b2ec2fd91a49a5eec88e30aec6a59ccf9925ce76a3a1c5edb10c3",
+  "original_size_bytes": 91917,
+  "repository_copy_note": "Repository JSON copy is content-normalized by connector text transport; original workstation SHA256 above is canonical provenance.",
+  "verdict": "SELECTIVE_ACQUISITION_PASS",
+  "completed_objects": 10,
+  "rgb_count": 100,
+  "mask_count": 100
+}

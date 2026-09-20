@@ -1,0 +1,47 @@
+{
+  "stage": "R2.10-C4-A",
+  "name": "Historical RGBA Materializer Qualification",
+  "status": "PREREGISTERED_NOT_RUN",
+  "purpose": "reconstruct and qualify exact staged500 RGBA pixel semantics before materializing the fresh 100-case cohort",
+  "parent": {
+    "c3_verdict": "SELECTIVE_ACQUISITION_PASS",
+    "c3_original_artifact_sha256": "292f425bbc4b2ec2fd91a49a5eec88e30aec6a59ccf9925ce76a3a1c5edb10c3",
+    "c3_original_artifact_size_bytes": 91917,
+    "acquired_objects": 10,
+    "acquired_rgb": 100,
+    "acquired_masks": 100,
+    "temporary_archives_remaining": 0
+  },
+  "historical_reference": {
+    "manifest": "<DatasetRoot>/staged500/manifest.json",
+    "manifest_sha256": "b969572d36a8a4af0a0ff36a9ab4fc71a5c04d2e2cc0f983794208cafa920a0f",
+    "staged_images": "<DatasetRoot>/staged500/images/<case_id>.png",
+    "case_count": 500,
+    "source_contract": "real RGB + official YCB PBM; background value 255; foreground pixel != 255; output RGBA"
+  },
+  "qualification_checks": [
+    "manifest SHA256 equals frozen R2.10-B value",
+    "500 cases present and all referenced source/staged files exist",
+    "staged PNG SHA256 equals manifest input_sha256 for all 500 cases",
+    "staged alpha is binary and pixel-exactly equals PBM-derived alpha (foreground=255, background=0)",
+    "staged foreground RGB is pixel-exactly equal to source RGB",
+    "manifest foreground_fraction equals PBM-derived foreground fraction within floating-point tolerance",
+    "derive one global background RGB policy from evidence: preserve source RGB, all-zero, or all-white",
+    "reconstruct each full RGBA array using the derived global policy and require pixel-exact equality to staged PNG for all 500 cases"
+  ],
+  "pass_rule": "500/500 full RGBA arrays pixel-exact under one global evidence-derived policy; zero staged-SHA/alpha/foreground-RGB/fraction mismatches",
+  "verdicts": [
+    "RGBA_MATERIALIZER_QUALIFIED",
+    "RGBA_MATERIALIZER_NOT_QUALIFIED"
+  ],
+  "governance": {
+    "fresh_rgba_materialization_authorized": false,
+    "reconstruction_authorized": false,
+    "scoring_authorized": false,
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false
+  },
+  "next_if_pass": "R2.10-C4-B freeze the qualified pixel rule and materialize/hash exactly 100 fresh RGBA PNGs",
+  "next_if_fail": "stop; reconstruct staging provenance further; do not materialize fresh cohort"
+}
