@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D1_F1_FORENSICS_WINDOWS.ps1; send ZIP/report; do not retry reconstruction yet",
+  "next_action": "workstation: git pull; run INSPECT_R2_10_D1_F1_REPORT_WINDOWS.ps1 against existing canonical F1 report; return non-PASS checks/evidence; do not rerun collector or reconstruction",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1205,7 +1205,12 @@
       "forensics_protocol": "docs/R2_10_D1_F1_FAILURE_FORENSICS_PROTOCOL.md",
       "forensics_collector": "r2_10_d1/collect_d1_f1_failure_forensics.py",
       "forensics_wrapper": "RUN_R2_10_D1_F1_FORENSICS_WINDOWS.ps1",
-      "retry_authorized": false
+      "retry_authorized": false,
+      "f1_forensics_status": "INCOMPLETE_CANONICAL_REPORT_PRESERVED",
+      "f1_forensics_report_sha256": "38b1600bca022d427f5eb3e9ccba06dc09a83bc908c98c746fab887fbce2a7df",
+      "f1_forensics_zip_sha256": "7d538ff3afc1ab9b99e5513bd3e4fbaea226bbcf1ca0cb03896c627be53deccb",
+      "f1_post_failure_xpu_available": true,
+      "f1_report_inspector": "INSPECT_R2_10_D1_F1_REPORT_WINDOWS.ps1"
     },
     "reconstruction_authorization": {
       "artifact": "contracts/r2_10_d1_execution_authorization.json",
