@@ -1,0 +1,50 @@
+{
+  "stage": "R2.10-D1-RESUME95-AUTHORIZATION",
+  "status": "AUTHORIZED",
+  "authorized": true,
+  "authorization_token": "R2.10-D1-RESUME95-fe2a56a3",
+  "frozen_contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
+  "preflight_report_sha256": "be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e",
+  "original_partial_aggregate_sha256": "54a65c66db5fd9720d8ac20b6946e44838c3537ce430850fed7a54bd7dd97a6b",
+  "f1_forensic_report_sha256": "38b1600bca022d427f5eb3e9ccba06dc09a83bc908c98c746fab887fbce2a7df",
+  "replay_report_sha256": "fe2a56a3c387432f156fd5192576dbde0e664f3137c6f875830e7388953ce07d",
+  "replay_artifact_sha256": "7358fd634a1840145fb2e3bbeac7bd2fe039b07840576530b294b0fcfb919e87",
+  "replay_case_id": "022_windex_bottle__v08",
+  "replay_attempt_number": 2,
+  "resolved_case_ids": [
+    "022_windex_bottle__v00",
+    "022_windex_bottle__v02",
+    "022_windex_bottle__v04",
+    "022_windex_bottle__v06",
+    "022_windex_bottle__v08"
+  ],
+  "remaining_case_count": 95,
+  "execution_constraints": {
+    "concurrency": 1,
+    "per_case_timeout_s": 1200,
+    "exact_inputs_only": true,
+    "exact_historical_pipeline_only": true,
+    "resolved_cases_must_not_execute": true,
+    "newly_failed_case_retry_authorized": false,
+    "automatic_retry": false,
+    "resume_successes_only": true
+  },
+  "permitted": [
+    "TripoSR reconstruction of exactly the 95 not-yet-executed fresh-development cases",
+    "per-case artifact hashing",
+    "runtime/provenance evidence recording"
+  ],
+  "forbidden": [
+    "execution of the five resolved cases",
+    "retry of a newly failed resume case",
+    "Blender",
+    "DINO",
+    "XFeat",
+    "review labels",
+    "GT utility metrics",
+    "threshold selection",
+    "holdout100"
+  ],
+  "holdout100": "SEALED",
+  "issued_date": "2026-09-20"
+}
