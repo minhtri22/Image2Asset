@@ -1,0 +1,47 @@
+{
+  "stage": "R2.10-D2-A-AUTHORIZATION",
+  "status": "AUTHORIZED_ONE_SHOT",
+  "authorized": true,
+  "authorization_token": "R2.10-D2-A-ff8609c0",
+  "preflight_report_sha256": "ff8609c04d3775d4b1f6f42f8625cf064e6fd528dd653e48b7e75e9aa805e0f4",
+  "d2_contract_sha256": "e6e4bd1baf4c6a72007bbaaed989a284699e78b0893e4a697009e6e9de5e5bc4",
+  "d1_evidence_audit_sha256": "a1b987027ee7a0911d95237a1afff36834bee242c5ccdf3ca4dc4c3aadd6ff8b",
+  "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
+  "renderer_git_blob_sha": "0fb056cd1982769720e7a8f085e19f424858d2f5",
+  "case_count": 100,
+  "views_per_case": 26,
+  "expected_png_count": 2600,
+  "technical_render_key": "review_id := case_id",
+  "output_root": "D:\\I2A\\r2_10_d2_neutral_renders",
+  "execution_constraints": {
+    "one_shot": true,
+    "automatic_retry": false,
+    "output_root_must_be_empty": true,
+    "run_start_marker_required": true,
+    "exact_historical_renderer_only": true
+  },
+  "permitted": [
+    "read canonical D1 reconstruction audit and 100 verified GLBs",
+    "invoke exact frozen Blender neutral renderer once",
+    "materialize exactly 2600 neutral RGBA PNG renders",
+    "hash and structurally validate render outputs"
+  ],
+  "forbidden": [
+    "DINO model load or scoring",
+    "XFeat model load/extraction/scoring",
+    "ECDF application or refit",
+    "joint score computation",
+    "review labels",
+    "GT utility metrics",
+    "threshold selection",
+    "holdout100"
+  ],
+  "downstream": {
+    "d2_b_dino_authorized": false,
+    "d2_c_xfeat_authorized": false,
+    "rank_transform_authorized": false,
+    "joint_score_authorized": false
+  },
+  "holdout100": "SEALED",
+  "issued_date": "2026-09-21"
+}
