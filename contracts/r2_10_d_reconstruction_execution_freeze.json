@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D",
-  "status": "D1_COMPLETE_100_PENDING_INDEPENDENT_EVIDENCE_AUDIT",
+  "status": "D1_FORMALLY_CLOSED_D2_SEPARATE_GATE",
   "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
   "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
   "input_case_count": 100,
@@ -57,6 +57,17 @@
     "completion_verdict": "D1_RECONSTRUCTION_COMPLETE_100_OF_100",
     "evidence_audit_required": true,
     "evidence_audit_protocol": "docs/R2_10_D1_COMPLETE_EVIDENCE_AUDIT_PROTOCOL.md",
-    "d1_formally_closed": false
+    "d1_formally_closed": true,
+    "status": "FORMALLY_CLOSED",
+    "evidence_audit_report_sha256": "a1b987027ee7a0911d95237a1afff36834bee242c5ccdf3ca4dc4c3aadd6ff8b",
+    "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
+    "evidence_audit_verdict": "D1_RECONSTRUCTION_EVIDENCE_AUDIT_PASS"
+  },
+  "next_stage": {
+    "stage": "R2.10-D2",
+    "status": "PREFLIGHT_REQUIRED",
+    "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
+    "rendering_authorized": false,
+    "scoring_authorized": false
   }
 }
