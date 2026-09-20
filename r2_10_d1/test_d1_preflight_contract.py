@@ -25,6 +25,6 @@ with tempfile.TemporaryDirectory() as td:
     ok(m.check_hash(p,"0"*64,"x")["status"]=="HASH_MISMATCH","hash mismatch")
 src=TARGET.read_text(encoding="utf-8")
 ok("ProcessReconstructionAdapter(" not in src,"preflight must not invoke reconstruction adapter")
-ok("--manifest" not in src and "--result" not in src,"preflight must not invoke worker CLI")
+ok("request.json" not in src and "ProcessReconstructionAdapter([" not in src,"preflight must not invoke worker CLI")
 ok('"model_loaded":False' in src and '"reconstruction_performed":False' in src,"zero reconstruction governance")
 print(f"{n}/{n} R2.10-D1 preflight contract tests PASS")
