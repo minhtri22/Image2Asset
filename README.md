@@ -582,3 +582,8 @@ The current D1 action is a **zero-reconstruction workstation preflight**. Even a
 ### D1 reconstruction authorization
 
 The zero-reconstruction D1 preflight passed and was independently adjudicated. A separate authorization artifact now permits only the frozen 100-case historical TripoSR reconstruction path. Execution is sequential, fail-fast and resumable with no automatic retry. Blender processing, DINO/XFeat scoring, labels, GT utility, threshold selection and `holdout100` remain locked.
+
+
+### D1 first-failure forensics
+
+The first authorized D1 reconstruction run stopped fail-fast after 4 successful cases when `022_windex_bottle__v08` returned Windows status `0xC000070A` from the TripoSR subprocess. Execution is suspended before retry. The next action is the zero-reconstruction `RUN_R2_10_D1_F1_FORENSICS_WINDOWS.ps1` collector. Blender/scoring/labels/GT/thresholds remain locked and `holdout100` remains SEALED.
