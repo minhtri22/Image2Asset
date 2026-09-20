@@ -2669,3 +2669,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Pre-replay/runtime worker identity matched Python 3.12.10, Torch 2.13.0+xpu, Arc 140V, TripoSR commit `4feebafc...793de`, mc=256, chunk=4096. No downstream/holdout access.
 - F1 adjudication advanced to `REPLAY_RESOLVED_TRANSIENT_RUNTIME_EVENT`; bounded to this event, not a population XPU reliability estimate or driver-root-cause claim.
 - One-replay authorization consumed and disabled. New resume95 authorization permits only the 95 never-executed cases. Original four successes + replay success are immutable and cannot execute again. Any newly failed resume case stops the run and cannot be retried under the same authorization.
+
+
+---
+
+## 2026-09-20 — R2.10-D1 reconstruction 100/100 / independent audit required
+
+- D1 resume95 aggregate reports `COMPLETE` / `D1_RECONSTRUCTION_COMPLETE_100_OF_100`: 100 expected, 100 success, 0 failed; composition 4 original + 1 replay-resolved + 95 resumed. Aggregate SHA-256 `613e24f284fa24a2a327674bfdb005088c5849f6d33d98fe297ee74867b31178`.
+- Local aggregate inspection found 100 unique case IDs and 100 recorded artifact SHA-256 values. The aggregate run itself completed in ~5 s because the 95 resume artifacts were already represented by valid existing resume evidence; therefore aggregate completion alone is not used to formal-close D1.
+- Resume95 authorization is consumed and disabled. No further reconstruction is authorized.
+- Independent zero-inference audit is now required to re-hash 100 inputs, 100 GLBs and per-case evidence; validate GLB structure/runtime provenance; and emit a canonical ordered `artifact_set_sha256`. Downstream scoring/labels/GT/threshold/holdout remain forbidden.
