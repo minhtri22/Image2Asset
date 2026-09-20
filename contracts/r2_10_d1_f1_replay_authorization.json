@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D1-F1-REPLAY-AUTHORIZATION",
-  "status": "AUTHORIZED_SINGLE_REPLAY",
-  "authorized": true,
+  "status": "CONSUMED_SUCCESS",
+  "authorized": false,
   "authorization_token": "R2.10-D1-F1-REPLAY-v08-ATTEMPT2",
   "failed_case_id": "022_windex_bottle__v08",
   "allowed_attempt_number": 2,
@@ -26,5 +26,12 @@
     "holdout100"
   ],
   "holdout100": "SEALED",
-  "issued_date": "2026-09-20"
+  "issued_date": "2026-09-20",
+  "consumed": {
+    "replay_report_sha256": "fe2a56a3c387432f156fd5192576dbde0e664f3137c6f875830e7388953ce07d",
+    "status": "SUCCESS",
+    "artifact_sha256": "7358fd634a1840145fb2e3bbeac7bd2fe039b07840576530b294b0fcfb919e87",
+    "adjudication": "REPLAY_RESOLVED_TRANSIENT_RUNTIME_EVENT",
+    "further_replay_authorized": false
+  }
 }
