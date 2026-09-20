@@ -2513,3 +2513,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - C2: **REMOTE_ACQUISITION_PREFLIGHT_FAIL** — 9/10 reachable; only `028_skillet_lid` 404; no archive downloaded.
 - Official YCB source marks 028 RGBD = N/A. Frozen repair: source eligibility requires official RGBD; replace 028 with next canonical eligible `044_flat_screwdriver`.
 - View/candidate rules unchanged. Next: GitHub-hosted repaired 10/10 remote probe; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C2.1 runner failure
+
+- Two GitHub attempts failed before runner allocation: `runner_id=0`, no steps/logs; **INFRASTRUCTURE_FAILURE / NO C2.1 VERDICT**.
+- Repaired targets/source rule unchanged; no archive download occurred.
+- Next: run exact repaired 10-URL probe on workstation; holdout100 SEALED.

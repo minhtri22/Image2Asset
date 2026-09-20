@@ -3,7 +3,7 @@
   "current_stage": "R2.10-C2.1",
   "current_protocol": "canonical RGBD source-eligibility repair",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "PREREGISTERED_REPAIRED_REMOTE_PREFLIGHT",
+  "status": "R2_10_C2_1_GITHUB_RUNNER_INFRA_FAILURE_READY_FOR_WORKSTATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run GitHub-hosted R2.10-C2.1 repaired remote preflight; only 10/10 PASS may authorize selective acquisition C3",
+  "next_action": "workstation: git pull; run RUN_R2_10_C2_1_REMOTE_PREFLIGHT_WINDOWS.ps1; return r2_10_c2_1_repaired_remote_preflight.json; no archive download",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -910,7 +910,7 @@
     }
   },
   "r2_10_c2_1": {
-    "status": "PREREGISTERED_NOT_RUN",
+    "status": "GITHUB_RUNNER_ALLOCATION_INFRASTRUCTURE_FAILURE_READY_FOR_WORKSTATION",
     "repair_reason": "028_skillet_lid official YCB RGBD = N/A",
     "repaired_targets": [
       "022_windex_bottle",
@@ -927,6 +927,24 @@
     "view_rule_changed": false,
     "candidate_changed": false,
     "archive_download_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "github_actions": {
+      "run_id": 35486338108,
+      "attempt_1": {
+        "job_id": 106013299615,
+        "runner_id": 0,
+        "runner_name": "",
+        "steps": [],
+        "verdict": "INFRASTRUCTURE_FAILURE_NO_PROTOCOL_VERDICT"
+      },
+      "attempt_2": {
+        "job_id": 106013380506,
+        "runner_id": 0,
+        "runner_name": "",
+        "steps": [],
+        "verdict": "INFRASTRUCTURE_FAILURE_NO_PROTOCOL_VERDICT"
+      },
+      "scientific_contract_changed": false
+    }
   }
 }
