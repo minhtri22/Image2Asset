@@ -2598,3 +2598,14 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Historical pipeline identity recovered: TripoSR commit `4feebafc...793de`, checkpoint expected SHA `429e2c6b...970ee`, XPU, mc=256, chunk=4096, foreground_ratio=0.85; worker SHA `6f2f6bda...44810` is unchanged across R2.0.0→R2.0.4.
 - D0 model-root coverage was incomplete: it scanned `D:\I2A\models`, while historical R1/R2 reused `D:\I2A\r1\models`; therefore actual TripoSR checkpoint bytes were not fingerprinted. Verdict = **HISTORICAL_PIPELINE_PROVENANCE_INCOMPLETE (repairable)**, not a reconstruction failure.
 - D0.1 exact historical pipeline fingerprint opened; reconstruction remains forbidden and holdout100 SEALED.
+
+
+---
+
+## 2026-09-20 — R2.10-D0.1 BOM false-positive correction
+
+- Workstation D0.1 initially returned `HISTORICAL_PIPELINE_CHANGED_REQUIRES_QUALIFICATION`, report SHA-256 `bbf88404...5b36e`.
+- Independent inspection found exactly one non-PASS check: `runtime_commit_marker`. The stored text was `U+FEFF + 4feebafc0d09fb7006deec09d25a978b03e793de`; after BOM normalization it equals the frozen historical commit exactly.
+- Runtime probe PASS: Python 3.12.10, Torch 2.13.0+xpu, one Intel Arc 140V XPU. All other D0.1 checks were PASS.
+- Therefore the prior CHANGED verdict is invalidated as a verifier parsing false positive, not pipeline drift. Verifier now strips only leading UTF-8 BOM before comparing the marker; regression test added.
+- Reconstruction remains forbidden until a clean canonical D0.1 rerun produces `HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE`. Holdout100 remains SEALED.
