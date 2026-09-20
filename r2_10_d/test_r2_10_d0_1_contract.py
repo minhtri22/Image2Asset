@@ -26,3 +26,8 @@ ok("import torch" not in source,"verifier does not import model runtime")
 ok('"reconstruction_performed":False' in source,"reconstruction false")
 ok('"model_loaded":False' in source,"model loaded false")
 print(f"{n}/{n} R2.10-D0.1 contract tests PASS")
+
+# BOM regression: Windows-authored TRIPOSR_COMMIT.txt may carry UTF-8 BOM.
+raw="\ufeff"+m.EXPECTED_TRIPOSR_COMMIT+"\r\n"
+normalized=raw.lstrip("\ufeff").strip().lower()
+ok(normalized==m.EXPECTED_TRIPOSR_COMMIT,"bom normalize regression")
