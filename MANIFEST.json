@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D0_IMPLEMENTED_READY_FOR_WORKSTATION_ZERO_RECONSTRUCTION",
+    "status": "D0_ADJUDICATED_INCOMPLETE_D0_1_READY_FOR_WORKSTATION",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1133,6 +1133,25 @@
       "review_labels_accessed": false,
       "gt_utility_metrics_accessed": false,
       "holdout_accessed": false
+    },
+    "d0_adjudication": {
+      "verdict": "HISTORICAL_PIPELINE_PROVENANCE_INCOMPLETE",
+      "classification": "REPAIRABLE_PROVENANCE_GAP_NOT_RECONSTRUCTION_FAILURE",
+      "source_report_sha256": "5dd00bde3d98cf8636d4e535104efa9be516e8622dad3294a9accdd7d1cbf5ff",
+      "recovered_triposr_commit": "4feebafc0d09fb7006deec09d25a978b03e793de",
+      "expected_model_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
+      "gap": "D0 scanned D:\\I2A\\models, while historical R1/R2 reused D:\\I2A\\r1\\models; actual TripoSR checkpoint not fingerprinted"
+    },
+    "d0_1": {
+      "protocol": "docs/R2_10_D0_1_EXACT_PIPELINE_FINGERPRINT.md",
+      "verifier": "r2_10_d/verify_exact_historical_pipeline.py",
+      "contract_tests": "r2_10_d/test_r2_10_d0_1_contract.py",
+      "workstation_wrapper": "RUN_R2_10_D0_1_EXACT_PIPELINE_WINDOWS.ps1",
+      "historical_package_root": "D:\\WORK\\RESEARCH\\7.Image2Asset\\Archive\\runs\\image2asset_implementation_v2.0.4-r2",
+      "runtime_root": "D:\\I2A\\r1-xpu",
+      "models_root": "D:\\I2A\\r1\\models",
+      "reconstruction_performed": false,
+      "model_loaded": false
     }
   }
 }
