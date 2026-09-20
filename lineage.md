@@ -2465,3 +2465,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Compile PASS; contract 18/18 PASS. Clean 10-identity / 10-view freeze unchanged.
 - Ready for workstation raw-source preflight only; no staging/reconstruction/labels yet.
 - Next: verify/hash 100 RGB + 100 PBM exact paths; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C preflight FAIL
+
+- **SOURCE_COHORT_PREFLIGHT_FAIL / NO CANDIDATE VERDICT**: 200/200 required raw paths missing; generation/substitution/labels = 0.
+- Frozen 10-view rule unchanged; do not swap identities ad hoc.
+- Next: R2.10-C1 eligible raw availability audit; holdout100 SEALED.

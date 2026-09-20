@@ -3,7 +3,7 @@
   "current_stage": "R2.10-C",
   "current_protocol": "clean fresh-development allocation + deterministic 10-view freeze; preflight only",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_C_QA_PASS_READY_FOR_WORKSTATION_PREFLIGHT",
+  "status": "R2_10_C_PREFLIGHT_FAIL_NO_CANDIDATE_VERDICT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull origin main; run RUN_R2_10_C_PREFLIGHT_WINDOWS.ps1 -DatasetRoot D:\\I2A\\r2-ycb; return r2_10_c_preflight.json; do not generate RGBA/reconstruct/review before SOURCE_COHORT_PREFLIGHT_PASS",
+  "next_action": "R2.10-C1 eligible raw availability audit; do not alter frozen 10-view rule, do not generate data, do not use labels",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -776,7 +776,7 @@
     }
   },
   "r2_10_c": {
-    "status": "QA_PASS_READY_FOR_WORKSTATION_PREFLIGHT",
+    "status": "PREFLIGHT_FAIL_NO_CANDIDATE_VERDICT",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "identities": [
       "022_windex_bottle",
@@ -812,6 +812,17 @@
       "compile": "PASS",
       "contract_tests": "18/18 PASS",
       "overall": "PASS"
+    },
+    "workstation_preflight": {
+      "verdict": "SOURCE_COHORT_PREFLIGHT_FAIL",
+      "required_rgb": 100,
+      "required_masks": 100,
+      "missing_paths": 200,
+      "generation_performed": false,
+      "substitution_performed": false,
+      "review_labels_accessed": false,
+      "gt_utility_metrics_accessed": false,
+      "holdout_accessed": false
     }
   }
 }
