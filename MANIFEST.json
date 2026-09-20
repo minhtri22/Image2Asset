@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D1",
   "current_protocol": "fresh 100 reconstruction execution freeze / zero-reconstruction preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D1_EXECUTION_AUTHORIZED_READY_FOR_WORKSTATION",
+  "status": "R2_10_D1_PAUSED_FIRST_RUNTIME_FAILURE_FORENSICS_REQUIRED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D1_RECONSTRUCTION_WINDOWS.ps1; exact historical TripoSR reconstruction only; return aggregate report SHA; no Blender/scoring/labels/GT/holdout",
+  "next_action": "workstation: git pull; run RUN_R2_10_D1_F1_FORENSICS_WINDOWS.ps1; send ZIP/report; do not retry reconstruction yet",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D1_PREFLIGHT_ADJUDICATED_PASS_EXECUTION_AUTHORIZED",
+    "status": "D1_PARTIAL_4_SUCCESS_1_RUNTIME_FAILURE_EXECUTION_SUSPENDED",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1117,7 +1117,7 @@
       "HISTORICAL_PIPELINE_PROVENANCE_INCOMPLETE",
       "HISTORICAL_PIPELINE_CHANGED_REQUIRES_QUALIFICATION"
     ],
-    "reconstruction_authorized": true,
+    "reconstruction_authorized": false,
     "scoring_authorized": false,
     "review_labels_access_authorized": false,
     "gt_utility_metrics_access_authorized": false,
@@ -1169,7 +1169,7 @@
       }
     },
     "d1": {
-      "status": "PREFLIGHT_PASS_EXECUTION_AUTHORIZED",
+      "status": "PARTIAL_EXECUTION_PAUSED_F1_FORENSICS",
       "protocol": "docs/R2_10_D1_RECONSTRUCTION_EXECUTION_FREEZE.md",
       "contract": "contracts/r2_10_d1_reconstruction_execution.json",
       "preflight": "r2_10_d1/preflight_d1_execution.py",
@@ -1186,7 +1186,7 @@
       "per_case_timeout_s": 1200,
       "preflight_reconstruction_performed": false,
       "preflight_model_loaded": false,
-      "reconstruction_authorized": true,
+      "reconstruction_authorized": false,
       "independent_preflight_review_required": true,
       "preflight_report_sha256": "be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e",
       "preflight_contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
@@ -1196,7 +1196,16 @@
       "execution_wrapper": "RUN_R2_10_D1_RECONSTRUCTION_WINDOWS.ps1",
       "automatic_retry": false,
       "fail_fast": true,
-      "resumable": true
+      "resumable": true,
+      "completed_success_count": 4,
+      "failed_count": 1,
+      "failed_case_id": "022_windex_bottle__v08",
+      "aggregate_report_sha256": "54a65c66db5fd9720d8ac20b6946e44838c3537ce430850fed7a54bd7dd97a6b",
+      "failure_signature": "0xC000070A STATUS_THREADPOOL_HANDLE_EXCEPTION historical runtime signature",
+      "forensics_protocol": "docs/R2_10_D1_F1_FAILURE_FORENSICS_PROTOCOL.md",
+      "forensics_collector": "r2_10_d1/collect_d1_f1_failure_forensics.py",
+      "forensics_wrapper": "RUN_R2_10_D1_F1_FORENSICS_WINDOWS.ps1",
+      "retry_authorized": false
     },
     "reconstruction_authorization": {
       "artifact": "contracts/r2_10_d1_execution_authorization.json",
@@ -1204,7 +1213,13 @@
       "frozen_contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
       "preflight_report_sha256": "be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e",
       "preflight_verdict": "D1_PREFLIGHT_PASS",
-      "scope": "TripoSR reconstruction only"
+      "scope": "TripoSR reconstruction only",
+      "suspended": true,
+      "retry_authorized": false,
+      "suspension_aggregate_report_sha256": "54a65c66db5fd9720d8ac20b6946e44838c3537ce430850fed7a54bd7dd97a6b",
+      "failed_case_id": "022_windex_bottle__v08",
+      "failed_worker_rc_decimal": 3221227274,
+      "failed_worker_rc_hex": "0xC000070A"
     }
   }
 }
