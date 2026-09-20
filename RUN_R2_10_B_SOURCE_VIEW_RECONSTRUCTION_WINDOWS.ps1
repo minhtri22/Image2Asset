@@ -16,7 +16,19 @@ function ReadJson([string]$p){
   return (Get-Content -Raw -LiteralPath $p | ConvertFrom-Json)
 }
 function Rel([string]$base,[string]$path){
-  return [System.IO.Path]::GetRelativePath($base,$path)
+  # Windows PowerShell 5.1 / older .NET compatibility:
+  # System.IO.Path.GetRelativePath is not available there.
+  $baseFull=[System.IO.Path]::GetFullPath($base)
+  $pathFull=[System.IO.Path]::GetFullPath($path)
+  $sep=[System.IO.Path]::DirectorySeparatorChar
+  if(!$baseFull.EndsWith([string]$sep)){
+    $baseFull=$baseFull+[string]$sep
+  }
+  $baseUri=New-Object System.Uri($baseFull)
+  $pathUri=New-Object System.Uri($pathFull)
+  $relUri=$baseUri.MakeRelativeUri($pathUri)
+  $rel=[System.Uri]::UnescapeDataString($relUri.ToString())
+  return $rel.Replace('/',[string]$sep)
 }
 
 $dataset=Abs $DatasetRoot

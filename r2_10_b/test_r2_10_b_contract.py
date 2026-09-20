@@ -17,6 +17,9 @@ def main():
     assert 'review_labels_accessed=$false' in ps
     assert 'holdout_accessed=$false' in ps
     assert 'Get-FileHash -Algorithm SHA256' in ps
-    print('12/12 R2.10-B contract tests PASS')
+    assert 'GetRelativePath' not in ps
+    assert 'MakeRelativeUri' in ps
+    assert 'UnescapeDataString' in ps
+    print('15/15 R2.10-B contract tests PASS')
 
 if __name__=='__main__':main()
