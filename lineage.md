@@ -2689,3 +2689,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Canonical reconstruction corpus locked as `artifact_set_sha256=3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0`. D1 is formally closed; all reconstruction authorizations remain consumed.
 - Opened R2.10-D2 only as `PREFLIGHT_REQUIRED`. D2 exact-reuses the historical neutral renderer, pinned DINO ViT-B/16 and pinned XFeat implementation. No Blender render or specialist scoring is yet authorized.
 - D2 scope is raw label-free specialist score generation only. ECDF application, conjunctive joint score, labels, GT utility, threshold selection and holdout100 remain forbidden/SEALED.
+
+
+---
+
+## 2026-09-21 — R2.10-D2 preflight wrapper path-resolution repair
+
+- First D2 workstation invocation stopped before Python preflight because the wrapper could not resolve the local XFeat checkout; no D2 preflight report, render, model load, scoring, labels, GT or holdout access occurred.
+- Repository lineage already records the historical pinned XFeat dependency path `D:\\I2A\\models\\xfeat-e92685f`; the D2 wrapper candidate list had omitted that canonical path.
+- Repaired wrapper discovery only by adding the historical path first. Scientific contract, XFeat commit `e92685f57f8318b18725c5c8c0bd28c7fe188d9a`, weight blob `9da942e9c7406b8add3746bf98d4b1840233cd92`, DINO/renderer identities and all downstream gates are unchanged.
