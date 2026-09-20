@@ -2481,3 +2481,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Frozen eligible universe = 23 singleton YCB identities; frozen 10-view rule unchanged.
 - Availability rule: exact 10 RGB + 10 PBM; if ≥10 available choose first 10 canonical IDs, else require data acquisition.
 - Audit only: no download/generation/reallocation/labels. holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C1 QA PASS
+
+- Compile PASS; contract 13/13 PASS. Eligible universe/view rule/selection rule unchanged.
+- Ready for workstation availability audit only; no download/generation/reallocation/labels.
+- Next: count fully-available identities; holdout100 SEALED.

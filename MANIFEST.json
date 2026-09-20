@@ -3,7 +3,7 @@
   "current_stage": "R2.10-C1",
   "current_protocol": "eligible raw availability audit",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "PREREGISTERED_AUDIT_ONLY",
+  "status": "R2_10_C1_QA_PASS_READY_FOR_WORKSTATION_AUDIT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.10-C1 QA; then workstation availability audit only",
+  "next_action": "workstation: git pull origin main; run RUN_R2_10_C1_AVAILABILITY_AUDIT_WINDOWS.ps1 -DatasetRoot D:\\I2A\\r2-ycb; return r2_10_c1_availability_audit.json; no download/generation",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -826,13 +826,20 @@
     }
   },
   "r2_10_c1": {
-    "status": "PREREGISTERED_AUDIT_ONLY",
+    "status": "QA_PASS_READY_FOR_WORKSTATION_AUDIT",
     "eligible_identity_count": 23,
     "frozen_view_count": 10,
     "selection_rule": "first 10 fully_available identities by canonical numeric ID if >=10; otherwise data acquisition required",
     "generation_performed": false,
     "downloads_performed": false,
     "reallocation_performed": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "qa": {
+      "github_actions_run_id": 35484835122,
+      "commit": "6bda8672c2da648653cd8aa63364998756a33655",
+      "compile": "PASS",
+      "contract_tests": "13/13 PASS",
+      "overall": "PASS"
+    }
   }
 }
