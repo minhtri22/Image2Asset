@@ -2561,3 +2561,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - GitHub C4-B QA failed before any step: **INFRASTRUCTURE_FAILURE / NO QA VERDICT**.
 - Frozen C4-B contract/code unchanged; workstation runner performs mandatory compile + contract tests before materialization.
 - Next: local C4-B run; holdout100 SEALED.
+
+
+---
+
+## 2026-09-20 — R2.10-C4-B workstation result / manifest audit pending
+
+- Workstation result reports **FRESH_RGBA_MATERIALIZATION_PASS**: 100 cases / 100 PNGs; source-hash mismatches = 0; degenerate masks = 0; reopen mismatch pixels = 0; no reconstruction/scoring/labels/GT/holdout access.
+- Result SHA-256 = `179b262f3c5abe43a307ed5524d1dc8b3798197fd42719bfc3fa2b5b72e6d0fc`; reported fresh manifest SHA-256 = `706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7`.
+- Independent manifest-content audit is still pending; C4-B is not formal-closed and reconstruction remains forbidden. Next: audit exact fresh manifest; holdout100 SEALED.
