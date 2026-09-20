@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-C4-B",
-  "current_protocol": "fresh 100 RGBA materialization",
+  "current_stage": "R2.10-D1",
+  "current_protocol": "fresh 100 reconstruction execution freeze / zero-reconstruction preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_C4_B_GITHUB_RUNNER_INFRA_FAILURE_READY_FOR_WORKSTATION",
+  "status": "R2_10_D1_FROZEN_PREFLIGHT_REQUIRED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_C4_B_WINDOWS.ps1; local compile + contract tests are mandatory before materialization",
+  "next_action": "workstation: git pull; run RUN_R2_10_D1_PREFLIGHT_WINDOWS.ps1; return r2_10_d1_preflight_result.json or console verdict/SHA; do not reconstruct yet",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D0_1_VERIFIER_BOM_FIX_COMMITTED_RERUN_REQUIRED",
+    "status": "D0_1_FORMAL_CLOSED_D1_FROZEN_PREFLIGHT_REQUIRED",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1156,7 +1156,38 @@
       "prior_verdict": "HISTORICAL_PIPELINE_CHANGED_REQUIRES_QUALIFICATION",
       "prior_verdict_invalidated_reason": "verifier false positive: UTF-8 BOM U+FEFF in TRIPOSR_COMMIT.txt was compared as content",
       "observed_marker_after_bom_normalization": "4feebafc0d09fb7006deec09d25a978b03e793de",
-      "rerun_required_for_canonical_adjudication": true
+      "rerun_required_for_canonical_adjudication": false,
+      "canonical_report_sha256": "8ca5d0cb9762faccd341d8a1ce3c3f6a8e598b64ec794351d1f047ac0a468fcf",
+      "canonical_verdict": "HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE",
+      "formal_close": true,
+      "runtime": {
+        "python": "3.12.10",
+        "torch": "2.13.0+xpu",
+        "xpu_available": true,
+        "xpu_count": 1,
+        "xpu_name": "Intel(R) Arc(TM) 140V GPU (16GB)"
+      }
+    },
+    "d1": {
+      "status": "FROZEN_PREFLIGHT_REQUIRED",
+      "protocol": "docs/R2_10_D1_RECONSTRUCTION_EXECUTION_FREEZE.md",
+      "contract": "contracts/r2_10_d1_reconstruction_execution.json",
+      "preflight": "r2_10_d1/preflight_d1_execution.py",
+      "tests": "r2_10_d1/test_d1_preflight_contract.py",
+      "workstation_wrapper": "RUN_R2_10_D1_PREFLIGHT_WINDOWS.ps1",
+      "case_count": 100,
+      "input_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+      "input_png_hashes_frozen": true,
+      "triposr_commit": "4feebafc0d09fb7006deec09d25a978b03e793de",
+      "checkpoint_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
+      "device": "xpu",
+      "torch": "2.13.0+xpu",
+      "concurrency": 1,
+      "per_case_timeout_s": 1200,
+      "preflight_reconstruction_performed": false,
+      "preflight_model_loaded": false,
+      "reconstruction_authorized": false,
+      "independent_preflight_review_required": true
     }
   }
 }
