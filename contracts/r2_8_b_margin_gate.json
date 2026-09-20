@@ -1,0 +1,58 @@
+{
+  "stage": "R2.8-B",
+  "name": "Standardized-Margin Gating Observability Qualification",
+  "status": "PREREGISTERED_NOT_RUN",
+  "purpose": "test whether a single label-free confidence-strength rule can exploit the DINO-XFeat complementarity established in R2.8-A",
+  "diagnostic_only": true,
+  "production_candidate": false,
+  "weighted_sum_fitting": false,
+  "current_labels_used_to_define_rule": false,
+  "required_parent": {
+    "path": "evidence/r2_8_a/R2_8_A_RESULT.json",
+    "git_blob_sha": "32c18d81369abd6b2d4433371b381ad4c49811ba",
+    "required_classification": "MULTI_TARGET_COMPLEMENTARITY"
+  },
+  "rule_freeze_phase": {
+    "input": "R2.8-A 120-row unlabeled DINO/XFeat matrix",
+    "dino_scale": "IQR of 120 frozen DINO case scores, linear percentile interpolation",
+    "xfeat_scale": "IQR of 120 frozen XFeat case scores, linear percentile interpolation",
+    "pair_confidence": "absolute pair score difference divided by family IQR",
+    "selection": "choose ordering from family with larger standardized absolute pair margin",
+    "tie_rule": "if standardized margins tie and family orderings disagree, emit pairwise tie; if orderings agree, preserve common ordering",
+    "labels_accessed": false
+  },
+  "evaluation": {
+    "targets": [
+      "accept_vs_nonaccept",
+      "reject_vs_nonreject",
+      "ordinal"
+    ],
+    "weighting": "equal-weight object-pair cells",
+    "metrics": [
+      "gated object-balanced concordance",
+      "gain over better single family",
+      "remaining gap to R2.8-A oracle",
+      "fraction of oracle gain captured"
+    ],
+    "bootstrap": {
+      "unit": "object identity",
+      "resamples": 2000,
+      "seed": 20260923,
+      "gate_scales": "fixed from full label-free 120-row matrix"
+    },
+    "target_support_rule": "lower 95% CI of gated_gain_over_better_single > 0"
+  },
+  "overall_classification": {
+    "0_supported_targets": "MARGIN_GATE_NOT_QUALIFIED",
+    "1_supported_target": "TARGET_SPECIFIC_MARGIN_GATE_SIGNAL",
+    "2_or_3_supported_targets": "MULTI_TARGET_MARGIN_GATE_SIGNAL"
+  },
+  "governance": {
+    "pairwise_rule_is_not_a_deployable_scalar_candidate": true,
+    "no_current_label_tuning": true,
+    "no_alternate_gate_search_after_result": true,
+    "fusion_candidate_allowed": false,
+    "holdout100": "SEALED",
+    "fresh_identities_required_for_future_candidate": true
+  }
+}

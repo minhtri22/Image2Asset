@@ -2352,3 +2352,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Oracle-gain lower CI: 0.1159 / 0.0990 / 0.1038. Spearman 0.271; best-view agreement 5%.
 - Diagnostic only; no fusion candidate; holdout100 SEALED.
 - Next: prospective explainable gating hypothesis / observability qualification.
+
+---
+
+## 2026-09-20 — R2.8-B open
+
+- Frozen one label-free gate: choose specialist with larger standardized pair margin `|Δscore|/IQR`.
+- Diagnostic only; bootstrap 2000 seed 20260923; no alternate gate search on current labels.
+- No production/fusion candidate; holdout100 SEALED.
+- Next: GitHub-hosted gating-observability run.

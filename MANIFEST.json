@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.8-A",
-  "current_protocol": "DINO-XFeat complementarity matrix diagnostic",
+  "current_stage": "R2.8-B",
+  "current_protocol": "standardized-margin gating observability qualification",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "MULTI_TARGET_COMPLEMENTARITY",
+  "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "R2.8-B: prospectively define and qualify an explainable specialist gating hypothesis using frozen DINO/XFeat confidence/evidence channels; no weighted-sum fitting on current 120 labels; fresh identities required before any gating candidate claim",
+  "next_action": "run R2.8-B margin-gating observability diagnostic; no alternative gate search on current 120 labels after result",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -394,5 +394,20 @@
       "fusion_candidate_allowed": false,
       "holdout100": "SEALED"
     }
+  },
+  "r2_8_b": {
+    "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+    "diagnostic_only": true,
+    "production_candidate": false,
+    "rule": "choose family ordering with larger abs(pair delta)/family IQR",
+    "rule_defined_without_labels": true,
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 20260923,
+      "unit": "object identity"
+    },
+    "target_support_rule": "lower 95% CI of gated_gain_over_better_single > 0",
+    "fusion_candidate_allowed": false,
+    "holdout100": "SEALED"
   }
 }
