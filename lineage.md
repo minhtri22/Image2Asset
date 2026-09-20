@@ -2433,3 +2433,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 
 - R2.10-B compile PASS, contract 12/12 PASS after two test-only path assertion fixes; protocol unchanged.
 - Ready for workstation provenance reconstruction; fresh generation/review still forbidden; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-B runtime fix
+
+- Workstation attempt stopped before evidence: missing `Path.GetRelativePath`; **NO VERDICT**.
+- Replaced with PowerShell-5.1-compatible URI relative-path helper; QA 15/15 PASS; protocol unchanged.
+- Next: rerun R2.10-B; fresh generation still forbidden.

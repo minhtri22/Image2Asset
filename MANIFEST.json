@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_B_SOURCE_VIEW_RECONSTRUCTION_WINDOWS.ps1 -DatasetRoot D:\\I2A\\r2-ycb; return r2_10_b_source_contract_reconstruction.json; no fresh generation",
+  "next_action": "git pull origin main; rerun RUN_R2_10_B_SOURCE_VIEW_RECONSTRUCTION_WINDOWS.ps1 -DatasetRoot D:\\I2A\\r2-ycb; return r2_10_b_source_contract_reconstruction.json; no fresh generation",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -576,6 +576,25 @@
       "compile": "PASS",
       "contract_tests": "12/12 PASS",
       "overall": "PASS"
+    },
+    "workstation_attempt_1": {
+      "classification": "PRE_RECONSTRUCTION_RUNTIME_COMPATIBILITY_FAILURE",
+      "scientific_verdict": "NONE",
+      "failure": "System.IO.Path.GetRelativePath unavailable in user's Windows PowerShell/.NET runtime",
+      "evidence_generation_started": false,
+      "labels_accessed": false,
+      "holdout_accessed": false,
+      "fresh_generation_performed": false
+    },
+    "compatibility_fix": {
+      "implementation": "URI MakeRelativeUri + UnescapeDataString",
+      "windows_powershell_5_1_compatible": true,
+      "scientific_contract_changed": false,
+      "implementation_commit": "152e2a804e3b7dc836801e94d2e2e68f9488a978",
+      "final_test_fix_commit": "f2668592af277ea3cf66a915201e8fb025d7a37b",
+      "github_actions_run_id": 35481826367,
+      "compile": "PASS",
+      "contract_tests": "15/15 PASS"
     }
   }
 }
