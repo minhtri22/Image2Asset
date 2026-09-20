@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D1",
   "current_protocol": "fresh 100 reconstruction execution freeze / zero-reconstruction preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D1_PAUSED_FIRST_RUNTIME_FAILURE_FORENSICS_REQUIRED",
+  "status": "R2_10_D1_F1_SINGLE_REPLAY_AUTHORIZED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run INSPECT_R2_10_D1_F1_REPORT_WINDOWS.ps1 against existing canonical F1 report; return non-PASS checks/evidence; do not rerun collector or reconstruction",
+  "next_action": "workstation: git pull; run RUN_R2_10_D1_F1_SINGLE_REPLAY_WINDOWS.ps1 exactly once; return replay report SHA; full D1 resume remains forbidden",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D1_PARTIAL_4_SUCCESS_1_RUNTIME_FAILURE_EXECUTION_SUSPENDED",
+    "status": "D1_F1_FORENSICS_ADJUDICATED_SINGLE_REPLAY_AUTHORIZED",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1169,7 +1169,7 @@
       }
     },
     "d1": {
-      "status": "PARTIAL_EXECUTION_PAUSED_F1_FORENSICS",
+      "status": "F1_SINGLE_REPLAY_AUTHORIZED_FULL_RESUME_SUSPENDED",
       "protocol": "docs/R2_10_D1_RECONSTRUCTION_EXECUTION_FREEZE.md",
       "contract": "contracts/r2_10_d1_reconstruction_execution.json",
       "preflight": "r2_10_d1/preflight_d1_execution.py",
@@ -1210,7 +1210,16 @@
       "f1_forensics_report_sha256": "38b1600bca022d427f5eb3e9ccba06dc09a83bc908c98c746fab887fbce2a7df",
       "f1_forensics_zip_sha256": "7d538ff3afc1ab9b99e5513bd3e4fbaea226bbcf1ca0cb03896c627be53deccb",
       "f1_post_failure_xpu_available": true,
-      "f1_report_inspector": "INSPECT_R2_10_D1_F1_REPORT_WINDOWS.ps1"
+      "f1_report_inspector": "INSPECT_R2_10_D1_F1_REPORT_WINDOWS.ps1",
+      "f1_forensics_adjudication": "PROCESS_RUNTIME_CRASH_BEFORE_INFERENCE / TRANSIENT-HYPOTHESIS",
+      "f1_collector_false_negative_reason": "duplicate 'status' key in failed_D1_CASE check overwrote check PASS with case FAILED",
+      "f1_single_replay_authorization": "contracts/r2_10_d1_f1_replay_authorization.json",
+      "f1_single_replay_runner": "r2_10_d1/run_d1_f1_single_replay.py",
+      "f1_single_replay_wrapper": "RUN_R2_10_D1_F1_SINGLE_REPLAY_WINDOWS.ps1",
+      "f1_single_replay_case": "022_windex_bottle__v08",
+      "f1_single_replay_attempt_number": 2,
+      "f1_single_replay_authorized": true,
+      "full_resume_authorized": false
     },
     "reconstruction_authorization": {
       "artifact": "contracts/r2_10_d1_execution_authorization.json",
