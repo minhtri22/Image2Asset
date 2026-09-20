@@ -27,6 +27,14 @@ if(Test-Path -LiteralPath $out){
   $sha=(Get-FileHash -LiteralPath $out -Algorithm SHA256).Hash.ToLowerInvariant()
   Write-Host ("Report: " + $out)
   Write-Host ("SHA256: " + $sha)
+  $report=Get-Content -LiteralPath $out -Raw | ConvertFrom-Json
+  $failed=@($report.checks | Where-Object { $_.status -ne "PASS" })
+  if($failed.Count -gt 0){
+    Write-Host "=== R2.10-D0.1 non-PASS checks ===" -ForegroundColor Yellow
+    $failed | ConvertTo-Json -Depth 8
+  }
+  Write-Host "=== R2.10-D0.1 runtime probe ===" -ForegroundColor Cyan
+  $report.runtime_probe | ConvertTo-Json -Depth 8
 }
 if($rc -ne 0){throw "D0.1 did not reach PASS_EXACT_REUSE rc=$rc. Reconstruction remains forbidden."}
 Write-Host "R2.10-D0.1 PASS_EXACT_REUSE" -ForegroundColor Green
