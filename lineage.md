@@ -2579,3 +2579,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Independent manifest audit PASS: workstation manifest SHA-256 = `706f2a2e...551d7`; exact 10 repaired identities × 10 frozen views = 100 unique cases; materializer/integrity/governance contract intact.
 - 200/200 C4-B RGB/PBM source hashes reconcile with C3; canonical digest on both sides = `5199d908b4f786503d8e4b1d0780487b427420e8702cb2b341ac208f39c0b239`. **R2.10-C4-B = FORMAL CLOSED PASS**.
 - R2.10-D opened as execution-freeze only. Git lacks the historical R1/R2 reconstruction source snapshot by design, so exact TripoSR/checkpoint/backend provenance must be recovered from workstation artifacts before any fresh reconstruction. holdout100 SEALED.
+
+
+---
+
+## 2026-09-20 — R2.10-D0 provenance inventory frozen
+
+- D0 zero-reconstruction collector + local contract tests + PowerShell wrapper frozen; input manifest SHA must equal 706f2a2e...551d7 before inventory.
+- Collector only inventories/hashes historical source/config/checkpoint/archive provenance in bounded workstation roots; it does not extract archives, load/run TripoSR, read labels/GT/holdout, or authorize reconstruction.
+- Next: workstation D0 inventory → independent adjudication exact-reuse vs incomplete vs changed-pipeline; holdout100 SEALED.
