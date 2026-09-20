@@ -2649,3 +2649,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Collector returned `D1_F1_FORENSICS_INCOMPLETE`; canonical report SHA-256 `38b1600bca022d427f5eb3e9ccba06dc09a83bc908c98c746fab887fbce2a7df`; ZIP SHA-256 `7d538ff3afc1ab9b99e5513bd3e4fbaea226bbcf1ca0cb03896c627be53deccb`.
 - Post-failure XPU probe remained available. Retry stays forbidden.
 - Do not rerun collector yet because runtime/disk/event snapshots would create a different forensic artifact. Added read-only report inspector to identify the exact non-PASS gate while preserving the canonical report bytes.
+
+
+---
+
+## 2026-09-20 — R2.10-D1-F1 adjudication / one replay
+
+- Read-only inspection proved the F1 `INCOMPLETE` verdict was a collector schema false-negative: `failed_D1_CASE` used duplicate `status` keys, so check-level PASS was overwritten by case-level FAILED. Collector fixed; canonical report `38b160...a7df` preserved rather than regenerated.
+- Failure localization: exact frozen input/contract/preflight/model request; prepared input exists; no result.json; empty stdout; stderr stops at TripoSR model initialization; Windows Application Error records python.exe/ntdll.dll exception `0xC000070A`; post-failure Torch 2.13.0+xpu / Arc 140V probe PASS.
+- Independent classification: `PROCESS_RUNTIME_CRASH_BEFORE_INFERENCE / TRANSIENT-HYPOTHESIS`. This does not prove Intel driver root cause and does not establish transience until replay.
+- Exactly one discriminating replay is authorized for `022_windex_bottle__v08`, attempt 2, exact frozen pipeline, separate output root, no automatic retry and no other case. Full D1 resume remains suspended; Blender/scoring/labels/GT/threshold/holdout remain forbidden.
