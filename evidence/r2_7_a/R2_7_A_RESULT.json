@@ -1,0 +1,46 @@
+{
+  "stage": "R2.7-A",
+  "candidate_id": "PO-XFEAT-MVC-v1",
+  "status": "ADJUDICATED",
+  "verdict": "PASS_GROUP_DISCRIMINATION_GATE",
+  "group_discrimination_eligible": true,
+  "metrics": {
+    "accept_vs_nonaccept": {
+      "pooled_auc": 0.6361000362450163,
+      "object_balanced_auc": 0.6561115873335355,
+      "object_pair_cells": 165
+    },
+    "reject_vs_nonreject": {
+      "pooled_auc": 0.6293402777777778,
+      "object_balanced_auc": 0.6062399326632758,
+      "object_pair_cells": 200
+    },
+    "ordinal": {
+      "object_balanced_concordance": 0.6033520256310357,
+      "object_pair_cells": 200
+    }
+  },
+  "cluster_bootstrap": {
+    "n_boot": 2000,
+    "seed": 20260919,
+    "accept_ob_auc_ci95": [
+      0.5273486564920622,
+      0.777823247044596
+    ],
+    "reject_ob_auc_ci95": [
+      0.5049016538542721,
+      0.707007330111506
+    ],
+    "ordinal_ob_concordance_ci95": [
+      0.5078905154282967,
+      0.6989331592561391
+    ]
+  },
+  "risk_budget_complete": false,
+  "selected_operating_point": null,
+  "candidate_closed": false,
+  "fresh_confirmation_planning_eligible": true,
+  "dino_xfeat_complementarity_study_next": true,
+  "fusion_candidate_allowed": false,
+  "holdout100": "SEALED"
+}

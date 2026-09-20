@@ -1,0 +1,50 @@
+{
+  "stage": "R2.7-A",
+  "candidate_id": "PO-XFEAT-MVC-v1",
+  "audit_status": "PASS",
+  "integrity": {
+    "pair_rows": 3120,
+    "unique_review_view_pairs": 3120,
+    "review_ids": 120,
+    "views_per_review_min": 26,
+    "views_per_review_max": 26,
+    "case_score_rows": 120,
+    "oof_rows": 120,
+    "object_ids": 20,
+    "labels": {
+      "accept": 31,
+      "borderline": 17,
+      "reject": 72
+    },
+    "max_coverage_formula_abs_diff": 9.8879238130678e-17,
+    "max_view_score_formula_abs_diff": 1.1102230246251565e-16,
+    "max_case_score_abs_diff": 0,
+    "best_view_mismatches": 0,
+    "oof_score_mismatches": 0
+  },
+  "independent_recompute": {
+    "accept_object_balanced_auc": 0.6561115873335355,
+    "reject_object_balanced_auc": 0.6062399326632758,
+    "ordinal_object_balanced_concordance": 0.6033520256310357,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20260919,
+    "accept_ci95": [
+      0.5273486564920622,
+      0.777823247044596
+    ],
+    "reject_ci95": [
+      0.5049016538542721,
+      0.707007330111506
+    ],
+    "ordinal_ci95": [
+      0.5078905154282967,
+      0.6989331592561391
+    ],
+    "exact_match_to_reported_result": true
+  },
+  "verdict": "PASS_GROUP_DISCRIMINATION_GATE",
+  "risk_budget_complete": false,
+  "selected_operating_point": null,
+  "holdout100": "SEALED",
+  "fusion_candidate_allowed": false
+}

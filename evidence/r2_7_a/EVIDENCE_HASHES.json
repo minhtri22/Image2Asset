@@ -1,0 +1,26 @@
+{
+  "stage": "R2.7-A",
+  "candidate_id": "PO-XFEAT-MVC-v1",
+  "artifacts": {
+    "po_xfeat_oof.csv": {
+      "sha256": "62c84e8ca8d651d1bfc43a89bb7aed3f893026abd6fddec4e47cc5a5c6dd6135",
+      "size_bytes": 10874
+    },
+    "po_xfeat_pair_scores_unlabeled.csv": {
+      "sha256": "0a8c4f5669cce333d9d7242765cf97e61fe81a50132a79a946c84bb8f74364dc",
+      "size_bytes": 367854
+    },
+    "po_xfeat_scores_unlabeled.csv": {
+      "sha256": "37b8c40948806c8a6f24b046acb38fe75e4316743be21aa217ba3d47b83f53c6",
+      "size_bytes": 9953
+    },
+    "po_xfeat_scores_unlabeled.csv.provenance.json": {
+      "sha256": "d23879ebd79bf7e10e8db150c53a2e6adb9bef388f41817c8d0b80316d54d483",
+      "size_bytes": 1123
+    },
+    "R2_7_A_RESULT.json": {
+      "sha256": "33502c2368c6ff1c956edb732befc1d41493a49476fdcee33c6b4acb1ed89813",
+      "size_bytes": 1257
+    }
+  }
+}

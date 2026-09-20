@@ -1,0 +1,25 @@
+{
+  "stage": "R2.7-A",
+  "candidate_id": "PO-XFEAT-MVC-v1",
+  "purpose": "candidate_scoring_label_free",
+  "score_formula": "max_26_views((mutual_matches/sqrt(source_keypoints*render_keypoints))*median_match_cosine)",
+  "xfeat_repo_commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+  "xfeat_weight_git_blob_sha1": "9da942e9c7406b8add3746bf98d4b1840233cd92",
+  "top_k": 1024,
+  "detection_threshold": 0.05,
+  "cases": 120,
+  "views_per_case": 26,
+  "pair_rows": 3120,
+  "labels_accessed_during_scoring": false,
+  "gt_mesh_metrics_accessed": false,
+  "holdout_accessed": false,
+  "other_model_features_accessed": false,
+  "input_sha256": {
+    "XFEAT_PAIR_FEASIBILITY.csv": "2a51df1e045354e49c8ca0e33946972f9e5fdc40adec01126fdbadc2987fef20",
+    "XF0_RESULT.json": "5af6cb600013e35c650a284658b4966950266074a3e9a148efe73b0dd36a0209",
+    "XF0_PROVENANCE.json": "c23fd55243f06fffb4837f7f8df113be6b6908f64fb657c6c66d61e020a18a20",
+    "candidate_contract": "1a60caa7d8b6f8f877b48e541c979f6ab25e338b76bafd88689316e88002a465"
+  },
+  "score_min": 0.05484467288605344,
+  "score_max": 0.23805741416676998
+}
