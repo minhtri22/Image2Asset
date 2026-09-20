@@ -1,0 +1,22 @@
+name: R2.10-C4-B Fresh RGBA QA
+on:
+  push:
+    paths:
+      - "contracts/r2_10_c4_b_fresh_rgba_materialization.json"
+      - "docs/R2_10_C4_B_FRESH_RGBA_MATERIALIZATION.md"
+      - "r2_10_c4_b/**"
+      - "RUN_R2_10_C4_B_WINDOWS.ps1"
+      - ".github/workflows/r2_10_c4_b_qa.yml"
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pillow
+      - name: Compile
+        run: python -m py_compile r2_10_c4_b/materialize_fresh_rgba.py r2_10_c4_b/test_r2_10_c4_b_contract.py
+      - name: Contract tests
+        run: python r2_10_c4_b/test_r2_10_c4_b_contract.py

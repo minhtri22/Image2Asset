@@ -2545,3 +2545,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - C3 local QA 11/11 PASS; **SELECTIVE_ACQUISITION_PASS**: 10/10 objects, 100 RGB + 100 PBM, zero temporary archives; no RGBA/reconstruction/scoring/labels.
 - C4-A frozen: derive historical RGBA pixel rule from 500 staged cases; require 500/500 pixel-exact parity under one global policy.
 - Next: workstation C4-A qualification; fresh RGBA remains forbidden; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C4-A PASS / C4-B open
+
+- C4-A: **RGBA_MATERIALIZER_QUALIFIED** — 500/500 historical cases; global policy `preserve_source_rgb`; all SHA/alpha/RGB/fraction/full-RGBA mismatch counts = 0.
+- C4-B frozen: verify C3 source hashes, materialize exactly 100 frozen RGBA PNGs; no substitution/post-view filtering/reconstruction/scoring/labels.
+- Next: workstation C4-B; only PASS opens reconstruction execution freeze; holdout100 SEALED.

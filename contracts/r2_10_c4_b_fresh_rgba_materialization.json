@@ -1,0 +1,77 @@
+{
+  "stage": "R2.10-C4-B",
+  "name": "Fresh 100 RGBA Materialization",
+  "status": "PREREGISTERED_NOT_RUN",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "parent": {
+    "c4_a_verdict": "RGBA_MATERIALIZER_QUALIFIED",
+    "c4_a_artifact_sha256": "0efdd2142a5df7511cc5dcf75e1360525511512c8baee166e48b93bcf775bb5f",
+    "historical_cases": 500,
+    "derived_background_rgb_policy": "preserve_source_rgb",
+    "mismatch_totals_all_zero": true
+  },
+  "frozen_cohort": {
+    "identities": [
+      "022_windex_bottle",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver",
+      "044_flat_screwdriver"
+    ],
+    "views": [
+      "v00",
+      "v02",
+      "v04",
+      "v06",
+      "v08",
+      "v10",
+      "v12",
+      "v14",
+      "v16",
+      "v18"
+    ],
+    "case_count": 100,
+    "substitutions_allowed": false,
+    "post_view_filtering_allowed": false
+  },
+  "materializer": {
+    "source_integrity": "RGB and PBM SHA256 must match frozen R2.10-C3 evidence before use",
+    "pbm_background_value": 255,
+    "alpha_rule": "mask pixel != 255 -> alpha 255; mask pixel == 255 -> alpha 0",
+    "rgb_rule": "preserve source RGB for all pixels, including alpha=0 background",
+    "output_mode": "RGBA",
+    "mask_validity": "each frozen PBM must contain at least one foreground pixel and at least one background pixel; otherwise fail closed",
+    "output_dir": "<DatasetRoot>/fresh_dev100_r2_10/images",
+    "manifest": "<DatasetRoot>/fresh_dev100_r2_10/manifest.json",
+    "case_id": "<object_id>__<view_id>",
+    "image_filename": "<case_id>.png"
+  },
+  "manifest_requirements": [
+    "candidate_id, stage, dataset, license, case_count",
+    "frozen identities and frozen views",
+    "per case: object_id, view_id, camera, angle, source_rgb, source_mask",
+    "per case: source_rgb_sha256 and source_mask_sha256 copied from verified C3 evidence",
+    "per case: foreground_fraction, raw_rgba_sha256, png_sha256, image path",
+    "environment: Python/Pillow/Numpy versions"
+  ],
+  "pass_rule": "exactly 100 cases materialized; source hashes verified; no degenerate masks; 100 PNG files reopen pixel-exactly; all case IDs unique; manifest contains exactly the frozen cohort",
+  "verdicts": [
+    "FRESH_RGBA_MATERIALIZATION_PASS",
+    "FRESH_RGBA_MATERIALIZATION_FAIL"
+  ],
+  "governance": {
+    "reconstruction_authorized": false,
+    "scoring_authorized": false,
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false,
+    "threshold_selection_authorized": false
+  },
+  "next_if_pass": "R2.10-D freeze fresh-development reconstruction execution package before running TripoSR on the 100 materialized cases",
+  "next_if_fail": "stop and audit source/materialization mechanics; no reconstruction"
+}

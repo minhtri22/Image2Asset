@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-C4-A",
-  "current_protocol": "historical RGBA materializer qualification",
+  "current_stage": "R2.10-C4-B",
+  "current_protocol": "fresh 100 RGBA materialization",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
   "status": "PREREGISTERED_NOT_RUN",
   "predecessor_findings": [
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_C4_A_WINDOWS.ps1; only RGBA_MATERIALIZER_QUALIFIED may authorize C4-B fresh 100-case RGBA materialization",
+  "next_action": "workstation: git pull; run RUN_R2_10_C4_B_WINDOWS.ps1; only FRESH_RGBA_MATERIALIZATION_PASS may authorize R2.10-D reconstruction execution freeze",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1019,11 +1019,38 @@
     }
   },
   "r2_10_c4_a": {
-    "status": "PREREGISTERED_NOT_RUN",
+    "status": "ADJUDICATED_RGBA_MATERIALIZER_QUALIFIED",
     "historical_cases": 500,
     "manifest_sha256": "b969572d36a8a4af0a0ff36a9ab4fc71a5c04d2e2cc0f983794208cafa920a0f",
-    "qualification": "derive one global historical RGBA policy and require 500/500 pixel-exact parity",
-    "fresh_rgba_materialization_authorized": false,
+    "artifact_sha256": "0efdd2142a5df7511cc5dcf75e1360525511512c8baee166e48b93bcf775bb5f",
+    "artifact_size_bytes": 208302,
+    "verdict": "RGBA_MATERIALIZER_QUALIFIED",
+    "derived_background_rgb_policy": "preserve_source_rgb",
+    "totals": {
+      "staged_sha_mismatch_cases": 0,
+      "alpha_mismatch_pixels": 0,
+      "foreground_rgb_mismatch_pixels": 0,
+      "fraction_mismatch_cases": 0,
+      "full_rgba_mismatch_pixels": 0
+    },
+    "fresh_rgba_materialization_performed": false,
+    "reconstruction_performed": false,
+    "scoring_performed": false,
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false
+  },
+  "r2_10_c4_b": {
+    "status": "PREREGISTERED_NOT_RUN",
+    "case_count": 100,
+    "identities": 10,
+    "views_per_identity": 10,
+    "materializer_rule": "PBM !=255 -> alpha255; PBM==255 -> alpha0; preserve source RGB everywhere",
+    "source_sha_verification_against_c3": true,
+    "substitutions_allowed": false,
+    "post_view_filtering_allowed": false,
+    "reconstruction_authorized": false,
+    "scoring_authorized": false,
     "holdout100": "SEALED"
   }
 }
