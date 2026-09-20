@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D1",
   "current_protocol": "fresh 100 reconstruction execution freeze / zero-reconstruction preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D1_FROZEN_PREFLIGHT_REQUIRED",
+  "status": "R2_10_D1_EXECUTION_AUTHORIZED_READY_FOR_WORKSTATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D1_PREFLIGHT_WINDOWS.ps1; return r2_10_d1_preflight_result.json or console verdict/SHA; do not reconstruct yet",
+  "next_action": "workstation: git pull; run RUN_R2_10_D1_RECONSTRUCTION_WINDOWS.ps1; exact historical TripoSR reconstruction only; return aggregate report SHA; no Blender/scoring/labels/GT/holdout",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D0_1_FORMAL_CLOSED_D1_FROZEN_PREFLIGHT_REQUIRED",
+    "status": "D1_PREFLIGHT_ADJUDICATED_PASS_EXECUTION_AUTHORIZED",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1117,7 +1117,7 @@
       "HISTORICAL_PIPELINE_PROVENANCE_INCOMPLETE",
       "HISTORICAL_PIPELINE_CHANGED_REQUIRES_QUALIFICATION"
     ],
-    "reconstruction_authorized": false,
+    "reconstruction_authorized": true,
     "scoring_authorized": false,
     "review_labels_access_authorized": false,
     "gt_utility_metrics_access_authorized": false,
@@ -1169,7 +1169,7 @@
       }
     },
     "d1": {
-      "status": "FROZEN_PREFLIGHT_REQUIRED",
+      "status": "PREFLIGHT_PASS_EXECUTION_AUTHORIZED",
       "protocol": "docs/R2_10_D1_RECONSTRUCTION_EXECUTION_FREEZE.md",
       "contract": "contracts/r2_10_d1_reconstruction_execution.json",
       "preflight": "r2_10_d1/preflight_d1_execution.py",
@@ -1186,8 +1186,25 @@
       "per_case_timeout_s": 1200,
       "preflight_reconstruction_performed": false,
       "preflight_model_loaded": false,
-      "reconstruction_authorized": false,
-      "independent_preflight_review_required": true
+      "reconstruction_authorized": true,
+      "independent_preflight_review_required": true,
+      "preflight_report_sha256": "be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e",
+      "preflight_contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
+      "preflight_verdict": "D1_PREFLIGHT_PASS",
+      "execution_runner": "r2_10_d1/run_d1_reconstruction.py",
+      "execution_tests": "r2_10_d1/test_d1_execution_contract.py",
+      "execution_wrapper": "RUN_R2_10_D1_RECONSTRUCTION_WINDOWS.ps1",
+      "automatic_retry": false,
+      "fail_fast": true,
+      "resumable": true
+    },
+    "reconstruction_authorization": {
+      "artifact": "contracts/r2_10_d1_execution_authorization.json",
+      "authorization_token": "R2.10-D1-AUTH-be8c7ed1-256d55c1-100",
+      "frozen_contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
+      "preflight_report_sha256": "be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e",
+      "preflight_verdict": "D1_PREFLIGHT_PASS",
+      "scope": "TripoSR reconstruction only"
     }
   }
 }
