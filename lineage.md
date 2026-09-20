@@ -2426,3 +2426,10 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Inventory PASS: 500 PNG = 25 objects × 20 views `v00..v19`; no labels/holdout/generation.
 - Source-view mapping still unresolved; manifest + download provenance identified on workstation.
 - Next: R2.10-B reconstruct exact `vNN → raw source/frame`; fresh generation remains forbidden.
+
+---
+
+## 2026-09-20 — R2.10-B QA PASS
+
+- R2.10-B compile PASS, contract 12/12 PASS after two test-only path assertion fixes; protocol unchanged.
+- Ready for workstation provenance reconstruction; fresh generation/review still forbidden; holdout100 SEALED.

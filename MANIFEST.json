@@ -3,7 +3,7 @@
   "current_stage": "R2.10-B",
   "current_protocol": "source-view contract reconstruction",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "PREREGISTERED_AWAITING_QA",
+  "status": "R2_10_B_QA_PASS_READY_FOR_WORKSTATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.10-B QA; then workstation source-view contract reconstruction; no fresh generation",
+  "next_action": "workstation: git pull; run RUN_R2_10_B_SOURCE_VIEW_RECONSTRUCTION_WINDOWS.ps1 -DatasetRoot D:\\I2A\\r2-ycb; return r2_10_b_source_contract_reconstruction.json; no fresh generation",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -562,10 +562,20 @@
     }
   },
   "r2_10_b": {
-    "status": "PREREGISTERED_AWAITING_QA",
+    "status": "QA_PASS_READY_FOR_WORKSTATION",
     "pass_requires": "exact reproducible vNN to raw source/frame mapping",
     "fresh_case_generation_authorized": false,
     "human_review_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "qa": {
+      "initial_ci_1": "FAIL_TEST_PATH_LITERAL_ASSERTION_NO_RECONSTRUCTION_RUN",
+      "initial_ci_2": "FAIL_STALE_TEST_ASSERTION_NO_RECONSTRUCTION_RUN",
+      "scientific_contract_changed": false,
+      "final_commit": "78aee926b7ccc553a54f534c1f7172a8a62aa771",
+      "github_actions_run_id": 35481634049,
+      "compile": "PASS",
+      "contract_tests": "12/12 PASS",
+      "overall": "PASS"
+    }
   }
 }
