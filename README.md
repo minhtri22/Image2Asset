@@ -577,3 +577,8 @@ The first D0.1 workstation report was invalidated because a UTF-8 BOM in `TRIPOS
 D0.1 is formally closed with `HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE` (canonical report SHA-256 `8ca5d0cb9762faccd341d8a1ce3c3f6a8e598b64ec794351d1f047ac0a468fcf`). D1 now freezes the exact 100 C4-B inputs and the exact historical R2.0.4 TripoSR execution identity.
 
 The current D1 action is a **zero-reconstruction workstation preflight**. Even a preflight PASS does not self-authorize model execution: independent review must occur first. Reconstruction, Blender processing, DINO/XFeat scoring, labels, GT utility, threshold selection and `holdout100` remain locked.
+
+
+### D1 reconstruction authorization
+
+The zero-reconstruction D1 preflight passed and was independently adjudicated. A separate authorization artifact now permits only the frozen 100-case historical TripoSR reconstruction path. Execution is sequential, fail-fast and resumable with no automatic retry. Blender processing, DINO/XFeat scoring, labels, GT utility, threshold selection and `holdout100` remain locked.
