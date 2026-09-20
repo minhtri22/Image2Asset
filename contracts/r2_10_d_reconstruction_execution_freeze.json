@@ -1,0 +1,19 @@
+{
+  "stage": "R2.10-D",
+  "status": "OPEN_HISTORICAL_PIPELINE_PROVENANCE_REQUIRED",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+  "input_case_count": 100,
+  "input_png_hashes_frozen": true,
+  "historical_pipeline_exact_reuse_required": true,
+  "d0_allowed_verdicts": [
+    "HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE",
+    "HISTORICAL_PIPELINE_PROVENANCE_INCOMPLETE",
+    "HISTORICAL_PIPELINE_CHANGED_REQUIRES_QUALIFICATION"
+  ],
+  "reconstruction_authorized": false,
+  "scoring_authorized": false,
+  "review_labels_access_authorized": false,
+  "gt_utility_metrics_access_authorized": false,
+  "holdout100": "SEALED"
+}
