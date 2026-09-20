@@ -547,8 +547,10 @@ hãy đọc:
 
 ---
 
-## R2.10-C4-B — workstation result
+## R2.10-C4-B — FORMAL CLOSED / R2.10-D OPEN
 
-Workstation materialization reports `FRESH_RGBA_MATERIALIZATION_PASS` for 100/100 PNGs with zero source-hash mismatches, zero degenerate masks, and zero reopen pixel mismatches. The result artifact is archived under `evidence/r2_10_c4_b/`.
+R2.10-C4-B is **FORMAL CLOSED PASS**. The uploaded fresh manifest SHA-256 exactly matches the workstation result; the exact repaired 10 identities × 10 frozen views cohort is present; all 100 case IDs are unique; and all 200 RGB/PBM source hashes reconcile exactly with canonical R2.10-C3 evidence.
 
-Formal C4-B closure is **pending independent audit of the fresh manifest** (reported SHA-256 `706f2a2e...551d7`). Until that manifest is verified against the frozen 10 identities × 10 views contract, reconstruction remains unauthorized and `holdout100` remains SEALED.
+This is a materialization verdict only, not a quality verdict for `PO-DINO-XFEAT-CONJ-v1`.
+
+R2.10-D is now open as **reconstruction execution-freeze only**. Historical R1/R2 TripoSR implementation/checkpoint/backend provenance must be recovered from workstation artifacts before any of the 100 fresh cases may be reconstructed. `holdout100` remains SEALED.
