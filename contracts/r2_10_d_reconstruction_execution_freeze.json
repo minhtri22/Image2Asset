@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D",
-  "status": "D1_PARTIAL_EXECUTION_SUSPENDED_F1_FORENSICS_REQUIRED",
+  "status": "D1_F1_SINGLE_REPLAY_AUTHORIZED_FULL_RESUME_SUSPENDED",
   "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
   "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
   "input_case_count": 100,
@@ -39,6 +39,12 @@
     "aggregate_report_sha256": "54a65c66db5fd9720d8ac20b6946e44838c3537ce430850fed7a54bd7dd97a6b",
     "failed_worker_rc_hex": "0xC000070A",
     "retry_authorized": false,
-    "forensics_protocol": "docs/R2_10_D1_F1_FAILURE_FORENSICS_PROTOCOL.md"
+    "forensics_protocol": "docs/R2_10_D1_F1_FAILURE_FORENSICS_PROTOCOL.md",
+    "f1_adjudication": "PROCESS_RUNTIME_CRASH_BEFORE_INFERENCE / TRANSIENT-HYPOTHESIS",
+    "f1_single_replay_authorization": "contracts/r2_10_d1_f1_replay_authorization.json",
+    "f1_single_replay_case": "022_windex_bottle__v08",
+    "f1_single_replay_attempt_number": 2,
+    "f1_single_replay_authorized": true,
+    "full_resume_authorized": false
   }
 }
