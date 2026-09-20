@@ -2639,3 +2639,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Aggregate report is PARTIAL / `D1_RECONSTRUCTION_STOPPED_ON_FIRST_FAILURE`; SHA-256 `54a65c66db5fd9720d8ac20b6946e44838c3537ce430850fed7a54bd7dd97a6b`. Contract/preflight/authorization identities remained intact; no Blender/scoring/labels/GT/holdout access.
 - Historical R2 calibration had the same `0xC000070A` process/runtime signature and later replay4 produced 4/4 replay GLBs. This supports a transient-runtime hypothesis but does not adjudicate the present case.
 - D1 execution authorization is suspended. Retry is forbidden until zero-reconstruction D1-F1 forensics captures failed logs/request/inventory, preceding-success comparison, post-failure XPU probe and bounded Windows events, followed by independent adjudication.
+
+
+---
+
+## 2026-09-20 — R2.10-D1-F1 canonical report incomplete / read-only inspection
+
+- D1-F1 collector contract tests PASS 13/13 and executed zero-reconstruction.
+- Collector returned `D1_F1_FORENSICS_INCOMPLETE`; canonical report SHA-256 `38b1600bca022d427f5eb3e9ccba06dc09a83bc908c98c746fab887fbce2a7df`; ZIP SHA-256 `7d538ff3afc1ab9b99e5513bd3e4fbaea226bbcf1ca0cb03896c627be53deccb`.
+- Post-failure XPU probe remained available. Retry stays forbidden.
+- Do not rerun collector yet because runtime/disk/event snapshots would create a different forensic artifact. Added read-only report inspector to identify the exact non-PASS gate while preserving the canonical report bytes.
