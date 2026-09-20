@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D",
-  "status": "OPEN_HISTORICAL_PIPELINE_PROVENANCE_REQUIRED",
+  "status": "D0_1_FORMAL_CLOSED_D1_PREFLIGHT_REQUIRED",
   "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
   "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
   "input_case_count": 100,
@@ -15,5 +15,17 @@
   "scoring_authorized": false,
   "review_labels_access_authorized": false,
   "gt_utility_metrics_access_authorized": false,
-  "holdout100": "SEALED"
+  "holdout100": "SEALED",
+  "d0_1": {
+    "verdict": "HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE",
+    "report_sha256": "8ca5d0cb9762faccd341d8a1ce3c3f6a8e598b64ec794351d1f047ac0a468fcf",
+    "formal_close": true
+  },
+  "d1": {
+    "contract": "contracts/r2_10_d1_reconstruction_execution.json",
+    "preflight": "r2_10_d1/preflight_d1_execution.py",
+    "wrapper": "RUN_R2_10_D1_PREFLIGHT_WINDOWS.ps1",
+    "execution_authorized": false,
+    "independent_preflight_review_required": true
+  }
 }
