@@ -1,0 +1,119 @@
+{
+  "stage": "R2.10-C1",
+  "name": "Eligible Raw Availability Audit",
+  "status": "PREREGISTERED_AUDIT_ONLY",
+  "purpose": "determine which scientifically eligible YCB singleton identities already have complete local raw data for the frozen R2.10-C 10-view contract",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "frozen_view_rule": [
+    {
+      "view_id": "v00",
+      "camera": "NP1",
+      "angle": 0
+    },
+    {
+      "view_id": "v02",
+      "camera": "NP1",
+      "angle": 180
+    },
+    {
+      "view_id": "v04",
+      "camera": "NP2",
+      "angle": 0
+    },
+    {
+      "view_id": "v06",
+      "camera": "NP2",
+      "angle": 180
+    },
+    {
+      "view_id": "v08",
+      "camera": "NP3",
+      "angle": 0
+    },
+    {
+      "view_id": "v10",
+      "camera": "NP3",
+      "angle": 180
+    },
+    {
+      "view_id": "v12",
+      "camera": "NP4",
+      "angle": 0
+    },
+    {
+      "view_id": "v14",
+      "camera": "NP4",
+      "angle": 180
+    },
+    {
+      "view_id": "v16",
+      "camera": "NP5",
+      "angle": 0
+    },
+    {
+      "view_id": "v18",
+      "camera": "NP5",
+      "angle": 180
+    }
+  ],
+  "eligible_identity_universe": {
+    "source_inventory": "kwonathan/ycb_urdfs @ 8439cc67e8d8fb580ed9d25bf3a54dab8e9f92ea",
+    "exclusions": [
+      "20 development-visible identities",
+      "5 sealed holdout identities",
+      "5 historical-pilot-only identities",
+      "variant families with -a/-b/etc suffixes"
+    ],
+    "singleton_identities": [
+      "022_windex_bottle",
+      "028_skillet_lid",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver",
+      "044_flat_screwdriver",
+      "051_large_clamp",
+      "052_extra_large_clamp",
+      "054_softball",
+      "055_baseball",
+      "056_tennis_ball",
+      "057_racquetball",
+      "058_golf_ball",
+      "059_chain",
+      "061_foam_brick",
+      "062_dice",
+      "071_nine_hole_peg_test",
+      "077_rubiks_cube"
+    ],
+    "count": 23
+  },
+  "availability_definition": {
+    "exact_structure": "<DatasetRoot>/raw/<object_id>/<object_id>/<camera>_<angle>.jpg and masks/<camera>_<angle>_mask.pbm",
+    "required_views_per_identity": 10,
+    "required_rgb_per_identity": 10,
+    "required_masks_per_identity": 10,
+    "fully_available": "all 20 exact files exist; no substitutions"
+  },
+  "selection_rule_frozen_before_audit": {
+    "if_fully_available_count_gte_10": "sort fully_available identities by canonical numeric object ID and select first 10",
+    "if_fully_available_count_lt_10": "NO REALLOCATION; data acquisition required",
+    "morphology_or_label_selection": false
+  },
+  "governance": {
+    "generation_performed": false,
+    "downloads_performed": false,
+    "substitutions_performed": false,
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false,
+    "reallocation_authorized_by_this_stage": false
+  },
+  "verdicts": [
+    "AVAILABILITY_SUFFICIENT_FOR_DETERMINISTIC_REALLOCATION",
+    "AVAILABILITY_INSUFFICIENT_DATA_ACQUISITION_REQUIRED"
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-C",
-  "current_protocol": "clean fresh-development allocation + deterministic 10-view freeze; preflight only",
+  "current_stage": "R2.10-C1",
+  "current_protocol": "eligible raw availability audit",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_C_PREFLIGHT_FAIL_NO_CANDIDATE_VERDICT",
+  "status": "PREREGISTERED_AUDIT_ONLY",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "R2.10-C1 eligible raw availability audit; do not alter frozen 10-view rule, do not generate data, do not use labels",
+  "next_action": "run R2.10-C1 QA; then workstation availability audit only",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -824,5 +824,15 @@
       "gt_utility_metrics_accessed": false,
       "holdout_accessed": false
     }
+  },
+  "r2_10_c1": {
+    "status": "PREREGISTERED_AUDIT_ONLY",
+    "eligible_identity_count": 23,
+    "frozen_view_count": 10,
+    "selection_rule": "first 10 fully_available identities by canonical numeric ID if >=10; otherwise data acquisition required",
+    "generation_performed": false,
+    "downloads_performed": false,
+    "reallocation_performed": false,
+    "holdout100": "SEALED"
   }
 }

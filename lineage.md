@@ -2473,3 +2473,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - **SOURCE_COHORT_PREFLIGHT_FAIL / NO CANDIDATE VERDICT**: 200/200 required raw paths missing; generation/substitution/labels = 0.
 - Frozen 10-view rule unchanged; do not swap identities ad hoc.
 - Next: R2.10-C1 eligible raw availability audit; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C1 open
+
+- Frozen eligible universe = 23 singleton YCB identities; frozen 10-view rule unchanged.
+- Availability rule: exact 10 RGB + 10 PBM; if ≥10 available choose first 10 canonical IDs, else require data acquisition.
+- Audit only: no download/generation/reallocation/labels. holdout100 SEALED.
