@@ -544,3 +544,11 @@ hãy đọc:
 # **[→ lineage.md — Full Research Lineage](./lineage.md)**
 
 ---
+
+---
+
+## R2.10-C4-B — workstation result
+
+Workstation materialization reports `FRESH_RGBA_MATERIALIZATION_PASS` for 100/100 PNGs with zero source-hash mismatches, zero degenerate masks, and zero reopen pixel mismatches. The result artifact is archived under `evidence/r2_10_c4_b/`.
+
+Formal C4-B closure is **pending independent audit of the fresh manifest** (reported SHA-256 `706f2a2e...551d7`). Until that manifest is verified against the frozen 10 identities × 10 views contract, reconstruction remains unauthorized and `holdout100` remains SEALED.
