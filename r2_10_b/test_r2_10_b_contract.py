@@ -9,12 +9,14 @@ def main():
     assert c['governance']['fresh_case_generation_authorized'] is False
     assert c['governance']['human_review_authorized'] is False
     assert c['governance']['no_view_rule_invention'] is True
-    assert 'staged500\\manifest.json' in ps
+    assert '$stagedRoot=Join-Path $dataset "staged500"' in ps
+    assert '$manifestPath=Join-Path $stagedRoot "manifest.json"' in ps
+    assert '$imagesPath=Join-Path $stagedRoot "images"' in ps
     assert 'DOWNLOAD_PROVENANCE.json' in ps
     assert 'generation_performed=$false' in ps
     assert 'review_labels_accessed=$false' in ps
     assert 'holdout_accessed=$false' in ps
     assert 'Get-FileHash -Algorithm SHA256' in ps
-    print('10/10 R2.10-B contract tests PASS')
+    print('12/12 R2.10-B contract tests PASS')
 
 if __name__=='__main__':main()
