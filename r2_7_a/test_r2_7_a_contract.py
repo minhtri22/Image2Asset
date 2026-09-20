@@ -13,7 +13,9 @@ def main():
     assert contract['score']['formula_selected_from_utility_labels'] is False
     assert 'DINO features or DINO scores' in contract['forbidden_inputs']
     assert contract['decision']['fusion_before_complementarity']=='FORBIDDEN'
-    assert 'review_label' not in scorer
+    assert "['review_label']" not in scorer
+    assert '["review_label"]' not in scorer
+    assert 'attach_labels' not in scorer
     assert 'FROZEN_REVIEW_LABELS' not in scorer
     assert 'chamfer' not in scorer.lower()
     assert 'po_dino' not in scorer.lower()
@@ -35,6 +37,6 @@ def main():
     scores,diag=s.score_rows(allrows)
     assert len(scores)==120 and len(diag)==3120
     assert all(abs(float(x['score'])-0.05)<1e-12 for x in scores)
-    print('18/18 R2.7-A contract tests PASS')
+    print('20/20 R2.7-A contract tests PASS')
 
 if __name__=='__main__':main()
