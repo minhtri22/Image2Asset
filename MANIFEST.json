@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D1",
   "current_protocol": "fresh 100 reconstruction execution freeze / zero-reconstruction preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D1_COMPLETE_100_PENDING_INDEPENDENT_EVIDENCE_AUDIT",
+  "status": "R2_10_D1_FORMALLY_CLOSED_D2_PREFLIGHT_REQUIRED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D1_COMPLETE_EVIDENCE_AUDIT_WINDOWS.ps1; return audit report SHA + artifact_set_sha256; no reconstruction/downstream",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_PREFLIGHT_WINDOWS.ps1; if XFeat path is unresolved pass -XFeatRepoDir; return D2 preflight report SHA; do not render or score yet",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D1_COMPLETE_100_PENDING_EVIDENCE_AUDIT",
+    "status": "D1_FORMALLY_CLOSED",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1169,7 +1169,7 @@
       }
     },
     "d1": {
-      "status": "COMPLETE_100_OF_100_PENDING_INDEPENDENT_EVIDENCE_AUDIT",
+      "status": "FORMALLY_CLOSED",
       "protocol": "docs/R2_10_D1_RECONSTRUCTION_EXECUTION_FREEZE.md",
       "contract": "contracts/r2_10_d1_reconstruction_execution.json",
       "preflight": "r2_10_d1/preflight_d1_execution.py",
@@ -1245,7 +1245,15 @@
       "evidence_auditor": "r2_10_d1/audit_d1_complete_evidence.py",
       "evidence_audit_tests": "r2_10_d1/test_d1_complete_evidence_audit.py",
       "evidence_audit_wrapper": "RUN_R2_10_D1_COMPLETE_EVIDENCE_AUDIT_WINDOWS.ps1",
-      "d1_formally_closed": false
+      "d1_formally_closed": true,
+      "evidence_audit_report_sha256": "a1b987027ee7a0911d95237a1afff36834bee242c5ccdf3ca4dc4c3aadd6ff8b",
+      "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
+      "evidence_audit_verdict": "D1_RECONSTRUCTION_EVIDENCE_AUDIT_PASS",
+      "artifact_count_verified": 100,
+      "artifact_hash_unique_count": 100,
+      "artifact_total_bytes": 59567720,
+      "checks_passed": 209,
+      "checks_failed": 0
     },
     "reconstruction_authorization": {
       "artifact": "contracts/r2_10_d1_execution_authorization.json",
@@ -1261,5 +1269,24 @@
       "failed_worker_rc_decimal": 3221227274,
       "failed_worker_rc_hex": "0xC000070A"
     }
+  },
+  "r2_10_d2": {
+    "status": "PREFLIGHT_REQUIRED",
+    "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
+    "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
+    "preflight": "r2_10_d2/preflight_d2.py",
+    "tests": "r2_10_d2/test_d2_preflight.py",
+    "wrapper": "RUN_R2_10_D2_PREFLIGHT_WINDOWS.ps1",
+    "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+    "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
+    "rendering_authorized": false,
+    "dino_scoring_authorized": false,
+    "xfeat_scoring_authorized": false,
+    "rank_transform_authorized": false,
+    "joint_score_authorized": false,
+    "labels_access_authorized": false,
+    "gt_utility_metrics_access_authorized": false,
+    "threshold_selection_authorized": false,
+    "holdout100": "SEALED"
   }
 }
