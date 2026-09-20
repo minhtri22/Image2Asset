@@ -563,3 +563,8 @@ R2.10-D is now open as **reconstruction execution-freeze only**. Historical R1/R
 R2.10-D0 completed, but independent adjudication found one repairable provenance gap: the broad inventory scanned `D:\I2A\models` instead of the historical shared TripoSR model root `D:\I2A\r1\models`. The historical source/checkpoint identities and reconstruction parameters were recovered, but the actual checkpoint bytes still require direct fingerprinting.
 
 D0.1 is now frozen as a zero-reconstruction verifier. Only `HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE` may open D1 execution freeze. Reconstruction remains unauthorized and `holdout100` remains SEALED.
+
+
+### D0.1 verifier correction
+
+The first D0.1 workstation report was invalidated because a UTF-8 BOM in `TRIPOSR_COMMIT.txt` caused a false `CONTENT_MISMATCH`. The underlying commit text, Git/source fingerprints, checkpoint/runtime checks and XPU probe were otherwise exact. The verifier now normalizes only a leading BOM and requires a clean rerun before D1 may open.
