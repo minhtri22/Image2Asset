@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D1-RESUME95-AUTHORIZATION",
-  "status": "AUTHORIZED",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_PENDING_AUDIT",
+  "authorized": false,
   "authorization_token": "R2.10-D1-RESUME95-fe2a56a3",
   "frozen_contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
   "preflight_report_sha256": "be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e",
@@ -46,5 +46,13 @@
     "holdout100"
   ],
   "holdout100": "SEALED",
-  "issued_date": "2026-09-20"
+  "issued_date": "2026-09-20",
+  "consumed": {
+    "aggregate_report_sha256": "613e24f284fa24a2a327674bfdb005088c5849f6d33d98fe297ee74867b31178",
+    "aggregate_verdict": "D1_RECONSTRUCTION_COMPLETE_100_OF_100",
+    "success_count": 100,
+    "failed_count": 0,
+    "further_execution_authorized": false,
+    "independent_evidence_audit_required": true
+  }
 }
