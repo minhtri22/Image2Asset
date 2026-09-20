@@ -554,3 +554,12 @@ R2.10-C4-B is **FORMAL CLOSED PASS**. The uploaded fresh manifest SHA-256 exactl
 This is a materialization verdict only, not a quality verdict for `PO-DINO-XFEAT-CONJ-v1`.
 
 R2.10-D is now open as **reconstruction execution-freeze only**. Historical R1/R2 TripoSR implementation/checkpoint/backend provenance must be recovered from workstation artifacts before any of the 100 fresh cases may be reconstructed. `holdout100` remains SEALED.
+
+
+---
+
+## R2.10-D0.1 — exact historical pipeline fingerprint
+
+R2.10-D0 completed, but independent adjudication found one repairable provenance gap: the broad inventory scanned `D:\I2A\models` instead of the historical shared TripoSR model root `D:\I2A\r1\models`. The historical source/checkpoint identities and reconstruction parameters were recovered, but the actual checkpoint bytes still require direct fingerprinting.
+
+D0.1 is now frozen as a zero-reconstruction verifier. Only `HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE` may open D1 execution freeze. Reconstruction remains unauthorized and `holdout100` remains SEALED.
