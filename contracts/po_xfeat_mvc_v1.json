@@ -1,0 +1,69 @@
+{
+  "candidate_id": "PO-XFEAT-MVC-v1",
+  "stage": "R2.7-A",
+  "status": "PREREGISTERED_NOT_RUN",
+  "purpose": "first XFeat-only production-observable quality candidate after R2.6-XF0 established label-free representation feasibility",
+  "production_observable_only": true,
+  "parent_feasibility": {
+    "stage": "R2.6-XF0",
+    "required_verdict": "FEASIBLE_FOR_CANDIDATE_DESIGN",
+    "expected_cases": 120,
+    "expected_views_per_case": 26,
+    "expected_pairs": 3120,
+    "utility_labels_used": false
+  },
+  "forbidden_inputs": [
+    "DINO features or DINO scores",
+    "ground-truth mesh",
+    "GT Chamfer/p95/F-score",
+    "human label during candidate scoring",
+    "object_id as score input",
+    "holdout-derived information"
+  ],
+  "representation": {
+    "family": "XFeat",
+    "repository": "verlab/accelerated_features",
+    "source_commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+    "weight_path": "weights/xfeat.pt",
+    "weight_git_blob_sha1": "9da942e9c7406b8add3746bf98d4b1840233cd92",
+    "top_k": 1024,
+    "detection_threshold": 0.05,
+    "matcher": "mutual nearest-neighbor descriptor cosine with no cosine cutoff",
+    "fine_tuning": false
+  },
+  "source_render_contract": {
+    "source": "same staged500 RGBA source image used by R2.6-XF0",
+    "render_set": "same frozen 26 neutral renders used by R2.6-XF0",
+    "alpha_crop": "existing R2.4-B crop contract",
+    "composite_background": "RGB128",
+    "color": "RGB",
+    "image_size": 256
+  },
+  "score": {
+    "symmetric_coverage": "mutual_matches / sqrt(source_keypoints * render_keypoints); zero if either keypoint count or mutual_matches is zero",
+    "view_score": "symmetric_coverage * median_match_cosine; zero when mutual_matches is zero",
+    "case_score": "maximum view_score over exactly 26 frozen views",
+    "tie_break": [
+      "higher mutual_matches",
+      "higher median_match_cosine",
+      "lexicographically smaller view_id"
+    ],
+    "orientation": "higher score means more publishable",
+    "training_on_labels": false,
+    "parameter_fitting": false,
+    "formula_selected_from_utility_labels": false
+  },
+  "evaluation": {
+    "protocol": "QG-TARGET-EVAL-v1.0",
+    "outer_fold": "object_id metadata only; score itself is label-free and unfitted",
+    "pass_gate": "95% object-cluster-bootstrap lower bound > 0.5 for accept boundary, reject boundary, and ordinal concordance",
+    "risk_budget_required_for_this_stage": false,
+    "holdout100": "SEALED"
+  },
+  "decision": {
+    "on_pass": "eligible for fresh-confirmation planning; no holdout opening and no fusion candidate yet",
+    "on_fail": "close PO-XFEAT-MVC-v1; do not tune XFeat score on current 120 labels",
+    "complementarity_after_adjudication": "DINO-XFeat complementarity may be studied diagnostically only after this candidate is adjudicated",
+    "fusion_before_complementarity": "FORBIDDEN"
+  }
+}

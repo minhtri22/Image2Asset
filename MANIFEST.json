@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.6-XF0",
-  "current_protocol": "R2.6-XF0 XFeat label-free feasibility protocol",
-  "candidate": "PO-DINO-MVC-v1",
-  "status": "PREREGISTERED_LABEL_FREE_FEASIBILITY_AWAITING_PINNED_XFEAT_REPO",
+  "current_stage": "R2.7-A",
+  "current_protocol": "PO-XFEAT-MVC-v1 frozen candidate evaluation",
+  "candidate": "PO-XFEAT-MVC-v1",
+  "status": "PREREGISTERED_IMPLEMENTED_AWAITING_QA",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,8 +114,8 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "clone verlab/accelerated_features to D:\\I2A\\models\\xfeat-e92685f, checkout e92685f57f8318b18725c5c8c0bd28c7fe188d9a, verify weights/xfeat.pt git blob 9da942e9c7406b8add3746bf98d4b1840233cd92, then rerun RUN_R2_6_XF0_WINDOWS.ps1",
-  "canonical_candidate_contract": "contracts/po_dino_mvc_v1.json",
+  "next_action": "run R2.7-A QA; if PASS, run RUN_R2_7_A_WINDOWS.ps1 against existing r2_6_xf0_results and adjudicate PO-XFEAT-MVC-v1 before any DINO-XFeat complementarity",
+  "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
     "parent_candidate": "PO-DINO-MVC-v1",
@@ -225,7 +225,7 @@
     "production_candidate_opened": false
   },
   "r2_6_xf0": {
-    "status": "PREREGISTERED_LABEL_FREE_FEASIBILITY_READY_FOR_WORKSTATION",
+    "status": "COMPLETE_FEASIBLE_FOR_CANDIDATE_DESIGN",
     "source_repo": "verlab/accelerated_features",
     "source_commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
     "weight_path": "weights/xfeat.pt",
@@ -252,6 +252,32 @@
       "review_labels_accessed": false,
       "gt_mesh_metrics_accessed": false,
       "holdout_accessed": false
+    },
+    "workstation_final_run_reported": {
+      "verdict": "FEASIBLE_FOR_CANDIDATE_DESIGN",
+      "cases": 120,
+      "pairs": 3120,
+      "mechanically_matchable_cases": 120,
+      "unmatchable_review_ids": [],
+      "review_labels_accessed": false,
+      "gt_mesh_metrics_accessed": false,
+      "holdout_accessed": false,
+      "candidate_promoted": false
     }
+  },
+  "r2_7_a": {
+    "status": "PREREGISTERED_IMPLEMENTED_AWAITING_QA",
+    "candidate_id": "PO-XFEAT-MVC-v1",
+    "parent_stage": "R2.6-XF0",
+    "xfeat_only": true,
+    "dino_fusion": false,
+    "score_formula": "max_26_views((mutual_matches/sqrt(source_keypoints*render_keypoints))*median_match_cosine)",
+    "formula_selected_from_labels": false,
+    "labels_forbidden_during_scoring": true,
+    "gt_mesh_metrics_forbidden": true,
+    "holdout100": "SEALED",
+    "evaluation_protocol": "QG-TARGET-EVAL-v1.0",
+    "complementarity_after_adjudication": true,
+    "fusion_before_complementarity": "FORBIDDEN"
   }
 }

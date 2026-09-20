@@ -1,0 +1,33 @@
+name: R2.7-A PO-XFEAT-MVC-v1 QA
+
+on:
+  push:
+    paths:
+      - "r2_7_a/**"
+      - "contracts/po_xfeat_mvc_v1.json"
+      - "docs/R2_7_A_PO_XFEAT_MVC_V1_*"
+      - "RUN_R2_7_A_WINDOWS.ps1"
+      - ".github/workflows/r2_7_a_qa.yml"
+  pull_request:
+    paths:
+      - "r2_7_a/**"
+      - "contracts/po_xfeat_mvc_v1.json"
+      - "docs/R2_7_A_PO_XFEAT_MVC_V1_*"
+      - "RUN_R2_7_A_WINDOWS.ps1"
+      - ".github/workflows/r2_7_a_qa.yml"
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: |
+          python -m py_compile r2_7_a/score_from_xf0.py r2_7_a/adjudicate_po_xfeat.py r2_7_a/test_r2_7_a_contract.py
+      - name: R2.7-A contract tests
+        run: python r2_7_a/test_r2_7_a_contract.py
+      - name: Existing evaluator tests
+        run: python analysis/quality_gate_eval/test_evaluate_selective_gate.py
