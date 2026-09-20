@@ -3,7 +3,7 @@
   "current_stage": "R2.10-C3",
   "current_protocol": "selective Berkeley RGB-D acquisition",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "PREREGISTERED_NOT_RUN",
+  "status": "R2_10_C3_GITHUB_RUNNER_INFRA_FAILURE_READY_FOR_LOCAL_QA",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.10-C3 QA; if GitHub runner remains unavailable, run local contract test before workstation selective acquisition",
+  "next_action": "workstation: git pull; run RUN_R2_10_C3_QA_WINDOWS.ps1; only local QA PASS may authorize RUN_R2_10_C3_SELECTIVE_ACQUISITION_WINDOWS.ps1",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -963,7 +963,7 @@
     }
   },
   "r2_10_c3": {
-    "status": "PREREGISTERED_NOT_RUN",
+    "status": "GITHUB_RUNNER_ALLOCATION_INFRASTRUCTURE_FAILURE_READY_FOR_LOCAL_QA",
     "identities": [
       "022_windex_bottle",
       "030_fork",
@@ -992,6 +992,14 @@
     "extract_selected_members_only": true,
     "resumable_with_hash_verification": true,
     "rgba_generation_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "qa": {
+      "github_actions_run_id": 35486958460,
+      "job_id": 106014984116,
+      "runner_id": 0,
+      "steps": [],
+      "verdict": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
+      "scientific_contract_changed": false
+    }
   }
 }

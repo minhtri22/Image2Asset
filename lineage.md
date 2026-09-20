@@ -2529,3 +2529,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - **REPAIRED_REMOTE_PREFLIGHT_PASS**: 10/10 archives reachable; 6,460,481,421 compressed bytes total; no download/extraction/labels. Wrapper rc=2 was obsolete-verdict implementation bug only.
 - R2.10-C3 frozen: sequential one-archive acquisition, exact C2.1 byte-size check, archive/extracted SHA256, extract only 100 RGB + 100 PBM frozen members, delete archives.
 - Next: C3 QA then selective acquisition; no RGBA/reconstruction/scoring; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C3 QA runner failure
+
+- GitHub C3 QA failed before runner allocation: no steps executed; **INFRASTRUCTURE_FAILURE / NO QA VERDICT**.
+- C3 contract/acquisition code unchanged. Added mandatory workstation compile + 11/11 contract-test wrapper.
+- Next: local C3 QA; only PASS authorizes selective download; holdout100 SEALED.
