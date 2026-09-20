@@ -3,7 +3,7 @@
   "current_stage": "R2.10-C2",
   "current_protocol": "remote Berkeley RGB-D acquisition preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "PREREGISTERED_NETWORK_PROBE_ONLY",
+  "status": "R2_10_C2_QA_PASS_READY_FOR_REMOTE_PREFLIGHT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.10-C2 QA; then workstation remote URL/size preflight only; no archive download",
+  "next_action": "workstation: git pull origin main; run python r2_10_c2/remote_acquisition_preflight.py --dataset-root D:\\I2A\\r2-ycb --out r2_10_c2_remote_acquisition_preflight.json; no archive download",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -870,7 +870,7 @@
     }
   },
   "r2_10_c2": {
-    "status": "PREREGISTERED_NETWORK_PROBE_ONLY",
+    "status": "QA_PASS_READY_FOR_REMOTE_PREFLIGHT",
     "acquisition_targets": [
       "022_windex_bottle",
       "028_skillet_lid",
@@ -886,6 +886,13 @@
     "source_family": "berkeley_rgbd",
     "archive_download_authorized": false,
     "selection_rule_changed": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "qa": {
+      "github_actions_run_id": 35485160024,
+      "commit": "ed51cf543ce743516e883be83c59bf9b76452939",
+      "compile": "PASS",
+      "contract_tests": "12/12 PASS",
+      "overall": "PASS"
+    }
   }
 }

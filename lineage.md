@@ -2497,3 +2497,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - **AVAILABILITY_INSUFFICIENT_DATA_ACQUISITION_REQUIRED**: 0/23 eligible identities fully available; local eligible RGB/PBM count = 0.
 - No download/generation/substitution/reallocation/labels. Availability cannot bias selection.
 - Next: R2.10-C2 probe Berkeley `berkeley_rgbd` archive URLs/sizes for frozen first-10 targets; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C2 QA PASS
+
+- Compile PASS; contract 12/12 PASS. Frozen targets/source family unchanged.
+- Ready for remote URL/size probe only; no archive download/extraction/labels.
+- Next: verify 10/10 Berkeley RGB-D archives + compressed sizes; holdout100 SEALED.
