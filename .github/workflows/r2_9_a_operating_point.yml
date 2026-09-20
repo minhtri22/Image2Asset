@@ -1,0 +1,40 @@
+name: R2.9-A Operating-Point Qualification
+
+on:
+  push:
+    paths:
+      - "contracts/product_risk_budget_v1.json"
+      - "contracts/quality_gate_target_evaluation_v1_1.json"
+      - "docs/R2_9_A_OPERATING_POINT_PROTOCOL.md"
+      - "r2_9_a/**"
+      - ".github/workflows/r2_9_a_operating_point.yml"
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m py_compile r2_9_a/adjudicate_operating_point.py r2_9_a/test_r2_9_a_contract.py analysis/quality_gate_eval/evaluate_selective_gate.py
+      - name: Contract tests
+        run: python r2_9_a/test_r2_9_a_contract.py
+      - name: Evaluate approved risk budget on frozen XFeat OOF
+        run: |
+          python analysis/quality_gate_eval/evaluate_selective_gate.py \
+            --predictions evidence/r2_7_a/po_xfeat_oof.csv \
+            --contract contracts/quality_gate_target_evaluation_v1_1.json \
+            --out-dir r2_9_a_results/evaluation
+      - name: Adjudicate operating point
+        run: |
+          python r2_9_a/adjudicate_operating_point.py \
+            --evaluation r2_9_a_results/evaluation/QUALITY_GATE_EVAL.json \
+            --out r2_9_a_results/R2_9_A_RESULT.json
+      - name: Result
+        run: cat r2_9_a_results/R2_9_A_RESULT.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-9-a-operating-point
+          path: r2_9_a_results/

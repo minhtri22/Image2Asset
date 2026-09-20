@@ -1,0 +1,27 @@
+{
+  "version": "PRODUCT-RISK-BUDGET-v1.0",
+  "status": "OWNER_APPROVED_FROZEN",
+  "approved_on": "2026-09-20",
+  "approval_source": "explicit project-owner approval in project conversation",
+  "scope": "Image2Asset selective quality gate",
+  "budgets": {
+    "max_publish_error": 0.05,
+    "max_reject_error": 0.1,
+    "min_coverage": 0.5
+  },
+  "rationale": {
+    "publish_error": "false publish exposes visibly wrong asset to user and is treated as the more costly side error",
+    "reject_error": "false reject is recoverable through retry/manual review/fallback",
+    "min_coverage": "prevents abstain-heavy policy from appearing safe without useful automation"
+  },
+  "provenance": "values were proposed prospectively in R2.3 and were not derived from current candidate labels",
+  "power_basis": {
+    "one_sided_95pct_zero_error_publish_decisions_required": 59,
+    "one_sided_95pct_zero_error_reject_decisions_required": 29,
+    "minimum_total_side_decisions_zero_error": 88,
+    "fresh_confirmation_cases": 200,
+    "fresh_minimum_covered_cases_at_50pct": 100,
+    "note": "count feasibility is necessary but not sufficient; fresh PASS uses object-cluster confidence bounds"
+  },
+  "change_control": "any change to these values requires a new version and cannot be made after seeing fresh-confirmation labels for the candidate under test"
+}

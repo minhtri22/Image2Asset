@@ -521,7 +521,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-R2.8-A xác nhận **MULTI_TARGET_COMPLEMENTARITY** giữa DINO và XFeat, nhưng R2.8-B cho kết quả **MARGIN_GATE_NOT_QUALIFIED**: standardized-margin gate không có target nào đạt lower CI gain > 0. Vì vậy không được gate-shopping tiếp trên 120 labels hiện tại. `PO-XFEAT-MVC-v1` vẫn là standalone candidate đã PASS discrimination; bước kế tiếp là fresh confirmation sau khi product risk budget được owner approve/version. `holdout100` vẫn SEALED.
+R2.8-A xác nhận **MULTI_TARGET_COMPLEMENTARITY**, nhưng R2.8-B = **MARGIN_GATE_NOT_QUALIFIED** nên không gate-shopping tiếp. Product owner đã phê duyệt và freeze **PRODUCT-RISK-BUDGET-v1.0**: publish error ≤5%, reject error ≤10%, coverage ≥50%. Stage hiện tại là **R2.9-A — Development Operating-Point Qualification** cho `PO-XFEAT-MVC-v1`; chỉ khi tìm được operating point theo rule frozen mới được freeze cohort fresh 20×10. `holdout100` vẫn SEALED.
 
 ---
 

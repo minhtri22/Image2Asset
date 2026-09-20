@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.8-B",
-  "current_protocol": "standardized-margin gating observability qualification",
+  "current_stage": "R2.9-A",
+  "current_protocol": "development operating-point qualification under owner-approved product risk budget",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "MARGIN_GATE_NOT_QUALIFIED",
+  "status": "OWNER_RISK_BUDGET_APPROVED_R2_9_A_PREREGISTERED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -12,15 +12,18 @@
     "R2.4-A PO-META-v0 FAIL_GROUP_DISCRIMINATION_GATE"
   ],
   "risk_budget": {
-    "status": "PROVISIONAL_AWAITING_OWNER_APPROVAL",
+    "status": "OWNER_APPROVED_FROZEN",
+    "version": "PRODUCT-RISK-BUDGET-v1.0",
     "max_publish_error": 0.05,
     "max_reject_error": 0.1,
-    "min_coverage": 0.5
+    "min_coverage": 0.5,
+    "approved_on": "2026-09-20"
   },
   "fresh_confirmation": {
     "previous_design": "10 object identities x 10 views = 100",
-    "provisional_revised_design": "20 object identities x 10 views = 200",
-    "reason": "100 cases underpowered for proposed 5%/10% side-risk policy at 50% coverage"
+    "frozen_design_if_operating_point_qualifies": "20 object identities x 10 views = 200",
+    "reason": "100 cases underpowered for approved 5%/10% side-risk policy at 50% coverage",
+    "cohort_generation_authorized": false
   },
   "r2_4_b": {
     "encoder": "facebook/dino-vitb16",
@@ -114,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "explicitly approve/version product risk budget before opening fresh confirmation for PO-XFEAT-MVC-v1; do not search alternative DINO-XFeat gates on current 120 labels",
+  "next_action": "run R2.9-A operating-point qualification on frozen development OOF; only PASS may authorize 20x10 fresh cohort freeze",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -449,5 +452,14 @@
       "fusion_candidate_allowed": false,
       "holdout100": "SEALED"
     }
+  },
+  "r2_9_a": {
+    "status": "PREREGISTERED_NOT_RUN",
+    "candidate_id": "PO-XFEAT-MVC-v1",
+    "evaluation_contract": "QG-TARGET-EVAL-v1.1",
+    "risk_budget_version": "PRODUCT-RISK-BUDGET-v1.0",
+    "pass_rule": "discrimination PASS and selected_operating_point != null",
+    "threshold_hand_selection": false,
+    "holdout100": "SEALED"
   }
 }

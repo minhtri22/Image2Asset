@@ -2370,3 +2370,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - ACCEPT point gain +0.0194 but CI crosses 0; REJECT/ordinal regressed. No gate shopping on current labels.
 - PO-XFEAT-MVC-v1 remains standalone PASS; holdout100 SEALED.
 - Next blocker: owner-approved/versioned product risk budget before fresh confirmation.
+
+---
+
+## 2026-09-20 — R2.9-A open
+
+- Owner approved **PRODUCT-RISK-BUDGET-v1.0**: publish ≤5%, reject ≤10%, coverage ≥50%.
+- Frozen **QG-TARGET-EVAL-v1.1**; fresh design = 20 identities × 10 views = 200, but cohort not yet authorized.
+- Next: qualify one development OOF operating point; holdout100 SEALED.
