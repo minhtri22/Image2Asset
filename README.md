@@ -597,3 +597,8 @@ The first-failure forensics are now adjudicated as a process/runtime crash befor
 ### D1 resume95
 
 The isolated replay of `022_windex_bottle__v08` succeeded under the unchanged frozen TripoSR/XPU identity, resolving the first failure as a replay-resolved transient runtime event. The one-replay token is consumed. A new bounded authorization now permits only the 95 never-executed fresh-development cases; the five resolved cases are immutable. Execution remains sequential, fail-fast and no-auto-retry. Downstream scoring/labels/GT/holdout remain locked.
+
+
+### D1 100/100 pending evidence audit
+
+The reconstruction aggregate now reports 100/100 successful fresh-development cases. Execution authorization is consumed. D1 is not yet formally closed: a zero-inference independent evidence audit must re-hash all 100 inputs/artifacts and per-case provenance and emit an ordered artifact-set digest. No downstream scoring or label/GT/holdout access is authorized before that audit passes.
