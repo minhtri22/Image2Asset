@@ -2609,3 +2609,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Runtime probe PASS: Python 3.12.10, Torch 2.13.0+xpu, one Intel Arc 140V XPU. All other D0.1 checks were PASS.
 - Therefore the prior CHANGED verdict is invalidated as a verifier parsing false positive, not pipeline drift. Verifier now strips only leading UTF-8 BOM before comparing the marker; regression test added.
 - Reconstruction remains forbidden until a clean canonical D0.1 rerun produces `HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE`. Holdout100 remains SEALED.
+
+
+---
+
+## 2026-09-20 — R2.10-D0.1 formal close / D1 freeze
+
+- Canonical D0.1 rerun PASS: `HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE`; report SHA-256 `8ca5d0cb9762faccd341d8a1ce3c3f6a8e598b64ec794351d1f047ac0a468fcf`.
+- Runtime identity PASS: Python 3.12.10, Torch 2.13.0+xpu, Intel Arc 140V XPU; no model load/reconstruction/scoring/labels/GT/holdout access.
+- D0.1 FORMAL CLOSED. R2.10-D1 freeze binds exact 100 case IDs + PNG hashes, fresh manifest `706f2a2e...551d7`, historical R2.0.4 worker/adapter hashes, TripoSR commit `4feebafc...793de`, checkpoint `429e2c6b...970ee`, XPU, mc=256, chunk=4096, foreground ratio=0.85 and 1200 s/case.
+- D1 preflight is zero-reconstruction and requires independent review after PASS. `reconstruction_authorized=false`; holdout100 SEALED.
