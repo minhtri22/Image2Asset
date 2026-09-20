@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D",
-  "status": "D1_F1_REPLAY_RESOLVED_RESUME95_AUTHORIZED",
+  "status": "D1_COMPLETE_100_PENDING_INDEPENDENT_EVIDENCE_AUDIT",
   "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
   "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
   "input_case_count": 100,
@@ -50,7 +50,13 @@
     "replay_report_sha256": "fe2a56a3c387432f156fd5192576dbde0e664f3137c6f875830e7388953ce07d",
     "replay_artifact_sha256": "7358fd634a1840145fb2e3bbeac7bd2fe039b07840576530b294b0fcfb919e87",
     "resume95_authorization": "contracts/r2_10_d1_resume95_authorization.json",
-    "resume95_authorized": true,
-    "remaining_case_count": 95
+    "resume95_authorized": false,
+    "remaining_case_count": 95,
+    "resume95_consumed": true,
+    "completion_aggregate_sha256": "613e24f284fa24a2a327674bfdb005088c5849f6d33d98fe297ee74867b31178",
+    "completion_verdict": "D1_RECONSTRUCTION_COMPLETE_100_OF_100",
+    "evidence_audit_required": true,
+    "evidence_audit_protocol": "docs/R2_10_D1_COMPLETE_EVIDENCE_AUDIT_PROTOCOL.md",
+    "d1_formally_closed": false
   }
 }
