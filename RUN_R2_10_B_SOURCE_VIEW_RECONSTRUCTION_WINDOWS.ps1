@@ -21,9 +21,10 @@ function Rel([string]$base,[string]$path){
 
 $dataset=Abs $DatasetRoot
 $out=Abs $OutFile
-$manifestPath=Join-Path $dataset "staged500\\manifest.json"
+$stagedRoot=Join-Path $dataset "staged500"
+$manifestPath=Join-Path $stagedRoot "manifest.json"
 $downloadPath=Join-Path $dataset "DOWNLOAD_PROVENANCE.json"
-$imagesPath=Join-Path $dataset "staged500\\images"
+$imagesPath=Join-Path $stagedRoot "images"
 
 if(!(Test-Path -LiteralPath $imagesPath)){throw "staged500 images not found: $imagesPath"}
 $manifest=ReadJson $manifestPath
@@ -58,7 +59,8 @@ foreach($f in $staged){
 $rawMeta=@()
 $rawInventory=@()
 foreach($obj in $fresh){
-  $objDir=Join-Path $dataset ("raw\\"+$obj)
+  $rawRoot=Join-Path $dataset "raw"
+  $objDir=Join-Path $rawRoot $obj
   $processed=Join-Path $objDir ".berkeley_processed.complete.json"
   $rgbd=Join-Path $objDir ".berkeley_rgbd.complete.json"
   $rawMeta += [ordered]@{
