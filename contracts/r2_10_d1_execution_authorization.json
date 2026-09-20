@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D1-AUTHORIZATION",
-  "status": "AUTHORIZED",
-  "authorized": true,
+  "status": "SUSPENDED_AFTER_FIRST_RUNTIME_FAILURE",
+  "authorized": false,
   "authorization_token": "R2.10-D1-AUTH-be8c7ed1-256d55c1-100",
   "contract_path": "contracts/r2_10_d1_reconstruction_execution.json",
   "contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
@@ -35,5 +35,16 @@
     "holdout100 access"
   ],
   "holdout100": "SEALED",
-  "issued_date": "2026-09-20"
+  "issued_date": "2026-09-20",
+  "suspension": {
+    "reason": "D1 stopped fail-fast on first reconstruction runtime failure; forensics required before any retry",
+    "aggregate_report_sha256": "54a65c66db5fd9720d8ac20b6946e44838c3537ce430850fed7a54bd7dd97a6b",
+    "partial_verdict": "D1_RECONSTRUCTION_STOPPED_ON_FIRST_FAILURE",
+    "success_count": 4,
+    "failed_count": 1,
+    "failed_case_id": "022_windex_bottle__v08",
+    "failed_worker_rc_decimal": 3221227274,
+    "failed_worker_rc_hex": "0xC000070A",
+    "retry_authorized": false
+  }
 }
