@@ -602,3 +602,8 @@ The isolated replay of `022_windex_bottle__v08` succeeded under the unchanged fr
 ### D1 100/100 pending evidence audit
 
 The reconstruction aggregate now reports 100/100 successful fresh-development cases. Execution authorization is consumed. D1 is not yet formally closed: a zero-inference independent evidence audit must re-hash all 100 inputs/artifacts and per-case provenance and emit an ordered artifact-set digest. No downstream scoring or label/GT/holdout access is authorized before that audit passes.
+
+
+### R2.10-D1 closed / D2 preflight
+
+D1 reconstruction is formally closed after an independent 209-check audit verified all 100 unique GLBs. The canonical corpus identity is `3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0`. R2.10-D2 is now frozen but remains preflight-only: it will exact-reuse the neutral 26-view renderer plus pinned DINO and XFeat specialist implementations. Rendering, raw scoring, score composition, labels, GT metrics and holdout access remain unauthorized until their respective gates pass.
