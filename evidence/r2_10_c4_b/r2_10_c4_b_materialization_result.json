@@ -1,0 +1,17 @@
+{
+  "stage": "R2.10-C4-B",
+  "status": "COMPLETE",
+  "verdict": "FRESH_RGBA_MATERIALIZATION_PASS",
+  "case_count": 100,
+  "png_count": 100,
+  "manifest": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\manifest.json",
+  "manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+  "source_hash_mismatches": 0,
+  "degenerate_masks": [],
+  "reopen_mismatch_pixels": 0,
+  "reconstruction_performed": false,
+  "scoring_performed": false,
+  "review_labels_accessed": false,
+  "gt_utility_metrics_accessed": false,
+  "holdout_accessed": false
+}
