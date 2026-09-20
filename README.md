@@ -568,3 +568,12 @@ D0.1 is now frozen as a zero-reconstruction verifier. Only `HISTORICAL_PIPELINE_
 ### D0.1 verifier correction
 
 The first D0.1 workstation report was invalidated because a UTF-8 BOM in `TRIPOSR_COMMIT.txt` caused a false `CONTENT_MISMATCH`. The underlying commit text, Git/source fingerprints, checkpoint/runtime checks and XPU probe were otherwise exact. The verifier now normalizes only a leading BOM and requires a clean rerun before D1 may open.
+
+
+---
+
+## R2.10-D1 — reconstruction execution freeze
+
+D0.1 is formally closed with `HISTORICAL_PIPELINE_PROVENANCE_PASS_EXACT_REUSE` (canonical report SHA-256 `8ca5d0cb9762faccd341d8a1ce3c3f6a8e598b64ec794351d1f047ac0a468fcf`). D1 now freezes the exact 100 C4-B inputs and the exact historical R2.0.4 TripoSR execution identity.
+
+The current D1 action is a **zero-reconstruction workstation preflight**. Even a preflight PASS does not self-authorize model execution: independent review must occur first. Reconstruction, Blender processing, DINO/XFeat scoring, labels, GT utility, threshold selection and `holdout100` remain locked.
