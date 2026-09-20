@@ -3,7 +3,7 @@
   "current_stage": "R2.8-B",
   "current_protocol": "standardized-margin gating observability qualification",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+  "status": "MARGIN_GATE_NOT_QUALIFIED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.8-B margin-gating observability diagnostic; no alternative gate search on current 120 labels after result",
+  "next_action": "explicitly approve/version product risk budget before opening fresh confirmation for PO-XFEAT-MVC-v1; do not search alternative DINO-XFeat gates on current 120 labels",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -396,7 +396,7 @@
     }
   },
   "r2_8_b": {
-    "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+    "status": "ADJUDICATED_MARGIN_GATE_NOT_QUALIFIED",
     "diagnostic_only": true,
     "production_candidate": false,
     "rule": "choose family ordering with larger abs(pair delta)/family IQR",
@@ -408,6 +408,46 @@
     },
     "target_support_rule": "lower 95% CI of gated_gain_over_better_single > 0",
     "fusion_candidate_allowed": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "final_run": {
+      "github_actions_run_id": 35480016394,
+      "commit": "2cf8ae20d60cc75f2b1c25df705b389407504719",
+      "classification": "MARGIN_GATE_NOT_QUALIFIED",
+      "supported_targets": [],
+      "gate_rule": "choose family ordering with larger abs(pair score delta)/family IQR",
+      "label_free_gate": {
+        "stage": "R2.8-B",
+        "phase": "LABEL_FREE_GATE_FREEZE",
+        "rule": "choose family ordering with larger abs(pair score delta)/family IQR",
+        "dino_q25": 0.4411966875195503,
+        "dino_q75": 0.5003666952252388,
+        "dino_iqr": 0.05917000770568848,
+        "xfeat_q25": 0.08247021846977627,
+        "xfeat_q75": 0.11233352137964794,
+        "xfeat_iqr": 0.029863302909871672,
+        "rows": 120,
+        "labels_accessed": false,
+        "holdout_accessed": false,
+        "weights_fitted": false
+      },
+      "gated_gain_ci95": {
+        "accept": [
+          -0.05220268805202932,
+          0.056614067183411644
+        ],
+        "reject": [
+          -0.11374572199842284,
+          0.02514169927412736
+        ],
+        "ordinal": [
+          -0.10090230106257415,
+          0.026227711173860427
+        ]
+      },
+      "diagnostic_only": true,
+      "production_candidate": false,
+      "fusion_candidate_allowed": false,
+      "holdout100": "SEALED"
+    }
   }
 }

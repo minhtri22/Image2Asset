@@ -1,0 +1,16 @@
+{
+  "stage": "R2.8-B",
+  "github_actions": {
+    "run_id": 35480016394,
+    "commit": "2cf8ae20d60cc75f2b1c25df705b389407504719",
+    "artifact_id": 10595138157,
+    "artifact_name": "r2-8-b-margin-gate",
+    "zip_sha256": "3513c9ff741d19c0817be61d023be1f2a57ffe486f525ac2ecf8165424b8cb99"
+  },
+  "inner_files": {
+    "COMPLEMENTARITY_UNLABELED.csv": "095254930fa92ff2832942c425e11b1d1d8841d72fc52770e2324e188e6e77d0",
+    "COMPLEMENTARITY_UNLABELED.json": "2225914c5c3ec300ecd85e6ba621b268ec492076020071cc77c71a3c2ef495ef",
+    "MARGIN_GATE_UNLABELED.json": "a874402a97586d40ec0ab7cb72be09d5f0ae0c674ceca3aba0a1b4051eb59757",
+    "R2_8_B_RESULT.json": "24d32e46ca58075460e0ed6cfa534e5c8ff88f0c9b06f01dcb2504323c9fe54d"
+  }
+}

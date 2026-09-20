@@ -2361,3 +2361,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Diagnostic only; bootstrap 2000 seed 20260923; no alternate gate search on current labels.
 - No production/fusion candidate; holdout100 SEALED.
 - Next: GitHub-hosted gating-observability run.
+
+---
+
+## 2026-09-20 — R2.8-B complete
+
+- **MARGIN_GATE_NOT_QUALIFIED**; 0/3 targets had gated-gain lower CI > 0.
+- ACCEPT point gain +0.0194 but CI crosses 0; REJECT/ordinal regressed. No gate shopping on current labels.
+- PO-XFEAT-MVC-v1 remains standalone PASS; holdout100 SEALED.
+- Next blocker: owner-approved/versioned product risk budget before fresh confirmation.

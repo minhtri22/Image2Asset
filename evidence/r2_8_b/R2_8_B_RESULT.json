@@ -1,0 +1,85 @@
+{
+  "stage": "R2.8-B",
+  "status": "ADJUDICATED",
+  "classification": "MARGIN_GATE_NOT_QUALIFIED",
+  "supported_targets": [],
+  "gate_rule": {
+    "stage": "R2.8-B",
+    "phase": "LABEL_FREE_GATE_FREEZE",
+    "rule": "choose family ordering with larger abs(pair score delta)/family IQR",
+    "dino_q25": 0.4411966875195503,
+    "dino_q75": 0.5003666952252388,
+    "dino_iqr": 0.05917000770568848,
+    "xfeat_q25": 0.08247021846977627,
+    "xfeat_q75": 0.11233352137964794,
+    "xfeat_iqr": 0.029863302909871672,
+    "rows": 120,
+    "labels_accessed": false,
+    "holdout_accessed": false,
+    "weights_fitted": false
+  },
+  "targets": {
+    "accept_vs_nonaccept": {
+      "dino": 0.6441320518185532,
+      "xfeat": 0.6561115873335355,
+      "gate": 0.6755113595071232,
+      "oracle": 0.8432325079128491,
+      "better_single": 0.6561115873335355,
+      "gated_gain": 0.01939977217358768,
+      "oracle_gain": 0.18712092057931362,
+      "oracle_gap_remaining": 0.16772114840572594,
+      "oracle_gain_capture_fraction": 0.10367505735610592,
+      "object_pair_cells": 165,
+      "gated_gain_ci95": [
+        -0.05220268805202932,
+        0.056614067183411644
+      ],
+      "gating_observability_supported": false
+    },
+    "reject_vs_nonreject": {
+      "dino": 0.5273598768066027,
+      "xfeat": 0.6062399326632758,
+      "gate": 0.5762292114134265,
+      "oracle": 0.7685664381039281,
+      "better_single": 0.6062399326632758,
+      "gated_gain": -0.03001072124984927,
+      "oracle_gain": 0.1623265054406523,
+      "oracle_gap_remaining": 0.19233722669050157,
+      "oracle_gain_capture_fraction": -0.1848787489657467,
+      "object_pair_cells": 200,
+      "gated_gain_ci95": [
+        -0.11374572199842284,
+        0.02514169927412736
+      ],
+      "gating_observability_supported": false
+    },
+    "ordinal": {
+      "dino": 0.5313070954862011,
+      "xfeat": 0.6033520256310357,
+      "gate": 0.578506885569418,
+      "oracle": 0.7686881448090904,
+      "better_single": 0.6033520256310357,
+      "gated_gain": -0.024845140061617754,
+      "oracle_gain": 0.16533611917805469,
+      "oracle_gap_remaining": 0.19018125923967244,
+      "oracle_gain_capture_fraction": -0.1502704925283833,
+      "object_pair_cells": 200,
+      "gated_gain_ci95": [
+        -0.10090230106257415,
+        0.026227711173860427
+      ],
+      "gating_observability_supported": false
+    }
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20260923,
+    "unit": "object identity",
+    "gate_scales": "fixed label-free IQRs"
+  },
+  "diagnostic_only": true,
+  "production_candidate": false,
+  "fusion_candidate_allowed": false,
+  "holdout100": "SEALED",
+  "next_action": "close standardized-margin gate; do not search alternatives on current 120 labels; proceed XFeat-alone fresh confirmation or preregister a new gate only on fresh identities"
+}

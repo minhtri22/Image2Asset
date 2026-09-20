@@ -521,7 +521,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-R2.8-A đã hoàn tất: **MULTI_TARGET_COMPLEMENTARITY** giữa DINO và XFeat, được support ở cả ACCEPT, REJECT và ordinal. Oracle-gain lower CI lần lượt `0.1159`, `0.0990`, `0.1038`; score Spearman chỉ `0.271` và best-view agreement `5%`, cho thấy hai evidence families không đơn thuần trùng nhau. Đây vẫn là diagnostic upper bound, **không phải fusion score**. `PO-XFEAT-MVC-v1` vẫn là standalone candidate đã PASS discrimination; `holdout100` SEALED. Stage hiện tại là **R2.8-B — Standardized-Margin Gating Observability**, freeze một rule confidence label-free duy nhất để kiểm tra có khai thác được complementarity hay không; vẫn chưa phải production fusion candidate.
+R2.8-A xác nhận **MULTI_TARGET_COMPLEMENTARITY** giữa DINO và XFeat, nhưng R2.8-B cho kết quả **MARGIN_GATE_NOT_QUALIFIED**: standardized-margin gate không có target nào đạt lower CI gain > 0. Vì vậy không được gate-shopping tiếp trên 120 labels hiện tại. `PO-XFEAT-MVC-v1` vẫn là standalone candidate đã PASS discrimination; bước kế tiếp là fresh confirmation sau khi product risk budget được owner approve/version. `holdout100` vẫn SEALED.
 
 ---
 

@@ -1,0 +1,15 @@
+{
+  "stage": "R2.8-B",
+  "phase": "LABEL_FREE_GATE_FREEZE",
+  "rule": "choose family ordering with larger abs(pair score delta)/family IQR",
+  "dino_q25": 0.4411966875195503,
+  "dino_q75": 0.5003666952252388,
+  "dino_iqr": 0.05917000770568848,
+  "xfeat_q25": 0.08247021846977627,
+  "xfeat_q75": 0.11233352137964794,
+  "xfeat_iqr": 0.029863302909871672,
+  "rows": 120,
+  "labels_accessed": false,
+  "holdout_accessed": false,
+  "weights_fitted": false
+}
