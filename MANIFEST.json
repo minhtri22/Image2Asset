@@ -3,7 +3,7 @@
   "current_stage": "R2.7-A",
   "current_protocol": "PO-XFEAT-MVC-v1 frozen candidate evaluation",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "PREREGISTERED_IMPLEMENTED_AWAITING_QA",
+  "status": "PREREGISTERED_QA_PASS_READY_FOR_WORKSTATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.7-A QA; if PASS, run RUN_R2_7_A_WINDOWS.ps1 against existing r2_6_xf0_results and adjudicate PO-XFEAT-MVC-v1 before any DINO-XFeat complementarity",
+  "next_action": "git pull origin main; run RUN_R2_7_A_WINDOWS.ps1 using existing r2_6_xf0_results; return R2_7_A_RESULT.json plus po_xfeat_scores_unlabeled.csv.provenance.json; do not start DINO-XFeat complementarity before adjudication",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -266,7 +266,7 @@
     }
   },
   "r2_7_a": {
-    "status": "PREREGISTERED_IMPLEMENTED_AWAITING_QA",
+    "status": "PREREGISTERED_QA_PASS_READY_FOR_WORKSTATION",
     "candidate_id": "PO-XFEAT-MVC-v1",
     "parent_stage": "R2.6-XF0",
     "xfeat_only": true,
@@ -278,6 +278,16 @@
     "holdout100": "SEALED",
     "evaluation_protocol": "QG-TARGET-EVAL-v1.0",
     "complementarity_after_adjudication": true,
-    "fusion_before_complementarity": "FORBIDDEN"
+    "fusion_before_complementarity": "FORBIDDEN",
+    "qa": {
+      "initial_ci": "FAIL_STATIC_LABEL_ISOLATION_ASSERTION_ONLY",
+      "score_contract_changed": false,
+      "fix_commit": "7ab301e815a78c409e6ec0c379f90ca913059628",
+      "github_actions_run_id": 35478695344,
+      "compile": "PASS",
+      "contract_tests": "20/20 PASS",
+      "existing_evaluator_tests": "PASS",
+      "overall": "PASS"
+    }
   }
 }

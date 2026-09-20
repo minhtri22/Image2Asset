@@ -2301,3 +2301,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - R2.7 principle: **specialist models, evidence composition, conditional compute, no monolithic-model dependency**.
 - Sequence: **XFeat-alone candidate → DINO–XFeat complementarity matrix → explainable fusion/gating only if complementarity is supported**.
 - Governance from this point: `lineage.md` is **append-only and concise**; record only what was done, the observed result, and the next decision. Historical results are never rewritten.
+
+---
+
+## 2026-09-20 — R2.7-A ready
+
+- Frozen **PO-XFEAT-MVC-v1**; XFeat-only score = `max_26_views(coverage_sym × median_match_cosine)`.
+- QA: compile PASS, contract 20/20 PASS, existing evaluator tests PASS; score contract unchanged after one static-test fix.
+- DINO fusion not used; holdout100 SEALED.
+- Next: workstation adjudication, then DINO–XFeat complementarity study.

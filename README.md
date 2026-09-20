@@ -521,7 +521,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-Mốc gần nhất là **R2.7 — hoàn thành XFeat-alone candidate một cách độc lập**. Sau đó mới nghiên cứu **DINO–XFeat complementarity matrix**; fusion/gating chỉ được mở khi có evidence về complementarity. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
+Mốc hiện tại là **R2.7-A — `PO-XFEAT-MVC-v1` đã preregister + QA PASS, sẵn sàng workstation adjudication**. Score được freeze trước label attach: `max_26_views((mutual_matches/sqrt(source_keypoints*render_keypoints))*median_match_cosine)`. Sau khi candidate này được adjudicate mới mở **DINO–XFeat complementarity matrix**; fusion/gating vẫn bị cấm trước complementarity evidence. Product risk budget 5% publish / 10% reject / 50% coverage vẫn chỉ là provisional policy và `holdout100` vẫn sealed.
 
 ---
 
