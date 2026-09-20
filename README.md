@@ -592,3 +592,8 @@ The first authorized D1 reconstruction run stopped fail-fast after 4 successful 
 ### D1-F1 single replay
 
 The first-failure forensics are now adjudicated as a process/runtime crash before inference, with a transient-runtime hypothesis. Exactly one replay of `022_windex_bottle__v08` is authorized under the unchanged frozen TripoSR/XPU configuration and a separate replay output root. Full D1 resume remains suspended until the replay result is independently reviewed.
+
+
+### D1 resume95
+
+The isolated replay of `022_windex_bottle__v08` succeeded under the unchanged frozen TripoSR/XPU identity, resolving the first failure as a replay-resolved transient runtime event. The one-replay token is consumed. A new bounded authorization now permits only the 95 never-executed fresh-development cases; the five resolved cases are immutable. Execution remains sequential, fail-fast and no-auto-retry. Downstream scoring/labels/GT/holdout remain locked.
