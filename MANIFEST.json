@@ -3,7 +3,7 @@
   "current_stage": "R2.10-A",
   "current_protocol": "prospective DINO-XFeat conjunctive specialist candidate; label-free reference only",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "PREREGISTERED_NO_LABELED_EVALUATION",
+  "status": "QA_PASS_READY_FOR_SOURCE_PROVENANCE_AUDIT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.10-A QA; then workstation source-provenance audit before freezing fresh-development source views",
+  "next_action": "workstation: git pull and run AUDIT_R2_10_SOURCE_PROVENANCE_WINDOWS.ps1 -DatasetRoot D:\\I2A\\r2-ycb; return r2_10_a_source_provenance_audit.json; do not generate fresh cases yet",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -498,7 +498,7 @@
     }
   },
   "r2_10_a": {
-    "status": "PREREGISTERED_NO_LABELED_EVALUATION",
+    "status": "QA_PASS_READY_FOR_SOURCE_PROVENANCE_AUDIT",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "score": "min(empirical_midrank_cdf_DINO, empirical_midrank_cdf_XFeat)",
     "current_120_labels_forbidden": true,
@@ -517,6 +517,16 @@
     ],
     "source_view_contract": "NOT_FROZEN_PROVENANCE_AUDIT_REQUIRED",
     "fresh_case_generation_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "qa": {
+      "github_actions_run_id": 35481005427,
+      "commit": "4f4113f7d0d2a46653ea8a6338ed6c0a3233df6b",
+      "compile": "PASS",
+      "contract_tests": "10/10 PASS",
+      "label_free_ecdf_reference": "PASS",
+      "artifact_id": 10596052093,
+      "artifact_zip_sha256": "2fd8c1a1f8099e492299b64e56c50517d5027b8a2b0967e101457b1fd21c4c68",
+      "ecdf_reference_git_blob_sha": "3459bf51b8c0656e831902909ea5e7d86f9647e2"
+    }
   }
 }

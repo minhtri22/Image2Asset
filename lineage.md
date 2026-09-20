@@ -2410,3 +2410,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Frozen prospective **PO-DINO-XFEAT-CONJ-v1**: label-free ECDF normalization, joint score = `min(DINO_rank, XFeat_rank)`; no weights.
 - Current 120 labels forbidden for this candidate. Frozen 10 fresh-development identities; source views not yet frozen.
 - Next: QA + staged500 source-provenance audit; no fresh generation; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-A QA PASS
+
+- Compile PASS; contract 10/10 PASS; label-free ECDF reference frozen/archived.
+- Fresh generation/review still forbidden; source-view contract unresolved.
+- Next: workstation staged500 provenance audit; holdout100 SEALED.
