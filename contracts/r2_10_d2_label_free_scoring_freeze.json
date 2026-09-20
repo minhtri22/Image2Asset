@@ -1,0 +1,91 @@
+{
+  "stage": "R2.10-D2",
+  "status": "FROZEN_PREFLIGHT_REQUIRED",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "purpose": "materialize frozen neutral views and generate raw label-free DINO and XFeat specialist score planes for the independent fresh-development100 cohort",
+  "d1_input_identity": {
+    "evidence_audit_report_sha256": "a1b987027ee7a0911d95237a1afff36834bee242c5ccdf3ca4dc4c3aadd6ff8b",
+    "completion_aggregate_sha256": "613e24f284fa24a2a327674bfdb005088c5849f6d33d98fe297ee74867b31178",
+    "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
+    "artifact_count": 100,
+    "source_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7"
+  },
+  "renderer": {
+    "implementation": "r2_4_b/blender/render_neutral_multiview.py",
+    "git_blob_sha": "0fb056cd1982769720e7a8f085e19f424858d2f5",
+    "blender_family": "5.2",
+    "engine": "BLENDER_EEVEE",
+    "view_set": "26 non-zero directions in {-1,0,+1}^3",
+    "resolution": [
+      224,
+      224
+    ],
+    "material": "neutral white diffuse; source texture/material ignored",
+    "background": "transparent RGBA; downstream crop composites RGB128",
+    "camera": "orthographic",
+    "output_expected_pngs": 2600
+  },
+  "dino": {
+    "model_id": "facebook/dino-vitb16",
+    "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+    "pytorch_model_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+    "source_validator": "r2_4_b/scripts/dino_source.py",
+    "source_validator_git_blob_sha": "81dcaeb26e00168ee4b8eb483672b81b221fdb95",
+    "scorer": "r2_4_b/scripts/score_po_dino.py",
+    "scorer_git_blob_sha": "dbb7a656a114b9a168320a1d2f8ef23dbbfb6c9f",
+    "scoring_lib": "r2_4_b/scripts/po_dino_lib.py",
+    "scoring_lib_git_blob_sha": "f33e781faae20c51a1735ae1d7a116caac626b5c",
+    "image_size": 224,
+    "grayscale_rgb": true,
+    "patch_foreground_threshold": 0.25,
+    "view_score": "symmetric source/render nearest-neighbor cosine over foreground patch tokens",
+    "case_score": "max over exactly 26 frozen views",
+    "device": "xpu",
+    "fine_tuning": false
+  },
+  "xfeat": {
+    "repository": "verlab/accelerated_features",
+    "source_commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+    "weight_path": "weights/xfeat.pt",
+    "weight_git_blob_sha1": "9da942e9c7406b8add3746bf98d4b1840233cd92",
+    "extractor": "r2_6_xf0/run_xf0.py",
+    "extractor_git_blob_sha": "34165da75d6836764892b57bb537987995d8f242",
+    "lib": "r2_6_xf0/xfeat_lib.py",
+    "lib_git_blob_sha": "ac3ad368957b028e2a70e62ac2b34a840270f368",
+    "case_scorer": "r2_7_a/score_from_xf0.py",
+    "case_scorer_git_blob_sha": "303e5cb4f2f7528112923c2f8451c2cfe6d9c355",
+    "top_k": 1024,
+    "detection_threshold": 0.05,
+    "matcher": "mutual nearest-neighbor descriptor cosine with no cutoff",
+    "image_size": 256,
+    "rgb": true,
+    "case_score": "max_26_views((mutual_matches/sqrt(source_keypoints*render_keypoints))*median_match_cosine)",
+    "device": "cpu",
+    "fine_tuning": false
+  },
+  "composition": {
+    "ecdf_reference": "evidence/r2_10_a/ECDF_REFERENCE.json",
+    "normalization": "frozen empirical midrank CDF from prior 120 unlabeled development-visible scores",
+    "joint_score": "min(dino_rank,xfeat_rank)",
+    "d2_scope": "RAW_SPECIALIST_SCORES_ONLY",
+    "rank_transform_authorized": false,
+    "joint_score_authorized": false
+  },
+  "execution_order": [
+    "D2-PREFLIGHT",
+    "D2-A-NEUTRAL-RENDER-MATERIALIZATION",
+    "D2-B-RAW-DINO-SCORING",
+    "D2-C-RAW-XFEAT-EXTRACTION-AND-SCORING",
+    "D2-D-RAW-PLANE-INTEGRITY-AUDIT"
+  ],
+  "governance": {
+    "labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "threshold_selection": false,
+    "ecdf_refit": false,
+    "joint_score_computation": false,
+    "holdout100": "SEALED",
+    "auto_download_models": false,
+    "implementation_changes_after_fresh_scoring": false
+  }
+}
