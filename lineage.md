@@ -2629,3 +2629,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Runtime identity PASS: Python 3.12.10, Torch 2.13.0+xpu, Intel Arc 140V 16GB; no model load/reconstruction/Blender/scoring/labels/GT/holdout during preflight.
 - Independent review PASS. Immutable preflighted D1 contract is not modified; separate authorization artifact binds exact contract SHA + preflight SHA + 100-case scope.
 - Reconstruction is now authorized **only** for exact historical TripoSR execution over frozen fresh100, sequential concurrency=1, fail-fast, resumable, no automatic retry. Blender/DINO/XFeat/labels/GT/thresholds remain forbidden; holdout100 SEALED.
+
+
+---
+
+## 2026-09-20 — R2.10-D1 first runtime failure / F1 forensics
+
+- Authorized D1 execution contract tests PASS 17/17. Cases `022_windex_bottle__v00/v02/v04/v06` completed successfully with frozen artifact hashes; case `022_windex_bottle__v08` failed on attempt 1 inside TripoSR subprocess with rc `3221227274 = 0xC000070A`.
+- Aggregate report is PARTIAL / `D1_RECONSTRUCTION_STOPPED_ON_FIRST_FAILURE`; SHA-256 `54a65c66db5fd9720d8ac20b6946e44838c3537ce430850fed7a54bd7dd97a6b`. Contract/preflight/authorization identities remained intact; no Blender/scoring/labels/GT/holdout access.
+- Historical R2 calibration had the same `0xC000070A` process/runtime signature and later replay4 produced 4/4 replay GLBs. This supports a transient-runtime hypothesis but does not adjudicate the present case.
+- D1 execution authorization is suspended. Retry is forbidden until zero-reconstruction D1-F1 forensics captures failed logs/request/inventory, preceding-success comparison, post-failure XPU probe and bounded Windows events, followed by independent adjudication.
