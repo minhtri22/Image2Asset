@@ -587,3 +587,8 @@ The zero-reconstruction D1 preflight passed and was independently adjudicated. A
 ### D1 first-failure forensics
 
 The first authorized D1 reconstruction run stopped fail-fast after 4 successful cases when `022_windex_bottle__v08` returned Windows status `0xC000070A` from the TripoSR subprocess. Execution is suspended before retry. The next action is the zero-reconstruction `RUN_R2_10_D1_F1_FORENSICS_WINDOWS.ps1` collector. Blender/scoring/labels/GT/thresholds remain locked and `holdout100` remains SEALED.
+
+
+### D1-F1 single replay
+
+The first-failure forensics are now adjudicated as a process/runtime crash before inference, with a transient-runtime hypothesis. Exactly one replay of `022_windex_bottle__v08` is authorized under the unchanged frozen TripoSR/XPU configuration and a separate replay output root. Full D1 resume remains suspended until the replay result is independently reviewed.
