@@ -2457,3 +2457,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Frozen clean identities: `022,028,030,031,032,033,038,040,042,043`; historical pilot/dev/holdout identities excluded.
 - Frozen views: `v00,v02,v04,v06,v08,v10,v12,v14,v16,v18` = NP1..NP5 × 0°/180°; planned 100 cases.
 - Preflight only; no staging/reconstruction/labels. Next: raw RGB/PBM existence + SHA audit; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C QA PASS
+
+- Compile PASS; contract 18/18 PASS. Clean 10-identity / 10-view freeze unchanged.
+- Ready for workstation raw-source preflight only; no staging/reconstruction/labels yet.
+- Next: verify/hash 100 RGB + 100 PBM exact paths; holdout100 SEALED.

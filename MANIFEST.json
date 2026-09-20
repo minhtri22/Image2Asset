@@ -3,7 +3,7 @@
   "current_stage": "R2.10-C",
   "current_protocol": "clean fresh-development allocation + deterministic 10-view freeze; preflight only",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "PREREGISTERED_PREFLIGHT_ONLY",
+  "status": "R2_10_C_QA_PASS_READY_FOR_WORKSTATION_PREFLIGHT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run R2.10-C QA; if PASS, workstation raw-source preflight only; no RGBA generation before preflight PASS",
+  "next_action": "workstation: git pull origin main; run RUN_R2_10_C_PREFLIGHT_WINDOWS.ps1 -DatasetRoot D:\\I2A\\r2-ycb; return r2_10_c_preflight.json; do not generate RGBA/reconstruct/review before SOURCE_COHORT_PREFLIGHT_PASS",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -776,7 +776,7 @@
     }
   },
   "r2_10_c": {
-    "status": "PREREGISTERED_PREFLIGHT_ONLY",
+    "status": "QA_PASS_READY_FOR_WORKSTATION_PREFLIGHT",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "identities": [
       "022_windex_bottle",
@@ -805,6 +805,13 @@
     "planned_cases": 100,
     "fresh_case_generation_authorized": false,
     "human_review_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "qa": {
+      "github_actions_run_id": 35484556612,
+      "commit": "0ae0b79db91b8b7ff680e9729c3e067c0dfdfba4",
+      "compile": "PASS",
+      "contract_tests": "18/18 PASS",
+      "overall": "PASS"
+    }
   }
 }
