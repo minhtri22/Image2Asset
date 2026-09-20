@@ -607,3 +607,8 @@ The reconstruction aggregate now reports 100/100 successful fresh-development ca
 ### R2.10-D1 closed / D2 preflight
 
 D1 reconstruction is formally closed after an independent 209-check audit verified all 100 unique GLBs. The canonical corpus identity is `3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0`. R2.10-D2 is now frozen but remains preflight-only: it will exact-reuse the neutral 26-view renderer plus pinned DINO and XFeat specialist implementations. Rendering, raw scoring, score composition, labels, GT metrics and holdout access remain unauthorized until their respective gates pass.
+
+
+### R2.10-D2-A neutral rendering
+
+D2 exact-reuse preflight passed all 8 checks. One bounded D2-A attempt is authorized to materialize 2,600 neutral renders from the locked 100-GLB corpus using the historical 26-view Blender renderer. The attempt is one-shot and fail-closed. DINO/XFeat scoring, ECDF/joint composition, labels, GT metrics, thresholds and holdout access remain unauthorized.
