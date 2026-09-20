@@ -2449,3 +2449,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - **SOURCE_VIEW_CONTRACT_RECONSTRUCTED**: 500/500 staged cases/SHAs reconcile; `v00..v19` = 5 cameras × angles 0/90/180/267; explicit `025_mug` N-vs-NP prefix exception.
 - Found 5 R2.10-A identities had historical pilot exposure; allocation **invalidated before use**. Fresh cases/labels generated = 0.
 - Next: R2.10-C clean reallocation + frozen 10-view rule; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C open
+
+- Frozen clean identities: `022,028,030,031,032,033,038,040,042,043`; historical pilot/dev/holdout identities excluded.
+- Frozen views: `v00,v02,v04,v06,v08,v10,v12,v14,v16,v18` = NP1..NP5 × 0°/180°; planned 100 cases.
+- Preflight only; no staging/reconstruction/labels. Next: raw RGB/PBM existence + SHA audit; holdout100 SEALED.

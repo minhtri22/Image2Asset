@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-B",
-  "current_protocol": "source-view contract reconstruction",
+  "current_stage": "R2.10-C",
+  "current_protocol": "clean fresh-development allocation + deterministic 10-view freeze; preflight only",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_B_SOURCE_VIEW_CONTRACT_RECONSTRUCTED",
+  "status": "PREREGISTERED_PREFLIGHT_ONLY",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "R2.10-C: clean identity reallocation + deterministic 10-view freeze + workstation raw-file preflight; no labels or fresh generation before preflight PASS",
+  "next_action": "run R2.10-C QA; if PASS, workstation raw-source preflight only; no RGBA generation before preflight PASS",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -774,5 +774,37 @@
         "fresh_generation_authorized": false
       }
     }
+  },
+  "r2_10_c": {
+    "status": "PREREGISTERED_PREFLIGHT_ONLY",
+    "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+    "identities": [
+      "022_windex_bottle",
+      "028_skillet_lid",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver"
+    ],
+    "views": [
+      "v00",
+      "v02",
+      "v04",
+      "v06",
+      "v08",
+      "v10",
+      "v12",
+      "v14",
+      "v16",
+      "v18"
+    ],
+    "planned_cases": 100,
+    "fresh_case_generation_authorized": false,
+    "human_review_authorized": false,
+    "holdout100": "SEALED"
   }
 }

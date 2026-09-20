@@ -1,0 +1,124 @@
+{
+  "stage": "R2.10-C",
+  "name": "Clean Fresh-Development Allocation and 10-View Freeze",
+  "status": "PREREGISTERED_PREFLIGHT_ONLY",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "purpose": "freeze an uncontaminated 100-case fresh-development source cohort before generation",
+  "provenance_parent": {
+    "r2_10_b_verdict": "SOURCE_VIEW_CONTRACT_RECONSTRUCTED",
+    "view_contract": "5 camera positions x angles [0,90,180,267]",
+    "historical_pilot_only_exclusions": [
+      "010_potted_meat_can",
+      "014_lemon",
+      "015_peach",
+      "017_orange",
+      "021_bleach_cleanser"
+    ]
+  },
+  "inventory_rule": {
+    "source_repository": "kwonathan/ycb_urdfs",
+    "source_commit": "8439cc67e8d8fb580ed9d25bf3a54dab8e9f92ea",
+    "ordering": "ascending canonical numeric object ID",
+    "exclude": [
+      "all 20 development-visible identities",
+      "all 5 sealed holdout identities",
+      "all 5 historical-pilot-only identities discovered in R2.10-B",
+      "multi-variant families with suffixes such as -a/-b"
+    ],
+    "choose": "first 10 remaining singleton canonical identities",
+    "labels_used": false
+  },
+  "identities": [
+    "022_windex_bottle",
+    "028_skillet_lid",
+    "030_fork",
+    "031_spoon",
+    "032_knife",
+    "033_spatula",
+    "038_padlock",
+    "040_large_marker",
+    "042_adjustable_wrench",
+    "043_phillips_screwdriver"
+  ],
+  "view_rule": {
+    "rationale": "retain every camera position while using two maximally separated frozen angles per camera; deterministic halving of the reconstructed 20-view contract",
+    "selection": "angle slots 0 and 180 for each NP1..NP5 camera",
+    "views": [
+      {
+        "view_id": "v00",
+        "camera": "NP1",
+        "angle": 0
+      },
+      {
+        "view_id": "v02",
+        "camera": "NP1",
+        "angle": 180
+      },
+      {
+        "view_id": "v04",
+        "camera": "NP2",
+        "angle": 0
+      },
+      {
+        "view_id": "v06",
+        "camera": "NP2",
+        "angle": 180
+      },
+      {
+        "view_id": "v08",
+        "camera": "NP3",
+        "angle": 0
+      },
+      {
+        "view_id": "v10",
+        "camera": "NP3",
+        "angle": 180
+      },
+      {
+        "view_id": "v12",
+        "camera": "NP4",
+        "angle": 0
+      },
+      {
+        "view_id": "v14",
+        "camera": "NP4",
+        "angle": 180
+      },
+      {
+        "view_id": "v16",
+        "camera": "NP5",
+        "angle": 0
+      },
+      {
+        "view_id": "v18",
+        "camera": "NP5",
+        "angle": 180
+      }
+    ],
+    "case_count": 100,
+    "morphology_or_label_selection": false
+  },
+  "preflight": {
+    "expected_raw_structure": "<DatasetRoot>/raw/<object_id>/<object_id>/<camera>_<angle>.jpg and masks/<camera>_<angle>_mask.pbm",
+    "required_rgb_files": 100,
+    "required_mask_files": 100,
+    "hash_algorithm": "SHA256",
+    "output": "R2_10_C_PREFLIGHT.json",
+    "fail_closed_on_missing_file": true,
+    "camera_prefix_substitution": "FORBIDDEN",
+    "generation_performed": false
+  },
+  "governance": {
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false,
+    "rgba_staging_authorized": false,
+    "reconstruction_authorized": false,
+    "human_review_authorized": false
+  },
+  "pass_rule": "all 100 RGB and all 100 PBM files exist at the frozen exact paths and are hashed; no exclusions/substitutions",
+  "verdicts": [
+    "SOURCE_COHORT_PREFLIGHT_PASS",
+    "SOURCE_COHORT_PREFLIGHT_FAIL"
+  ]
+}
