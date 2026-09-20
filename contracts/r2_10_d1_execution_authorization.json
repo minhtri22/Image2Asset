@@ -1,0 +1,39 @@
+{
+  "stage": "R2.10-D1-AUTHORIZATION",
+  "status": "AUTHORIZED",
+  "authorized": true,
+  "authorization_token": "R2.10-D1-AUTH-be8c7ed1-256d55c1-100",
+  "contract_path": "contracts/r2_10_d1_reconstruction_execution.json",
+  "contract_sha256": "256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d",
+  "preflight_report_sha256": "be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e",
+  "preflight_verdict": "D1_PREFLIGHT_PASS",
+  "canonical_d0_1_report_sha256": "8ca5d0cb9762faccd341d8a1ce3c3f6a8e598b64ec794351d1f047ac0a468fcf",
+  "case_count": 100,
+  "execution_constraints": {
+    "concurrency": 1,
+    "per_case_timeout_s": 1200,
+    "exact_inputs_only": true,
+    "exact_historical_pipeline_only": true,
+    "parameter_changes_forbidden": true,
+    "checkpoint_changes_forbidden": true,
+    "device_changes_forbidden": true,
+    "automatic_retry": false,
+    "resumable": true
+  },
+  "permitted": [
+    "TripoSR reconstruction of the frozen 100 fresh-development inputs",
+    "per-case structural artifact hashing",
+    "runtime/provenance evidence recording"
+  ],
+  "forbidden": [
+    "Blender processing",
+    "DINO scoring",
+    "XFeat scoring",
+    "review labels",
+    "GT utility metrics",
+    "threshold selection",
+    "holdout100 access"
+  ],
+  "holdout100": "SEALED",
+  "issued_date": "2026-09-20"
+}
