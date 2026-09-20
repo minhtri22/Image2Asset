@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-C1",
-  "current_protocol": "eligible raw availability audit",
+  "current_stage": "R2.10-C2",
+  "current_protocol": "remote Berkeley RGB-D acquisition preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_C1_QA_PASS_READY_FOR_WORKSTATION_AUDIT",
+  "status": "PREREGISTERED_NETWORK_PROBE_ONLY",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull origin main; run RUN_R2_10_C1_AVAILABILITY_AUDIT_WINDOWS.ps1 -DatasetRoot D:\\I2A\\r2-ycb; return r2_10_c1_availability_audit.json; no download/generation",
+  "next_action": "run R2.10-C2 QA; then workstation remote URL/size preflight only; no archive download",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -826,7 +826,7 @@
     }
   },
   "r2_10_c1": {
-    "status": "QA_PASS_READY_FOR_WORKSTATION_AUDIT",
+    "status": "ADJUDICATED_AVAILABILITY_INSUFFICIENT_DATA_ACQUISITION_REQUIRED",
     "eligible_identity_count": 23,
     "frozen_view_count": 10,
     "selection_rule": "first 10 fully_available identities by canonical numeric ID if >=10; otherwise data acquisition required",
@@ -840,6 +840,52 @@
       "compile": "PASS",
       "contract_tests": "13/13 PASS",
       "overall": "PASS"
+    },
+    "final_result": {
+      "stage": "R2.10-C1",
+      "status": "ADJUDICATED",
+      "verdict": "AVAILABILITY_INSUFFICIENT_DATA_ACQUISITION_REQUIRED",
+      "eligible_identity_count": 23,
+      "fully_available_count": 0,
+      "fully_available_identities": [],
+      "deterministic_selection_if_authorized": [],
+      "aggregate_local_availability": {
+        "eligible_parent_dirs_present": 0,
+        "eligible_nested_dirs_present": 0,
+        "rgb_files_present_under_frozen_contract": 0,
+        "masks_present_under_frozen_contract": 0,
+        "processed_completion_markers_present": 0,
+        "rgbd_completion_markers_present": 0
+      },
+      "governance": {
+        "generation_performed": false,
+        "downloads_performed": false,
+        "substitutions_performed": false,
+        "review_labels_accessed": false,
+        "gt_utility_metrics_accessed": false,
+        "holdout_accessed": false,
+        "reallocation_performed": false
+      },
+      "consequence": "no deterministic reallocation from existing local availability; explicit data acquisition required"
     }
+  },
+  "r2_10_c2": {
+    "status": "PREREGISTERED_NETWORK_PROBE_ONLY",
+    "acquisition_targets": [
+      "022_windex_bottle",
+      "028_skillet_lid",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver"
+    ],
+    "source_family": "berkeley_rgbd",
+    "archive_download_authorized": false,
+    "selection_rule_changed": false,
+    "holdout100": "SEALED"
   }
 }

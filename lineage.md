@@ -2489,3 +2489,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Compile PASS; contract 13/13 PASS. Eligible universe/view rule/selection rule unchanged.
 - Ready for workstation availability audit only; no download/generation/reallocation/labels.
 - Next: count fully-available identities; holdout100 SEALED.
+
+---
+
+## 2026-09-20 — R2.10-C1 complete
+
+- **AVAILABILITY_INSUFFICIENT_DATA_ACQUISITION_REQUIRED**: 0/23 eligible identities fully available; local eligible RGB/PBM count = 0.
+- No download/generation/substitution/reallocation/labels. Availability cannot bias selection.
+- Next: R2.10-C2 probe Berkeley `berkeley_rgbd` archive URLs/sizes for frozen first-10 targets; holdout100 SEALED.

@@ -1,0 +1,20 @@
+name: R2.10-C2 Remote Acquisition Preflight QA
+on:
+  push:
+    paths:
+      - "contracts/r2_10_c2_remote_acquisition_preflight.json"
+      - "docs/R2_10_C2_REMOTE_ACQUISITION_PREFLIGHT.md"
+      - "r2_10_c2/**"
+      - ".github/workflows/r2_10_c2_qa.yml"
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m py_compile r2_10_c2/remote_acquisition_preflight.py r2_10_c2/test_r2_10_c2_contract.py
+      - name: Contract tests
+        run: python r2_10_c2/test_r2_10_c2_contract.py

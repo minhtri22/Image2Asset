@@ -1,0 +1,27 @@
+{
+  "stage": "R2.10-C1",
+  "status": "ADJUDICATED",
+  "verdict": "AVAILABILITY_INSUFFICIENT_DATA_ACQUISITION_REQUIRED",
+  "eligible_identity_count": 23,
+  "fully_available_count": 0,
+  "fully_available_identities": [],
+  "deterministic_selection_if_authorized": [],
+  "aggregate_local_availability": {
+    "eligible_parent_dirs_present": 0,
+    "eligible_nested_dirs_present": 0,
+    "rgb_files_present_under_frozen_contract": 0,
+    "masks_present_under_frozen_contract": 0,
+    "processed_completion_markers_present": 0,
+    "rgbd_completion_markers_present": 0
+  },
+  "governance": {
+    "generation_performed": false,
+    "downloads_performed": false,
+    "substitutions_performed": false,
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false,
+    "reallocation_performed": false
+  },
+  "consequence": "no deterministic reallocation from existing local availability; explicit data acquisition required"
+}

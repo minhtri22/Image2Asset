@@ -1,0 +1,77 @@
+{
+  "stage": "R2.10-C2",
+  "name": "Remote Berkeley RGB-D Acquisition Preflight",
+  "status": "PREREGISTERED_NETWORK_PROBE_ONLY",
+  "purpose": "verify availability and compressed sizes of exact Berkeley/YCB RGB-D archives needed to materialize the frozen fresh-development cohort without downloading the archives",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "parent": {
+    "r2_10_c1_verdict": "AVAILABILITY_INSUFFICIENT_DATA_ACQUISITION_REQUIRED",
+    "fully_available_count": 0
+  },
+  "acquisition_targets": [
+    "022_windex_bottle",
+    "028_skillet_lid",
+    "030_fork",
+    "031_spoon",
+    "032_knife",
+    "033_spatula",
+    "038_padlock",
+    "040_large_marker",
+    "042_adjustable_wrench",
+    "043_phillips_screwdriver"
+  ],
+  "selection_rationale": "C1 found zero local availability across all 23 eligible identities, so availability cannot rank identities; retain the already-frozen first 10 canonical eligible IDs",
+  "source_contract": {
+    "family": "Berkeley/YCB BigBIRD raw RGB-D",
+    "required_file_type": "berkeley_rgbd",
+    "reason": "contains NP* RGB JPG images and PBM segmentation masks matching the R2.10-B reconstructed source contract",
+    "public_downloader_reference": {
+      "repository": "idiap/ppsdf",
+      "path": "ycb_downloader.py",
+      "git_blob_sha": "ff8adb2a2b0c8503a760cf6a5f1d577bc8bfffa7"
+    },
+    "canonical_base_url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/",
+    "url_template": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/berkeley/{object}/{object}_berkeley_rgbd.tgz"
+  },
+  "frozen_views": [
+    "NP1_0",
+    "NP1_180",
+    "NP2_0",
+    "NP2_180",
+    "NP3_0",
+    "NP3_180",
+    "NP4_0",
+    "NP4_180",
+    "NP5_0",
+    "NP5_180"
+  ],
+  "preflight": {
+    "network_actions": [
+      "HEAD request per archive",
+      "if HEAD unsupported, Range GET bytes=0-0 only"
+    ],
+    "archive_download_performed": false,
+    "report_fields": [
+      "requested_url",
+      "final_url",
+      "http_status",
+      "content_length_bytes",
+      "probe_method",
+      "error",
+      "free_space_bytes"
+    ],
+    "pass_rule": "all 10 archive URLs reachable and each reports a positive content length",
+    "verdicts": [
+      "REMOTE_ACQUISITION_PREFLIGHT_PASS",
+      "REMOTE_ACQUISITION_PREFLIGHT_FAIL"
+    ]
+  },
+  "next_if_pass": "R2.10-C3 selective acquisition: download one archive at a time, hash archive, extract only the 20 frozen JPG/PBM members, hash extracted files, delete archive, then rerun exact local preflight",
+  "governance": {
+    "no_archive_download": true,
+    "no_extraction": true,
+    "no_generation": true,
+    "no_labels": true,
+    "no_holdout": true
+  }
+}
