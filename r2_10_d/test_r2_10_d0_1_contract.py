@@ -29,5 +29,4 @@ print(f"{n}/{n} R2.10-D0.1 contract tests PASS")
 
 # BOM regression: Windows-authored TRIPOSR_COMMIT.txt may carry UTF-8 BOM.
 raw="\ufeff"+m.EXPECTED_TRIPOSR_COMMIT+"\r\n"
-normalized=raw.lstrip("\ufeff").strip().lower()
-ok(normalized==m.EXPECTED_TRIPOSR_COMMIT,"bom normalize regression")
+ok(m.normalize_commit_marker(raw)==m.EXPECTED_TRIPOSR_COMMIT,"bom normalize regression")
