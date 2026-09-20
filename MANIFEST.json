@@ -3,7 +3,7 @@
   "current_stage": "R2.8-A",
   "current_protocol": "DINO-XFeat complementarity matrix diagnostic",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "PREREGISTERED_DIAGNOSTIC_ARCHIVE_REPAIRED_RERUN_PENDING",
+  "status": "MULTI_TARGET_COMPLEMENTARITY",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -114,7 +114,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "rerun unchanged R2.8-A after restoring complete 3120-row DINO and XFeat pair CSV snapshots",
+  "next_action": "R2.8-B: prospectively define and qualify an explainable specialist gating hypothesis using frozen DINO/XFeat confidence/evidence channels; no weighted-sum fitting on current 120 labels; fresh identities required before any gating candidate claim",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -330,7 +330,7 @@
     }
   },
   "r2_8_a": {
-    "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+    "status": "ADJUDICATED_MULTI_TARGET_COMPLEMENTARITY",
     "diagnostic_only": true,
     "dino_candidate": "PO-DINO-MVC-v1 (closed; frozen evidence only)",
     "xfeat_candidate": "PO-XFEAT-MVC-v1 (PASS discrimination gate)",
@@ -360,6 +360,39 @@
       "rows_each": 3120,
       "labels_accessed_before_failure": false,
       "scientific_contract_change": false
+    },
+    "final_run": {
+      "github_actions_run_id": 35479781068,
+      "commit": "e2240c8046a656669362c1947a14ca76faddb3e9",
+      "classification": "MULTI_TARGET_COMPLEMENTARITY",
+      "supported_targets": [
+        "accept_vs_nonaccept",
+        "reject_vs_nonreject",
+        "ordinal"
+      ],
+      "label_free": {
+        "spearman": 0.270991041044517,
+        "within_object_spearman_mean": -0.11726190476190476,
+        "best_view_exact_agreement": 0.05
+      },
+      "oracle_gain_ci95": {
+        "accept": [
+          0.11589902426914557,
+          0.21721815082828497
+        ],
+        "reject": [
+          0.09901009317284105,
+          0.21199731091390253
+        ],
+        "ordinal": [
+          0.10382391287436976,
+          0.21340942994843137
+        ]
+      },
+      "independent_audit": "PASS_EXACT_RECOMPUTE",
+      "diagnostic_only": true,
+      "fusion_candidate_allowed": false,
+      "holdout100": "SEALED"
     }
   }
 }

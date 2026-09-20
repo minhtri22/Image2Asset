@@ -1,0 +1,36 @@
+{
+  "stage": "R2.8-A",
+  "audit_status": "PASS",
+  "checks": {
+    "matrix_rows": 120,
+    "label_distribution": {
+      "accept": 31,
+      "borderline": 17,
+      "reject": 72
+    },
+    "global_spearman_recomputed": 0.270991041044517,
+    "best_view_agreement_recomputed": 0.05,
+    "accept": {
+      "dino": 0.6441320518185532,
+      "xfeat": 0.6561115873335355,
+      "oracle": 0.8432325079128491,
+      "oracle_gain": 0.18712092057931362
+    },
+    "reject": {
+      "dino": 0.5273598768066027,
+      "xfeat": 0.6062399326632758,
+      "oracle": 0.7685664381039281,
+      "oracle_gain": 0.1623265054406523
+    },
+    "ordinal": {
+      "dino": 0.5313070954862011,
+      "xfeat": 0.6033520256310357,
+      "oracle": 0.7686881448090904,
+      "oracle_gain": 0.16533611917805469
+    },
+    "exact_match_to_workflow_result": true
+  },
+  "classification": "MULTI_TARGET_COMPLEMENTARITY",
+  "holdout100": "SEALED",
+  "fusion_candidate_allowed": false
+}

@@ -1,0 +1,15 @@
+{
+  "stage": "R2.8-A",
+  "phase": "LABEL_FREE",
+  "rows": 120,
+  "objects": 20,
+  "pearson": 0.19018149450040353,
+  "spearman": 0.270991041044517,
+  "within_object_spearman_defined": 20,
+  "within_object_spearman_mean": -0.11726190476190476,
+  "within_object_spearman_median": -0.07142857142857142,
+  "best_view_exact_agreement": 0.05,
+  "labels_accessed": false,
+  "holdout_accessed": false,
+  "fusion_performed": false
+}

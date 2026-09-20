@@ -1,0 +1,82 @@
+{
+  "stage": "R2.8-A",
+  "status": "ADJUDICATED",
+  "classification": "MULTI_TARGET_COMPLEMENTARITY",
+  "supported_targets": [
+    "accept_vs_nonaccept",
+    "reject_vs_nonreject",
+    "ordinal"
+  ],
+  "targets": {
+    "accept_vs_nonaccept": {
+      "dino": 0.6441320518185532,
+      "xfeat": 0.6561115873335355,
+      "oracle": 0.8432325079128491,
+      "dino_better": 0.1871209205793136,
+      "xfeat_better": 0.1991004560942959,
+      "equal": 0.6137786233263904,
+      "dino_strict_only": 0.1871209205793136,
+      "xfeat_strict_only": 0.1991004560942959,
+      "both_strict": 0.4570111312392396,
+      "neither_strict": 0.1567674920871509,
+      "better_single": 0.6561115873335355,
+      "oracle_gain": 0.18712092057931362,
+      "object_pair_cells": 165,
+      "oracle_gain_ci95": [
+        0.11589902426914557,
+        0.21721815082828497
+      ],
+      "complementarity_supported": true
+    },
+    "reject_vs_nonreject": {
+      "dino": 0.5273598768066027,
+      "xfeat": 0.6062399326632758,
+      "oracle": 0.7685664381039281,
+      "dino_better": 0.1623265054406523,
+      "xfeat_better": 0.24120656129732543,
+      "equal": 0.5964669332620223,
+      "dino_strict_only": 0.1623265054406523,
+      "xfeat_strict_only": 0.24120656129732543,
+      "both_strict": 0.3650333713659504,
+      "neither_strict": 0.2314335618960719,
+      "better_single": 0.6062399326632758,
+      "oracle_gain": 0.1623265054406523,
+      "object_pair_cells": 200,
+      "oracle_gain_ci95": [
+        0.09901009317284105,
+        0.21199731091390253
+      ],
+      "complementarity_supported": true
+    },
+    "ordinal": {
+      "dino": 0.5313070954862011,
+      "xfeat": 0.6033520256310357,
+      "oracle": 0.7686881448090904,
+      "dino_better": 0.16533611917805452,
+      "xfeat_better": 0.2373810493228892,
+      "equal": 0.5972828314990563,
+      "dino_strict_only": 0.16533611917805452,
+      "xfeat_strict_only": 0.2373810493228892,
+      "both_strict": 0.36597097630814657,
+      "neither_strict": 0.23131185519090966,
+      "better_single": 0.6033520256310357,
+      "oracle_gain": 0.16533611917805469,
+      "object_pair_cells": 200,
+      "oracle_gain_ci95": [
+        0.10382391287436976,
+        0.21340942994843137
+      ],
+      "complementarity_supported": true
+    }
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20260922,
+    "unit": "object identity"
+  },
+  "diagnostic_only": true,
+  "fusion_candidate_allowed": false,
+  "weighted_sum_fitted": false,
+  "holdout100": "SEALED",
+  "next_action": "eligible to design a prospective explainable gating hypothesis; no tuning on current 120 labels; fresh identities required"
+}

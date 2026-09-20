@@ -1,0 +1,16 @@
+{
+  "stage": "R2.8-A",
+  "github_actions": {
+    "run_id": 35479781068,
+    "commit": "e2240c8046a656669362c1947a14ca76faddb3e9",
+    "artifact_id": 10595084646,
+    "artifact_name": "r2-8-a-complementarity",
+    "zip_sha256": "d51279fbe43198340ffcdc361dd54c3958bf9774a6c32bca553e787e8e607ef8"
+  },
+  "inner_files": {
+    "COMPLEMENTARITY_UNLABELED.csv": "095254930fa92ff2832942c425e11b1d1d8841d72fc52770e2324e188e6e77d0",
+    "COMPLEMENTARITY_UNLABELED.json": "2225914c5c3ec300ecd85e6ba621b268ec492076020071cc77c71a3c2ef495ef",
+    "R2_8_A_RESULT.json": "3afc0f01010b81343d2ec8fef105170e3464e48851bb8ab1020d9c4c315fbf48"
+  },
+  "note": "Full unlabeled 120-row matrix is preserved in the GitHub Actions artifact and is deterministically reconstructible from pinned repository inputs."
+}

@@ -521,7 +521,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-R2.7-A đã adjudicate: **`PO-XFEAT-MVC-v1 = PASS_GROUP_DISCRIMINATION_GATE`**. Lower 95% CI: ACCEPT `0.5273`, REJECT `0.5049`, ordinal `0.5079`; candidate vượt discrimination gate nhưng chưa có operating point do product risk budget vẫn provisional. Stage hiện tại là **R2.8-A — DINO–XFeat Complementarity Matrix Diagnostic**, chỉ đo error complementarity của hai evidence families đã freeze; không fit weighted sum, không tạo fusion candidate và `holdout100` vẫn sealed.
+R2.8-A đã hoàn tất: **MULTI_TARGET_COMPLEMENTARITY** giữa DINO và XFeat, được support ở cả ACCEPT, REJECT và ordinal. Oracle-gain lower CI lần lượt `0.1159`, `0.0990`, `0.1038`; score Spearman chỉ `0.271` và best-view agreement `5%`, cho thấy hai evidence families không đơn thuần trùng nhau. Đây vẫn là diagnostic upper bound, **không phải fusion score**. `PO-XFEAT-MVC-v1` vẫn là standalone candidate đã PASS discrimination; `holdout100` SEALED.
 
 ---
 
