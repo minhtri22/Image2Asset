@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D1",
   "current_protocol": "fresh 100 reconstruction execution freeze / zero-reconstruction preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D1_F1_SINGLE_REPLAY_AUTHORIZED",
+  "status": "R2_10_D1_RESUME95_AUTHORIZED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D1_F1_SINGLE_REPLAY_WINDOWS.ps1 exactly once; return replay report SHA; full D1 resume remains forbidden",
+  "next_action": "workstation: git pull; run RUN_R2_10_D1_RESUME95_WINDOWS.ps1; execute only 95 unexecuted cases; return final/partial report SHA; no downstream stages",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D1_F1_FORENSICS_ADJUDICATED_SINGLE_REPLAY_AUTHORIZED",
+    "status": "D1_F1_REPLAY_RESOLVED_RESUME95_AUTHORIZED",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1169,7 +1169,7 @@
       }
     },
     "d1": {
-      "status": "F1_SINGLE_REPLAY_AUTHORIZED_FULL_RESUME_SUSPENDED",
+      "status": "REPLAY_RESOLVED_TRANSIENT_RUNTIME_EVENT_RESUME95_AUTHORIZED",
       "protocol": "docs/R2_10_D1_RECONSTRUCTION_EXECUTION_FREEZE.md",
       "contract": "contracts/r2_10_d1_reconstruction_execution.json",
       "preflight": "r2_10_d1/preflight_d1_execution.py",
@@ -1218,8 +1218,19 @@
       "f1_single_replay_wrapper": "RUN_R2_10_D1_F1_SINGLE_REPLAY_WINDOWS.ps1",
       "f1_single_replay_case": "022_windex_bottle__v08",
       "f1_single_replay_attempt_number": 2,
-      "f1_single_replay_authorized": true,
-      "full_resume_authorized": false
+      "f1_single_replay_authorized": false,
+      "full_resume_authorized": false,
+      "f1_replay_report_sha256": "fe2a56a3c387432f156fd5192576dbde0e664f3137c6f875830e7388953ce07d",
+      "f1_replay_artifact_sha256": "7358fd634a1840145fb2e3bbeac7bd2fe039b07840576530b294b0fcfb919e87",
+      "f1_replay_adjudication": "REPLAY_RESOLVED_TRANSIENT_RUNTIME_EVENT",
+      "f1_single_replay_consumed": true,
+      "resume95_authorization": "contracts/r2_10_d1_resume95_authorization.json",
+      "resume95_runner": "r2_10_d1/run_d1_resume95.py",
+      "resume95_tests": "r2_10_d1/test_d1_resume95.py",
+      "resume95_wrapper": "RUN_R2_10_D1_RESUME95_WINDOWS.ps1",
+      "resolved_case_count": 5,
+      "remaining_case_count": 95,
+      "resume95_authorized": true
     },
     "reconstruction_authorization": {
       "artifact": "contracts/r2_10_d1_execution_authorization.json",
