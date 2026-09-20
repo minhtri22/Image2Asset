@@ -521,7 +521,7 @@ Những gì **chưa được phép tuyên bố**:
 - CAD-grade reconstruction;
 - production HA/load/soak/security/legal readiness toàn hệ thống.
 
-R2.7-A đã adjudicate: **`PO-XFEAT-MVC-v1 = PASS_GROUP_DISCRIMINATION_GATE`**. Lower 95% CI: ACCEPT `0.5273`, REJECT `0.5049`, ordinal `0.5079`; vì vậy candidate vượt discrimination gate nhưng **chưa có operating point** do product risk budget vẫn provisional. `holdout100` vẫn sealed. Bước tiếp theo là **DINO–XFeat complementarity matrix diagnostic**; fusion/gating vẫn bị cấm trước complementarity evidence.
+R2.7-A đã adjudicate: **`PO-XFEAT-MVC-v1 = PASS_GROUP_DISCRIMINATION_GATE`**. Lower 95% CI: ACCEPT `0.5273`, REJECT `0.5049`, ordinal `0.5079`; candidate vượt discrimination gate nhưng chưa có operating point do product risk budget vẫn provisional. Stage hiện tại là **R2.8-A — DINO–XFeat Complementarity Matrix Diagnostic**, chỉ đo error complementarity của hai evidence families đã freeze; không fit weighted sum, không tạo fusion candidate và `holdout100` vẫn sealed.
 
 ---
 

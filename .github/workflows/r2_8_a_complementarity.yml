@@ -1,0 +1,32 @@
+name: R2.8-A DINO-XFeat Complementarity
+
+on:
+  push:
+    paths:
+      - "r2_8_a/**"
+      - "contracts/r2_8_a_complementarity.json"
+      - "docs/R2_8_A_DINO_XFEAT_COMPLEMENTARITY_PROTOCOL.md"
+      - ".github/workflows/r2_8_a_complementarity.yml"
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m py_compile r2_8_a/build_unlabeled_matrix.py r2_8_a/analyze_complementarity.py r2_8_a/test_r2_8_a_contract.py
+      - name: Contract tests
+        run: python r2_8_a/test_r2_8_a_contract.py
+      - name: Build frozen label-free matrix
+        run: python r2_8_a/build_unlabeled_matrix.py --repo-root . --out-dir r2_8_a_results
+      - name: Analyze frozen complementarity
+        run: python r2_8_a/analyze_complementarity.py --repo-root . --unlabeled-dir r2_8_a_results --out-dir r2_8_a_results
+      - name: Result
+        run: cat r2_8_a_results/R2_8_A_RESULT.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-8-a-complementarity
+          path: r2_8_a_results/

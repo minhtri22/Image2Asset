@@ -2318,3 +2318,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - **PO-XFEAT-MVC-v1 = PASS_GROUP_DISCRIMINATION_GATE**; independent recompute matched exactly.
 - Lower CI: ACCEPT 0.5273, REJECT 0.5049, ordinal 0.5079. Risk budget incomplete; no operating point; holdout100 SEALED.
 - Next: preregister DINO–XFeat complementarity matrix; fusion remains forbidden.
+
+---
+
+## 2026-09-20 — R2.8-A open
+
+- Preregistered **DINO–XFeat complementarity matrix** on frozen evidence; diagnostic only.
+- Target support: lower 95% CI of oracle gain over better single model > 0; bootstrap 2000, seed 20260922.
+- No weighted fusion, no candidate promotion, holdout100 SEALED.
+- Next: GitHub-hosted diagnostic run.

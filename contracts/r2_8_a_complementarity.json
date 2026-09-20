@@ -1,0 +1,96 @@
+{
+  "stage": "R2.8-A",
+  "name": "DINO-XFeat Complementarity Matrix Diagnostic",
+  "status": "PREREGISTERED_NOT_RUN",
+  "purpose": "test whether two independently studied evidence families contain robust pairwise ordering corrections unavailable to the better single family",
+  "diagnostic_only": true,
+  "fusion_candidate_allowed": false,
+  "weighted_score_fitting": false,
+  "source_inputs": {
+    "dino_case_summaries": {
+      "path": "evidence/r2_4_b_fmd/CASE_SUMMARIES_UNLABELED.csv",
+      "git_blob_sha": "dfd906b0739a516b72e7b0e4400e7f889c58ec20",
+      "score_column": "max"
+    },
+    "dino_per_view": {
+      "path": "evidence/r2_4_b_fmd/PER_VIEW_SCORES.csv",
+      "git_blob_sha": "7bfdda8b2142a815057eebc390cff596fa0d85bc"
+    },
+    "xfeat_case_scores": {
+      "path": "evidence/r2_7_a/po_xfeat_scores_unlabeled.csv",
+      "git_blob_sha": "ccfb907b534c30c7c391f542de4396ecd24188b1",
+      "score_column": "score"
+    },
+    "xfeat_pair_scores": {
+      "path": "evidence/r2_7_a/po_xfeat_pair_scores_unlabeled.csv",
+      "git_blob_sha": "4f6b46c61e135581dbf2368f3486733480273ce1"
+    },
+    "labels": {
+      "path": "inputs/FROZEN_REVIEW_LABELS_METRICS.csv",
+      "git_blob_sha": "d3d8ef96fdf1e71b954f241062f17d4c436c582e"
+    }
+  },
+  "label_free_phase": {
+    "output": "COMPLEMENTARITY_UNLABELED.csv",
+    "rows": 120,
+    "fields": [
+      "review_id",
+      "case_id",
+      "object_id",
+      "dino_score",
+      "dino_best_view",
+      "xfeat_score",
+      "xfeat_best_view"
+    ],
+    "descriptors": [
+      "global Pearson score correlation",
+      "global Spearman score correlation",
+      "mean/median within-object Spearman",
+      "exact best-view agreement"
+    ],
+    "labels_accessed": false
+  },
+  "labeled_diagnostic_phase": {
+    "labels": [
+      "accept",
+      "borderline",
+      "reject"
+    ],
+    "targets": [
+      "accept_vs_nonaccept",
+      "reject_vs_nonreject",
+      "ordinal"
+    ],
+    "pairwise_correctness": "1 correct, 0.5 tie, 0 incorrect",
+    "weighting": "equal-weight object-pair cells, matching QG-TARGET-EVAL-v1.0 geometry",
+    "oracle_union": "per pair max(DINO correctness, XFeat correctness)",
+    "oracle_gain": "object-balanced oracle_union minus max(object-balanced DINO, object-balanced XFeat)",
+    "descriptive_matrix": [
+      "dino_better_pair_mass",
+      "xfeat_better_pair_mass",
+      "equal_pair_mass",
+      "dino_strict_only_mass",
+      "xfeat_strict_only_mass",
+      "both_strict_mass",
+      "neither_strict_mass"
+    ]
+  },
+  "bootstrap": {
+    "unit": "object identity",
+    "resamples": 2000,
+    "seed": 20260922,
+    "ci": "percentile 95%"
+  },
+  "target_support_rule": "target complementarity SUPPORTED iff lower 95% CI of oracle_gain > 0",
+  "overall_classification": {
+    "0_supported_targets": "NO_ROBUST_COMPLEMENTARITY",
+    "1_supported_target": "TARGET_SPECIFIC_COMPLEMENTARITY",
+    "2_or_3_supported_targets": "MULTI_TARGET_COMPLEMENTARITY"
+  },
+  "decision": {
+    "no_robust_complementarity": "do not open DINO-XFeat fusion/gating; proceed PO-XFEAT-MVC-v1 fresh-confirmation planning",
+    "target_specific_complementarity": "a target-specific explainable gating hypothesis may be designed prospectively; no tuning on current 120 labels; fresh identities required",
+    "multi_target_complementarity": "an explainable multi-channel gating hypothesis may be designed prospectively; no weighted-sum fitting on current 120 labels; fresh identities required"
+  },
+  "holdout100": "SEALED"
+}
