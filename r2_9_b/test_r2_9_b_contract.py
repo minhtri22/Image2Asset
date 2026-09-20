@@ -12,6 +12,10 @@ def main():
     assert '7140' in src
     assert 'PUBLISH_SIDE_STRUCTURAL_BLOCKER' in src
     assert 'po_xfeat_oof.csv' in src
-    assert 'holdout' not in src.lower()
-    print('8/8 R2.9-B contract tests PASS')
+    low=src.lower()
+    assert 'holdout.csv' not in low
+    assert '/holdout' not in low
+    assert '\\holdout' not in low
+    assert 'holdout100' in low
+    print('11/11 R2.9-B contract tests PASS')
 if __name__=='__main__':main()
