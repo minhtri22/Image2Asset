@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.9-A",
-  "current_protocol": "development operating-point qualification under owner-approved product risk budget",
+  "current_stage": "R2.9-B",
+  "current_protocol": "operating-point failure decomposition",
   "candidate": "PO-XFEAT-MVC-v1",
-  "status": "OPERATING_POINT_NOT_QUALIFIED",
+  "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "R2.9-B diagnostic-only operating-point failure decomposition; fresh confirmation remains blocked",
+  "next_action": "run R2.9-B failure decomposition; no threshold/budget/candidate tuning",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -471,5 +471,13 @@
       "risk_budget_version": "PRODUCT-RISK-BUDGET-v1.0",
       "holdout100": "SEALED"
     }
+  },
+  "r2_9_b": {
+    "status": "PREREGISTERED_DIAGNOSTIC_NOT_RUN",
+    "diagnostic_only": true,
+    "candidate_id": "PO-XFEAT-MVC-v1",
+    "risk_budget_version": "PRODUCT-RISK-BUDGET-v1.0",
+    "fresh_confirmation_authorized": false,
+    "holdout100": "SEALED"
   }
 }

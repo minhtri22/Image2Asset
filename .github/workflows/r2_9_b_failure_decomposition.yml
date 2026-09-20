@@ -1,0 +1,28 @@
+name: R2.9-B Operating Failure Decomposition
+on:
+  push:
+    paths:
+      - "contracts/r2_9_b_failure_decomposition.json"
+      - "docs/R2_9_B_FAILURE_DECOMPOSITION_PROTOCOL.md"
+      - "r2_9_b/**"
+      - ".github/workflows/r2_9_b_failure_decomposition.yml"
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m py_compile r2_9_b/analyze_operating_failure.py r2_9_b/test_r2_9_b_contract.py
+      - name: Contract tests
+        run: python r2_9_b/test_r2_9_b_contract.py
+      - name: Run decomposition
+        run: python r2_9_b/analyze_operating_failure.py --repo-root . --out-dir r2_9_b_results
+      - name: Result
+        run: cat r2_9_b_results/R2_9_B_RESULT.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-9-b-failure-decomposition
+          path: r2_9_b_results/

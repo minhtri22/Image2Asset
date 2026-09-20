@@ -2386,3 +2386,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - **OPERATING_POINT_NOT_QUALIFIED** under PRODUCT-RISK-BUDGET-v1.0; discrimination still PASS.
 - No selected operating point; fresh-200 blocked; no candidate/budget tuning allowed.
 - holdout100 SEALED. Next: diagnostic-only operating-point failure decomposition.
+
+---
+
+## 2026-09-20 — R2.9-B open
+
+- Preregistered diagnostic-only operating-point failure decomposition over all 7140 threshold pairs.
+- No threshold selection, budget change, candidate tuning, or fresh confirmation.
+- Next: classify blocker; holdout100 SEALED.

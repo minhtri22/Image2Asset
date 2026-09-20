@@ -1,0 +1,40 @@
+{
+  "stage": "R2.9-B",
+  "name": "Operating-Point Failure Decomposition",
+  "status": "PREREGISTERED_NOT_RUN",
+  "diagnostic_only": true,
+  "candidate_id": "PO-XFEAT-MVC-v1",
+  "parent_verdict": "OPERATING_POINT_NOT_QUALIFIED",
+  "risk_budget_version": "PRODUCT-RISK-BUDGET-v1.0",
+  "frozen_inputs": {
+    "predictions": "evidence/r2_7_a/po_xfeat_oof.csv",
+    "evaluator": "analysis/quality_gate_eval/evaluate_selective_gate.py"
+  },
+  "required_outputs": [
+    "all 7140 valid threshold pairs",
+    "minimum publish error at any coverage",
+    "minimum publish error at coverage >= 0.50",
+    "minimum reject error at any coverage",
+    "minimum reject error at coverage >= 0.50",
+    "count of threshold pairs satisfying publish side",
+    "count satisfying reject side",
+    "count satisfying both side risks",
+    "count satisfying full budget",
+    "top-k publish-tail label composition for every k=1..120"
+  ],
+  "blocker_classification_order": [
+    "if no threshold pair has publish_error <= 0.05: PUBLISH_SIDE_STRUCTURAL_BLOCKER",
+    "else if no threshold pair has reject_error <= 0.10: REJECT_SIDE_STRUCTURAL_BLOCKER",
+    "else if no threshold pair has both side risks satisfied: JOINT_SIDE_RISK_BLOCKER",
+    "else if no threshold pair has both side risks and coverage >= 0.50: COVERAGE_BLOCKER",
+    "else: UNEXPECTED_FEASIBLE_POINT"
+  ],
+  "governance": {
+    "no_threshold_selection": true,
+    "no_budget_change": true,
+    "no_candidate_tuning": true,
+    "no_new_gate_search": true,
+    "fresh_confirmation_authorized": false,
+    "holdout100": "SEALED"
+  }
+}
