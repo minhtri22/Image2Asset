@@ -2619,3 +2619,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Runtime identity PASS: Python 3.12.10, Torch 2.13.0+xpu, Intel Arc 140V XPU; no model load/reconstruction/scoring/labels/GT/holdout access.
 - D0.1 FORMAL CLOSED. R2.10-D1 freeze binds exact 100 case IDs + PNG hashes, fresh manifest `706f2a2e...551d7`, historical R2.0.4 worker/adapter hashes, TripoSR commit `4feebafc...793de`, checkpoint `429e2c6b...970ee`, XPU, mc=256, chunk=4096, foreground ratio=0.85 and 1200 s/case.
 - D1 preflight is zero-reconstruction and requires independent review after PASS. `reconstruction_authorized=false`; holdout100 SEALED.
+
+
+---
+
+## 2026-09-20 — R2.10-D1 preflight PASS / reconstruction authorized
+
+- Workstation D1 zero-reconstruction preflight PASS; report SHA-256 `be8c7ed1e3834f3217c5d027f30cf38ec21166e127ad66fa1552160202ca8f7e`; frozen contract SHA-256 `256d55c16d46534be5273a03545c2a3e3b2f029e93ea213688793dc953d97c2d`; free disk 57,278,906,368 bytes.
+- Runtime identity PASS: Python 3.12.10, Torch 2.13.0+xpu, Intel Arc 140V 16GB; no model load/reconstruction/Blender/scoring/labels/GT/holdout during preflight.
+- Independent review PASS. Immutable preflighted D1 contract is not modified; separate authorization artifact binds exact contract SHA + preflight SHA + 100-case scope.
+- Reconstruction is now authorized **only** for exact historical TripoSR execution over frozen fresh100, sequential concurrency=1, fail-fast, resumable, no automatic retry. Blender/DINO/XFeat/labels/GT/thresholds remain forbidden; holdout100 SEALED.
