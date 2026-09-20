@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D1",
   "current_protocol": "fresh 100 reconstruction execution freeze / zero-reconstruction preflight",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D1_RESUME95_AUTHORIZED",
+  "status": "R2_10_D1_COMPLETE_100_PENDING_INDEPENDENT_EVIDENCE_AUDIT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D1_RESUME95_WINDOWS.ps1; execute only 95 unexecuted cases; return final/partial report SHA; no downstream stages",
+  "next_action": "workstation: git pull; run RUN_R2_10_D1_COMPLETE_EVIDENCE_AUDIT_WINDOWS.ps1; return audit report SHA + artifact_set_sha256; no reconstruction/downstream",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1106,7 +1106,7 @@
   },
   "r2_10_d": {
     "stage": "R2.10-D",
-    "status": "D1_F1_REPLAY_RESOLVED_RESUME95_AUTHORIZED",
+    "status": "D1_COMPLETE_100_PENDING_EVIDENCE_AUDIT",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "input_manifest_workstation_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
     "input_case_count": 100,
@@ -1169,7 +1169,7 @@
       }
     },
     "d1": {
-      "status": "REPLAY_RESOLVED_TRANSIENT_RUNTIME_EVENT_RESUME95_AUTHORIZED",
+      "status": "COMPLETE_100_OF_100_PENDING_INDEPENDENT_EVIDENCE_AUDIT",
       "protocol": "docs/R2_10_D1_RECONSTRUCTION_EXECUTION_FREEZE.md",
       "contract": "contracts/r2_10_d1_reconstruction_execution.json",
       "preflight": "r2_10_d1/preflight_d1_execution.py",
@@ -1230,7 +1230,22 @@
       "resume95_wrapper": "RUN_R2_10_D1_RESUME95_WINDOWS.ps1",
       "resolved_case_count": 5,
       "remaining_case_count": 95,
-      "resume95_authorized": true
+      "resume95_authorized": false,
+      "resume95_consumed": true,
+      "completion_aggregate_sha256": "613e24f284fa24a2a327674bfdb005088c5849f6d33d98fe297ee74867b31178",
+      "completion_verdict": "D1_RECONSTRUCTION_COMPLETE_100_OF_100",
+      "completion_success_count": 100,
+      "completion_failed_count": 0,
+      "completion_status_counts": {
+        "ORIGINAL_SUCCESS": 4,
+        "REPLAY_RESOLVED_SUCCESS": 1,
+        "RESUMED_SUCCESS": 95
+      },
+      "evidence_audit_protocol": "docs/R2_10_D1_COMPLETE_EVIDENCE_AUDIT_PROTOCOL.md",
+      "evidence_auditor": "r2_10_d1/audit_d1_complete_evidence.py",
+      "evidence_audit_tests": "r2_10_d1/test_d1_complete_evidence_audit.py",
+      "evidence_audit_wrapper": "RUN_R2_10_D1_COMPLETE_EVIDENCE_AUDIT_WINDOWS.ps1",
+      "d1_formally_closed": false
     },
     "reconstruction_authorization": {
       "artifact": "contracts/r2_10_d1_execution_authorization.json",
