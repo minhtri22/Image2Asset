@@ -1,0 +1,28 @@
+name: R2.10-A Prospective Conjunctive Candidate QA
+on:
+  push:
+    paths:
+      - "contracts/po_dino_xfeat_conj_v1.json"
+      - "contracts/r2_10_a_fresh_dev_identity_allocation.json"
+      - "docs/R2_10_A_CONJUNCTIVE_CANDIDATE_PROTOCOL.md"
+      - "r2_10_a/**"
+      - "AUDIT_R2_10_SOURCE_PROVENANCE_WINDOWS.ps1"
+      - ".github/workflows/r2_10_a_qa.yml"
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m py_compile r2_10_a/build_label_free_reference.py r2_10_a/test_r2_10_a_contract.py
+      - name: Contract tests
+        run: python r2_10_a/test_r2_10_a_contract.py
+      - name: Build label-free ECDF reference
+        run: python r2_10_a/build_label_free_reference.py --repo-root . --out r2_10_a_reference.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-10-a-label-free-reference
+          path: r2_10_a_reference.json

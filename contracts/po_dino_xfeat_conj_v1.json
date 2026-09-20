@@ -1,0 +1,52 @@
+{
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "stage": "R2.10-A",
+  "status": "PREREGISTERED_LABEL_FREE_REFERENCE_ONLY",
+  "purpose": "prospective explainable specialist-composition candidate addressing XFeat publish-side structural blocker",
+  "parent_evidence": {
+    "dino": "PO-DINO-MVC-v1 closed standalone; retained as frozen semantic/appearance evidence family",
+    "xfeat": "PO-XFEAT-MVC-v1 discrimination PASS but product-risk FAIL with publish-side structural blocker",
+    "complementarity": "R2.8-A MULTI_TARGET_COMPLEMENTARITY",
+    "margin_gate": "R2.8-B MARGIN_GATE_NOT_QUALIFIED"
+  },
+  "frozen_inputs": {
+    "dino_case_score": {
+      "path": "evidence/r2_4_b_fmd/CASE_SUMMARIES_UNLABELED.csv",
+      "git_blob_sha": "dfd906b0739a516b72e7b0e4400e7f889c58ec20",
+      "column": "max"
+    },
+    "xfeat_case_score": {
+      "path": "evidence/r2_7_a/po_xfeat_scores_unlabeled.csv",
+      "git_blob_sha": "ccfb907b534c30c7c391f542de4396ecd24188b1",
+      "column": "score"
+    }
+  },
+  "normalization": {
+    "method": "frozen empirical midrank CDF against 120 current development-visible unlabeled scores per family",
+    "definition": "F_ref(s) = (count(ref < s) + 0.5*count(ref == s)) / 120",
+    "labels_used": false,
+    "refit_on_fresh_data": false
+  },
+  "score": {
+    "dino_rank": "F_DINO(dino_raw_score)",
+    "xfeat_rank": "F_XFEAT(xfeat_raw_score)",
+    "joint_score": "min(dino_rank, xfeat_rank)",
+    "orientation": "higher means more publishable",
+    "interpretation": "conjunctive specialist evidence; high score requires both semantic/appearance and local-correspondence evidence to be high",
+    "learned_weights": false,
+    "current_label_fitting": false
+  },
+  "evaluation_boundary": {
+    "current_120_review_labels": "FORBIDDEN for this candidate",
+    "current_120_unlabeled_reference": "ALLOWED only to freeze ECDF reference",
+    "first_labeled_candidate_evaluation": "independent fresh-development cohort",
+    "product_confirmation": "requires a later distinct fresh-confirmation cohort after development qualification",
+    "holdout100": "SEALED"
+  },
+  "governance": {
+    "no_weighted_sum": true,
+    "no_alternate_formula_search_on_current_labels": true,
+    "no_threshold_selection_yet": true,
+    "no_fresh_confirmation_claim_from_development_cohort": true
+  }
+}

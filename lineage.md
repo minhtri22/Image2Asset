@@ -2402,3 +2402,11 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - **PUBLISH_SIDE_STRUCTURAL_BLOCKER**: 0/7140 threshold pairs meet publish ≤5%; best publish error = 60%. Reject side can reach 0%.
 - PO-XFEAT-MVC-v1 closes for product-risk qualification; fresh confirmation forbidden; current 120 labels exhausted for gate search.
 - holdout100 SEALED. Next: prospective new specialist-composition candidate on independent data.
+
+---
+
+## 2026-09-20 — R2.10-A open
+
+- Frozen prospective **PO-DINO-XFEAT-CONJ-v1**: label-free ECDF normalization, joint score = `min(DINO_rank, XFeat_rank)`; no weights.
+- Current 120 labels forbidden for this candidate. Frozen 10 fresh-development identities; source views not yet frozen.
+- Next: QA + staged500 source-provenance audit; no fresh generation; holdout100 SEALED.

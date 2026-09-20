@@ -1,0 +1,68 @@
+{
+  "stage": "R2.10-A",
+  "purpose": "fresh-development identity allocation; not product confirmation",
+  "status": "IDENTITIES_FROZEN_SOURCE_VIEW_CONTRACT_NOT_YET_FROZEN",
+  "inventory_source": {
+    "repository": "kwonathan/ycb_urdfs",
+    "commit": "8439cc67e8d8fb580ed9d25bf3a54dab8e9f92ea",
+    "inventory_root": "ycb_assets/",
+    "note": "used only as a canonical public YCB identity inventory; local dataset availability must pass workstation preflight"
+  },
+  "exclusion_rule": {
+    "development_visible_20": [
+      "002_master_chef_can",
+      "003_cracker_box",
+      "004_sugar_box",
+      "005_tomato_soup_can",
+      "006_mustard_bottle",
+      "007_tuna_fish_can",
+      "008_pudding_box",
+      "009_gelatin_box",
+      "011_banana",
+      "012_strawberry",
+      "013_apple",
+      "016_pear",
+      "018_plum",
+      "019_pitcher_base",
+      "024_bowl",
+      "025_mug",
+      "035_power_drill",
+      "036_wood_block",
+      "037_scissors",
+      "048_hammer"
+    ],
+    "sealed_holdout_5": [
+      "026_sponge",
+      "029_plate",
+      "050_medium_clamp",
+      "053_mini_soccer_ball",
+      "076_timer"
+    ],
+    "variants": "collapse suffix variants such as 063-a/063-b to one base family for allocation counting",
+    "label_use": false
+  },
+  "selection_rule": "sort remaining canonical base-family IDs numerically; choose first 10 families having a singleton canonical object entry and not present in exclusions",
+  "fresh_development_identities": [
+    "010_potted_meat_can",
+    "014_lemon",
+    "015_peach",
+    "017_orange",
+    "021_bleach_cleanser",
+    "022_windex_bottle",
+    "028_skillet_lid",
+    "030_fork",
+    "031_spoon",
+    "032_knife"
+  ],
+  "planned_cases": "10 identities x 10 source views = 100 fresh-development cases",
+  "source_views": {
+    "status": "NOT_FROZEN",
+    "reason": "staged500 source-view generation provenance must be reconstructed/audited before any new view selection or generation",
+    "generation_authorized": false
+  },
+  "labels": {
+    "generation_or_review_authorized": false,
+    "reason": "source-view contract is not yet frozen"
+  },
+  "future_confirmation": "must use a distinct identity set and 200-case power-qualified confirmation protocol under PRODUCT-RISK-BUDGET-v1.0"
+}

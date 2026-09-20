@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.9-B",
-  "current_protocol": "operating-point failure decomposition",
-  "candidate": "PO-XFEAT-MVC-v1",
-  "status": "PUBLISH_SIDE_STRUCTURAL_BLOCKER",
+  "current_stage": "R2.10-A",
+  "current_protocol": "prospective DINO-XFeat conjunctive specialist candidate; label-free reference only",
+  "candidate": "PO-DINO-XFEAT-CONJ-v1",
+  "status": "PREREGISTERED_NO_LABELED_EVALUATION",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "freeze a new prospective specialist-composition candidate without evaluating it on the exhausted current 120 labels; fresh confirmation for PO-XFEAT-MVC-v1 remains forbidden",
+  "next_action": "run R2.10-A QA; then workstation source-provenance audit before freezing fresh-development source views",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -496,5 +496,27 @@
       "full_budget_ok": 0,
       "holdout100": "SEALED"
     }
+  },
+  "r2_10_a": {
+    "status": "PREREGISTERED_NO_LABELED_EVALUATION",
+    "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+    "score": "min(empirical_midrank_cdf_DINO, empirical_midrank_cdf_XFeat)",
+    "current_120_labels_forbidden": true,
+    "current_120_unlabeled_reference_allowed": true,
+    "fresh_development_identities": [
+      "010_potted_meat_can",
+      "014_lemon",
+      "015_peach",
+      "017_orange",
+      "021_bleach_cleanser",
+      "022_windex_bottle",
+      "028_skillet_lid",
+      "030_fork",
+      "031_spoon",
+      "032_knife"
+    ],
+    "source_view_contract": "NOT_FROZEN_PROVENANCE_AUDIT_REQUIRED",
+    "fresh_case_generation_authorized": false,
+    "holdout100": "SEALED"
   }
 }
