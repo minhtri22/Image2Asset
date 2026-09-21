@@ -2807,3 +2807,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - D2-D formally closed. Canonical rank-set SHA-256 values remain DINO `2e382d0c4ff40d9f7955107dddd5b6015f6ea22446311b744e5dbcf746714212` and XFeat `a2eb5274a85980ffe385326bf1f25df24f20e92404f9a10e51d1c2d718f223a3`.
 - Opened one-shot D2-E deterministic composition only under preregistered candidate `PO-DINO-XFEAT-CONJ-v1`: `joint_score=min(dino_rank,xfeat_rank)`. Exact frozen rank strings are preserved; bottleneck specialist is recorded only as provenance/diagnostic metadata.
 - D2-E remains label-free. Model/scoring, ECDF refit, alternate fusion, threshold selection, publish/reject decision, product-risk evaluation, GT and holdout100 remain forbidden. Joint plane requires independent audit before any evaluation gate can open.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-E composition PASS / independent joint-plane audit required
+
+- D2-E deterministic conjunctive composition PASS: report SHA-256 `781f64cd8e98f5e0de2eec64adab42b62dce9414d3b07730d6fa8ddd1cab9cde`; 100 cases; joint score-set SHA-256 `1eecdb59755745cda65bc015028367828b03a97538e769c4dcb67b0c2cef3831`; full joint-plane SHA-256 `cfa0db5e466bc285fb5e25b122c680a709730a5f818550548eea134248db0520`.
+- Bottleneck counts: DINO=92, XFeat=7, BOTH=1. Joint score range `[0.0, 0.9333333333333333]`. Result governance records no model/scoring, ECDF recomputation, alternate fusion, labels, GT, threshold, risk-budget or holdout access.
+- One-shot D2-E authorization consumed; further joint composition disabled. Opened zero-model independent joint-plane audit to recompute exact min rule, frozen rank strings, bottleneck attribution and both canonical joint digests from the two closed rank planes.
+- Label evaluation, threshold selection, product-risk adjudication and holdout100 remain unauthorized until D2-E formal-close after audit PASS.
