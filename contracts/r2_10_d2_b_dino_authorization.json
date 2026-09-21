@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D2-B-AUTHORIZATION",
-  "status": "AUTHORIZED_ONE_SHOT",
-  "authorized": true,
+  "status": "CONSUMED_PASS_PENDING_AUDIT",
+  "authorized": false,
   "authorization_token": "R2.10-D2-B-60bb4ce6",
   "d2_a_integrity_audit_sha256": "60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d",
   "d2_a_render_result_sha256": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
@@ -51,5 +51,18 @@
   },
   "holdout100": "SEALED",
   "issued_date": "2026-09-21",
-  "d2_contract_sha256": "e6e4bd1baf4c6a72007bbaaed989a284699e78b0893e4a697009e6e9de5e5bc4"
+  "d2_contract_sha256": "e6e4bd1baf4c6a72007bbaaed989a284699e78b0893e4a697009e6e9de5e5bc4",
+  "consumed": {
+    "result_report_sha256": "a21540780faf898862cfb41d6cdc41b09baf14beb8bd722833b2ee52a4920cd3",
+    "result_status": "COMPLETE",
+    "result_verdict": "D2_B_RAW_DINO_SCORING_PASS",
+    "raw_score_csv_sha256": "9d184cb392fb7801ac34d1e24df0e7daffe4ef79661440ba723f0e2b9c36cf93",
+    "provenance_json_sha256": "04c17e39579f3bff12dd295b4cce4ddaabfe1a682af1ba374cb216418745f8e9",
+    "raw_dino_score_set_sha256": "e8ad61f4b6f6185f191fc6756ead831c790470dd15f1ba352a75c9dee83dac88",
+    "case_count": 100,
+    "score_min": 0.3259230852127075,
+    "score_max": 0.5631062388420105,
+    "further_dino_scoring_authorized": false,
+    "independent_score_plane_audit_required": true
+  }
 }
