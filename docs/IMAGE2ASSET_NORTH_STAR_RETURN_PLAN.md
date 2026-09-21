@@ -76,12 +76,13 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
   - PASS condition: zero semantic substitution/redefinition.
   - Result: `SEMANTIC_BINDING_PASS`; artifact `contracts/r2_10_d3_a1_r2_2_semantic_binding.json`; governing R2.2 blob `effe59ec3caba763b826503d70b4a38d20607ccd`.
 
-- [ ] **A1.2 — Bounded historical rubric recovery**
+- [x] **A1.2 — Bounded historical rubric recovery**
   - Search current tree + Git history for pre-existing operational review rules.
   - PASS outcomes:
     - `RECOVERED_OPERATIONAL_RUBRIC`; or
     - `RECOVERY_PARTIAL_SCHEMA_ONLY` / `NOT_FOUND` with bounded search evidence.
   - Historical candidate scores/labels may not be used to invent new decision boundaries.
+  - Result: `RECOVERY_PARTIAL_SCHEMA_ONLY`; no pre-R2.10 operational reviewer rubric recovered. Evidence: `docs/R2_10_D3_A1_HISTORICAL_RUBRIC_RECOVERY.md`.
 
 - [ ] **A1.3 — Fill only missing operational definitions**
   - Translate R2.2 utility semantics into observable review criteria.
