@@ -2737,3 +2737,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - D2-A formally closed. Rendering authorization remains consumed; no more D2-A rendering is permitted.
 - Opened one-shot D2-B raw DINO scoring only. Exact historical DINO scorer/model/preprocessing are reused. A byte-identical compatibility staging adapter maps fresh100 sources to the scorer's historical path/schema without changing pixels or score semantics.
 - D2-B may emit only 100 raw DINO case scores + provenance/hashes. XFeat, ECDF/rank, joint score, labels, GT, thresholds and holdout100 remain locked.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-B raw DINO PASS / score-plane audit required
+
+- D2-B raw DINO result PASS: report SHA-256 `a21540780faf898862cfb41d6cdc41b09baf14beb8bd722833b2ee52a4920cd3`; 100 cases × 26 views; raw CSV SHA-256 `9d184cb392fb7801ac34d1e24df0e7daffe4ef79661440ba723f0e2b9c36cf93`; provenance SHA-256 `04c17e39579f3bff12dd295b4cce4ddaabfe1a682af1ba374cb216418745f8e9`; raw score-set SHA-256 `e8ad61f4b6f6185f191fc6756ead831c790470dd15f1ba352a75c9dee83dac88`.
+- Observed raw-score range `[0.3259230852127075, 0.5631062388420105]`; runtime Python 3.12.10 / Torch 2.13.0+xpu / Intel Arc 140V 16GB.
+- One-shot D2-B authorization consumed and DINO rerun disabled. No XFeat, ECDF/rank, joint score, labels, GT, threshold or holdout access occurred.
+- Opened zero-model independent score-plane audit. D2-C remains unauthorized until D2-B is formally closed after audit PASS.
