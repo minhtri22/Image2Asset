@@ -1,0 +1,33 @@
+{
+  "stage": "R2.10-D3-A2-REVIEW-CONTAMINATION-ADJUDICATION",
+  "status": "FORMAL_STOP",
+  "verdict": "D3_A2_EXACT100_PRIMARY_REVIEW_INVALIDATED_BY_CASE_SPECIFIC_CROSS_REVIEW_EXPOSURE",
+  "date": "2026-09-21",
+  "governing_integrity_contract": "contracts/r2_10_d3_a2_integrity_contamination.json",
+  "frozen_rule": "any contaminated case prevents exact100 D3-A2 label-integrity PASS; no silent substitution/relabeling",
+  "observed_exposure": [
+    "project owner disclosed that H001..H020 had been labeled reject before the assistant performed the full 100-case review",
+    "assistant labels/judgments for H001/H003 and later the 100-case aggregate/non-reject set were disclosed back to the project owner before a canonical human primary pass was frozen"
+  ],
+  "contaminated_review_ids": "at least H001..H020",
+  "exact100_integrity_pass_possible": false,
+  "phase_l_authorized": false,
+  "d3_b_authorized": false,
+  "holdout100": "SEALED",
+  "preserved_diagnostic_review": {
+    "reviewer_modality": "assistant_visual_review",
+    "role": "DIAGNOSTIC_ONLY_NOT_CANONICAL_PRIMARY",
+    "row_count": 100,
+    "label_counts": {
+      "accept": 7,
+      "borderline": 17,
+      "reject": 76
+    },
+    "raw_csv_sha256": "27d8f7146d8b99548c786b4cc8b62d01e453d6bfbc6b8f7c54f2ad09dab20e38",
+    "label_set_sha256": "6f1faed4f9381b05b6a320d5b07622f5e779f8d70c4fbfdf9572e806aafdf72d",
+    "private_mapping_accessed": false,
+    "candidate_scores_accessed": false,
+    "gt_mesh_or_gt_metrics_accessed": false
+  },
+  "next_scientific_action": "open specification-only D3-A3 reviewer-modality reset with a genuinely fresh non-holdout cohort; freeze reviewer modality before any case exposure"
+}
