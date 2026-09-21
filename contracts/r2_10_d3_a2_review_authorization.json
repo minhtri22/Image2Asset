@@ -1,14 +1,14 @@
 {
   "stage": "R2.10-D3-A2-AUTHORIZATION",
-  "status": "READY_NOT_AUTHORIZED",
-  "authorized": false,
+  "status": "AUTHORIZED_PHASE_M_ONE_SHOT",
+  "authorized": true,
   "spec_lock_git_blob_sha": "a4fab259fd9a0a626ed8e66f5a2760994dbdc928",
   "protocol_git_blob_sha": "9d4dbe57973cb1e3761b3c1f70c677024173d312",
   "zero_review_qa_git_blob_sha": "51bb46dd15a42029134ba2f7b6557497479a0e31",
   "zero_review_qa_verdict": "D3_A2_SPEC_ZERO_REVIEW_QA_PASS",
-  "authorization_token": null,
+  "authorization_token": "R2.10-D3-A2-M-51bb46dd",
   "phases": {
-    "bundle_materialization_authorized": false,
+    "bundle_materialization_authorized": true,
     "human_review_authorized": false,
     "label_validation_authorized": false
   },
@@ -28,5 +28,41 @@
     "risk_budget_evaluation_authorized": false,
     "holdout100": "SEALED"
   },
-  "issued_date": "2026-09-21"
+  "issued_date": "2026-09-21",
+  "phase_m": {
+    "status": "AUTHORIZED_ONE_SHOT",
+    "launcher_path": "RUN_R2_10_D3_A2_PHASE_M_BUNDLE_WINDOWS.ps1",
+    "launcher_git_blob_sha": "104115764de9dcb538d5a5f67499df9de365fa1b",
+    "materializer_path": "r2_10_d3/materialize_d3_a2_blinded_bundle.py",
+    "materializer_git_blob_sha": "9095e9fe36afb4816832854e2a4c9c0e3a5f5d7e",
+    "spec_formal_close_git_blob_sha": "87754d12045f2ccbf596931d3074c6bcbf95fe78",
+    "attempt_marker": "D:\\I2A\\r2_10_d3_a2_phase_m_attempt_started.json",
+    "authorization_consumed_on": "attempt marker written before fresh-data access",
+    "automatic_retry": false,
+    "reviewer_root": "D:\\I2A\\r2_10_d3_a2_review_bundle",
+    "private_root": "D:\\I2A\\r2_10_d3_a2_private",
+    "fresh_manifest": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\manifest.json",
+    "d2_a_result": "<repo_root>\\r2_10_d2_a_render_result.json",
+    "render_root": "D:\\I2A\\r2_10_d2_neutral_renders",
+    "permitted": [
+      "read exact frozen fresh manifest and 100 source RGBA PNGs",
+      "read exact audited D2-A result and 2600 neutral render PNGs",
+      "copy bytes into opaque reviewer bundle H001..H100",
+      "write private Hxxx-to-case mapping/provenance outside reviewer root",
+      "write materialization result and reviewer opaque manifest"
+    ],
+    "forbidden": [
+      "open reviewer cases for human inspection",
+      "human review or label creation",
+      "label template completion/validation",
+      "Hxxx-to-case mapping disclosure to reviewer",
+      "candidate score/rank/joint-score access",
+      "threshold/risk evaluation",
+      "rerendering or rescoring",
+      "GT/historical label access",
+      "holdout access"
+    ],
+    "next_required_gate": "independent D3_A2_BLINDED_BUNDLE_INTEGRITY_AUDIT_PASS",
+    "human_review_after_materialization_without_audit": false
+  }
 }
