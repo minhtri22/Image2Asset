@@ -136,7 +136,8 @@ A1.8 PASS. **Specification-only until a separate D3-A2 authorization gate opens 
   - Result: `LABEL_COLLECTION_PROTOCOL_FROZEN`; exact H001..H100 primary CSV with only `review_id,review_label`; canonical label-set SHA; case mapping remains forbidden before label-integrity audit.
 - [x] **A2.4 — Freeze bundle/label integrity + contamination gates**
   - Result: pre-review bundle audit + post-review opaque-label integrity audit frozen; case-specific exposure is disqualifying; aggregate D2-E exposure is documented background only.
-- [ ] **A2.5 — Assemble immutable D3-A2 specification lock**
+- [x] **A2.5 — Assemble immutable D3-A2 specification lock**
+  - Result: `D3_A2_SPEC_LOCK_FROZEN_PENDING_ZERO_REVIEW_QA`; protocol blob `9d4dbe57973cb1e3761b3c1f70c677024173d312`; all execution authorizations remain false.
 - [ ] **A2.6 — Independent zero-review QA of D3-A2 specification**
 - [ ] **A2.7 — Separate execution authorization gate**
 
