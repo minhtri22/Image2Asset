@@ -29,7 +29,8 @@
     ],
     "source_copy": "byte-identical copy of audited fresh RGBA input PNG",
     "render_copy": "byte-identical copies of audited D2-A neutral PNGs in frozen 26-view order",
-    "index_html": "static local HTML with Source panel then Views 01..26; no IDs other than Hxxx and view ordinals; no scripts/network calls"
+    "index_html": "static local HTML with Source panel then Views 01..26; no IDs other than Hxxx and view ordinals; no scripts/network calls",
+    "reviewer_manifest": "opaque only: review_id + source filename + ordered view filenames + index filename; NO source/render hashes"
   },
   "private_artifacts": [
     "private_mapping.json",
@@ -46,7 +47,7 @@
     "private root initially absent/empty",
     "copy bytes without recompression",
     "reviewer filenames contain no case/object/dataset identifiers",
-    "reviewer-side manifest contains opaque IDs only"
+    "reviewer-side manifest contains opaque IDs and opaque filenames/order only; no canonical hashes or source/render identifiers"
   ],
   "forbidden": [
     "rerendering",
@@ -66,5 +67,12 @@
     "human_review": false,
     "label_materialization": false
   },
-  "issued_date": "2026-09-21"
+  "issued_date": "2026-09-21",
+  "blindness_amendment": {
+    "status": "PRE_EXECUTION_SPECIFICATION_REPAIR",
+    "finding": "reviewer manifest hashes could permit cross-reference back to case identity by a reviewer with repository access",
+    "repair": "move all canonical source/render hashes to private mapping only; reviewer manifest contains no hashes",
+    "execution_had_started": false,
+    "fresh_case_exposure": false
+  }
 }
