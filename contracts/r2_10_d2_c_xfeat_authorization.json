@@ -1,0 +1,64 @@
+{
+  "stage": "R2.10-D2-C-AUTHORIZATION",
+  "status": "AUTHORIZED_ONE_SHOT",
+  "authorized": true,
+  "authorization_token": "R2.10-D2-C-8ef6dbbc",
+  "c0_report_sha256": "8ef6dbbc70aa5ffaff322bf2e2d795407cbc39536cd621af5930361cc571f8e1",
+  "qualified_adapter_git_blob_sha": "7b7468f2ca03aa1cd333907d73887c76533cfc5e",
+  "d2_contract_sha256": "e6e4bd1baf4c6a72007bbaaed989a284699e78b0893e4a697009e6e9de5e5bc4",
+  "d2_a_integrity_audit_sha256": "60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d",
+  "d2_a_render_result_sha256": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
+  "render_set_sha256": "07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e",
+  "fresh_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+  "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
+  "raw_dino_score_set_sha256": "e8ad61f4b6f6185f191fc6756ead831c790470dd15f1ba352a75c9dee83dac88",
+  "case_count": 100,
+  "views_per_case": 26,
+  "expected_pair_rows": 2600,
+  "xfeat": {
+    "repository": "verlab/accelerated_features",
+    "source_commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+    "weight_git_blob_sha1": "9da942e9c7406b8add3746bf98d4b1840233cd92",
+    "top_k": 1024,
+    "detection_threshold": 0.05,
+    "device": "cpu",
+    "matcher": "mutual nearest-neighbor descriptor cosine with no cutoff",
+    "score_formula": "max_26_views((mutual_matches/sqrt(source_keypoints*render_keypoints))*median_match_cosine)"
+  },
+  "execution_constraints": {
+    "one_shot": true,
+    "automatic_retry": false,
+    "marker_before_model_load": true,
+    "exact_qualified_adapter_only": true,
+    "exact_100_case_cohort_required": true,
+    "no_low_match_censoring": true,
+    "compatibility_staging_byte_identity_required": true
+  },
+  "permitted": [
+    "byte-copy exact fresh100 source PNGs into compatibility staging and re-hash",
+    "re-hash the exact audited 2600-render set before model load",
+    "load pinned XFeat on CPU",
+    "extract exactly 2600 source/render correspondence pair rows for exactly 100 cases",
+    "compute frozen raw XFeat view/case scores for all 100 cases, including low/zero-match cases",
+    "write pair evidence, diagnostic pair scores, raw case scores and provenance/hashes"
+  ],
+  "forbidden": [
+    "case dropping/replacement based on XFeat matchability",
+    "selective case retry",
+    "ECDF application or refit",
+    "XFeat rank computation",
+    "DINO rank computation",
+    "joint score computation",
+    "review labels",
+    "GT utility metrics",
+    "threshold selection",
+    "holdout100"
+  ],
+  "downstream": {
+    "rank_transform_authorized": false,
+    "joint_score_authorized": false,
+    "label_evaluation_authorized": false
+  },
+  "holdout100": "SEALED",
+  "issued_date": "2026-09-21"
+}
