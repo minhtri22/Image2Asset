@@ -1,0 +1,151 @@
+{
+  "stage": "R2.10-D3-A3.2",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_FRESH_COHORT_AVAILABILITY_PASS",
+  "date": "2026-09-21",
+  "executed_repo_head": "6accc03d503bd1222f4d6aa44f5a70b3db7380ea",
+  "source_family": "berkeley_rgbd",
+  "base_url": "http://ycb-benchmarks.s3-website-us-east-1.amazonaws.com/data/",
+  "eligible_remaining": [
+    "028_skillet_lid",
+    "051_large_clamp",
+    "052_extra_large_clamp",
+    "054_softball",
+    "055_baseball",
+    "056_tennis_ball",
+    "057_racquetball",
+    "058_golf_ball",
+    "059_chain",
+    "061_foam_brick",
+    "062_dice",
+    "071_nine_hole_peg_test",
+    "077_rubiks_cube"
+  ],
+  "probes": [
+    {
+      "object_id": "028_skillet_lid",
+      "probe_method": "FAILED",
+      "http_status": null,
+      "content_length_bytes": null
+    },
+    {
+      "object_id": "051_large_clamp",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 632215639
+    },
+    {
+      "object_id": "052_extra_large_clamp",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 634199073
+    },
+    {
+      "object_id": "054_softball",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 656793009
+    },
+    {
+      "object_id": "055_baseball",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 654921973
+    },
+    {
+      "object_id": "056_tennis_ball",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 651430233
+    },
+    {
+      "object_id": "057_racquetball",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 652713029
+    },
+    {
+      "object_id": "058_golf_ball",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 652869828
+    },
+    {
+      "object_id": "059_chain",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 636365010
+    },
+    {
+      "object_id": "061_foam_brick",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 631243997
+    },
+    {
+      "object_id": "062_dice",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 651661648
+    },
+    {
+      "object_id": "071_nine_hole_peg_test",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 657708628
+    },
+    {
+      "object_id": "077_rubiks_cube",
+      "probe_method": "HEAD",
+      "http_status": 200,
+      "content_length_bytes": 654373243
+    }
+  ],
+  "reachable_with_positive_size": 12,
+  "reachable_identities": [
+    "051_large_clamp",
+    "052_extra_large_clamp",
+    "054_softball",
+    "055_baseball",
+    "056_tennis_ball",
+    "057_racquetball",
+    "058_golf_ball",
+    "059_chain",
+    "061_foam_brick",
+    "062_dice",
+    "071_nine_hole_peg_test",
+    "077_rubiks_cube"
+  ],
+  "selected_first10_canonical": [
+    "051_large_clamp",
+    "052_extra_large_clamp",
+    "054_softball",
+    "055_baseball",
+    "056_tennis_ball",
+    "057_racquetball",
+    "058_golf_ball",
+    "059_chain",
+    "061_foam_brick",
+    "062_dice"
+  ],
+  "selected_archive_total_compressed_bytes": 6454413439,
+  "selected_archive_max_single_bytes": 656793009,
+  "dataset_root": "D:\\I2A\\r2-ycb",
+  "free_space_bytes": 45496885248,
+  "pytest": {
+    "passed": 4,
+    "failed": 0,
+    "seconds": 0.1
+  },
+  "archive_download_performed": false,
+  "extraction_performed": false,
+  "image_inspection_performed": false,
+  "reconstruction_performed": false,
+  "scoring_performed": false,
+  "review_labels_accessed": false,
+  "private_mapping_accessed": false,
+  "holdout_accessed": false,
+  "source": "workstation terminal output supplied by project owner",
+  "full_workstation_json_sha256": null,
+  "note": "The exact 028_skillet_lid exception text was not printed in the supplied terminal summary; only FAILED/null/null is recorded here."
+}
