@@ -1,0 +1,74 @@
+{
+  "stage": "R2.10-D3-A1.4",
+  "status": "REVIEWER_EVIDENCE_BUNDLE_FROZEN",
+  "purpose": "standardized blinded human utility evidence for the R2.2 three-state target",
+  "governing_semantics": {
+    "path": "contracts/r2_10_d3_a1_r2_2_semantic_binding.json"
+  },
+  "source_evidence": {
+    "type": "exact reconstruction input RGBA",
+    "provenance_contract": "R2.10-C4-B fresh RGBA materialization",
+    "reviewer_presentation": "show the source object image with its clean alpha segmentation as the visual reference",
+    "object_id_visible": false,
+    "case_id_visible": false,
+    "dataset_identity_visible": false
+  },
+  "generated_asset_evidence": {
+    "primary_visualization": "exact canonical neutral multiview renders derived from the generated GLB",
+    "renderer_path": "r2_4_b/blender/render_neutral_multiview.py",
+    "renderer_git_blob_sha": "0fb056cd1982769720e7a8f085e19f424858d2f5",
+    "blender_family": "5.2",
+    "engine": "BLENDER_EEVEE",
+    "resolution": [
+      224,
+      224
+    ],
+    "camera": "orthographic",
+    "material": "neutral white diffuse; source texture/material ignored",
+    "background": "transparent RGBA",
+    "view_set": "all 26 non-zero directions in {-1,0,+1}^3",
+    "view_order": "renderer DIRS declaration order: nested x,y,z loops over (-1,0,1), excluding (0,0,0)",
+    "expected_views_per_case": 26
+  },
+  "presentation_contract": {
+    "reviewer_facing_case_key": "opaque review_id only",
+    "source_panel_count": 1,
+    "neutral_view_count": 26,
+    "contact_sheet_allowed": true,
+    "contact_sheet_rule": "deterministic layout preserving the frozen 26-view order; no score, rank, threshold, object name, label hint, or diagnostic overlay",
+    "interactive_glb_primary_review": false,
+    "interactive_glb_reason": "avoid reviewer-specific camera search and preserve reproducible evidence exposure",
+    "runtime_metadata_shown": false
+  },
+  "target_scope_notes": {
+    "geometry_primary": true,
+    "appearance_material_primary": false,
+    "rationale": "R2.2 target is reconstruction quality conditioned on clean segmentation and is defined by whether major geometry repair is required",
+    "source_image_used_for_shape_reference": true
+  },
+  "forbidden_reviewer_fields": [
+    "object_id",
+    "case_id",
+    "dataset identity/name",
+    "DINO raw score",
+    "DINO rank",
+    "XFeat raw score",
+    "XFeat rank",
+    "joint score",
+    "bottleneck identity",
+    "score ordering",
+    "candidate threshold",
+    "risk/coverage result",
+    "historical review label",
+    "GT mesh",
+    "GT-derived metrics"
+  ],
+  "governance": {
+    "evidence_specification_only": true,
+    "fresh100_bundle_materialization_authorized": false,
+    "fresh100_case_inspection_authorized": false,
+    "label_materialization_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "issued_date": "2026-09-21"
+}
