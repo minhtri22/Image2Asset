@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D2-C-PAIR-SCORE-AUDIT",
-  "current_protocol": "zero-model independent recompute of fresh100 raw XFeat pair evidence and case score plane",
+  "current_stage": "R2.10-D2-D",
+  "current_protocol": "one-shot frozen empirical midrank CDF normalization of two closed raw specialist planes; no joint composition",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_C_PASS_PENDING_INDEPENDENT_PAIR_SCORE_AUDIT",
+  "status": "R2_10_D2_C_FORMALLY_CLOSED_D2_D_AUTHORIZED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_C_INTEGRITY_AUDIT_WINDOWS.ps1; return audit report SHA + raw_xfeat_score_set_sha256; no XFeat rerun or ECDF",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_D_ECDF_NORMALIZATION_WINDOWS.ps1 exactly once; return report SHA + DINO/XFeat rank-set SHA256; no joint score",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "D2_C_RAW_XFEAT_PASS_PENDING_INDEPENDENT_PAIR_SCORE_AUDIT",
+    "status": "D2_C_FORMALLY_CLOSED_D2_D_AUTHORIZED",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1282,7 +1282,7 @@
     "rendering_authorized": false,
     "dino_scoring_authorized": false,
     "xfeat_scoring_authorized": false,
-    "rank_transform_authorized": false,
+    "rank_transform_authorized": true,
     "joint_score_authorized": false,
     "labels_access_authorized": false,
     "gt_utility_metrics_access_authorized": false,
@@ -1367,6 +1367,15 @@
     "d2_c_auditor": "r2_10_d2/audit_d2_c_raw_xfeat.py",
     "d2_c_audit_tests": "r2_10_d2/test_d2_c_raw_xfeat_audit.py",
     "d2_c_audit_wrapper": "RUN_R2_10_D2_C_INTEGRITY_AUDIT_WINDOWS.ps1",
-    "d2_c_formally_closed": false
+    "d2_c_formally_closed": true,
+    "d2_c_integrity_audit_report_sha256": "d97a7c93cf60b6b3f9c2ace9b6f1785bcfbc24efa5a4718f7742033094d3da6d",
+    "d2_c_integrity_verdict": "D2_C_INDEPENDENT_RAW_XFEAT_PAIR_SCORE_AUDIT_PASS",
+    "d2_d_authorization": "contracts/r2_10_d2_d_ecdf_authorization.json",
+    "d2_d_protocol": "docs/R2_10_D2_D_FROZEN_ECDF_NORMALIZATION.md",
+    "d2_d_runner": "r2_10_d2/run_d2_d_ecdf_normalization.py",
+    "d2_d_tests": "r2_10_d2/test_d2_d_ecdf_normalization.py",
+    "d2_d_wrapper": "RUN_R2_10_D2_D_ECDF_NORMALIZATION_WINDOWS.ps1",
+    "d2_d_ecdf_reference": "evidence/r2_10_a/ECDF_REFERENCE.json",
+    "d2_d_ecdf_reference_git_blob_sha": "3459bf51b8c0656e831902909ea5e7d86f9647e2"
   }
 }
