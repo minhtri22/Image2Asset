@@ -2870,3 +2870,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Recovered and bound: R2.2 target blob `effe59ec3caba763b826503d70b4a38d20607ccd`, historical 120-label table blob `d3d8ef96fdf1e71b954f241062f17d4c436c582e`, label-attachment blob `70ad67f41e603dc71285dd7c91e63c840d778eb2`, evaluator blob `9226dc3f6a5291a02f262d6e87bc77147c662831`, and original label-freeze commit `f747041856141ab476cedb214dc8fd33e4bf8a33`.
 - No pre-R2.10 artifact was found that specifies reviewer evidence, “major geometry repair”, defect taxonomy, hidden-surface/appearance handling, uncertainty or disagreement procedure.
 - Consequence: preserve R2.2 semantics and prospectively fill only the missing operational definitions; fresh100 review/labels remain forbidden. Master checklist A1.2 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A1.3 operational definitions frozen
+
+- Frozen missing operational vocabulary under the unchanged R2.2 target: major geometry repair, minor local cleanup, major semantic component, global form, local geometry collapse, structural unusability, source ambiguity, hidden-surface uncertainty, appearance/material difference, clean-segmentation conditioning and repair burden.
+- Definitions contain no DINO/XFeat/joint-score, threshold, risk-budget, GT-metric or fresh100 case-specific criteria.
+- Hidden-surface uncertainty alone is not a reject condition; appearance-only differences are not sufficient for reject under the reconstruction-quality target; segmentation errors remain outside the conditioned scope.
+- Fresh100 review/labels remain unauthorized. Master checklist A1.3 marked complete.
