@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D3-A2-PHASE-M",
   "current_protocol": "one-shot blinded bundle materialization authorized; human review remains locked",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D3_A2_PHASE_M_AUTHORIZED_ONE_SHOT",
+  "status": "R2_10_D3_A2_PHASE_M_AUTHORIZED_ONE_SHOT_COMPAT_REPAIRED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "run RUN_R2_10_D3_A2_PHASE_M_BUNDLE_WINDOWS.ps1 exactly once; do not open reviewer cases; then run independent bundle-integrity audit",
+  "next_action": "pull repaired launcher and run Phase M exactly once; if marker exists, launcher must stop and no rerun is allowed before adjudication",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,7 +1423,7 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A2_PHASE_M_AUTHORIZED_ONE_SHOT",
+    "status": "D3_A2_PHASE_M_AUTHORIZED_ONE_SHOT_COMPAT_REPAIRED",
     "stage": "R2.10-D3-A",
     "specification_only": true,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
@@ -1473,6 +1473,9 @@
     "d3_a2_authorization_gate_git_blob_sha": "df2d5d7964002d4dd00600bf5a872178d7341ca3",
     "d3_a2_phase_m_authorization": "docs/R2_10_D3_A2_PHASE_M_AUTHORIZATION.md",
     "d3_a2_phase_m_authorization_qa": "evidence/r2_10_d3_a2_phase_m_authorization_qa.json",
-    "d3_a2_phase_m_authorization_qa_git_blob_sha": "238c1d5b005e31dd4bf1793b15e37664e51eca92"
+    "d3_a2_phase_m_authorization_qa_git_blob_sha": "238c1d5b005e31dd4bf1793b15e37664e51eca92",
+    "d3_a2_phase_m_launcher_git_blob_sha": "0257ef76e2a6fa0b298fcfc2c098611033d73130",
+    "d3_a2_phase_m_compatibility_repair_qa": "evidence/r2_10_d3_a2_phase_m_compatibility_repair_qa.json",
+    "d3_a2_phase_m_compatibility_repair_qa_git_blob_sha": "4bfa436fa12522d56d23afdfba270b6e9792b7ef"
   }
 }
