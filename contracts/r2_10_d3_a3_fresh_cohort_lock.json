@@ -1,0 +1,119 @@
+{
+  "stage": "R2.10-D3-A3.4",
+  "status": "EXACT_COHORT_IDENTITY_AND_CASE_SET_FROZEN_SOURCE_HASHES_PENDING_ACQUISITION",
+  "date": "2026-09-21",
+  "availability_verdict": "D3_A3_FRESH_COHORT_AVAILABILITY_PASS",
+  "selection_rule": "first 10 reachable remaining eligible identities in canonical numeric order",
+  "identities": [
+    "051_large_clamp",
+    "052_extra_large_clamp",
+    "054_softball",
+    "055_baseball",
+    "056_tennis_ball",
+    "057_racquetball",
+    "058_golf_ball",
+    "059_chain",
+    "061_foam_brick",
+    "062_dice"
+  ],
+  "expected_archive_sizes_bytes": {
+    "051_large_clamp": 632215639,
+    "052_extra_large_clamp": 634199073,
+    "054_softball": 656793009,
+    "055_baseball": 654921973,
+    "056_tennis_ball": 651430233,
+    "057_racquetball": 652713029,
+    "058_golf_ball": 652869828,
+    "059_chain": 636365010,
+    "061_foam_brick": 631243997,
+    "062_dice": 651661648
+  },
+  "views": [
+    {
+      "view_id": "v00",
+      "camera": "NP1",
+      "angle": 0
+    },
+    {
+      "view_id": "v02",
+      "camera": "NP1",
+      "angle": 180
+    },
+    {
+      "view_id": "v04",
+      "camera": "NP2",
+      "angle": 0
+    },
+    {
+      "view_id": "v06",
+      "camera": "NP2",
+      "angle": 180
+    },
+    {
+      "view_id": "v08",
+      "camera": "NP3",
+      "angle": 0
+    },
+    {
+      "view_id": "v10",
+      "camera": "NP3",
+      "angle": 180
+    },
+    {
+      "view_id": "v12",
+      "camera": "NP4",
+      "angle": 0
+    },
+    {
+      "view_id": "v14",
+      "camera": "NP4",
+      "angle": 180
+    },
+    {
+      "view_id": "v16",
+      "camera": "NP5",
+      "angle": 0
+    },
+    {
+      "view_id": "v18",
+      "camera": "NP5",
+      "angle": 180
+    }
+  ],
+  "identity_count": 10,
+  "views_per_identity": 10,
+  "case_count": 100,
+  "ordered_case_id_digest_rule": "SHA256 over each ordered case_id plus LF; object-major then frozen view order",
+  "ordered_case_id_sha256": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
+  "source_file_hash_binding": {
+    "status": "PENDING_SELECTIVE_ACQUISITION",
+    "required_before_primary_review": true,
+    "required_rgb_files": 100,
+    "required_pbm_files": 100,
+    "source_manifest_sha256": null
+  },
+  "spent_and_excluded": {
+    "d3_a2_identities": [
+      "022_windex_bottle",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver",
+      "044_flat_screwdriver"
+    ],
+    "unreachable_or_not_selected": [
+      "028_skillet_lid",
+      "071_nine_hole_peg_test",
+      "077_rubiks_cube"
+    ],
+    "holdout100": "SEALED"
+  },
+  "labels_access_authorized": false,
+  "score_access_authorized": false,
+  "reviewer_access_authorized": false,
+  "execution_authorized": false
+}
