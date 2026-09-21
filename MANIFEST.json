@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D3-A1",
   "current_protocol": "operational reviewer rubric lock under exact R2.2 utility semantics; zero fresh-case access",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D3_A1_RECOVERY_PARTIAL_SCHEMA_ONLY_OPERATIONAL_DEFS_NEXT",
+  "status": "R2_10_D3_A1_OPERATIONAL_DEFINITIONS_FROZEN_EVIDENCE_BUNDLE_NEXT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "prospectively define only missing reviewer-operational terms under exact R2.2 semantics; zero fresh100 inspection",
+  "next_action": "freeze exact reviewer-facing evidence bundle using production-observable inputs only; zero fresh100 inspection",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,7 +1423,7 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A1_RECOVERY_PARTIAL_SCHEMA_ONLY_OPERATIONAL_DEFS_NEXT",
+    "status": "D3_A1_OPERATIONAL_DEFINITIONS_FROZEN_EVIDENCE_BUNDLE_NEXT",
     "stage": "R2.10-D3-A",
     "specification_only": true,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
@@ -1442,6 +1442,7 @@
     "governing_r2_2_blob_sha": "effe59ec3caba763b826503d70b4a38d20607ccd",
     "utility_target_redefinition_authorized": false,
     "d3_a1_recovery_report": "docs/R2_10_D3_A1_HISTORICAL_RUBRIC_RECOVERY.md",
-    "rubric_recovery_verdict": "RECOVERY_PARTIAL_SCHEMA_ONLY"
+    "rubric_recovery_verdict": "RECOVERY_PARTIAL_SCHEMA_ONLY",
+    "d3_a1_operational_definitions": "contracts/r2_10_d3_a1_operational_definitions.json"
   }
 }
