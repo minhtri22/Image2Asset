@@ -2787,3 +2787,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - D2-C formally closed. Fresh XFeat rerun remains disabled. Canonical raw-XFeat score-set SHA-256 remains `6c6746d7a542835641c9e6f021e2b6c0202689e95505098efb0d2cdcf80e2b82`.
 - Opened one-shot D2-D frozen ECDF normalization only. ECDF reference is exact Git blob `3459bf51b8c0656e831902909ea5e7d86f9647e2`; formula remains `(count(ref < s)+0.5*count(ref == s))/120` with no refit/interpolation/smoothing.
 - D2-D writes DINO and XFeat rank planes as separate artifacts. It is forbidden to materialize a combined rank table or `min(dino_rank,xfeat_rank)`. Labels, GT, thresholds and holdout100 remain locked.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-D ECDF PASS / independent normalization audit required
+
+- D2-D frozen ECDF normalization PASS: result SHA-256 `3a014da7344231a01959df4fbd4cf7bc579f3c969ef8bb545b7bd80d08fab9f5`; DINO rank-set SHA-256 `2e382d0c4ff40d9f7955107dddd5b6015f6ea22446311b744e5dbcf746714212`; XFeat rank-set SHA-256 `a2eb5274a85980ffe385326bf1f25df24f20e92404f9a10e51d1c2d718f223a3`.
+- D2-D result used exact ECDF reference Git blob `3459bf51b8c0656e831902909ea5e7d86f9647e2`, wrote two separate 100-row rank planes, and recorded no refit/joint/combined-rank-table/labels/GT/threshold/holdout access.
+- One-shot D2-D authorization consumed; normalization rerun disabled. Opened independent zero-model audit to recompute all 200 ranks directly from the two closed raw planes and frozen reference, without importing the D2-D runner.
+- Joint score remains unauthorized until D2-D formal-close after independent audit PASS.
