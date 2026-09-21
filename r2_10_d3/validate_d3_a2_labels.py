@@ -5,6 +5,11 @@ ALLOWED={"accept","borderline","reject"}
 EXPECTED=[f"H{i:03d}" for i in range(1,101)]
 def digest(rows):
     return hashlib.sha256("".join(f"{rid}\0{lab}\n" for rid,lab in rows).encode()).hexdigest()
+def sha(p):
+    h=hashlib.sha256()
+    with Path(p).open("rb") as f:
+        for b in iter(lambda:f.read(1<<20),b""):h.update(b)
+    return h.hexdigest()
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--labels",required=True);ap.add_argument("--canonical-out",required=True);ap.add_argument("--result",required=True);a=ap.parse_args()
     src=Path(a.labels);co=Path(a.canonical_out);ro=Path(a.result)
@@ -23,7 +28,7 @@ def main():
     d=digest(rows)
     result={"stage":"R2.10-D3-A2-LABEL-COLLECTION","status":"COMPLETE","verdict":"D3_A2_OPAQUE_LABEL_COLLECTION_COMPLETE",
             "row_count":100,"label_counts":{k:sum(l==k for _,l in rows) for k in sorted(ALLOWED)},
-            "label_set_sha256":d,"case_id_mapping_joined":False,"candidate_scores_attached":False,
+            "label_set_sha256":d,"canonical_labels_sha256":sha(co),"case_id_mapping_joined":False,"candidate_scores_attached":False,
             "discrimination_evaluation_authorized":False,"threshold_selection_authorized":False}
     ro.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(result,indent=2))
