@@ -1,0 +1,35 @@
+{
+  "stage": "R2.10-D3-A3.2-WINDOWS-LAUNCHER-COMPATIBILITY-REPAIR",
+  "status": "PASS",
+  "verdict": "D3_A3_AVAILABILITY_LAUNCHER_COMPATIBILITY_REPAIR_PASS",
+  "date": "2026-09-21",
+  "observed_failure": {
+    "platform": "Windows PowerShell 5.1",
+    "failure_class": "PARSER_ERROR_BEFORE_SCRIPT_EXECUTION",
+    "message": "The string is missing the terminator: \".",
+    "triggering_text": "UTF-8 em dash in Write-Host decoded incompatibly under Windows PowerShell 5.1",
+    "network_probe_started": false,
+    "archive_download_started": false,
+    "image_access_started": false,
+    "scientific_data_access_started": false
+  },
+  "repair": {
+    "prior_launcher_git_blob_sha": "34ead76d2695b816595c68ed6c9f9f0482115269",
+    "repaired_launcher_git_blob_sha": "2783b2e202e62b73121ffd00e292ab48afec7b9e",
+    "repaired_tests_git_blob_sha": "118815217a16e429bbf723bbc83c4e07e62c4b4a",
+    "changes": [
+      "replace non-ASCII em dash with ASCII hyphen",
+      "keep launcher ASCII-only",
+      "normalize Windows path separators",
+      "remove multiline Python invocation to reduce parser surface",
+      "add regression test requiring every launcher byte < 128"
+    ],
+    "scientific_contract_changed": false,
+    "eligible_identity_set_changed": false,
+    "selection_rule_changed": false,
+    "network_behavior_changed": false,
+    "authorization_scope_changed": false
+  },
+  "authorization_reuse_valid": true,
+  "next_action": "rerun the same A3.2 network-probe-only launcher after pulling repaired HEAD"
+}
