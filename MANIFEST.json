@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D3-A2-AUTHORIZATION",
-  "current_protocol": "D3-A2 specification formally closed; phased execution gate exists but is closed",
+  "current_stage": "R2.10-D3-A2-PHASE-M",
+  "current_protocol": "one-shot blinded bundle materialization authorized; human review remains locked",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D3_A2_SPEC_FORMALLY_CLOSED_READY_NOT_AUTHORIZED",
+  "status": "R2_10_D3_A2_PHASE_M_AUTHORIZED_ONE_SHOT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "explicitly authorize D3-A2 Phase M bundle materialization only; keep human review and labels unauthorized",
+  "next_action": "run RUN_R2_10_D3_A2_PHASE_M_BUNDLE_WINDOWS.ps1 exactly once; do not open reviewer cases; then run independent bundle-integrity audit",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,7 +1423,7 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A2_SPEC_FORMALLY_CLOSED_READY_NOT_AUTHORIZED",
+    "status": "D3_A2_PHASE_M_AUTHORIZED_ONE_SHOT",
     "stage": "R2.10-D3-A",
     "specification_only": true,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
@@ -1455,9 +1455,9 @@
     "d3_a1_zero_fresh_qa_git_blob_sha": "b5f511bd5e8cfceeecdbd2ae3b291a0eddcd979f",
     "d3_a1_verdict": "D3_A1_OPERATIONAL_REVIEWER_RUBRIC_LOCK_PASS",
     "d3_a2_specification_eligible": true,
-    "reviewer_bundle_materialization_authorized": false,
+    "reviewer_bundle_materialization_authorized": true,
     "d3_a2_input_binding": "contracts/r2_10_d3_a2_input_binding.json",
-    "d3_a2_execution_authorized": false,
+    "d3_a2_execution_authorized": true,
     "d3_a2_bundle_spec": "contracts/r2_10_d3_a2_bundle_materialization.json",
     "d3_a2_label_protocol": "contracts/r2_10_d3_a2_label_collection.json",
     "d3_a2_bundle_blindness_amendment": "PRE_EXECUTION_SPECIFICATION_REPAIR_HASHES_PRIVATE_ONLY",
@@ -1470,6 +1470,9 @@
     "d3_a2_zero_review_qa_git_blob_sha": "51bb46dd15a42029134ba2f7b6557497479a0e31",
     "d3_a2_zero_review_qa_verdict": "D3_A2_SPEC_ZERO_REVIEW_QA_PASS",
     "d3_a2_authorization_gate": "contracts/r2_10_d3_a2_review_authorization.json",
-    "d3_a2_authorization_gate_git_blob_sha": "df2d5d7964002d4dd00600bf5a872178d7341ca3"
+    "d3_a2_authorization_gate_git_blob_sha": "df2d5d7964002d4dd00600bf5a872178d7341ca3",
+    "d3_a2_phase_m_authorization": "docs/R2_10_D3_A2_PHASE_M_AUTHORIZATION.md",
+    "d3_a2_phase_m_authorization_qa": "evidence/r2_10_d3_a2_phase_m_authorization_qa.json",
+    "d3_a2_phase_m_authorization_qa_git_blob_sha": "238c1d5b005e31dd4bf1793b15e37664e51eca92"
   }
 }
