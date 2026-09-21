@@ -1,0 +1,47 @@
+{
+  "stage": "R2.10-D2-E-AUTHORIZATION",
+  "status": "AUTHORIZED_ONE_SHOT",
+  "authorized": true,
+  "authorization_token": "R2.10-D2-E-5b3068b6",
+  "d2_d_audit_sha256": "5b3068b6cab1c8c870ea02d63a6b3ba4877496019daa2bc9881a4657e96bfbed",
+  "d2_d_result_sha256": "3a014da7344231a01959df4fbd4cf7bc579f3c969ef8bb545b7bd80d08fab9f5",
+  "fresh_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+  "dino_rank_csv_sha256": "462d72ffe84bcd5fe10a7300827633c773b7efe180e087af0f93f7500da552d0",
+  "dino_rank_set_sha256": "2e382d0c4ff40d9f7955107dddd5b6015f6ea22446311b744e5dbcf746714212",
+  "xfeat_rank_csv_sha256": "c33bb6d713ee72b5ef32f60d56dd51e47e3622264c49359ee8af90fc18025a2e",
+  "xfeat_rank_set_sha256": "a2eb5274a85980ffe385326bf1f25df24f20e92404f9a10e51d1c2d718f223a3",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "composition_rule": "joint_score=min(dino_rank,xfeat_rank)",
+  "case_count": 100,
+  "execution_constraints": {
+    "one_shot": true,
+    "automatic_retry": false,
+    "exact_case_order_required": true,
+    "exact_rank_string_preservation": true,
+    "deterministic_min_only": true
+  },
+  "permitted": [
+    "read the two formally closed 100-row rank planes",
+    "verify exact rank-plane hashes and case metadata/order",
+    "compute exactly joint_score=min(dino_rank,xfeat_rank)",
+    "write one 100-row label-free joint-score plane plus provenance/hashes"
+  ],
+  "forbidden": [
+    "model load or specialist rescoring",
+    "ECDF recomputation/refit",
+    "alternate fusion or weights",
+    "threshold selection",
+    "publish/reject decision",
+    "product-risk evaluation",
+    "review labels",
+    "GT utility metrics",
+    "holdout100"
+  ],
+  "downstream": {
+    "label_evaluation_authorized": false,
+    "threshold_selection_authorized": false,
+    "risk_budget_evaluation_authorized": false
+  },
+  "holdout100": "SEALED",
+  "issued_date": "2026-09-21"
+}
