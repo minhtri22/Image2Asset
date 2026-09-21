@@ -134,7 +134,8 @@ A1.8 PASS. **Specification-only until a separate D3-A2 authorization gate opens 
   - Pre-lock amendment: reviewer manifest canonical hashes removed to prevent hash→case cross-reference; hashes remain private-only.
 - [x] **A2.3 — Freeze label-collection schema/procedure**
   - Result: `LABEL_COLLECTION_PROTOCOL_FROZEN`; exact H001..H100 primary CSV with only `review_id,review_label`; canonical label-set SHA; case mapping remains forbidden before label-integrity audit.
-- [ ] **A2.4 — Freeze bundle/label integrity + contamination gates**
+- [x] **A2.4 — Freeze bundle/label integrity + contamination gates**
+  - Result: pre-review bundle audit + post-review opaque-label integrity audit frozen; case-specific exposure is disqualifying; aggregate D2-E exposure is documented background only.
 - [ ] **A2.5 — Assemble immutable D3-A2 specification lock**
 - [ ] **A2.6 — Independent zero-review QA of D3-A2 specification**
 - [ ] **A2.7 — Separate execution authorization gate**
