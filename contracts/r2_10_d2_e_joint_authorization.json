@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D2-E-AUTHORIZATION",
-  "status": "CONSUMED_PASS_PENDING_AUDIT",
+  "status": "CONSUMED_PASS_AUDIT_VERIFIED_CLOSED",
   "authorized": false,
   "authorization_token": "R2.10-D2-E-5b3068b6",
   "d2_d_audit_sha256": "5b3068b6cab1c8c870ea02d63a6b3ba4877496019daa2bc9881a4657e96bfbed",
@@ -61,6 +61,9 @@
       "BOTH": 1
     },
     "further_joint_composition_authorized": false,
-    "independent_joint_plane_audit_required": true
+    "independent_joint_plane_audit_required": true,
+    "integrity_audit_report_sha256": "4394b18671356d2c4b77b48a777ade0d563d11dfffd350c2588edbe24c5db396",
+    "integrity_audit_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS",
+    "d2_e_formally_closed": true
   }
 }
