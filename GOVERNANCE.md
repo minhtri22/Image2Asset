@@ -47,3 +47,5 @@ REPO-GOV-V2 migration is technical governance only. It must not change hypothese
 The migration must run on a dedicated branch, verify the pre-migration D3-A3.5 zero-review QA PASS, rerun equivalent QA after migration, and leave holdout100 SEALED.
 
 No A3.6 scientific execution is authorized by repository cleanup.
+
+Local-runtime preservation rule: untracked historical experiment outputs may be moved into `evidence/local/legacy-root/` only after deterministic classification and SHA-256 inventory. They remain local/ignored unless a later scientific governance decision explicitly promotes them. Unknown untracked files must stop migration rather than being deleted or silently ignored.
