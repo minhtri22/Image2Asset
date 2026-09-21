@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D2-D-NORMALIZATION-AUDIT",
-  "current_protocol": "zero-model independent recompute of both frozen ECDF rank planes; no joint composition",
+  "current_stage": "R2.10-D2-E",
+  "current_protocol": "one-shot deterministic conjunctive composition joint_score=min(DINO_rank,XFeat_rank); no evaluation",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_D_PASS_PENDING_INDEPENDENT_NORMALIZATION_AUDIT",
+  "status": "R2_10_D2_D_FORMALLY_CLOSED_D2_E_AUTHORIZED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_D_INTEGRITY_AUDIT_WINDOWS.ps1; return audit report SHA + both rank-set SHA256 values; do not compute joint score",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_E_JOINT_COMPOSITION_WINDOWS.ps1 exactly once; return report SHA + joint_score_set_sha256 + joint_plane_sha256; no labels/threshold/risk evaluation",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "D2_D_ECDF_PASS_PENDING_INDEPENDENT_NORMALIZATION_AUDIT",
+    "status": "D2_D_FORMALLY_CLOSED_D2_E_AUTHORIZED",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1283,7 +1283,7 @@
     "dino_scoring_authorized": false,
     "xfeat_scoring_authorized": false,
     "rank_transform_authorized": false,
-    "joint_score_authorized": false,
+    "joint_score_authorized": true,
     "labels_access_authorized": false,
     "gt_utility_metrics_access_authorized": false,
     "threshold_selection_authorized": false,
@@ -1389,6 +1389,16 @@
     "d2_d_auditor": "r2_10_d2/audit_d2_d_ecdf_normalization.py",
     "d2_d_audit_tests": "r2_10_d2/test_d2_d_ecdf_normalization_audit.py",
     "d2_d_audit_wrapper": "RUN_R2_10_D2_D_INTEGRITY_AUDIT_WINDOWS.ps1",
-    "d2_d_formally_closed": false
+    "d2_d_formally_closed": true,
+    "d2_d_integrity_audit_report_sha256": "5b3068b6cab1c8c870ea02d63a6b3ba4877496019daa2bc9881a4657e96bfbed",
+    "d2_d_integrity_verdict": "D2_D_INDEPENDENT_FROZEN_ECDF_NORMALIZATION_AUDIT_PASS",
+    "d2_e_authorization": "contracts/r2_10_d2_e_joint_authorization.json",
+    "d2_e_protocol": "docs/R2_10_D2_E_CONJUNCTIVE_COMPOSITION.md",
+    "d2_e_runner": "r2_10_d2/run_d2_e_joint_composition.py",
+    "d2_e_tests": "r2_10_d2/test_d2_e_joint_composition.py",
+    "d2_e_wrapper": "RUN_R2_10_D2_E_JOINT_COMPOSITION_WINDOWS.ps1",
+    "d2_e_candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+    "d2_e_composition_rule": "joint_score=min(dino_rank,xfeat_rank)",
+    "risk_budget_evaluation_authorized": false
   }
 }
