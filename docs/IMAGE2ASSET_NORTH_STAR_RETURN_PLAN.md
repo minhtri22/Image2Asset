@@ -149,6 +149,7 @@ Execution checklist:
   - Token: `R2.10-D3-A2-M-51bb46dd`
   - Authorization QA: `D3_A2_PHASE_M_AUTHORIZATION_QA_PASS` (13/13).
   - Human review and label validation remain false.
+  - Pre-attempt compatibility repair: Windows PowerShell 5.1 `utf8NoBOM` marker-write incompatibility repaired before marker/materializer execution; repaired launcher blob `0257ef76e2a6fa0b298fcfc2c098611033d73130`; QA 14/14 PASS.
 - [ ] **A2-M.2 — Execute one-shot blinded bundle materialization**
 - [ ] **A2-B — Independent blinded-bundle integrity audit**
 - [ ] **A2-R — Explicit human-review authorization after bundle audit PASS**
