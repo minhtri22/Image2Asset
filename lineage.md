@@ -2777,3 +2777,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - One-shot D2-C authorization consumed and fresh XFeat rerun disabled. Result governance records no censoring/selective retry and no ECDF/rank/joint score/labels/GT/threshold/holdout access.
 - Opened zero-model independent pair/score-plane audit. It must recompute coverage, view score, case max/tie-break, low-match count and both canonical set digests directly from raw pair evidence without importing the qualified adapter or XFeat/Torch.
 - ECDF/rank transform, conjunctive composition and evaluation remain unauthorized until D2-C is formally closed after independent audit PASS.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-C formal close / D2-D frozen ECDF authorized
+
+- Independent D2-C pair/score audit PASS: report SHA-256 `d97a7c93cf60b6b3f9c2ace9b6f1785bcfbc24efa5a4718f7742033094d3da6d`; 100/100 cases; 2,600/2,600 pair rows; 12 low-match cases retained; formula/case-score diffs 0.0; best-view and metadata mismatches 0; 8/8 checks PASS.
+- D2-C formally closed. Fresh XFeat rerun remains disabled. Canonical raw-XFeat score-set SHA-256 remains `6c6746d7a542835641c9e6f021e2b6c0202689e95505098efb0d2cdcf80e2b82`.
+- Opened one-shot D2-D frozen ECDF normalization only. ECDF reference is exact Git blob `3459bf51b8c0656e831902909ea5e7d86f9647e2`; formula remains `(count(ref < s)+0.5*count(ref == s))/120` with no refit/interpolation/smoothing.
+- D2-D writes DINO and XFeat rank planes as separate artifacts. It is forbidden to materialize a combined rank table or `min(dino_rank,xfeat_rank)`. Labels, GT, thresholds and holdout100 remain locked.
