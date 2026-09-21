@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D2-C-AUTHORIZATION",
-  "status": "CONSUMED_PASS_PENDING_AUDIT",
+  "status": "CONSUMED_PASS_AUDIT_VERIFIED_CLOSED",
   "authorized": false,
   "authorization_token": "R2.10-D2-C-8ef6dbbc",
   "c0_report_sha256": "8ef6dbbc70aa5ffaff322bf2e2d795407cbc39536cd621af5930361cc571f8e1",
@@ -77,6 +77,9 @@
     "score_min": 0.05117556175948297,
     "score_max": 0.359661562043641,
     "further_xfeat_scoring_authorized": false,
-    "independent_pair_score_audit_required": true
+    "independent_pair_score_audit_required": true,
+    "integrity_audit_report_sha256": "d97a7c93cf60b6b3f9c2ace9b6f1785bcfbc24efa5a4718f7742033094d3da6d",
+    "integrity_audit_verdict": "D2_C_INDEPENDENT_RAW_XFEAT_PAIR_SCORE_AUDIT_PASS",
+    "d2_c_formally_closed": true
   }
 }
