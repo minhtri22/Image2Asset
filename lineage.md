@@ -2947,3 +2947,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Frozen copy-only reviewer bundle spec and fail-closed implementation: exact fresh manifest SHA, exact D2-A result SHA, exact 100 cases, exact 26 frozen render views and canonical render-set digest must verify before output.
 - Reviewer root contains only opaque Hxxx directories, source.png, view_01..view_26 and static local HTML; private case mapping/provenance is written to a separate disjoint root and must not be exposed to the reviewer.
 - No rerendering, scoring, ECDF/joint access, labels, GT, thresholds/risk or holdout are permitted. Implementation requires a future separate D3-A2 authorization token and is not executable under current governance. Master checklist A2.2 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A2.3 opaque label-collection protocol frozen
+
+- Frozen primary review artifact to exactly 100 rows `H001..H100` with only `review_id,review_label`; valid labels are exactly `accept / borderline / reject`. Numeric confidence and case/object/score fields are forbidden.
+- Canonical label-set identity is SHA-256 over ordered `review_id + NUL + review_label + LF`; optional free-text notes, if used, must be separate and are excluded from the primary digest and downstream tuning.
+- Primary labels remain opaque after collection: no private mapping join, score attachment, discrimination, threshold or risk evaluation is permitted until independent label-integrity audit. Master checklist A2.3 marked complete.
