@@ -2975,3 +2975,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Frozen post-review opaque-label integrity audit: exact100 H001..H100 labels, canonical CSV SHA + label-set digest, unchanged private mapping/bundle audit identity and reviewer attestation are required before any Hxxx→case_id mapping or candidate-score attachment.
 - Case-specific score/rank/mapping/GT/historical-label exposure before primary label is disqualifying; no silent substitution/relabeling. Previously known aggregate D2-E outputs are documented background exposure only and are not case-specific evidence.
 - No fresh reviewer execution has occurred. Master checklist A2.4 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A2.5 immutable specification lock frozen
+
+- Frozen `docs/R2_10_D3_A2_BLINDED_REVIEW_PROTOCOL.md` at Git blob `9d4dbe57973cb1e3761b3c1f70c677024173d312` and bound exact blobs for A2 input binding, materializer, label template/validator, integrity auditors, attestation and contract tests in `contracts/r2_10_d3_a2_spec_lock.json`.
+- Lock preserves exact100/exact26, copy-only bundle construction, opaque reviewer filesystem, three-state labels, no numeric confidence, fatal case-specific contamination, no silent substitution and no mapping/evaluation before post-review integrity PASS.
+- All bundle/review/label/mapping/evaluation authorization fields remain false. Master checklist A2.5 marked complete; independent zero-review QA is next.
