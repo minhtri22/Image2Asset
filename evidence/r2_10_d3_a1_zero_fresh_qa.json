@@ -1,0 +1,105 @@
+{
+  "stage": "R2.10-D3-A1-ZERO-FRESH-QA",
+  "status": "COMPLETE",
+  "verdict": "D3_A1_OPERATIONAL_REVIEWER_RUBRIC_LOCK_PASS",
+  "method": "independent connector-side exact-Git-blob retrieval and semantic invariant recomputation; repository contracts/docs only",
+  "audited_head": "3ba08be1065ee85896263dd98424ee5881c0eac8",
+  "governing_r2_2_git_blob_sha": "effe59ec3caba763b826503d70b4a38d20607ccd",
+  "reviewer_rubric_git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+  "component_git_blobs": {
+    "contracts/r2_10_d3_a1_r2_2_semantic_binding.json": "af456d0d3c7b04fda844c4a02d5f5300fd69c7c9",
+    "docs/R2_10_D3_A1_HISTORICAL_RUBRIC_RECOVERY.md": "d7f1bd629ac17b0ce6abcf4118df28dd3091fcf8",
+    "contracts/r2_10_d3_a1_operational_definitions.json": "8d537f6efaf0ac4ad970f061e4e991c0fe96d321",
+    "contracts/r2_10_d3_a1_reviewer_evidence_bundle.json": "1a7b01808be8a33f026453145118404b70163a20",
+    "contracts/r2_10_d3_a1_decision_rules.json": "21bb9cd06910a643675b8773811bf2dcbf699028",
+    "contracts/r2_10_d3_a1_blinding_uncertainty.json": "7928a744e687c8465a3720039cce54815a8308aa",
+    "docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md": "7fcf162f106542777aeb7b6f89411223c26e1f13"
+  },
+  "checks": [
+    {
+      "name": "exact_component_blobs",
+      "status": "PASS"
+    },
+    {
+      "name": "exact_r2_2_semantics",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded_recovery_boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "operational_definitions_anti_drift",
+      "status": "PASS"
+    },
+    {
+      "name": "reviewer_evidence_bundle",
+      "status": "PASS"
+    },
+    {
+      "name": "three_state_decision_rules",
+      "status": "PASS"
+    },
+    {
+      "name": "blindness_uncertainty_contamination",
+      "status": "PASS"
+    },
+    {
+      "name": "reviewer_document_anti_candidate_leak",
+      "status": "PASS"
+    },
+    {
+      "name": "immutable_rubric_lock",
+      "status": "PASS"
+    },
+    {
+      "name": "qa_source_zero_fresh_access_tokens",
+      "status": "PASS"
+    }
+  ],
+  "checks_passed": 10,
+  "checks_failed": 0,
+  "zero_fresh_guarantees": {
+    "fresh100_case_inspection_performed": false,
+    "reviewer_bundle_materialization_performed": false,
+    "fresh_label_materialization_performed": false,
+    "label_attachment_performed": false,
+    "candidate_score_file_read_performed": false,
+    "gt_metric_file_read_performed": false,
+    "holdout_accessed": false
+  },
+  "github_actions_infrastructure": {
+    "workflow": "R2.10 D3-A1 Zero-Fresh Rubric QA",
+    "workflow_path": ".github/workflows/r2_10_d3_a1_zero_fresh_qa.yml",
+    "initial_run_id": 35584256634,
+    "exact_run_id": 35584405923,
+    "exact_head_sha": "3ba08be1065ee85896263dd98424ee5881c0eac8",
+    "attempts": [
+      {
+        "attempt": 1,
+        "classification": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT"
+      },
+      {
+        "attempt": 2,
+        "job_id": 106284780488,
+        "runner_id": 0,
+        "steps": [],
+        "classification": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT"
+      }
+    ],
+    "scientific_contract_changed_due_to_infra": false,
+    "note": "No GitHub-hosted runner was assigned; no workflow step executed. Actions failure is not used as a scientific QA failure."
+  },
+  "adjudication": {
+    "d3_a1_close_eligible": true,
+    "rubric_lock_pass": true,
+    "d3_a2_specification_eligible": true,
+    "d3_a2_execution_authorized": false,
+    "fresh100_human_review_authorized": false,
+    "label_materialization_authorized": false,
+    "threshold_selection_authorized": false,
+    "risk_budget_evaluation_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "date": "2026-09-21"
+}
