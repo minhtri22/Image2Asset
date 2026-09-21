@@ -662,3 +662,8 @@ D2-D is formally closed after independent recomputation of all 200 frozen-ECDF r
 ### R2.10-D2-E PASS pending joint-plane audit
 
 D2-E materialized the preregistered `min(DINO_rank,XFeat_rank)` plane for all 100 fresh-development cases. The canonical joint score-set is `1eecdb59755745cda65bc015028367828b03a97538e769c4dcb67b0c2cef3831` and the full joint plane is `cfa0db5e466bc285fb5e25b122c680a709730a5f818550548eea134248db0520`. The one-shot composition authorization is consumed. A zero-model independent joint-plane audit is required before labels or any threshold/risk evaluation can open.
+
+
+### R2.10-D3-A label protocol recovery
+
+The label-free candidate plane for `PO-DINO-XFEAT-CONJ-v1` is formally closed after an independent 100-case joint-plane audit. Before any fresh-development label is created, the project must recover or prospectively freeze the operational `accept / borderline / reject` review rubric. The repository preserves the historical label schema and evaluator semantics but not the labeling rubric itself. Fresh100 review/labels, discrimination evaluation, thresholds, risk-budget adjudication and holdout100 all remain locked.
