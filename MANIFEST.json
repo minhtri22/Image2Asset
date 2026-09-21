@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "pull main and run RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1; do not download/extract images or start review",
+  "next_action": "pull repaired main and rerun RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1; this remains network-probe-only",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1530,13 +1530,18 @@
     "d3_a3_availability_runner": "r2_10_d3/audit_d3_a3_fresh_cohort_availability.py",
     "d3_a3_availability_runner_git_blob_sha": "afad71a9a8bd77f42c63afad32b9d378c4a1419b",
     "d3_a3_availability_tests": "r2_10_d3/test_d3_a3_fresh_cohort_availability.py",
-    "d3_a3_availability_tests_git_blob_sha": "5c137526c6a7cd27a28c876e94cf8805f5894f4a",
+    "d3_a3_availability_tests_git_blob_sha": "118815217a16e429bbf723bbc83c4e07e62c4b4a",
     "d3_a3_availability_launcher": "RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1",
-    "d3_a3_availability_launcher_git_blob_sha": "34ead76d2695b816595c68ed6c9f9f0482115269",
+    "d3_a3_availability_launcher_git_blob_sha": "2783b2e202e62b73121ffd00e292ab48afec7b9e",
     "d3_a3_availability_authorization": "contracts/r2_10_d3_a3_availability_authorization.json",
-    "d3_a3_availability_authorization_git_blob_sha": "7f94ecb41c16d1013d9cfb6c4f007d57a11f5f10",
+    "d3_a3_availability_authorization_git_blob_sha": "cd53ee57a9795bbf1270ec797ebeeab8913ec359",
     "d3_a3_availability_audit_authorized": true,
     "d3_a3_fresh_materialization_authorized": false,
-    "d3_a3_review_authorized": false
+    "d3_a3_review_authorized": false,
+    "d3_a3_availability_compatibility_repair_qa": "evidence/r2_10_d3_a3_availability_launcher_compatibility_repair_qa.json",
+    "d3_a3_availability_compatibility_repair_qa_git_blob_sha": "5fee87e15155cfd6a47dd8e8672e7678f9a7fa2c",
+    "d3_a3_availability_compatibility_repair_verdict": "D3_A3_AVAILABILITY_LAUNCHER_COMPATIBILITY_REPAIR_PASS",
+    "d3_a3_availability_prior_parser_failure_before_execution": true,
+    "d3_a3_availability_network_probe_started_before_repair": false
   }
 }
