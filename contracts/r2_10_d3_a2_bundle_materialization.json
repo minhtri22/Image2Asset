@@ -1,0 +1,70 @@
+{
+  "stage": "R2.10-D3-A2.2",
+  "status": "BLINDED_BUNDLE_MATERIALIZATION_SPEC_FROZEN",
+  "input_binding": "contracts/r2_10_d3_a2_input_binding.json",
+  "execution_requires": "separate contracts/r2_10_d3_a2_review_authorization.json with authorized=true and exact token",
+  "inputs": {
+    "fresh_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+    "d2_a_result_sha256": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
+    "neutral_render_set_sha256": "07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e",
+    "case_count": 100,
+    "views_per_case": 26
+  },
+  "order": {
+    "salt": "R2.10-D3-A2-BLIND-ORDER-v1",
+    "rule": "sort by SHA256(salt + NUL + case_id), ascending hex; assign H001..H100"
+  },
+  "filesystem_separation": {
+    "reviewer_root": "contains only opaque reviewer artifacts",
+    "private_root": "contains case_id↔opaque-id mapping and provenance; must not be exposed to reviewer",
+    "roots_must_be_distinct": true,
+    "private_mapping_inside_reviewer_root": false
+  },
+  "reviewer_case_layout": {
+    "directory": "<reviewer_root>/Hxxx",
+    "files": [
+      "source.png",
+      "view_01.png ... view_26.png",
+      "index.html"
+    ],
+    "source_copy": "byte-identical copy of audited fresh RGBA input PNG",
+    "render_copy": "byte-identical copies of audited D2-A neutral PNGs in frozen 26-view order",
+    "index_html": "static local HTML with Source panel then Views 01..26; no IDs other than Hxxx and view ordinals; no scripts/network calls"
+  },
+  "private_artifacts": [
+    "private_mapping.json",
+    "materialization_result.json"
+  ],
+  "integrity_requirements": [
+    "exact fresh manifest SHA before any output",
+    "exact D2-A result SHA before any output",
+    "exact100 unique case IDs and exact alignment between source manifest and D2-A render report",
+    "verify every source PNG SHA against fresh manifest",
+    "verify all 2600 render PNG SHA/byte count against D2-A result",
+    "recompute canonical render-set SHA and require exact frozen digest",
+    "reviewer root initially absent/empty",
+    "private root initially absent/empty",
+    "copy bytes without recompression",
+    "reviewer filenames contain no case/object/dataset identifiers",
+    "reviewer-side manifest contains opaque IDs only"
+  ],
+  "forbidden": [
+    "rerendering",
+    "model load/scoring",
+    "ECDF/rank/joint-score access",
+    "threshold/risk evaluation",
+    "historical label access",
+    "GT access",
+    "holdout access",
+    "case substitution",
+    "view substitution/reordering",
+    "network content in reviewer HTML"
+  ],
+  "current_authorization": {
+    "execution": false,
+    "fresh_case_exposure": false,
+    "human_review": false,
+    "label_materialization": false
+  },
+  "issued_date": "2026-09-21"
+}
