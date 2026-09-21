@@ -180,7 +180,7 @@ ROOT=_repo_root(Path(__file__).resolve())
     $qaTestPath = Join-Path $RepoRoot ($ActiveQaTestRel -replace "/", "\")
     $qaTestText = [System.IO.File]::ReadAllText($qaTestPath)
     $oldQaTest = 'ROOT=Path(__file__).resolve().parent.parent' + [Environment]::NewLine + 'QA=ROOT/"r2_10_d3"/"qa_d3_a3_zero_review.py"'
-    $qaTestText = $qaTestText.Replace($oldQaTest,'QA=Path(__file__).with_name("qa_d3_a3_zero_review.py")')
+    $qaTestText = $qaTestText.Replace('QA=ROOT/"r2_10_d3"/"qa_d3_a3_zero_review.py"','QA=Path(__file__).with_name("qa_d3_a3_zero_review.py")')
     Write-Utf8NoBom $qaTestPath $qaTestText
 
     $workflowPath = Join-Path $RepoRoot ($ActiveWorkflowRel -replace "/", "\")
@@ -246,10 +246,8 @@ exit $LASTEXITCODE
     }
     Write-Utf8NoBom $mapPath (($mapObj | ConvertTo-Json -Depth 8) + [Environment]::NewLine)
 
-    python ".\$ActiveSourceTestRel"
-    if ($LASTEXITCODE -ne 0) { throw "Post-migration source-acquisition contract test failed." }
-    python -m pytest ".\$ActiveQaTestRel" -q
-    if ($LASTEXITCODE -ne 0) { throw "Post-migration QA test failed." }
+    python -m pytest ".\$ActiveSourceTestRel" ".\$ActiveQaTestRel" -q
+    if ($LASTEXITCODE -ne 0) { throw "Post-migration contract/QA tests failed." }
 
     $postQaRel = "evidence/r2_10/d3/a3/post_migration_zero_review_qa.json"
     python ".\$ActiveQaRel" --out ".\$postQaRel"
