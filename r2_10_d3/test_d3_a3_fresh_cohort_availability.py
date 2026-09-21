@@ -15,3 +15,8 @@ def test_no_holdout_or_science_execution_strings():
     assert "reconstruction_performed" in SRC
     assert "review_labels_accessed" in SRC
     assert "holdout_accessed" in SRC
+
+def test_windows_wrapper_is_ascii_only():
+    wrapper=Path(__file__).resolve().parent.parent/"RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1"
+    data=wrapper.read_bytes()
+    assert all(b < 128 for b in data), "Windows PowerShell 5.1 launcher must remain ASCII-only"
