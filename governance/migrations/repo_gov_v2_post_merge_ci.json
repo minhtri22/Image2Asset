@@ -1,0 +1,30 @@
+{
+  "governance": "REPO-GOV-V2",
+  "stage": "POST_MERGE_ACTIVE_CI",
+  "status": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
+  "date": "2026-09-21",
+  "merge_commit_sha": "a30161c88af4b5b877bd9960353a2caa55657ff2",
+  "workflow": "R2.10 D3-A3 Zero-Review QA",
+  "run_id": 35622825419,
+  "job_id": 106409811353,
+  "runner_id": 0,
+  "runner_name": "",
+  "steps": [],
+  "conclusion": "failure",
+  "classification": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
+  "qa_script_started": false,
+  "tests_started": false,
+  "scientific_contract_changed": false,
+  "source_acquisition_performed": false,
+  "reconstruction_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "authoritative_static_evidence": [
+    "evidence/r2_10/d3/a3/zero_review_qa_workstation.json",
+    "evidence/r2_10/d3/a3/post_migration_zero_review_qa.json"
+  ],
+  "authoritative_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
+  "authoritative_checks": "15/15 before and after migration",
+  "holdout100": "SEALED"
+}
