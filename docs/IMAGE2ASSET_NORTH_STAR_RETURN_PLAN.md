@@ -96,10 +96,11 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
   - No GT mesh/oracle metrics.
   - Result: `REVIEWER_EVIDENCE_BUNDLE_FROZEN`; exact source RGBA + frozen 26-view neutral render family; artifact `contracts/r2_10_d3_a1_reviewer_evidence_bundle.json`.
 
-- [ ] **A1.5 — Freeze accept / borderline / reject decision rules**
+- [x] **A1.5 — Freeze accept / borderline / reject decision rules**
   - Rules must be exhaustive enough for a deterministic reviewer procedure.
   - `borderline` remains the abstention state.
   - No threshold/risk-budget logic.
+  - Result: `THREE_STATE_DECISION_RULES_FROZEN`; conservative precedence `major failure → reject; affirmative publish-safe → accept; otherwise → borderline`; artifact `contracts/r2_10_d3_a1_decision_rules.json`.
 
 - [ ] **A1.6 — Freeze blindness + uncertainty rules**
   - Candidate scores/ranks/bottleneck/ordering hidden.
