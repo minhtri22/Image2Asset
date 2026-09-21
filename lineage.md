@@ -3181,3 +3181,43 @@ No image download/inspection, reconstruction, scoring, label access, private map
 A3.4 contamination rules are frozen, but exact cohort hashes remain pending A3.2 PASS.
 
 `holdout100` remains **SEALED**.
+
+---
+
+## R2.10-D3-A3.2 — pre-probe Windows PowerShell 5.1 launcher compatibility repair
+
+Date: 2026-09-21.
+
+The first workstation invocation of `RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1` failed at PowerShell parse time:
+
+```text
+The string is missing the terminator: ".
+```
+
+Root cause: the UTF-8 em dash in a `Write-Host` string was not safe under the workstation's Windows PowerShell 5.1 decoding path.
+
+Because parsing failed before script execution, no pytest command, Python audit process, HTTP request, archive download, image access, reconstruction, scoring, label access, private mapping access or holdout access began.
+
+This is classified as a **pre-probe compatibility repair**, not a scientific retry.
+
+Repair:
+
+- replaced non-ASCII punctuation with ASCII;
+- normalized launcher paths;
+- removed the multiline Python invocation;
+- added a regression test requiring every launcher byte to be ASCII;
+- retained exactly the same 13 identities, deterministic selection rule, HTTP probe semantics and authorization scope.
+
+Frozen repaired launcher blob:
+
+```text
+2783b2e202e62b73121ffd00e292ab48afec7b9e
+```
+
+Compatibility QA verdict:
+
+```text
+D3_A3_AVAILABILITY_LAUNCHER_COMPATIBILITY_REPAIR_PASS
+```
+
+A3.2 network-probe-only authorization remains valid and is rebound to the repaired launcher. `holdout100` remains **SEALED**.
