@@ -1,0 +1,26 @@
+name: R2.10 D3-A2 Zero-Review Spec QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/r2_10_d3_a2_zero_review_qa.yml'
+      - 'r2_10_d3/qa_d3_a2_spec_lock.py'
+      - 'r2_10_d3/test_d3_a2_spec_lock.py'
+      - 'contracts/r2_10_d3_a2_*.json'
+      - 'docs/R2_10_D3_A2_*.md'
+      - 'r2_10_d3/*d3_a2*.py'
+  workflow_dispatch:
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python r2_10_d3/test_d3_a2_bundle_materialization.py
+      - run: python r2_10_d3/test_d3_a2_label_collection.py
+      - run: python r2_10_d3/test_d3_a2_integrity_gates.py
+      - run: python r2_10_d3/test_d3_a2_spec_lock.py
+      - run: python r2_10_d3/qa_d3_a2_spec_lock.py
