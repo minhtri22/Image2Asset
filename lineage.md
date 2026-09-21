@@ -2797,3 +2797,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - D2-D result used exact ECDF reference Git blob `3459bf51b8c0656e831902909ea5e7d86f9647e2`, wrote two separate 100-row rank planes, and recorded no refit/joint/combined-rank-table/labels/GT/threshold/holdout access.
 - One-shot D2-D authorization consumed; normalization rerun disabled. Opened independent zero-model audit to recompute all 200 ranks directly from the two closed raw planes and frozen reference, without importing the D2-D runner.
 - Joint score remains unauthorized until D2-D formal-close after independent audit PASS.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-D formal close / D2-E conjunctive composition authorized
+
+- Independent D2-D normalization audit PASS: report SHA-256 `5b3068b6cab1c8c870ea02d63a6b3ba4877496019daa2bc9881a4657e96bfbed`; 100 DINO + 100 XFeat ranks independently recomputed; max rank abs diff 0.0 for both; 8/8 checks PASS.
+- D2-D formally closed. Canonical rank-set SHA-256 values remain DINO `2e382d0c4ff40d9f7955107dddd5b6015f6ea22446311b744e5dbcf746714212` and XFeat `a2eb5274a85980ffe385326bf1f25df24f20e92404f9a10e51d1c2d718f223a3`.
+- Opened one-shot D2-E deterministic composition only under preregistered candidate `PO-DINO-XFEAT-CONJ-v1`: `joint_score=min(dino_rank,xfeat_rank)`. Exact frozen rank strings are preserved; bottleneck specialist is recorded only as provenance/diagnostic metadata.
+- D2-E remains label-free. Model/scoring, ECDF refit, alternate fusion, threshold selection, publish/reject decision, product-risk evaluation, GT and holdout100 remain forbidden. Joint plane requires independent audit before any evaluation gate can open.
