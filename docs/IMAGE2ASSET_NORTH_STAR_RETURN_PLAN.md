@@ -1,0 +1,185 @@
+# Image2Asset — North-Star Return Plan & Master Checklist
+
+Date: 2026-09-21
+
+Status: **ACTIVE CONTROL DOCUMENT**
+
+## North Star
+
+Image2Asset exists to transform a 2D image into a 3D asset that is:
+
+- reproducible and auditable;
+- usable as a preview / generative 3D asset;
+- generated on commodity hardware;
+- accompanied by a trustworthy publish / abstain / reject decision;
+- never represented as CAD-grade reconstruction from a single image.
+
+The quality-gate program is a means to this product goal, not a separate end state.
+
+## Frozen product utility anchor
+
+The governing target remains `QG-TARGET-EVAL-v1.0`:
+
+- `accept`: safe for automatic publish as preview/generative 3D without major geometry repair;
+- `borderline`: abstain; manual review, retry, or fallback is required;
+- `reject`: must not publish automatically.
+
+D3-A1 may operationalize these meanings for a reviewer. It may not redefine them.
+
+## Control rule
+
+After **every completed step** below:
+
+1. update this checklist in the same research transition;
+2. append a concise result entry to `lineage.md`;
+3. preserve prior lineage entries;
+4. do not authorize the next scientific action until its prerequisite checkbox is complete;
+5. keep `holdout100` sealed unless the checklist explicitly reaches the one-shot final-confirmation gate.
+
+## Anti-drift stop rule
+
+Every new stage must answer:
+
+> Which uncertainty directly blocks the North Star: 2D image → usable 3D asset → trustworthy publish / abstain / reject decision?
+
+If a proposed stage cannot answer that question, it is not authorized.
+
+No additional specialist, fusion rescue, threshold tuning, or holdout opening may be introduced merely because the current candidate performs poorly.
+
+## Known governance limitation
+
+The orchestration layer has already observed aggregate D2-E outputs (hashes, score range, bottleneck counts). Therefore D3-A1 must not claim that the rubric author has never seen any candidate output.
+
+Mitigation:
+
+- rubric content must be derivable from R2.2 utility semantics and historical product evidence only;
+- no rule may reference candidate scores, rank distributions, bottleneck counts, thresholds, or fresh-case outcomes;
+- independent zero-fresh QA must verify this constraint before rubric lock can PASS.
+
+No fresh100 case image/render/GLB or fresh review label may be inspected during D3-A1.
+
+---
+
+## Master checklist
+
+### Phase 0 — Return-to-North-Star control
+
+- [x] **NS-0.1** Audit Git history and objective continuity.
+  - Evidence: `docs/IMAGE2ASSET_GIT_HISTORY_OBJECTIVE_AUDIT_2026_09_21.md`
+- [x] **NS-0.2** Establish this North-Star control document and mandatory update discipline.
+- [ ] **NS-0.3** Complete D3-A1 operational reviewer-rubric lock without fresh-case inspection.
+
+### R2.10-D3-A1 — Operational Reviewer Rubric Lock
+
+- [ ] **A1.1 — Exact R2.2 semantic binding**
+  - Bind exact frozen target semantics and signal governance.
+  - PASS condition: zero semantic substitution/redefinition.
+
+- [ ] **A1.2 — Bounded historical rubric recovery**
+  - Search current tree + Git history for pre-existing operational review rules.
+  - PASS outcomes:
+    - `RECOVERED_OPERATIONAL_RUBRIC`; or
+    - `RECOVERY_PARTIAL_SCHEMA_ONLY` / `NOT_FOUND` with bounded search evidence.
+  - Historical candidate scores/labels may not be used to invent new decision boundaries.
+
+- [ ] **A1.3 — Fill only missing operational definitions**
+  - Translate R2.2 utility semantics into observable review criteria.
+  - No candidate-dependent rule.
+  - No GT-dependent production criterion.
+
+- [ ] **A1.4 — Freeze reviewer evidence bundle**
+  - Define exactly what a reviewer sees.
+  - Must be production-observable and score-blind.
+  - No GT mesh/oracle metrics.
+
+- [ ] **A1.5 — Freeze accept / borderline / reject decision rules**
+  - Rules must be exhaustive enough for a deterministic reviewer procedure.
+  - `borderline` remains the abstention state.
+  - No threshold/risk-budget logic.
+
+- [ ] **A1.6 — Freeze blindness + uncertainty rules**
+  - Candidate scores/ranks/bottleneck/ordering hidden.
+  - Threshold/risk results hidden.
+  - Uncertainty handling frozen before review.
+
+- [ ] **A1.7 — Assemble immutable rubric lock**
+  - Bind exact Git blobs for A1.1–A1.6.
+  - No fresh100 access.
+  - No label materialization.
+
+- [ ] **A1.8 — Independent zero-fresh QA**
+  - Verify R2.2 semantic identity.
+  - Verify no score-dependent or GT-dependent rule.
+  - Verify evidence-bundle and blindness constraints.
+  - Verify no fresh100 case inspection/materialization.
+  - Required verdict: `D3_A1_OPERATIONAL_REVIEWER_RUBRIC_LOCK_PASS`.
+
+### R2.10-D3-A2 — Blinded fresh100 review
+
+Blocked until A1.8 PASS.
+
+- [ ] Freeze deterministic reviewer presentation order independent of all candidate scores.
+- [ ] Materialize reviewer-facing evidence bundles only.
+- [ ] Collect exactly 100 blinded `accept / borderline / reject` labels under locked rubric.
+- [ ] No candidate score attachment during review.
+- [ ] Independent label-integrity audit.
+- [ ] Freeze canonical fresh-label artifact SHA-256.
+
+### R2.10-D3-B — Discrimination-only evaluation
+
+Blocked until fresh-label artifact audit PASS.
+
+- [ ] Join immutable labels to immutable joint-score plane.
+- [ ] Evaluate only:
+  - object-balanced accept-vs-nonaccept discrimination;
+  - object-balanced reject-vs-nonreject discrimination;
+  - ordinal concordance;
+  - preregistered object-cluster uncertainty.
+- [ ] No threshold selection.
+- [ ] No product-risk frontier.
+- [ ] Candidate closes without same-cohort rescue if discrimination gate fails.
+
+### R2.10-D3-C — Operating point / product-risk qualification
+
+Blocked until D3-B PASS.
+
+- [ ] Bind `PRODUCT-RISK-BUDGET-v1.0`.
+- [ ] Enumerate/select operating point only under frozen selection rule.
+- [ ] No post-result candidate redesign on same fresh cohort.
+- [ ] Freeze exactly one nominated candidate + threshold pair if PASS.
+
+### Final confirmation
+
+Blocked until D3-C PASS.
+
+- [ ] Verify all holdout prerequisites.
+- [ ] Open `holdout100` exactly once.
+- [ ] Run single nominated candidate + single operating point.
+- [ ] Independent final adjudication.
+- [ ] No tuning after holdout result.
+
+### Return to full Image2Asset system
+
+After final quality-gate adjudication:
+
+- [ ] Reintegrate gate into end-to-end 2D → 3D → publish/abstain/reject workflow.
+- [ ] Verify retry/fallback path.
+- [ ] Verify commodity-hardware runtime/cost envelope.
+- [ ] Reassess remaining product blockers against North Star.
+- [ ] Do not continue quality-gate research if another system-level blocker has become dominant.
+
+## Current authorization
+
+Authorized now:
+
+`R2.10-D3-A1` specification-only work.
+
+Not authorized:
+
+- fresh100 human review;
+- fresh-label creation;
+- label attachment;
+- discrimination evaluation;
+- threshold selection;
+- product-risk evaluation;
+- holdout access.
