@@ -2956,3 +2956,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Frozen primary review artifact to exactly 100 rows `H001..H100` with only `review_id,review_label`; valid labels are exactly `accept / borderline / reject`. Numeric confidence and case/object/score fields are forbidden.
 - Canonical label-set identity is SHA-256 over ordered `review_id + NUL + review_label + LF`; optional free-text notes, if used, must be separate and are excluded from the primary digest and downstream tuning.
 - Primary labels remain opaque after collection: no private mapping join, score attachment, discrimination, threshold or risk evaluation is permitted until independent label-integrity audit. Master checklist A2.3 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A2.2 pre-lock blindness amendment
+
+- During A2.4 design, static review found that the draft reviewer-side manifest exposed canonical source/render SHA hashes. Although not labels or scores, a reviewer with repository access could cross-reference those hashes back to case identity.
+- Because D3-A2 execution had not started and the specification was not yet immutable-locked, A2.2 was repaired prospectively: reviewer manifest now contains only opaque Hxxx IDs and opaque filenames/order; all source/render hashes remain private-only outside reviewer root.
+- No fresh case was opened, no reviewer bundle was materialized, and no label was created. Scientific target/rubric unchanged; checklist records the pre-lock amendment.
