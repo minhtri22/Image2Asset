@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-AVAILABILITY-AUTHORIZATION",
-  "status": "AUTHORIZED_NETWORK_PROBE_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_PASS",
+  "authorized": false,
   "date": "2026-09-21",
   "scope": "A3.2 canonical Berkeley RGB-D archive reachability/size probe for exactly 13 remaining eligible identities",
   "runner": "r2_10_d3/audit_d3_a3_fresh_cohort_availability.py",
@@ -49,5 +49,24 @@
     "network_probe_started": false,
     "scientific_contract_changed": false,
     "authorization_reused": true
+  },
+  "result": {
+    "verdict": "D3_A3_FRESH_COHORT_AVAILABILITY_PASS",
+    "executed_repo_head": "6accc03d503bd1222f4d6aa44f5a70b3db7380ea",
+    "reachable_with_positive_size": 12,
+    "selected_first10_canonical": [
+      "051_large_clamp",
+      "052_extra_large_clamp",
+      "054_softball",
+      "055_baseball",
+      "056_tennis_ball",
+      "057_racquetball",
+      "058_golf_ball",
+      "059_chain",
+      "061_foam_brick",
+      "062_dice"
+    ],
+    "evidence": "evidence/r2_10_d3_a3_availability_audit_result.json",
+    "formal_close": "docs/R2_10_D3_A3_AVAILABILITY_FORMAL_CLOSE.md"
   }
 }
