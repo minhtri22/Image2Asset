@@ -1,0 +1,35 @@
+{
+  "stage": "R2.10-D3-A3.4",
+  "status": "CONTAMINATION_RULES_FROZEN_COHORT_BINDING_PENDING",
+  "date": "2026-09-21",
+  "prior_spent_cohorts": [
+    "D3-A2 exact100 reviewer cohort",
+    "all historical reviewed/development-visible identities governed upstream"
+  ],
+  "holdout100": "SEALED",
+  "primary_reviewer_modality_contract": "contracts/r2_10_d3_a3_reviewer_modality.json",
+  "fatal_before_primary_label": [
+    "prior label or review judgment linked to the fresh review ID or underlying case",
+    "candidate raw/rank/joint score linked to the fresh review ID or underlying case",
+    "private review-ID to case-ID mapping",
+    "GT mesh or GT-derived utility metric linked to the case",
+    "case-specific threshold/risk result",
+    "reviewer substitution after any fresh outcome is observed"
+  ],
+  "nonfatal_background": [
+    "aggregate study-level history without fresh case mapping",
+    "visual recognition of object category from the source image",
+    "deterministic presentation-only magnification under frozen presentation contract"
+  ],
+  "exact_cohort_binding": {
+    "status": "PENDING_A3_2_AVAILABILITY_PASS",
+    "identity_count_required": 10,
+    "views_per_identity_required": 10,
+    "case_count_required": 100,
+    "selection_rule": "first 10 reachable remaining eligible identities in canonical numeric order",
+    "manifest_sha256": null
+  },
+  "no_same_cohort_rescue": true,
+  "d3_b_before_label_integrity_pass": false,
+  "execution_authorized": false
+}
