@@ -1,0 +1,78 @@
+{
+  "stage": "R2.10-D3-A1.6",
+  "status": "BLINDNESS_UNCERTAINTY_RULES_FROZEN",
+  "governing_decision_rules": "contracts/r2_10_d3_a1_decision_rules.json",
+  "reviewer_model": {
+    "primary_reviewers": 1,
+    "primary_passes": 1,
+    "rationale": "matches the frozen R2.2 blind human utility review while minimizing post-label degrees of freedom",
+    "post_hoc_relabeling_for_candidate_performance": false,
+    "optional_reliability_study": "must be separately preregistered before labels and cannot overwrite the primary label artifact"
+  },
+  "blindness": {
+    "reviewer_may_see": [
+      "opaque review_id",
+      "source RGBA reference",
+      "canonical neutral 26-view generated-asset evidence"
+    ],
+    "reviewer_must_not_see": [
+      "case_id",
+      "object_id",
+      "dataset identity/name",
+      "DINO raw score",
+      "DINO rank",
+      "XFeat raw score",
+      "XFeat rank",
+      "joint score",
+      "bottleneck identity",
+      "score ordering",
+      "candidate threshold",
+      "risk/coverage result",
+      "historical review label",
+      "GT mesh",
+      "GT-derived metric",
+      "future holdout identity/status"
+    ],
+    "orchestration_aggregate_output_exposure_acknowledged": true,
+    "mitigation": "review rubric contains no rule or parameter derived from aggregate candidate outputs; reviewer-facing material contains none of those outputs"
+  },
+  "presentation_order": {
+    "rule": "sort frozen case IDs by SHA256('R2.10-D3-A2-BLIND-ORDER-v1' + NUL + case_id), ascending hexadecimal digest",
+    "salt": "R2.10-D3-A2-BLIND-ORDER-v1",
+    "score_independent": true,
+    "label_independent": true,
+    "reviewer_facing_ids": "after sorting, assign opaque IDs H001..H100; do not expose source case/object IDs"
+  },
+  "uncertainty_policy": {
+    "incomplete_evidence_bundle": "DO_NOT_LABEL; return to evidence-bundle integrity QA",
+    "source_ambiguity": "borderline unless an affirmative major-repair failure is independently visible",
+    "hidden_surface_uncertainty": "not reject by itself; if it materially prevents confident auto-publish, use borderline; otherwise it does not block accept",
+    "moderate_or_uncertain_repair_burden": "borderline",
+    "disagreement_between_accept_and_reject_without_decisive_evidence": "borderline",
+    "reviewer_confidence_numeric_score": "FORBIDDEN",
+    "comment_field": "optional short defect note allowed, but notes are not used to tune candidate or thresholds before primary evaluation closes"
+  },
+  "contamination_policy": {
+    "accidental_candidate_score_exposure_before_label": "case contaminated; do not use or relabel that case",
+    "accidental_gt_or_historical_label_exposure_before_label": "case contaminated; do not use or relabel that case",
+    "pass_requirement": "all 100 frozen fresh-development cases must be labeled under uncontaminated blindness; no substitution is allowed",
+    "consequence_of_any_contaminated_case": "D3-A2 cannot PASS exact100 label-integrity gate without a separately governed redesign; do not silently replace the case"
+  },
+  "post_label_governance": {
+    "labels_frozen_before_score_attachment": true,
+    "no_label_change_after_joint_score_attachment": true,
+    "no_label_change_after_discrimination_result": true,
+    "no_label_change_after_threshold_or_risk_result": true
+  },
+  "current_authorization": {
+    "fresh100_case_inspection": false,
+    "reviewer_bundle_materialization": false,
+    "label_materialization": false,
+    "label_attachment": false,
+    "discrimination_evaluation": false,
+    "threshold_selection": false,
+    "risk_budget_evaluation": false,
+    "holdout_access": false
+  },
+  "issued_date": "2026-09-21"
+}
