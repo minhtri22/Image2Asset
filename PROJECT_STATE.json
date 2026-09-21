@@ -1,21 +1,21 @@
 {
-    "project":  "Image2Asset",
-    "repository_governance":  "REPO-GOV-V2",
-    "status":  "REPO_GOV_V2_MIGRATION_COMPLETE_A3_5_REVALIDATED",
-    "scientific_checkpoint":  {
-                                  "stage":  "R2.10-D3-A3.5",
-                                  "expected_verdict":  "D3_A3_ZERO_REVIEW_QA_PASS",
-                                  "scientific_checkpoint_head":  "f1b43aeb6681a179d8e2a383f9c1962b851ce3fb",
-                                  "workstation_evidence":  "r2_10_d3_a3_zero_review_qa_workstation.json",
-                                  "required_checks_passed":  15,
-                                  "required_checks_failed":  0
-                              },
-    "next_governance_action":  "review and merge migration branch",
-    "next_scientific_gate":  "R2.10-D3-A3.6",
-    "scientific_execution_authorized":  false,
-    "holdout100":  "SEALED",
-    "active_stage_target_path":  "research/current/r2_10_d3_a3/",
-    "active_contract_target_path":  "governance/contracts/",
-    "active_document_target_path":  "governance/docs/",
-    "active_windows_ops_target_path":  "ops/windows/r2_10_d3_a3/"
+  "project": "Image2Asset",
+  "repository_governance": "REPO-GOV-V2",
+  "status": "REPO_GOV_V2_MIGRATION_AUDIT_PASS_READY_TO_MERGE",
+  "scientific_checkpoint": {
+    "stage": "R2.10-D3-A3.5",
+    "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
+    "scientific_checkpoint_head": "f1b43aeb6681a179d8e2a383f9c1962b851ce3fb",
+    "workstation_evidence": "evidence/r2_10/d3/a3/zero_review_qa_workstation.json",
+    "required_checks_passed": 15,
+    "required_checks_failed": 0
+  },
+  "next_governance_action": "merge audited repo-gov-v2-migration branch into main",
+  "next_scientific_gate": "R2.10-D3-A3.6",
+  "scientific_execution_authorized": false,
+  "holdout100": "SEALED",
+  "active_stage_target_path": "research/current/r2_10_d3_a3/",
+  "active_contract_target_path": "governance/contracts/",
+  "active_document_target_path": "governance/docs/",
+  "active_windows_ops_target_path": "ops/windows/r2_10_d3_a3/"
 }
