@@ -1,0 +1,60 @@
+{
+  "stage": "R2.10-D3-A2.5",
+  "status": "D3_A2_SPEC_LOCK_FROZEN_PENDING_ZERO_REVIEW_QA",
+  "protocol": {
+    "path": "docs/R2_10_D3_A2_BLINDED_REVIEW_PROTOCOL.md",
+    "git_blob_sha": "9d4dbe57973cb1e3761b3c1f70c677024173d312"
+  },
+  "components": {
+    "contracts/r2_10_d3_a2_input_binding.json": "0cd6b9bf2eb4b7f7c1d88b783cb4b082e7d2430c",
+    "contracts/r2_10_d3_a2_bundle_materialization.json": "29bdbfe539dfa650ca86caef63f50d5de2dab295",
+    "r2_10_d3/materialize_d3_a2_blinded_bundle.py": "9095e9fe36afb4816832854e2a4c9c0e3a5f5d7e",
+    "r2_10_d3/test_d3_a2_bundle_materialization.py": "bc2a734bc75581211c53391ebd06f4bf06ecc7db",
+    "contracts/r2_10_d3_a2_label_collection.json": "f65b8c6dddd10c10fdd596e7615f9437e43f1017",
+    "r2_10_d3/prepare_d3_a2_label_template.py": "f2afdb0c980bb1e416711b0cdbbe7a1abab072e7",
+    "r2_10_d3/validate_d3_a2_labels.py": "16bc1b7cad3ad993cca769057e9bbe3adaec4fd7",
+    "r2_10_d3/test_d3_a2_label_collection.py": "fef46b50961e5b9d5e77d6047f698e0ea79845b7",
+    "contracts/r2_10_d3_a2_integrity_contamination.json": "e1fb386f815af99b001c42093e55bb103c16555f",
+    "contracts/r2_10_d3_a2_reviewer_attestation_template.json": "86ee2bbcf4ddd2ec99e3439181542c89cc271bdd",
+    "r2_10_d3/audit_d3_a2_bundle_integrity.py": "38f1d469acbdc9654c1ba1dbdbc865c1763ebd4a",
+    "r2_10_d3/audit_d3_a2_label_integrity.py": "ff0753c60d5e97f774c24bef52d5b053f3d97378",
+    "r2_10_d3/test_d3_a2_integrity_gates.py": "727333921d0fc4c379a285879049a72fd3cac8a9"
+  },
+  "invariants": {
+    "exact100": true,
+    "exact26": true,
+    "copy_only": true,
+    "rerendering": false,
+    "score_access": false,
+    "reviewer_case_mapping_exposed": false,
+    "reviewer_canonical_hashes_exposed": false,
+    "reviewer_network_content": false,
+    "primary_labels_opaque": true,
+    "primary_label_columns": [
+      "review_id",
+      "review_label"
+    ],
+    "allowed_labels": [
+      "accept",
+      "borderline",
+      "reject"
+    ],
+    "numeric_confidence": false,
+    "case_specific_contamination_disqualifying": true,
+    "no_silent_substitution": true,
+    "mapping_join_before_label_integrity_pass": false,
+    "discrimination_before_label_integrity_pass": false,
+    "threshold_selection": false,
+    "risk_evaluation": false,
+    "holdout_access": false
+  },
+  "authorization_state": {
+    "bundle_materialization_authorized": false,
+    "human_review_authorized": false,
+    "label_validation_authorized": false,
+    "mapping_join_authorized": false,
+    "discrimination_evaluation_authorized": false
+  },
+  "pass_gate": "independent zero-review QA must PASS before D3-A2 specification may be formal-closed; execution still requires separate authorization",
+  "issued_date": "2026-09-21"
+}
