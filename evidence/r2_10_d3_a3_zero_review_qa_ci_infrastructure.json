@@ -1,0 +1,39 @@
+{
+  "stage": "R2.10-D3-A3.5-CI",
+  "status": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
+  "date": "2026-09-21",
+  "workflow": "R2.10 D3-A3 Zero-Review QA",
+  "workflow_path": ".github/workflows/r2_10_d3_a3_zero_review_qa.yml",
+  "workflow_git_blob_sha": "56234abc2974f68cbbc5d62b677c0b5c5915ef3e",
+  "head_sha": "cafc738d3c4645878b40ee359aa0589ff15066ce",
+  "run_id": 35617119456,
+  "attempts": [
+    {
+      "attempt": 1,
+      "job_id": 106390556089,
+      "status": "completed",
+      "conclusion": "failure",
+      "runner_id": 0,
+      "steps": []
+    },
+    {
+      "attempt": 2,
+      "job_id": 106390774575,
+      "status": "completed",
+      "conclusion": "failure",
+      "runner_id": 0,
+      "steps": []
+    }
+  ],
+  "classification": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
+  "qa_script_started": false,
+  "tests_started": false,
+  "scientific_contract_changed": false,
+  "fresh_image_access_performed": false,
+  "source_acquisition_performed": false,
+  "reconstruction_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "next_action": "execute the same frozen zero-review QA locally on the workstation; do not authorize A3-M0 unless D3_A3_ZERO_REVIEW_QA_PASS"
+}
