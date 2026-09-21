@@ -185,6 +185,8 @@ Phase-R execution checklist:
   - Remaining eligible singleton identities: 13; D3-A2 spent identities excluded; holdout sealed.
   - PASS requires >=10 reachable Berkeley RGB-D archives; deterministic selection = first 10 canonical reachable IDs.
   - Launcher: `RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1`.
+  - Pre-probe Windows PowerShell 5.1 parser compatibility repair PASS before any network request; launcher is now ASCII-only; scientific/network contract unchanged.
+  - Compatibility QA: `evidence/r2_10_d3_a3_availability_launcher_compatibility_repair_qa.json`.
 - [x] **A3.3 — Freeze deterministic enlarged presentation using the same source + 26 render evidence semantics**
   - Original frame always visible; deterministic zoom may expose existing pixels only.
   - No rerendering, GLB rotation, camera synthesis, material/lighting change or per-case manual crop.
