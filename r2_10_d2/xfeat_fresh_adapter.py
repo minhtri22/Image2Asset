@@ -2,6 +2,7 @@ from __future__ import annotations
 import importlib.util, math, sys
 from collections import defaultdict
 from pathlib import Path
+from PIL import Image
 
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parent
@@ -101,7 +102,7 @@ def extract_pair_rows(cases,dataset_root,renders_root,xfeat_repo):
     pair_rows=[]
     for r in cases:
         srcp=dataset_root/"staged500"/"images"/f"{r['case_id']}.png"
-        simg,_=crop_square_rgba(__import__("PIL").Image.open(srcp),out_size=256,grayscale=False)
+        simg,_=crop_square_rgba(Image.open(srcp),out_size=256,grayscale=False)
         sx=to_xfeat_tensor(simg,torch,device)
         with torch.inference_mode():
             so=model.detectAndCompute(sx,top_k=TOP_K,detection_threshold=DETECTION_THRESHOLD)[0]
@@ -110,7 +111,7 @@ def extract_pair_rows(cases,dataset_root,renders_root,xfeat_repo):
 
         for view_id,_ in DIRECTIONS:
             rp=renders_root/r["review_id"]/f"{view_id}.png"
-            rim,_=crop_square_rgba(__import__("PIL").Image.open(rp),out_size=256,grayscale=False)
+            rim,_=crop_square_rgba(Image.open(rp),out_size=256,grayscale=False)
             rx=to_xfeat_tensor(rim,torch,device)
             with torch.inference_mode():
                 ro=model.detectAndCompute(rx,top_k=TOP_K,detection_threshold=DETECTION_THRESHOLD)[0]
