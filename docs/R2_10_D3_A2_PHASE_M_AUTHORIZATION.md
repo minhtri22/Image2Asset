@@ -111,3 +111,36 @@ Checks: **13 PASS / 0 FAIL**.
 `D3_A2_BLINDED_BUNDLE_INTEGRITY_AUDIT_PASS`
 
 Even a successful Phase-M run does not authorize human review.
+
+
+## Pre-attempt Windows PowerShell 5.1 compatibility repair
+
+The first workstation invocation stopped at the marker-write line because Windows PowerShell 5.1 does not support `Set-Content -Encoding utf8NoBOM`.
+
+Classification:
+
+`PRE_ATTEMPT_WINDOWS_POWERSHELL_5_1_COMPATIBILITY_REPAIR`
+
+The error occurred before successful marker write and before materializer invocation. No scientific/materializer contract changed.
+
+Repaired launcher blob:
+
+`0257ef76e2a6fa0b298fcfc2c098611033d73130`
+
+The repair uses `System.IO.File.WriteAllText(..., UTF8Encoding(false))`, preserving the invariant that the one-shot marker is written before fresh-data access. Existing-marker detection remains fail-closed.
+
+Compatibility-repair QA:
+
+`evidence/r2_10_d3_a2_phase_m_compatibility_repair_qa.json`
+
+Git blob:
+
+`4bfa436fa12522d56d23afdfba270b6e9792b7ef`
+
+Verdict:
+
+`D3_A2_PHASE_M_PRE_ATTEMPT_COMPATIBILITY_REPAIR_PASS`
+
+Checks: **14 PASS / 0 FAIL**.
+
+Authorization token remains `R2.10-D3-A2-M-51bb46dd`; Phase M remains one-shot, automatic retry remains false, and human review/label validation remain unauthorized.
