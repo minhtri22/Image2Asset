@@ -2850,3 +2850,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - The checklist records D3-A1 rubric lock, blinded fresh100 labels, discrimination-only evaluation, product-risk qualification, one-shot holdout and return to the full end-to-end system. Every completed step must update this checklist and append `lineage.md` before the next gate opens.
 - D3-A1 is explicitly limited to operationalizing the already-frozen R2.2 utility target. Fresh100 review/labels, thresholds, risk evaluation and holdout remain unauthorized.
 - Governance note: aggregate D2-E outputs are already known to orchestration, so D3-A1 must derive review rules only from R2.2/historical product semantics and pass independent zero-fresh anti-drift QA.
+
+
+---
+
+## 2026-09-21 — D3-A1.1 exact R2.2 semantic binding PASS
+
+- Bound D3-A1 to exact frozen `QG-TARGET-EVAL-v1.0` Git blob `effe59ec3caba763b826503d70b4a38d20607ccd`.
+- Utility semantics remain unchanged: `accept` = safe auto-publish preview/generative 3D without major geometry repair; `borderline` = abstain/manual review/retry/fallback; `reject` = must not auto-publish.
+- D3-A1 is allowed only to operationalize reviewer evidence/decision procedure under the existing production-observable boundary; semantic redefinition is forbidden.
+- Fresh100 review/labels and holdout remain unauthorized/sealed. Master checklist A1.1 marked complete.
