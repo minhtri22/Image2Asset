@@ -2717,3 +2717,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - First D2-A workstation invocation stopped in the contract-test phase before the D2-A runner was invoked. Therefore no D2-A run-start marker, Blender render, model load, scoring, labels, GT, threshold, ECDF/joint score or holdout access occurred; the one-shot scientific authorization was not consumed.
 - Root cause was a test-only digest fixture: expected bytes encoded literal `\\x00` / `\\n` text while production `artifact_set_digest()` correctly uses a NUL separator and real newline, matching the canonical D1 artifact-set definition.
 - Repaired only `test_d2_a_neutral_render.py` to construct the expected digest from explicit bytes. D2-A runner, authorization, D2 frozen contract, preflight evidence, renderer identity and scientific scope are unchanged.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-A materialization PASS / integrity audit required
+
+- D2-A result artifact reports `COMPLETE / D2_A_NEUTRAL_RENDER_MATERIALIZATION_PASS`: 100 cases × 26 views = 2,600 RGBA PNGs, total 48,600,390 bytes. Result report SHA-256 `02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62`; reported render-set SHA-256 `07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e`.
+- PowerShell subsequently observed a non-zero native exit code even though the frozen Python PASS branch returns 0. Root cause is unresolved and recorded only as `POST_RESULT_RETURN_CODE_ANOMALY`; D2-A is not rerun to resolve harness behavior.
+- Formal materialization adjudication: `D2_A_NEUTRAL_RENDER_MATERIALIZATION_PASS_PENDING_INDEPENDENT_INTEGRITY_AUDIT`. One-shot authorization consumed; further rendering disabled.
+- Opened zero-render integrity audit bound to the exact report/render-set hashes. DINO/XFeat, ECDF/joint score, labels, GT, thresholds and holdout remain locked.
