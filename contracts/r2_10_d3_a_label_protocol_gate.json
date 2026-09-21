@@ -1,0 +1,57 @@
+{
+  "stage": "R2.10-D3-A",
+  "status": "D3_A_LABEL_PROTOCOL_RECOVERY_REQUIRED",
+  "specification_only": true,
+  "d2_e_formally_closed": true,
+  "d2_e_audit_sha256": "4394b18671356d2c4b77b48a777ade0d563d11dfffd350c2588edbe24c5db396",
+  "joint_score_set_sha256": "1eecdb59755745cda65bc015028367828b03a97538e769c4dcb67b0c2cef3831",
+  "joint_plane_sha256": "cfa0db5e466bc285fb5e25b122c680a709730a5f818550548eea134248db0520",
+  "historical_label_schema": {
+    "source_path": "inputs/FROZEN_REVIEW_LABELS_METRICS.csv",
+    "source_git_blob_sha": "d3d8ef96fdf1e71b954f241062f17d4c436c582e",
+    "valid_values": [
+      "accept",
+      "borderline",
+      "reject"
+    ],
+    "schema_reuse_only": true,
+    "historical_label_values_forbidden_for_candidate_evaluation": true
+  },
+  "historical_evaluator": {
+    "path": "analysis/quality_gate_eval/evaluate_selective_gate.py",
+    "git_blob_sha": "9226dc3f6a5291a02f262d6e87bc77147c662831",
+    "reusable_now": false,
+    "reason": "contains discrimination plus threshold/risk-frontier logic; D3 requires staged separation"
+  },
+  "rubric_provenance": {
+    "operational_rubric_recovered": false,
+    "current_tree_search": "NOT_FOUND",
+    "historical_freeze_commit": "f747041856141ab476cedb214dc8fd33e4bf8a33",
+    "freeze_commit_includes_rubric": false
+  },
+  "acceptable_next_paths": [
+    "recover a pre-existing rubric demonstrably predating R2.10 candidate evaluation",
+    "freeze a new prospective rubric before inspecting any fresh100 case or candidate score"
+  ],
+  "mandatory_blinding": [
+    "DINO raw/rank",
+    "XFeat raw/rank",
+    "joint score",
+    "bottleneck identity",
+    "score ordering",
+    "threshold candidates",
+    "risk/coverage results",
+    "GT oracle metrics"
+  ],
+  "authorization": {
+    "fresh_case_human_review": false,
+    "label_materialization": false,
+    "label_attachment": false,
+    "discrimination_evaluation": false,
+    "threshold_selection": false,
+    "risk_budget_evaluation": false,
+    "holdout_access": false
+  },
+  "holdout100": "SEALED",
+  "issued_date": "2026-09-21"
+}
