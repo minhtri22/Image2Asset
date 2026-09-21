@@ -131,7 +131,8 @@ A1.8 PASS. **Specification-only until a separate D3-A2 authorization gate opens 
   - Result: `D3_A2_INPUT_BINDING_PASS`; artifact `contracts/r2_10_d3_a2_input_binding.json`.
 - [x] **A2.2 — Freeze blinded reviewer-bundle materialization specification**
   - Result: `BLINDED_BUNDLE_MATERIALIZATION_SPEC_FROZEN`; exact100/exact26 copy-only materializer; reviewer/private roots disjoint; no execution without separate authorization.
-- [ ] **A2.3 — Freeze label-collection schema/procedure**
+- [x] **A2.3 — Freeze label-collection schema/procedure**
+  - Result: `LABEL_COLLECTION_PROTOCOL_FROZEN`; exact H001..H100 primary CSV with only `review_id,review_label`; canonical label-set SHA; case mapping remains forbidden before label-integrity audit.
 - [ ] **A2.4 — Freeze bundle/label integrity + contamination gates**
 - [ ] **A2.5 — Assemble immutable D3-A2 specification lock**
 - [ ] **A2.6 — Independent zero-review QA of D3-A2 specification**
