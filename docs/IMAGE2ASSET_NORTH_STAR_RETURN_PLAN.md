@@ -90,10 +90,11 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
   - No GT-dependent production criterion.
   - Result: `OPERATIONAL_DEFINITIONS_FROZEN`; artifact `contracts/r2_10_d3_a1_operational_definitions.json`.
 
-- [ ] **A1.4 — Freeze reviewer evidence bundle**
+- [x] **A1.4 — Freeze reviewer evidence bundle**
   - Define exactly what a reviewer sees.
   - Must be production-observable and score-blind.
   - No GT mesh/oracle metrics.
+  - Result: `REVIEWER_EVIDENCE_BUNDLE_FROZEN`; exact source RGBA + frozen 26-view neutral render family; artifact `contracts/r2_10_d3_a1_reviewer_evidence_bundle.json`.
 
 - [ ] **A1.5 — Freeze accept / borderline / reject decision rules**
   - Rules must be exhaustive enough for a deterministic reviewer procedure.
