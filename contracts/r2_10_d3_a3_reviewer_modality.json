@@ -1,0 +1,46 @@
+{
+  "stage": "R2.10-D3-A3.1",
+  "status": "REVIEWER_MODALITY_FROZEN",
+  "date": "2026-09-21",
+  "primary_reviewer": {
+    "modality": "assistant_visual_reviewer",
+    "product": "ChatGPT",
+    "model_identity": "GPT-5.6 Sol",
+    "reviewers": 1,
+    "passes": 1,
+    "replacement_after_outcome": false,
+    "numeric_confidence": false
+  },
+  "governing_rubric": {
+    "path": "docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md",
+    "git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+    "semantic_change_authorized": false
+  },
+  "evidence_access": {
+    "allowed": [
+      "opaque review ID",
+      "source RGBA image",
+      "26 frozen neutral renders",
+      "deterministic presentation-only magnification"
+    ],
+    "forbidden": [
+      "case/object/dataset identity lookup",
+      "private mapping",
+      "candidate raw/rank/joint score",
+      "bottleneck identity",
+      "threshold/risk outcome",
+      "GT mesh or GT metric",
+      "historical review labels",
+      "holdout information"
+    ]
+  },
+  "interpretation": {
+    "label_class": "assistant-rubric utility labels",
+    "human_utility_claim_authorized": false,
+    "deterministic_benchmark_truth_claim_authorized": false,
+    "limitation": "ChatGPT model identity can be recorded but the hosted model is not a bitwise-reproducible frozen executable"
+  },
+  "contamination_rule": "no reviewer substitution or prior case-linked label exposure after fresh cohort lock",
+  "execution_authorized": false,
+  "holdout100": "SEALED"
+}
