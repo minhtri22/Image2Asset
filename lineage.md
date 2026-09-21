@@ -2727,3 +2727,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - PowerShell subsequently observed a non-zero native exit code even though the frozen Python PASS branch returns 0. Root cause is unresolved and recorded only as `POST_RESULT_RETURN_CODE_ANOMALY`; D2-A is not rerun to resolve harness behavior.
 - Formal materialization adjudication: `D2_A_NEUTRAL_RENDER_MATERIALIZATION_PASS_PENDING_INDEPENDENT_INTEGRITY_AUDIT`. One-shot authorization consumed; further rendering disabled.
 - Opened zero-render integrity audit bound to the exact report/render-set hashes. DINO/XFeat, ECDF/joint score, labels, GT, thresholds and holdout remain locked.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-A formal close / D2-B raw DINO authorized
+
+- Independent D2-A integrity audit PASS: report SHA-256 `60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d`; 2,604/2,604 checks PASS; 100 directories; 26 views/case; 2,600 RGBA 224×224 PNGs; 48,600,390 bytes; exact render-set SHA-256 `07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e`.
+- D2-A formally closed. Rendering authorization remains consumed; no more D2-A rendering is permitted.
+- Opened one-shot D2-B raw DINO scoring only. Exact historical DINO scorer/model/preprocessing are reused. A byte-identical compatibility staging adapter maps fresh100 sources to the scorer's historical path/schema without changing pixels or score semantics.
+- D2-B may emit only 100 raw DINO case scores + provenance/hashes. XFeat, ECDF/rank, joint score, labels, GT, thresholds and holdout100 remain locked.
