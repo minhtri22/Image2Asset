@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D3-A2-PHASE-R",
-  "current_protocol": "primary blinded human review authorized after independent bundle-integrity audit PASS",
+  "current_stage": "R2.10-D3-A3-SPECIFICATION",
+  "current_protocol": "reviewer-modality reset after D3-A2 exact100 primary-review contamination",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D3_A2_PHASE_R_AUTHORIZED",
+  "status": "D3_A2_REVIEW_CONTAMINATED_D3_A3_SPEC_ONLY",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "pull Phase-R authorization; perform exactly one blinded H001..H100 review under the frozen D3-A1 rubric; stop after all 100 opaque labels and before label validation",
+  "next_action": "freeze one primary reviewer modality, audit a genuinely fresh non-holdout cohort, freeze deterministic enlarged presentation, then run zero-review QA before any new review",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,15 +1423,15 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A2_PHASE_R_AUTHORIZED",
-    "stage": "R2.10-D3-A2-PHASE-R",
+    "status": "D3_A2_REVIEW_CONTAMINATED_D3_A3_SPEC_ONLY",
+    "stage": "R2.10-D3-A3-SPECIFICATION",
     "specification_only": false,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
     "protocol": "docs/R2_10_D3_A_LABEL_PROTOCOL_RECOVERY_GATE.md",
     "historical_label_schema_git_blob_sha": "d3d8ef96fdf1e71b954f241062f17d4c436c582e",
     "historical_evaluator_git_blob_sha": "9226dc3f6a5291a02f262d6e87bc77147c662831",
     "operational_rubric_recovered": false,
-    "fresh_case_human_review_authorized": true,
+    "fresh_case_human_review_authorized": false,
     "label_materialization_authorized": false,
     "label_attachment_authorized": false,
     "discrimination_evaluation_authorized": false,
@@ -1494,6 +1494,27 @@
     "d3_a2_phase_r_authorization": "docs/R2_10_D3_A2_PHASE_R_AUTHORIZATION.md",
     "d3_a2_phase_r_authorization_git_blob_sha": "edea59fef2a68ffa1b30e23dacb0b1f4b650c13f",
     "d3_a2_phase_r_authorization_token": "R2.10-D3-A2-R-f73838e2",
-    "primary_blinded_label_collection_authorized": true
+    "primary_blinded_label_collection_authorized": false,
+    "d3_a2_review_integrity": "INVALIDATED_BY_CASE_SPECIFIC_CROSS_REVIEW_EXPOSURE",
+    "d3_a2_contaminated_review_ids": "at least H001..H020",
+    "d3_a2_phase_l_eligible": false,
+    "d3_b_eligible": false,
+    "d3_a2_assistant_review_role": "DIAGNOSTIC_ONLY_NOT_CANONICAL_PRIMARY",
+    "d3_a2_assistant_review_path": "evidence/r2_10_d3_a2_assistant_review_diagnostic.csv",
+    "d3_a2_assistant_review_git_blob_sha": "627e1547530e254c6519c3e553ab9c77a1a5347c",
+    "d3_a2_assistant_review_counts": {
+      "accept": 7,
+      "borderline": 17,
+      "reject": 76
+    },
+    "d3_a2_assistant_review_csv_sha256": "27d8f7146d8b99548c786b4cc8b62d01e453d6bfbc6b8f7c54f2ad09dab20e38",
+    "d3_a2_assistant_review_label_set_sha256": "6f1faed4f9381b05b6a320d5b07622f5e779f8d70c4fbfdf9572e806aafdf72d",
+    "d3_a2_contamination_evidence": "evidence/r2_10_d3_a2_review_contamination_adjudication.json",
+    "d3_a2_contamination_evidence_git_blob_sha": "c5a86d40937bebb5405cd8122a4ae59edee8fda5",
+    "d3_a2_formal_stop": "docs/R2_10_D3_A2_REVIEW_CONTAMINATION_FORMAL_STOP.md",
+    "d3_a2_formal_stop_git_blob_sha": "a8459eea81df83db6df32c7cc7d1eccb7476e3b9",
+    "d3_a3_plan": "docs/R2_10_D3_A3_REVIEWER_MODALITY_RESET_PLAN.md",
+    "d3_a3_plan_git_blob_sha": "4bf4e1b4feb77f649cfbef2153a3c185b5a57576",
+    "d3_a3_execution_authorized": false
   }
 }
