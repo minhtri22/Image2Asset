@@ -1,0 +1,12 @@
+{
+  "stage": "R2.10-D3-A2-REVIEWER-ATTESTATION",
+  "rubric_git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+  "bundle_integrity_report_sha256": "FILL_AFTER_PRE_REVIEW_BUNDLE_AUDIT",
+  "completed_primary_pass": false,
+  "case_specific_candidate_score_or_rank_seen": null,
+  "private_mapping_accessed": null,
+  "gt_or_historical_label_seen": null,
+  "post_hoc_relabeling_for_candidate_performance": null,
+  "aggregate_d2e_outputs_previously_known": true,
+  "note": "Complete only after primary H001..H100 review. Aggregate study-level exposure is documented; any case-specific exposure must be declared."
+}
