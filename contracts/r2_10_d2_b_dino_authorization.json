@@ -50,5 +50,6 @@
     "label_evaluation_authorized": false
   },
   "holdout100": "SEALED",
-  "issued_date": "2026-09-21"
+  "issued_date": "2026-09-21",
+  "d2_contract_sha256": "e6e4bd1baf4c6a72007bbaaed989a284699e78b0893e4a697009e6e9de5e5bc4"
 }
