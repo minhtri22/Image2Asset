@@ -2860,3 +2860,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Utility semantics remain unchanged: `accept` = safe auto-publish preview/generative 3D without major geometry repair; `borderline` = abstain/manual review/retry/fallback; `reject` = must not auto-publish.
 - D3-A1 is allowed only to operationalize reviewer evidence/decision procedure under the existing production-observable boundary; semantic redefinition is forbidden.
 - Fresh100 review/labels and holdout remain unauthorized/sealed. Master checklist A1.1 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A1.2 bounded historical rubric recovery complete
+
+- Bounded current-tree + Git-history recovery closed as `RECOVERY_PARTIAL_SCHEMA_ONLY`.
+- Recovered and bound: R2.2 target blob `effe59ec3caba763b826503d70b4a38d20607ccd`, historical 120-label table blob `d3d8ef96fdf1e71b954f241062f17d4c436c582e`, label-attachment blob `70ad67f41e603dc71285dd7c91e63c840d778eb2`, evaluator blob `9226dc3f6a5291a02f262d6e87bc77147c662831`, and original label-freeze commit `f747041856141ab476cedb214dc8fd33e4bf8a33`.
+- No pre-R2.10 artifact was found that specifies reviewer evidence, “major geometry repair”, defect taxonomy, hidden-surface/appearance handling, uncertainty or disagreement procedure.
+- Consequence: preserve R2.2 semantics and prospectively fill only the missing operational definitions; fresh100 review/labels remain forbidden. Master checklist A1.2 marked complete.
