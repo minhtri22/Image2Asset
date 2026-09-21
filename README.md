@@ -657,3 +657,8 @@ D2-D produced two separate frozen-ECDF rank planes: DINO `2e382d0c4ff40d9f795510
 ### R2.10-D2-E conjunctive composition
 
 D2-D is formally closed after independent recomputation of all 200 frozen-ECDF ranks with zero discrepancy. D2-E now authorizes one label-free deterministic materialization of the preregistered candidate score `joint_score=min(DINO_rank,XFeat_rank)` from the two closed rank planes. Labels, GT, threshold/risk evaluation and holdout remain locked until the resulting joint plane passes its own independent audit.
+
+
+### R2.10-D2-E PASS pending joint-plane audit
+
+D2-E materialized the preregistered `min(DINO_rank,XFeat_rank)` plane for all 100 fresh-development cases. The canonical joint score-set is `1eecdb59755745cda65bc015028367828b03a97538e769c4dcb67b0c2cef3831` and the full joint plane is `cfa0db5e466bc285fb5e25b122c680a709730a5f818550548eea134248db0520`. The one-shot composition authorization is consumed. A zero-model independent joint-plane audit is required before labels or any threshold/risk evaluation can open.
