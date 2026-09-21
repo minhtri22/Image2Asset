@@ -647,3 +647,8 @@ D2-C produced a complete 100-case / 2,600-pair raw XFeat evidence plane, retaini
 ### R2.10-D2-D frozen ECDF normalization
 
 D2-C is formally closed after an independent zero-model pair/score audit. D2-D now authorizes one deterministic application of the preregistered 120-row empirical midrank CDF to the closed DINO and XFeat raw score planes. Two separate rank artifacts are required; conjunctive `min(DINO_rank, XFeat_rank)`, labels, GT metrics, thresholds and holdout remain locked pending independent normalization audit.
+
+
+### R2.10-D2-D PASS pending normalization audit
+
+D2-D produced two separate frozen-ECDF rank planes: DINO `2e382d0c4ff40d9f7955107dddd5b6015f6ea22446311b744e5dbcf746714212` and XFeat `a2eb5274a85980ffe385326bf1f25df24f20e92404f9a10e51d1c2d718f223a3`. Its one-shot authorization is consumed. A zero-model independent audit must reproduce all 200 ranks from the closed raw planes and frozen reference before normalization can close. Conjunctive composition/evaluation remain locked.
