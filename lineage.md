@@ -2828,3 +2828,15 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Repository/history review recovered the historical three-label schema `accept / borderline / reject` and evaluator semantics, but no operational review rubric explaining how a reviewer assigns those classes. The original label-freeze commit `f747041856141ab476cedb214dc8fd33e4bf8a33` added the 120-row table only.
 - Opened R2.10-D3-A as specification-only `D3_A_LABEL_PROTOCOL_RECOVERY_REQUIRED`. Fresh100 human review, label materialization/attachment, discrimination evaluation, threshold search, risk-budget evaluation and holdout access all remain unauthorized.
 - Next valid path is either recover a rubric demonstrably predating R2.10 candidate evaluation or freeze a new prospective rubric before inspecting any fresh100 case or candidate score. Historical 120 label values remain spent and forbidden for this candidate.
+
+
+---
+
+## 2026-09-21 — Git-history objective / convergence audit
+
+- Audited the complete GitHub history scope: 439 commits from root `d2f7f8b5716c83fc64053e4634571af9205f175c` through pre-audit head `0775af38d4a75b5413130c3763bafb7ef14f62d9`, with semantic diff review of objective/target/risk/architecture/candidate pivots.
+- Corrected a prior interpretation: Git commit history starts at R2.1-B, but the first lineage commit `0db83ce4433495296e9ccb1560a96393c542b90b` already imported the North Star plus R1, R2 and R2.1-A chronology. Therefore Git bootstrap boundary != research-history boundary.
+- The first lineage already states the North Star: 2D image → verifiable/reproducible 3D asset toward production on commodity hardware. Commit `41bf684d2173b5bc71b0926e8610734d03f9a0c2` later expands this into stable generation + publish/reject/retry decision; audit classifies this as clarification, not replacement.
+- R2.2 target contract commit `e481f678d2304a3be75ef7f7d472893e62a74b8f` already freezes utility semantics: `accept` = safe auto-publish preview/generative asset without major geometry repair; `borderline` = abstain/manual review/retry/fallback; `reject` = must not auto-publish. Current D3 gap is therefore an **operational reviewer-rubric specification gap**, not absence of a utility target.
+- R2.3 risk-budget, R2.6/R2.7 specialist architecture, R2.8 complementarity, R2.9 publish-side blocker and R2.10 conjunctive fresh-development program are recorded as measurement/architecture/candidate refinements under the same product objective; no stage/status/holdout authorization changed by this audit.
+- Full audit: `docs/IMAGE2ASSET_GIT_HISTORY_OBJECTIVE_AUDIT_2026_09_21.md`.
