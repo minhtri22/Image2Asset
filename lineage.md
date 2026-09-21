@@ -2929,3 +2929,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - QA verified exact component blobs, unchanged R2.2 semantics, bounded recovery boundary, anti-drift operational definitions, fixed 26-view evidence, conservative three-state precedence, blindness/uncertainty/contamination rules, no known D2-E aggregate-value leakage, and all downstream authorizations false.
 - Dedicated GitHub Actions run `35584405923` had two infrastructure-only attempts with `runner_id=0` and `steps=[]`; classification `INFRASTRUCTURE_FAILURE_NO_QA_VERDICT`, no rubric/scientific contract change.
 - D3-A1 formally closed. Master checklist A1.8 and NS-0.3 marked complete. D3-A2 is specification-eligible only; fresh100 reviewer materialization/review, labels, evaluation, thresholds/risk and holdout remain unauthorized.
+
+
+---
+
+## 2026-09-21 — D3-A2.1 exact audited-input binding PASS
+
+- Bound D3-A2 prospectively to D3-A1 reviewer rubric blob `7fcf162f106542777aeb7b6f89411223c26e1f13` and zero-fresh QA blob `b5f511bd5e8cfceeecdbd2ae3b291a0eddcd979f`.
+- Bound reviewer source evidence to formal-closed fresh RGBA manifest SHA-256 `706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7` and neutral render set SHA-256 `07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e` (100 cases × 26 views = 2,600 PNGs).
+- Scores/ranks/bottleneck/threshold/risk/historical labels/GT/holdout remain forbidden inputs. No source case opened and no reviewer bundle materialized. Master checklist A2.1 marked complete.
