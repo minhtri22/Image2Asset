@@ -1,0 +1,53 @@
+{
+  "stage": "R2.10-D3-A3-M0-INTEGRITY",
+  "status": "AUTHORIZED_M0_SOURCE_INTEGRITY_AUDIT_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M0I-b4e2d691",
+  "purpose": "Independent byte-level verification of the exact 200 frozen source files after acquisition.",
+  "scope": "Read bytes only for SHA-256 and size verification; compare local acquisition result and marker to frozen hashes; emit audit artifact.",
+  "launcher": "ops/windows/r2_10_d3_a3/source_integrity_audit.ps1",
+  "launcher_git_blob_sha": "533f1d215ab58b9c2a42e6d8518d359a25a8ac29",
+  "expected_local": {
+    "dataset_root": "D:\\I2A\\r2-ycb",
+    "run_root": "D:\\I2A\\r2_10_d3_a3_m0",
+    "result": "D:\\I2A\\r2_10_d3_a3_m0\\source_acquisition_result.json",
+    "marker": "D:\\I2A\\r2_10_d3_a3_m0\\attempt_started.json",
+    "audit_out": "D:\\I2A\\r2_10_d3_a3_m0\\source_integrity_audit.json"
+  },
+  "frozen_hashes": {
+    "source_acquisition_result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
+    "attempt_marker_sha256": "930e32a9fdf64a9e2cac061a328b769031a19c6e36d442dfb8a0167185a091f1",
+    "canonical_source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a"
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/m0_source_hash_manifest.json": "3f39fd17cfd71fc1e0f5258f68c5ec2c78c706d0",
+    "evidence/r2_10/d3/a3/m0_source_acquisition_return.json": "a6922d0802f9840f1025c498170f285bb17f826b",
+    "governance/contracts/r2_10_d3_a3_m0_source_hash_lock.json": "21f5d2e0219701d2ce35608f54d4d54c4692e718",
+    "research/current/r2_10_d3_a3/src/audit_d3_a3_m0_source_integrity.py": "f3ce250d0f5206e2eafb1332731f8797e1d9de9f"
+  },
+  "forbidden": [
+    "network access",
+    "image decode or visual inspection",
+    "source mutation",
+    "cohort/view substitution",
+    "RGBA generation",
+    "reconstruction",
+    "neutral rendering",
+    "candidate scoring",
+    "review/labeling",
+    "threshold/risk evaluation",
+    "holdout access"
+  ],
+  "downstream": {
+    "rgba_materialization_authorized": false,
+    "reconstruction_authorized": false,
+    "rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "d3_b_authorized": false
+  },
+  "success_verdict": "D3_A3_M0_SOURCE_INTEGRITY_AUDIT_PASS",
+  "next_if_pass": "formal-close M0 and separately specify/authorize the next source-materialization/reconstruction stage",
+  "holdout100": "SEALED"
+}

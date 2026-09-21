@@ -200,12 +200,16 @@ Phase-R execution checklist:
   - Post-migration QA: `D3_A3_ZERO_REVIEW_QA_PASS` 15/15.
   - REPO-GOV-V2 migration independently audited and formally closed.
   - Runner-less GitHub Actions attempts remain classified `INFRASTRUCTURE_FAILURE_NO_QA_VERDICT`.
-- [x] **A3.6 — Separate execution authorization**
-  - AUTHORIZED: D3-A3-M0 selective source acquisition only.
-  - Token: `R2.10-D3-A3-M0-6e830b21`.
-  - Launcher: `ops/windows/r2_10_d3_a3/source_acquisition.ps1`.
-  - Reconstruction/render/scoring/review remain separately closed.
-  - After M0 PASS: freeze exact source hashes and run independent M0 integrity audit before any next execution stage.
+- [x] **A3.6 — Separate execution authorization / M0 acquisition**
+  - D3-A3-M0 selective source acquisition returned `D3_A3_SELECTIVE_SOURCE_ACQUISITION_PASS`.
+  - Returned artifact SHA-256: `b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0`.
+  - Exact100 RGB + exact100 PBM; 10/10 objects complete; temporary archives remaining = 0.
+  - Source acquisition authorization is consumed and closed.
+- [ ] **A3.7 — Freeze source hashes + independent M0 byte-integrity audit**
+  - Exact200 source-file hashes are frozen.
+  - Canonical source-manifest SHA-256: `b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a`.
+  - AUTHORIZED now: byte-hash integrity audit only, token `R2.10-D3-A3-M0I-b4e2d691`.
+  - RGBA/reconstruction/rendering/scoring/review remain closed until independent audit PASS.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -254,32 +258,26 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M0` **selective source acquisition only**.
+`R2.10-D3-A3-M0-INTEGRITY` **independent byte-hash audit only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M0-6e830b21`
+`R2.10-D3-A3-M0I-b4e2d691`
 
-Allowed:
-
-- download exactly the 10 frozen Berkeley RGB-D archives;
-- require frozen compressed byte counts;
-- extract only the frozen 100 RGB + 100 PBM source members;
-- hash every extracted source file;
-- delete temporary archives;
-- deterministically resume the same logical attempt after transport interruption when completed-object evidence re-verifies.
+The audit may read only the frozen manifest, local acquisition result, local attempt marker, and the exact 200 source-file bytes for size/SHA-256 verification. It may not decode or visually inspect images.
 
 Not authorized:
 
-- cohort/view substitution;
-- image review or label creation;
+- network/source reacquisition;
+- source mutation or cohort/view substitution;
 - RGBA materialization;
 - reconstruction or neutral rendering;
 - candidate scoring;
+- review/labeling;
 - D3-B discrimination;
 - threshold/product-risk evaluation;
 - holdout access.
 
-After `D3_A3_SELECTIVE_SOURCE_ACQUISITION_PASS`, STOP. Next gate: source-hash freeze + independent M0 integrity audit.
+Only `D3_A3_M0_SOURCE_INTEGRITY_AUDIT_PASS` can close M0 and allow a separate next-stage specification/authorization.
 
 `holdout100 = SEALED`.

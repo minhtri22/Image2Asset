@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M0_SOURCE_ACQUISITION_AUTHORIZED",
+  "status": "D3_A3_M0_SOURCE_INTEGRITY_AUDIT_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "execute authorized D3-A3-M0 selective source acquisition and stop after PASS or FAIL artifact",
-  "next_scientific_gate": "R2.10-D3-A3-M0",
-  "scientific_execution_authorized": true,
+  "next_governance_action": "run independent exact200 byte-hash integrity audit and stop",
+  "next_scientific_gate": "R2.10-D3-A3-M0-INTEGRITY",
+  "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,9 +26,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "selective source acquisition only",
-  "authorization_token": "R2.10-D3-A3-M0-6e830b21",
-  "active_launcher": "ops/windows/r2_10_d3_a3/source_acquisition.ps1",
+  "authorized_scope": "byte-hash integrity audit only",
+  "authorization_token": "R2.10-D3-A3-M0I-b4e2d691",
+  "active_launcher": "ops/windows/r2_10_d3_a3/source_integrity_audit.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -36,5 +36,15 @@
     "scoring": false,
     "review": false,
     "d3_b": false
+  },
+  "governance_audit_authorized": true,
+  "source_acquisition": {
+    "status": "COMPLETE_PASS_AUTHORIZATION_CONSUMED",
+    "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
+    "attempt_marker_sha256": "930e32a9fdf64a9e2cac061a328b769031a19c6e36d442dfb8a0167185a091f1",
+    "canonical_source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+    "rgb_count": 100,
+    "mask_count": 100,
+    "file_count": 200
   }
 }

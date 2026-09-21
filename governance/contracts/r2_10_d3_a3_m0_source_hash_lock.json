@@ -1,0 +1,31 @@
+{
+  "stage": "R2.10-D3-A3-M0-SOURCE-HASH-FREEZE",
+  "status": "FROZEN_PENDING_INDEPENDENT_BYTE_AUDIT",
+  "date": "2026-09-22",
+  "source_acquisition_verdict": "D3_A3_SELECTIVE_SOURCE_ACQUISITION_PASS",
+  "source_acquisition_result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
+  "attempt_marker_sha256": "930e32a9fdf64a9e2cac061a328b769031a19c6e36d442dfb8a0167185a091f1",
+  "source_manifest_path": "evidence/r2_10/d3/a3/m0_source_hash_manifest.json",
+  "source_manifest_git_blob_sha": "3f39fd17cfd71fc1e0f5258f68c5ec2c78c706d0",
+  "canonical_source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+  "exact_source_set": {
+    "objects": 10,
+    "cases": 100,
+    "rgb": 100,
+    "mask": 100,
+    "files": 200
+  },
+  "ordered_case_id_sha256": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
+  "source_hashes_frozen": true,
+  "mutation_after_freeze": false,
+  "independent_byte_audit_required": true,
+  "downstream": {
+    "rgba_materialization_authorized": false,
+    "reconstruction_authorized": false,
+    "rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "d3_b_authorized": false
+  },
+  "holdout100": "SEALED"
+}

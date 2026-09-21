@@ -1,0 +1,39 @@
+{
+  "stage": "R2.10-D3-A3-M0",
+  "status": "RETURN_RECEIVED_AND_STRUCTURALLY_VERIFIED",
+  "verdict": "D3_A3_SELECTIVE_SOURCE_ACQUISITION_PASS",
+  "source_acquisition_result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
+  "attempt_marker_sha256": "930e32a9fdf64a9e2cac061a328b769031a19c6e36d442dfb8a0167185a091f1",
+  "completed_objects": [
+    "051_large_clamp",
+    "052_extra_large_clamp",
+    "054_softball",
+    "055_baseball",
+    "056_tennis_ball",
+    "057_racquetball",
+    "058_golf_ball",
+    "059_chain",
+    "061_foam_brick",
+    "062_dice"
+  ],
+  "rgb_count": 100,
+  "mask_count": 100,
+  "source_file_count": 200,
+  "temporary_archives_remaining": [],
+  "scientific_boundary": {
+    "rgba_generation_performed": false,
+    "reconstruction_performed": false,
+    "neutral_rendering_performed": false,
+    "scoring_performed": false,
+    "review_labels_accessed": false,
+    "private_mapping_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false
+  },
+  "source_manifest": {
+    "path": "evidence/r2_10/d3/a3/m0_source_hash_manifest.json",
+    "canonical_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a"
+  },
+  "holdout100": "SEALED",
+  "next_gate": "independent byte-level rehash of exact200 source files"
+}
