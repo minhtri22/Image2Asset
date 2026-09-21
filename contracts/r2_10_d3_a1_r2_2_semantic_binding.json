@@ -1,0 +1,46 @@
+{
+  "stage": "R2.10-D3-A1.1",
+  "status": "SEMANTIC_BINDING_PASS",
+  "governing_contract": {
+    "path": "contracts/quality_gate_target_evaluation_v1.json",
+    "git_blob_sha": "effe59ec3caba763b826503d70b4a38d20607ccd",
+    "version": "QG-TARGET-EVAL-v1.0",
+    "status": "FROZEN_PROTOCOL",
+    "scope": "reconstruction-quality-conditioned-on-clean-segmentation"
+  },
+  "target": {
+    "type": "three-state selective utility",
+    "labels": {
+      "accept": "safe for automatic publish as preview/generative 3D without major geometry repair",
+      "borderline": "must abstain; manual review, retry, or fallback is required",
+      "reject": "must not publish automatically"
+    },
+    "semantic_redefinition_allowed": false
+  },
+  "signal_governance": {
+    "production_observable_allowed": [
+      "source image",
+      "clean segmentation mask if supplied by the production preprocessing contract",
+      "generated 3D asset",
+      "renders derived from the generated asset",
+      "runtime/provenance metadata available before the publish decision"
+    ],
+    "oracle_only": [
+      "ground-truth-mesh Chamfer",
+      "ground-truth-mesh surface p95",
+      "ground-truth-mesh F-score",
+      "human review label",
+      "object identity",
+      "holdout-derived information"
+    ],
+    "candidate_rule": "all candidate inputs must be computable at inference time without GT mesh, human label, object identity, or holdout information"
+  },
+  "review_governance": {
+    "fresh_review": "blind three-state human utility review using the frozen rubric",
+    "fresh100_case_inspection_authorized": false,
+    "fresh_label_materialization_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "interpretation_guard": "D3-A1 may operationalize reviewer-observable evidence and decision procedure only; it may not redefine accept/borderline/reject utility semantics or the production-observable boundary.",
+  "issued_date": "2026-09-21"
+}
