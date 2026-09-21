@@ -1,0 +1,31 @@
+{
+  "stage": "R2.10-D3-A3.3",
+  "status": "PRESENTATION_SEMANTICS_FROZEN",
+  "date": "2026-09-21",
+  "evidence_semantics_unchanged": true,
+  "source_evidence": "exact source RGBA",
+  "render_evidence": "exact 26 frozen canonical neutral render PNGs",
+  "presentation": {
+    "original_frame_always_visible": true,
+    "deterministic_zoom_allowed": true,
+    "zoom_method": "derive alpha/non-background bounding box, expand by fixed 10% margin, preserve aspect ratio, nearest available display scaling only; do not alter source pixels",
+    "background_for_transparency": "fixed neutral mid-gray display canvas; image bytes remain unchanged",
+    "render_order": "frozen view_01..view_26",
+    "interaction": "select among frozen static views only",
+    "source_comparison": "source remains visible beside selected frozen render",
+    "thumbnails": "all 26 frozen views may be shown as navigation"
+  },
+  "forbidden": [
+    "rerendering",
+    "interactive GLB rotation",
+    "camera/view synthesis",
+    "lighting/material changes",
+    "geometry processing",
+    "per-case manually chosen crop",
+    "case-specific enhancement",
+    "score/identity overlays"
+  ],
+  "purpose": "make already-frozen geometry visually legible without changing scientific evidence",
+  "execution_authorized": false,
+  "holdout100": "SEALED"
+}
