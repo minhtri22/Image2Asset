@@ -1,0 +1,81 @@
+{
+  "stage": "R2.10-D3-A1.5",
+  "status": "THREE_STATE_DECISION_RULES_FROZEN",
+  "governing_semantics": "contracts/r2_10_d3_a1_r2_2_semantic_binding.json",
+  "operational_definitions": "contracts/r2_10_d3_a1_operational_definitions.json",
+  "evidence_bundle": "contracts/r2_10_d3_a1_reviewer_evidence_bundle.json",
+  "procedure": [
+    "Confirm the standardized reviewer evidence bundle is complete; incomplete evidence is not labelable and must be returned to materialization QA, not assigned a utility label.",
+    "Compare the source reference against the generated neutral multiview evidence for global form and major semantic components.",
+    "Check for affirmative major-repair triggers.",
+    "If no major-repair trigger is present, assess whether remaining defects are only minor local cleanup and whether evidence is sufficient for confident auto-publish.",
+    "Apply the frozen three-state rule without consulting any candidate score, threshold, risk result, historical label, GT mesh, or GT-derived metric."
+  ],
+  "major_repair_triggers": [
+    "global form, dominant proportions, or recognizable silhouette family is materially inconsistent with the source reference",
+    "a major semantic component visible or structurally implied by the source is missing, grossly malformed, duplicated, disconnected, or attached implausibly",
+    "local geometry collapse, fusion, stretching, implosion, holes, disconnected chunks, or other deformation materially damages a major component or its structural connection",
+    "the generated multiview geometry is internally incoherent in a way that would require substantial mesh rebuilding rather than minor cleanup",
+    "the asset cannot reasonably be used as an automatic preview/generative 3D output without major geometry repair"
+  ],
+  "accept_rule": {
+    "label": "accept",
+    "required_all": [
+      "no major-repair trigger is present",
+      "global form is coherent with the source reference",
+      "major semantic components are present and plausibly arranged",
+      "any visible defect is at most minor local cleanup",
+      "the evidence is sufficient to affirm that the asset is safe for automatic preview/generative publication without major geometry repair"
+    ],
+    "notes": [
+      "accept is affirmative, not the default when reject is absent",
+      "appearance/material differences alone do not block accept under this geometry-repair target",
+      "unverifiable hidden surfaces are not compared against an imagined ground truth"
+    ]
+  },
+  "reject_rule": {
+    "label": "reject",
+    "required_any": [
+      "one or more major-repair triggers are affirmatively observed",
+      "the asset is structurally unusable for automatic preview/generative publication without major repair"
+    ],
+    "notes": [
+      "reject requires observed evidence of major geometric failure",
+      "source ambiguity or hidden-surface uncertainty alone is not sufficient for reject",
+      "appearance/material mismatch alone is not sufficient for reject"
+    ]
+  },
+  "borderline_rule": {
+    "label": "borderline",
+    "required_when": [
+      "no affirmative reject condition is established but accept cannot be defended confidently",
+      "a visible defect is more than trivial but its repair burden is uncertain or appears moderate rather than clearly major",
+      "a thin or small component is ambiguous, partially degraded, or uncertain in a way that warrants manual review/retry/fallback",
+      "source ambiguity prevents a confident accept/reject determination",
+      "hidden-surface or multiview uncertainty prevents confident auto-publish but does not establish a major failure"
+    ],
+    "interpretation": "borderline is the intended abstention state and is the mandatory default for unresolved utility uncertainty"
+  },
+  "precedence": [
+    "if affirmative major-repair evidence exists -> reject",
+    "else if every accept requirement is affirmatively satisfied -> accept",
+    "else -> borderline"
+  ],
+  "forbidden_logic": [
+    "numeric candidate-score cutoffs",
+    "DINO/XFeat/joint-score comparisons",
+    "bottleneck-based class assignment",
+    "threshold or risk-budget reasoning",
+    "GT-metric cutoffs",
+    "historical-label analogy or nearest-neighbor matching",
+    "object-identity-specific exceptions"
+  ],
+  "governance": {
+    "fresh100_case_inspection_authorized": false,
+    "label_materialization_authorized": false,
+    "threshold_selection_authorized": false,
+    "risk_budget_evaluation_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "issued_date": "2026-09-21"
+}
