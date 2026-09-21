@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D3-A3.4",
-  "status": "CONTAMINATION_RULES_FROZEN_COHORT_BINDING_PENDING",
+  "status": "CONTAMINATION_RULES_AND_EXACT_CASE_SET_FROZEN_SOURCE_HASHES_PENDING_ACQUISITION",
   "date": "2026-09-21",
   "prior_spent_cohorts": [
     "D3-A2 exact100 reviewer cohort",
@@ -22,12 +22,27 @@
     "deterministic presentation-only magnification under frozen presentation contract"
   ],
   "exact_cohort_binding": {
-    "status": "PENDING_A3_2_AVAILABILITY_PASS",
-    "identity_count_required": 10,
-    "views_per_identity_required": 10,
-    "case_count_required": 100,
+    "status": "IDENTITIES_AND_ORDERED_CASE_SET_FROZEN",
+    "cohort_lock": "contracts/r2_10_d3_a3_fresh_cohort_lock.json",
+    "identities": [
+      "051_large_clamp",
+      "052_extra_large_clamp",
+      "054_softball",
+      "055_baseball",
+      "056_tennis_ball",
+      "057_racquetball",
+      "058_golf_ball",
+      "059_chain",
+      "061_foam_brick",
+      "062_dice"
+    ],
+    "identity_count": 10,
+    "views_per_identity": 10,
+    "case_count": 100,
     "selection_rule": "first 10 reachable remaining eligible identities in canonical numeric order",
-    "manifest_sha256": null
+    "ordered_case_id_sha256": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
+    "source_manifest_sha256": null,
+    "source_hash_status": "PENDING_SELECTIVE_ACQUISITION_MUST_FREEZE_BEFORE_REVIEW"
   },
   "no_same_cohort_rescue": true,
   "d3_b_before_label_integrity_pass": false,
