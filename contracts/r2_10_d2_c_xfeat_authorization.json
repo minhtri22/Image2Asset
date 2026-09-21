@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D2-C-AUTHORIZATION",
-  "status": "AUTHORIZED_ONE_SHOT",
-  "authorized": true,
+  "status": "CONSUMED_PASS_PENDING_AUDIT",
+  "authorized": false,
   "authorization_token": "R2.10-D2-C-8ef6dbbc",
   "c0_report_sha256": "8ef6dbbc70aa5ffaff322bf2e2d795407cbc39536cd621af5930361cc571f8e1",
   "qualified_adapter_git_blob_sha": "7b7468f2ca03aa1cd333907d73887c76533cfc5e",
@@ -60,5 +60,23 @@
     "label_evaluation_authorized": false
   },
   "holdout100": "SEALED",
-  "issued_date": "2026-09-21"
+  "issued_date": "2026-09-21",
+  "consumed": {
+    "result_report_sha256": "9334aedf51548c979c8f79240723af8a45aac0cc88978478ca8b78d77235c7be",
+    "result_status": "COMPLETE",
+    "result_verdict": "D2_C_RAW_XFEAT_SCORING_PASS",
+    "pair_csv_sha256": "d9c868f04f560e6c87fc9774c5fa16dd350819c973dc11dbab4de1f27adc2df6",
+    "diagnostic_csv_sha256": "ba0b46b70fa60d3459d06aa176607389304bf2d808d979e9144c1b6f3048072a",
+    "raw_score_csv_sha256": "473b29fb8757771f6327021ed1c21b7e1ff9750209175692cdb4e700c9aef16b",
+    "provenance_json_sha256": "03177c0b343e04c79251a27223b1ec82887480c18cc1d1d1a543b4991572f2da",
+    "raw_pair_set_sha256": "29027c8699a757b5f396a60413d143f62b5a63bdbe82cd76cbb322a6f4e80dbe",
+    "raw_xfeat_score_set_sha256": "6c6746d7a542835641c9e6f021e2b6c0202689e95505098efb0d2cdcf80e2b82",
+    "case_count": 100,
+    "pair_rows": 2600,
+    "low_match_case_count": 12,
+    "score_min": 0.05117556175948297,
+    "score_max": 0.359661562043641,
+    "further_xfeat_scoring_authorized": false,
+    "independent_pair_score_audit_required": true
+  }
 }
