@@ -71,9 +71,10 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
 
 ### R2.10-D3-A1 — Operational Reviewer Rubric Lock
 
-- [ ] **A1.1 — Exact R2.2 semantic binding**
+- [x] **A1.1 — Exact R2.2 semantic binding**
   - Bind exact frozen target semantics and signal governance.
   - PASS condition: zero semantic substitution/redefinition.
+  - Result: `SEMANTIC_BINDING_PASS`; artifact `contracts/r2_10_d3_a1_r2_2_semantic_binding.json`; governing R2.2 blob `effe59ec3caba763b826503d70b4a38d20607ccd`.
 
 - [ ] **A1.2 — Bounded historical rubric recovery**
   - Search current tree + Git history for pre-existing operational review rules.
