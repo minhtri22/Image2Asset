@@ -2747,3 +2747,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Observed raw-score range `[0.3259230852127075, 0.5631062388420105]`; runtime Python 3.12.10 / Torch 2.13.0+xpu / Intel Arc 140V 16GB.
 - One-shot D2-B authorization consumed and DINO rerun disabled. No XFeat, ECDF/rank, joint score, labels, GT, threshold or holdout access occurred.
 - Opened zero-model independent score-plane audit. D2-C remains unauthorized until D2-B is formally closed after audit PASS.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-B formal close / D2-C0 compatibility qualification
+
+- Independent D2-B score-plane audit PASS: report SHA-256 `491e893e9d9ec4e07d4d15e1cc38b7976c30c2b53b46bde281db28c524285660`; 100/100 cases; 7/7 checks PASS; raw-DINO score-set SHA-256 `e8ad61f4b6f6185f191fc6756ead831c790470dd15f1ba352a75c9dee83dac88`. D2-B formally closed; DINO rerun remains disabled.
+- Direct execution of historical XFeat scripts is not scientifically valid for fresh100 because those scripts hard-code historical 120/3,120 cardinality and an >=8-match feasibility adjudication. Using that adjudication on fresh candidate data could censor low-structural-signal cases.
+- Opened D2-C0 zero-fresh/zero-model compatibility qualification. Adapter reuses historical XFeat primitives and frozen score functions, parameterizes cardinality only, and treats the historical >=8 rule as diagnostic rather than a fresh-case exclusion/failure gate.
+- C0 must reproduce archived historical 3,120 pair-derived coverage/view scores and all 120 case scores/best views before fresh XFeat can be authorized. XFeat fresh execution, ECDF/rank, joint score, labels, GT, thresholds and holdout100 remain locked.
