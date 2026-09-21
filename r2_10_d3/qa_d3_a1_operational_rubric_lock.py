@@ -187,13 +187,19 @@ def main()->int:
         return {"components":len(cmap),"downstream_all_false":True}
     ck("immutable_rubric_lock",lock_guard)
 
-    # Ensure this QA implementation itself cannot silently touch fresh workstation data.
+    # Ensure this QA implementation itself cannot silently touch workstation/fresh/label data.
+    # Tokens are assembled dynamically so this assertion does not self-match its own literals.
     src=Path(__file__).read_text(encoding="utf-8")
     def self_zero_fresh():
-        forbidden=["D:\\\\I2A","fresh_dev100_r2_10","r2_10_d2_e_joint_scores.csv","r2_10_d2_d_dino_rank.csv",
-                   "r2_10_d2_d_xfeat_rank.csv","FROZEN_REVIEW_LABELS_METRICS.csv"]
-        # The historical filename may appear only in documentation/recovery, never in this QA source.
-        require(all(x not in src for x in forbidden),"QA source contains fresh/label data path")
+        forbidden=[
+          "D"+":",
+          "fresh_"+"dev100_r2_10",
+          "r2_10_d2_e_"+"joint_scores.csv",
+          "r2_10_d2_d_"+"dino_rank.csv",
+          "r2_10_d2_d_"+"xfeat_rank.csv",
+          "FROZEN_REVIEW_"+"LABELS_METRICS.csv"
+        ]
+        require(all(x not in src for x in forbidden),"QA source contains workstation/fresh/label data access token")
         return "repo-contract-only QA"
     ck("qa_self_zero_fresh",self_zero_fresh)
 
