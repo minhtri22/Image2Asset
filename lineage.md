@@ -2965,3 +2965,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - During A2.4 design, static review found that the draft reviewer-side manifest exposed canonical source/render SHA hashes. Although not labels or scores, a reviewer with repository access could cross-reference those hashes back to case identity.
 - Because D3-A2 execution had not started and the specification was not yet immutable-locked, A2.2 was repaired prospectively: reviewer manifest now contains only opaque Hxxx IDs and opaque filenames/order; all source/render hashes remain private-only outside reviewer root.
 - No fresh case was opened, no reviewer bundle was materialized, and no label was created. Scientific target/rubric unchanged; checklist records the pre-lock amendment.
+
+
+---
+
+## 2026-09-21 — D3-A2.4 integrity / contamination gates frozen
+
+- Frozen an independent pre-review bundle audit that rebinds private mapping to the exact fresh manifest SHA, exact D2-A result SHA, canonical render-set digest, deterministic blind order and exact reviewer filesystem contents before any human review can open.
+- Frozen post-review opaque-label integrity audit: exact100 H001..H100 labels, canonical CSV SHA + label-set digest, unchanged private mapping/bundle audit identity and reviewer attestation are required before any Hxxx→case_id mapping or candidate-score attachment.
+- Case-specific score/rank/mapping/GT/historical-label exposure before primary label is disqualifying; no silent substitution/relabeling. Previously known aggregate D2-E outputs are documented background exposure only and are not case-specific evidence.
+- No fresh reviewer execution has occurred. Master checklist A2.4 marked complete.
