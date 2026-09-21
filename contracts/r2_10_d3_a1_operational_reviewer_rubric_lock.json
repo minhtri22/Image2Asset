@@ -1,0 +1,83 @@
+{
+  "stage": "R2.10-D3-A1.7",
+  "status": "RUBRIC_LOCK_FROZEN_PENDING_INDEPENDENT_ZERO_FRESH_QA",
+  "north_star_control": "docs/IMAGE2ASSET_NORTH_STAR_RETURN_PLAN.md",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "governing_r2_2": {
+    "path": "contracts/quality_gate_target_evaluation_v1.json",
+    "git_blob_sha": "effe59ec3caba763b826503d70b4a38d20607ccd",
+    "version": "QG-TARGET-EVAL-v1.0"
+  },
+  "components": [
+    {
+      "path": "contracts/r2_10_d3_a1_r2_2_semantic_binding.json",
+      "git_blob_sha": "af456d0d3c7b04fda844c4a02d5f5300fd69c7c9",
+      "role": "exact semantic binding"
+    },
+    {
+      "path": "docs/R2_10_D3_A1_HISTORICAL_RUBRIC_RECOVERY.md",
+      "git_blob_sha": "d7f1bd629ac17b0ce6abcf4118df28dd3091fcf8",
+      "role": "bounded historical recovery"
+    },
+    {
+      "path": "contracts/r2_10_d3_a1_operational_definitions.json",
+      "git_blob_sha": "8d537f6efaf0ac4ad970f061e4e991c0fe96d321",
+      "role": "missing operational definitions"
+    },
+    {
+      "path": "contracts/r2_10_d3_a1_reviewer_evidence_bundle.json",
+      "git_blob_sha": "1a7b01808be8a33f026453145118404b70163a20",
+      "role": "reviewer evidence bundle"
+    },
+    {
+      "path": "contracts/r2_10_d3_a1_decision_rules.json",
+      "git_blob_sha": "21bb9cd06910a643675b8773811bf2dcbf699028",
+      "role": "three-state decision rules"
+    },
+    {
+      "path": "contracts/r2_10_d3_a1_blinding_uncertainty.json",
+      "git_blob_sha": "7928a744e687c8465a3720039cce54815a8308aa",
+      "role": "blindness, order, uncertainty, contamination"
+    },
+    {
+      "path": "docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md",
+      "git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+      "role": "reviewer-facing frozen rubric"
+    }
+  ],
+  "invariants": {
+    "utility_semantics_redefined": false,
+    "target_scope_redefined": false,
+    "candidate_score_rule_in_rubric": false,
+    "threshold_rule_in_rubric": false,
+    "risk_budget_rule_in_rubric": false,
+    "gt_dependent_review_rule": false,
+    "object_identity_specific_exception": false,
+    "reviewer_score_blind": true,
+    "borderline_is_abstention": true,
+    "uncertainty_defaults_to_borderline": true,
+    "exact26_neutral_views": true,
+    "primary_interactive_glb_review": false,
+    "fresh100_case_inspection_performed": false,
+    "fresh_label_materialization_performed": false,
+    "label_attachment_performed": false,
+    "holdout_accessed": false
+  },
+  "aggregate_candidate_output_exposure": {
+    "orchestration_layer_seen": true,
+    "acknowledged_fields": "aggregate D2-E hashes/range/bottleneck counts were known before rubric lock",
+    "mitigation": "no rubric component contains a decision rule, defect threshold, or presentation choice derived from candidate score values, score distribution, bottleneck counts, thresholds, or fresh labels"
+  },
+  "downstream_authorization": {
+    "reviewer_bundle_materialization": false,
+    "fresh100_human_review": false,
+    "label_materialization": false,
+    "label_attachment": false,
+    "discrimination_evaluation": false,
+    "threshold_selection": false,
+    "risk_budget_evaluation": false,
+    "holdout_access": false
+  },
+  "pass_gate": "independent zero-fresh QA must PASS before D3-A1 may be formally closed or D3-A2 may be specified/authorized",
+  "issued_date": "2026-09-21"
+}
