@@ -1,0 +1,36 @@
+name: R2.10 D3-A1 Zero-Fresh Rubric QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/r2_10_d3_a1_zero_fresh_qa.yml'
+      - 'r2_10_d3/qa_d3_a1_operational_rubric_lock.py'
+      - 'r2_10_d3/test_d3_a1_zero_fresh_qa.py'
+      - 'contracts/r2_10_d3_a1_*.json'
+      - 'docs/R2_10_D3_A1_*.md'
+      - 'contracts/quality_gate_target_evaluation_v1.json'
+      - 'r2_4_b/blender/render_neutral_multiview.py'
+  workflow_dispatch:
+
+jobs:
+  zero-fresh-qa:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Contract tests
+        run: python r2_10_d3/test_d3_a1_zero_fresh_qa.py
+      - name: Independent zero-fresh QA
+        run: python r2_10_d3/qa_d3_a1_operational_rubric_lock.py --out d3_a1_zero_fresh_qa.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r2-10-d3-a1-zero-fresh-qa
+          path: d3_a1_zero_fresh_qa.json
+          if-no-files-found: error
