@@ -150,14 +150,17 @@ Execution checklist:
   - Authorization QA: `D3_A2_PHASE_M_AUTHORIZATION_QA_PASS` (13/13).
   - Human review and label validation remain false.
   - Pre-attempt compatibility repair: Windows PowerShell 5.1 `utf8NoBOM` marker-write incompatibility repaired before marker/materializer execution; repaired launcher blob `0257ef76e2a6fa0b298fcfc2c098611033d73130`; QA 14/14 PASS.
-- [ ] **A2-M.2 — Execute one-shot blinded bundle materialization**
-- [ ] **A2-B — Independent blinded-bundle integrity audit**
-- [ ] **A2-R — Explicit human-review authorization after bundle audit PASS**
+- [x] **A2-M.2 — Execute one-shot blinded bundle materialization**
+  - Result: `D3_A2_BLINDED_BUNDLE_MATERIALIZATION_PASS`; exact100 × exact26; Phase-M marker SHA-256 `2ff3b3905e653b65bb39838197916bde5c5ef2b12d1d2b1e0f15db7c78d87134`.
+- [x] **A2-B — Independent blinded-bundle integrity audit**
+  - Result: `D3_A2_BLINDED_BUNDLE_INTEGRITY_AUDIT_PASS`; workstation report SHA-256 `f73838e2989db0e0484b9b397e621ee1e832b534194451c50e403903b43f6ce8`; reviewer bundle-set SHA-256 `068aebadd2e9a52445e6ff5cf11fdf395ff4438192eaf6d568d6270d9574dee0`.
+- [x] **A2-R — Explicit human-review authorization after bundle audit PASS**
+  - Token: `R2.10-D3-A2-R-f73838e2`; human review true; label validation/mapping/discrimination/threshold/risk/holdout remain false.
 
-Execution checklist (blocked until A2.7 authorization):
+Phase-R execution checklist:
 
-- [ ] Freeze deterministic reviewer presentation order independent of all candidate scores.
-- [ ] Materialize reviewer-facing evidence bundles only.
+- [x] Freeze deterministic reviewer presentation order independent of all candidate scores.
+- [x] Materialize reviewer-facing evidence bundles only.
 - [ ] Collect exactly 100 blinded `accept / borderline / reject` labels under locked rubric.
 - [ ] No candidate score attachment during review.
 - [ ] Independent label-integrity audit.
@@ -210,14 +213,20 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A1` specification-only work.
+`R2.10-D3-A2 Phase R` — one primary blinded human review of H001..H100 under the frozen D3-A1 rubric.
 
-Not authorized:
+Authorization token:
 
-- fresh100 human review;
-- fresh-label creation;
-- label attachment;
+`R2.10-D3-A2-R-f73838e2`
+
+Still not authorized:
+
+- label validation/canonicalization before primary review completion;
+- Hxxx→case_id mapping or private-mapping disclosure to the reviewer;
+- candidate score/rank/joint-score attachment;
 - discrimination evaluation;
 - threshold selection;
 - product-risk evaluation;
 - holdout access.
+
+After all 100 opaque labels are complete, stop before Phase L until the label-freeze/attestation/integrity gate is explicitly opened.
