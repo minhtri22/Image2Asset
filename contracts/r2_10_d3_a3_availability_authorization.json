@@ -1,0 +1,40 @@
+{
+  "stage": "R2.10-D3-A3-AVAILABILITY-AUTHORIZATION",
+  "status": "AUTHORIZED_NETWORK_PROBE_ONLY",
+  "authorized": true,
+  "date": "2026-09-21",
+  "scope": "A3.2 canonical Berkeley RGB-D archive reachability/size probe for exactly 13 remaining eligible identities",
+  "runner": "r2_10_d3/audit_d3_a3_fresh_cohort_availability.py",
+  "tests": "r2_10_d3/test_d3_a3_fresh_cohort_availability.py",
+  "launcher": "RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1",
+  "allowed": [
+    "HTTP HEAD to exact canonical archive URLs",
+    "GET Range bytes=0-0 only when HEAD fails",
+    "record HTTP status/final URL/content length",
+    "record local free disk space",
+    "write availability audit JSON"
+  ],
+  "forbidden": [
+    "archive download beyond one-byte fallback",
+    "archive listing/extraction",
+    "image inspection",
+    "RGBA materialization",
+    "reconstruction",
+    "scoring",
+    "review label access",
+    "private mapping access",
+    "GT utility access",
+    "holdout access"
+  ],
+  "downstream": {
+    "fresh_cohort_materialization_authorized": false,
+    "reconstruction_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "label_validation_authorized": false,
+    "d3_b_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "success_verdict": "D3_A3_FRESH_COHORT_AVAILABILITY_PASS",
+  "failure_verdict": "D3_A3_FRESH_COHORT_AVAILABILITY_INSUFFICIENT"
+}
