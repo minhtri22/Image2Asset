@@ -129,7 +129,8 @@ A1.8 PASS. **Specification-only until a separate D3-A2 authorization gate opens 
 - [x] **A2.1 — Bind exact audited inputs**
   - D3-A1 rubric/QA, source RGBA manifest, D2-A render set, exact100/exact26 identities bound by hash.
   - Result: `D3_A2_INPUT_BINDING_PASS`; artifact `contracts/r2_10_d3_a2_input_binding.json`.
-- [ ] **A2.2 — Freeze blinded reviewer-bundle materialization specification**
+- [x] **A2.2 — Freeze blinded reviewer-bundle materialization specification**
+  - Result: `BLINDED_BUNDLE_MATERIALIZATION_SPEC_FROZEN`; exact100/exact26 copy-only materializer; reviewer/private roots disjoint; no execution without separate authorization.
 - [ ] **A2.3 — Freeze label-collection schema/procedure**
 - [ ] **A2.4 — Freeze bundle/label integrity + contamination gates**
 - [ ] **A2.5 — Assemble immutable D3-A2 specification lock**
