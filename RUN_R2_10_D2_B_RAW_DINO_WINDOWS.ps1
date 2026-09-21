@@ -11,6 +11,7 @@ $runner=Join-Path $root "r2_10_d2\run_d2_b_raw_dino.py"
 $tests=Join-Path $root "r2_10_d2\test_d2_b_raw_dino.py"
 $auth=Join-Path $root "contracts\r2_10_d2_b_dino_authorization.json"
 $audit=Join-Path $root "r2_10_d2_a_integrity_audit.json"
+$contract=Join-Path $root "contracts\r2_10_d2_label_free_scoring_freeze.json"
 $renderResult=Join-Path $root "r2_10_d2_a_render_result.json"
 $outcsv=Join-Path $root "r2_10_d2_b_dino_raw_scores.csv"
 $out=Join-Path $root "r2_10_d2_b_dino_result.json"
@@ -25,7 +26,7 @@ if($LASTEXITCODE -ne 0){throw "D2-B tests FAIL rc=$LASTEXITCODE"}
 
 Write-Host "=== R2.10-D2-B ONE-SHOT raw DINO scoring ===" -ForegroundColor Cyan
 Write-Host "Exact fresh100 sources + audited 2600-render set + pinned DINO. No XFeat/ECDF/joint score/labels/GT/holdout."
-& $Python $runner --authorization $auth --d2-a-audit $audit --d2-a-result $renderResult --fresh-manifest $FreshManifest --render-root $RenderRoot --dino-model-dir $DinoModelDir --python $Python --staging-root $StagingRoot --out-csv $outcsv --out $out
+& $Python $runner --authorization $auth --d2-a-audit $audit --d2-contract $contract --d2-a-result $renderResult --fresh-manifest $FreshManifest --render-root $RenderRoot --dino-model-dir $DinoModelDir --python $Python --staging-root $StagingRoot --out-csv $outcsv --out $out
 $rc=$LASTEXITCODE
 if(Test-Path -LiteralPath $out){
   Write-Host ("Report: " + $out)
