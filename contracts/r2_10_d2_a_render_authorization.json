@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D2-A-AUTHORIZATION",
-  "status": "CONSUMED_PASS_PENDING_AUDIT",
+  "status": "CONSUMED_PASS_AUDIT_VERIFIED_CLOSED",
   "authorized": false,
   "authorization_token": "R2.10-D2-A-ff8609c0",
   "preflight_report_sha256": "ff8609c04d3775d4b1f6f42f8625cf064e6fd528dd653e48b7e75e9aa805e0f4",
@@ -55,6 +55,9 @@
     "render_total_bytes": 48600390,
     "wrapper_return_code_anomaly": "POST_RESULT_RETURN_CODE_ANOMALY",
     "further_rendering_authorized": false,
-    "independent_integrity_audit_required": true
+    "independent_integrity_audit_required": true,
+    "integrity_audit_report_sha256": "60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d",
+    "integrity_audit_verdict": "D2_A_INDEPENDENT_RENDER_INTEGRITY_AUDIT_PASS",
+    "d2_a_formally_closed": true
   }
 }
