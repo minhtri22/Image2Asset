@@ -102,8 +102,10 @@ $prepDiff = @($prepDiffRaw | Where-Object { $_ })
 $unexpectedPrep = @($prepDiff | Where-Object { $_ -notin $AllowedPrepFiles })
 if ($unexpectedPrep.Count -ne 0) { throw "Unexpected changes after scientific checkpoint: $($unexpectedPrep -join ', ')" }
 
-if (-not (& git diff --quiet)) { throw "Tracked unstaged modifications exist. Commit/stash them before migration." }
-if (-not (& git diff --cached --quiet)) { throw "Tracked staged modifications exist. Commit/stash them before migration." }
+& git diff --quiet
+if ($LASTEXITCODE -ne 0) { throw "Tracked unstaged modifications exist. Commit/stash them before migration." }
+& git diff --cached --quiet
+if ($LASTEXITCODE -ne 0) { throw "Tracked staged modifications exist. Commit/stash them before migration." }
 
 $untracked = @(Get-UntrackedTopEntries)
 $legacyLocalEntries = @($untracked | Where-Object { Test-LegacyLocalEntry $_ })
