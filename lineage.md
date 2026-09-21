@@ -2890,3 +2890,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Primary review is standardized and non-interactive: source reference + deterministic 26-view presentation, opaque review ID only. Object/case identity, scores/ranks, bottleneck, thresholds, risk results, historical labels and GT/oracle evidence are forbidden.
 - Appearance/material fidelity is not the primary target; review is anchored to geometry repair burden under the R2.2 reconstruction-quality scope.
 - Bundle materialization and fresh100 inspection remain unauthorized. Master checklist A1.4 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A1.5 three-state reviewer decision rules frozen
+
+- Frozen reviewer precedence under unchanged R2.2 semantics: affirmative major geometry-repair evidence → `reject`; otherwise, all publish-safe requirements affirmatively satisfied → `accept`; all unresolved intermediate/uncertain cases → `borderline` abstention.
+- Major-repair triggers cover global-form failure, missing/grossly malformed major components, material local collapse/disconnection and internally incoherent geometry requiring substantial mesh rebuilding.
+- Source ambiguity or hidden-surface uncertainty alone cannot cause reject; appearance/material mismatch alone cannot cause reject. Accept is affirmative rather than the default absence of reject.
+- Candidate scores/ranks, bottleneck, thresholds/risk, GT metrics, historical-label analogy and object-specific exceptions are forbidden. Fresh100 remains unopened. Master checklist A1.5 marked complete.
