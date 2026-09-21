@@ -762,8 +762,10 @@ exit $LASTEXITCODE
         [Environment]::NewLine
     )
 
-    Invoke-Git add -A
-    Invoke-Git commit -m "governance: migrate repository to REPO-GOV-V2 layout"
+    & git add -A
+    if ($LASTEXITCODE -ne 0) { throw "git add -A failed." }
+    & git commit -m "governance: migrate repository to REPO-GOV-V2 layout"
+    if ($LASTEXITCODE -ne 0) { throw "git commit failed." }
 
     $migrationCommit = Git-Text rev-parse HEAD
 
@@ -780,7 +782,8 @@ exit $LASTEXITCODE
     Write-Host "Main remains untouched until review and merge."
 
     if ($Push) {
-        Invoke-Git push -u origin $BranchName
+        & git push -u origin $BranchName
+        if ($LASTEXITCODE -ne 0) { throw "git push failed." }
         Write-Host "Migration branch pushed to origin."
     }
 }
