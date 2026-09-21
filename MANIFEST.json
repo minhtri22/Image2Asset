@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D3-A",
-  "current_protocol": "specification-only fresh-development label-protocol recovery/freeze gate; no fresh case review or label access",
+  "current_stage": "R2.10-D3-A1",
+  "current_protocol": "operational reviewer rubric lock under exact R2.2 utility semantics; zero fresh-case access",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_E_FORMALLY_CLOSED_D3_A_LABEL_PROTOCOL_RECOVERY_REQUIRED",
+  "status": "R2_10_D3_A1_SEMANTIC_BINDING_PASS_RECOVERY_NEXT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "recover a pre-existing accept/borderline/reject operational rubric predating R2.10, or freeze a new prospective rubric before inspecting fresh100 cases/scores; no workstation evaluation run is authorized",
+  "next_action": "bounded historical operational-rubric recovery only; no fresh100 review/labels",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,7 +1423,7 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A_LABEL_PROTOCOL_RECOVERY_REQUIRED",
+    "status": "D3_A1_SEMANTIC_BINDING_PASS_RECOVERY_NEXT",
     "stage": "R2.10-D3-A",
     "specification_only": true,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
@@ -1437,6 +1437,9 @@
     "discrimination_evaluation_authorized": false,
     "threshold_selection_authorized": false,
     "risk_budget_evaluation_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "d3_a1_semantic_binding": "contracts/r2_10_d3_a1_r2_2_semantic_binding.json",
+    "governing_r2_2_blob_sha": "effe59ec3caba763b826503d70b4a38d20607ccd",
+    "utility_target_redefinition_authorized": false
   }
 }
