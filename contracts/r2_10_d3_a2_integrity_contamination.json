@@ -1,0 +1,68 @@
+{
+  "stage": "R2.10-D3-A2.4",
+  "status": "INTEGRITY_CONTAMINATION_GATES_FROZEN",
+  "pre_review_bundle_audit": {
+    "required_verdict": "D3_A2_BLINDED_BUNDLE_INTEGRITY_AUDIT_PASS",
+    "verifies": [
+      "exact H001..H100 directories and opaque reviewer manifest",
+      "each case has source.png + view_01..view_26.png + index.html only",
+      "reviewer/private roots disjoint",
+      "private mapping exact100 and blind-order identity",
+      "reviewer copies byte-match private canonical hashes",
+      "reviewer text/filenames contain no case_id/object_id/dataset identifiers or canonical hashes",
+      "HTML contains no network URLs/scripts",
+      "private mapping digest and reviewer bundle digest frozen"
+    ],
+    "human_review_before_pass": false
+  },
+  "reviewer_attestation": {
+    "required_after_review": true,
+    "fields": {
+      "rubric_git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+      "bundle_integrity_report_sha256": "<exact pre-review audit report SHA>",
+      "completed_primary_pass": true,
+      "case_specific_candidate_score_or_rank_seen": false,
+      "private_mapping_accessed": false,
+      "gt_or_historical_label_seen": false,
+      "post_hoc_relabeling_for_candidate_performance": false,
+      "aggregate_d2e_outputs_previously_known": true
+    },
+    "interpretation": "aggregate study-level exposure is documented and not equivalent to case-specific contamination; case-specific exposure is disqualifying"
+  },
+  "contamination": {
+    "fatal_case_specific": [
+      "candidate raw/rank/joint score linked to Hxxx or underlying case before primary label",
+      "Hxxx↔case_id private mapping accessed before primary labels frozen",
+      "GT mesh/GT metric linked to review case before primary label",
+      "historical review label linked to review case before primary label",
+      "case-specific threshold/risk outcome linked before primary label"
+    ],
+    "exact100_rule": "any contaminated case prevents exact100 D3-A2 label-integrity PASS; no silent substitution/relabeling",
+    "nonfatal_documented_background": [
+      "previously known aggregate D2-E hashes/range/bottleneck counts without case mapping",
+      "reviewer's unavoidable visual recognition of object category from source image"
+    ]
+  },
+  "post_review_label_audit": {
+    "required_verdict": "D3_A2_OPAQUE_LABEL_INTEGRITY_AUDIT_PASS",
+    "verifies": [
+      "canonical primary CSV exact100 H001..H100",
+      "labels only accept/borderline/reject",
+      "canonical label-set SHA",
+      "bundle audit identity unchanged",
+      "private mapping identity unchanged",
+      "reviewer attestation no case-specific contamination",
+      "no mapping join or score attachment performed"
+    ],
+    "mapping_join_before_pass": false,
+    "discrimination_before_pass": false
+  },
+  "current_authorization": {
+    "bundle_materialization": false,
+    "human_review": false,
+    "label_materialization": false,
+    "mapping_join": false,
+    "evaluation": false
+  },
+  "issued_date": "2026-09-21"
+}
