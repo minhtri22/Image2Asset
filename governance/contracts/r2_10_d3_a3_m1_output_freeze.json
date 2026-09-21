@@ -1,0 +1,40 @@
+{
+  "stage": "R2.10-D3-A3-M1-OUTPUT-FREEZE",
+  "status": "FROZEN_PENDING_INDEPENDENT_INTEGRITY_AUDIT",
+  "date": "2026-09-22",
+  "materialization_verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
+  "materialization_result": {
+    "sha256": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
+    "repo_path": "evidence/r2_10/d3/a3/m1_materialization_result.json",
+    "git_blob_sha": "2d49f53251110ce1860ac9d262e6917abc4c3f74"
+  },
+  "output_manifest": {
+    "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\manifest.json",
+    "sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+    "exact_case_count": 100,
+    "exact_png_count": 100
+  },
+  "attempt_marker_sha256": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689",
+  "source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+  "observed_execution": {
+    "source_hash_mismatches": 0,
+    "degenerate_masks": [],
+    "reopen_mismatch_pixels": 0,
+    "reconstruction_performed": false,
+    "neutral_rendering_performed": false,
+    "scoring_performed": false,
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "holdout_accessed": false
+  },
+  "exact100_output_hashes_bound_by_manifest_sha256": true,
+  "independent_integrity_audit_required": true,
+  "downstream": {
+    "reconstruction_authorized": false,
+    "rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "d3_b_authorized": false
+  },
+  "holdout100": "SEALED"
+}

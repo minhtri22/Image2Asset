@@ -1,10 +1,10 @@
 {
   "stage": "R2.10-D3-A3-M1",
-  "status": "AUTHORIZED_RGBA_MATERIALIZATION_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_PASS",
+  "authorized": false,
   "date": "2026-09-22",
   "required_prior_verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS",
-  "rgba_materialization_authorized": true,
+  "rgba_materialization_authorized": false,
   "reconstruction_authorized": false,
   "rendering_authorized": false,
   "scoring_authorized": false,
@@ -40,5 +40,16 @@
   "deterministic_resume_allowed": true,
   "resume_rule": "same authorization token, same frozen bindings, same source manifest; completed result may not be rerun",
   "success_verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
-  "next_if_pass": "freeze exact100 RGBA hashes and run an independent M1 byte/pixel integrity audit before any reconstruction authorization"
+  "next_if_pass": "independent exact100 RGBA byte/pixel integrity audit against the frozen M1 manifest hash",
+  "execution_result": {
+    "verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
+    "result_sha256": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
+    "manifest_sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+    "attempt_marker_sha256": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689",
+    "case_count": 100,
+    "png_count": 100,
+    "source_hash_mismatches": 0,
+    "degenerate_masks": [],
+    "reopen_mismatch_pixels": 0
+  }
 }

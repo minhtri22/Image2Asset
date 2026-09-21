@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M1_RGBA_MATERIALIZATION_AUTHORIZED",
+  "status": "D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "execute authorized exact100 M1 RGBA materialization and stop after PASS/FAIL artifact",
-  "next_scientific_gate": "R2.10-D3-A3-M1",
-  "scientific_execution_authorized": true,
+  "next_governance_action": "run independent exact100 M1 output byte/pixel integrity audit and stop",
+  "next_scientific_gate": "R2.10-D3-A3-M1-INTEGRITY",
+  "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,18 +26,18 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "exact100 RGBA materialization only",
-  "authorization_token": "R2.10-D3-A3-M1-E-a4f5a915",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m1_materialize_rgba.ps1",
+  "authorized_scope": "machine-only exact100 M1 output byte/pixel integrity audit",
+  "authorization_token": "R2.10-D3-A3-M1I-03a451c6",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m1_output_integrity_audit.ps1",
   "downstream_authorized": {
-    "rgba_materialization": true,
+    "rgba_materialization": false,
     "reconstruction": false,
     "rendering": false,
     "scoring": false,
     "review": false,
     "d3_b": false
   },
-  "governance_audit_authorized": false,
+  "governance_audit_authorized": true,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -56,5 +56,14 @@
     "checks_passed": 7,
     "checks_failed": 0,
     "repair_contract": "governance/contracts/r2_10_d3_a3_m1_qa_repair.json"
+  },
+  "m1_materialization": {
+    "status": "COMPLETE_PASS_AUTHORIZATION_CONSUMED",
+    "verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
+    "result_sha256": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
+    "manifest_sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+    "attempt_marker_sha256": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689",
+    "case_count": 100,
+    "png_count": 100
   }
 }

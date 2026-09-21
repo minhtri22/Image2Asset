@@ -1,0 +1,69 @@
+{
+  "stage": "R2.10-D3-A3-M1-INTEGRITY",
+  "status": "AUTHORIZED_M1_OUTPUT_INTEGRITY_AUDIT_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M1I-03a451c6",
+  "purpose": "Independently re-verify the exact100 RGBA output against frozen M0 source bytes, frozen transform semantics, frozen M1 manifest hash, and exact output PNG bytes.",
+  "scope": "Machine-only byte/pixel audit. Decode source RGB/PBM and generated RGBA PNGs for deterministic comparison; no visual review or downstream model execution.",
+  "frozen_observations": {
+    "materialization_result_sha256": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
+    "materialization_manifest_sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+    "attempt_marker_sha256": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689",
+    "source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+    "case_count": 100,
+    "png_count": 100
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/m1_materialization_result.json": "2d49f53251110ce1860ac9d262e6917abc4c3f74",
+    "governance/contracts/r2_10_d3_a3_m1_output_freeze.json": "998ed43d583eb761735bc082d1dd85effbb6cf94",
+    "governance/contracts/r2_10_d3_a3_m1_execution_authorization.json": "1972062f7b411421480111df338a5d2d034769eb",
+    "evidence/r2_10/d3/a3/m0_source_hash_manifest.json": "3f39fd17cfd71fc1e0f5258f68c5ec2c78c706d0",
+    "governance/contracts/r2_10_d3_a3_m1_rgba_materialization.json": "e813f9aa5aebca17bf1466dc150c813bfa79fc26",
+    "research/current/r2_10_d3_a3/src/materialize_d3_a3_m1_rgba.py": "c4439755b746f0f72b67d30a3cb4ec67aaf426f7",
+    "research/current/r2_10_d3_a3/src/audit_d3_a3_m1_output_integrity.py": "fd022243858c865e19023e788e2a6fc468c58dd1"
+  },
+  "expected_local": {
+    "dataset_root": "D:\\I2A\\r2-ycb",
+    "run_root": "D:\\I2A\\r2_10_d3_a3_m1",
+    "materialization_result": "D:\\I2A\\r2_10_d3_a3_m1\\materialization_result.json",
+    "materialization_manifest": "D:\\I2A\\r2_10_d3_a3_m1\\manifest.json",
+    "attempt_marker": "D:\\I2A\\r2_10_d3_a3_m1\\attempt_started.json",
+    "audit_out": "D:\\I2A\\r2_10_d3_a3_m1\\m1_integrity_audit.json",
+    "inventory_out": "D:\\I2A\\r2_10_d3_a3_m1\\m1_output_hash_inventory.json"
+  },
+  "allowed": [
+    "read exact frozen M0 source files",
+    "decode exact source RGB/PBM by machine",
+    "read exact generated M1 PNGs",
+    "decode generated PNGs by machine",
+    "recompute exact RGBA pixels",
+    "rehash source/output bytes",
+    "write audit and hash-inventory JSON"
+  ],
+  "forbidden": [
+    "network access or source reacquisition",
+    "source/output mutation",
+    "cohort/view substitution",
+    "human or assistant visual inspection",
+    "reconstruction",
+    "neutral rendering",
+    "candidate scoring",
+    "review/labeling",
+    "threshold/risk evaluation",
+    "D3-B",
+    "holdout access"
+  ],
+  "downstream": {
+    "reconstruction_authorized": false,
+    "rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "d3_b_authorized": false
+  },
+  "success_verdict": "D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_PASS",
+  "next_if_pass": "commit exact100 output hash inventory, formal-close M1, then specify reconstruction as a separate frozen stage before any execution",
+  "holdout100": "SEALED",
+  "launcher": "ops/windows/r2_10_d3_a3/m1_output_integrity_audit.ps1",
+  "launcher_git_blob_sha": "0ab3dc31c5b7953cbe4d9726e09710312bf0e19b"
+}

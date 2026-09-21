@@ -215,12 +215,19 @@ Phase-R execution checklist:
   - Rerun PASS: `D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS`; 9 pytest tests PASS and 7/7 QA checks PASS.
   - First-attempt false positive is preserved separately; no M1 runner/transform/science change was made.
   - No fresh image decode/materialization/reconstruction/scoring/review/holdout access occurred during QA.
-- [ ] **A3.9 — Separate M1 RGBA materialization execution**
-  - AUTHORIZED now: exact100 RGBA materialization only.
-  - Token: `R2.10-D3-A3-M1-E-a4f5a915`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m1_materialize_rgba.ps1`.
-  - Reconstruction/rendering/scoring/review remain CLOSED.
-  - After PASS: freeze exact100 RGBA output hashes and run independent M1 integrity audit before any reconstruction authorization.
+- [x] **A3.9 — Separate M1 RGBA materialization execution**
+  - PASS: `D3_A3_M1_RGBA_MATERIALIZATION_PASS`.
+  - Exact100 cases and 100 PNG outputs.
+  - Result SHA-256: `03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399`.
+  - Frozen output-manifest SHA-256: `78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a`.
+  - Zero source-hash mismatches, degenerate masks, and reopen mismatch pixels.
+  - M1 materialization authorization is consumed and closed.
+- [ ] **A3.10 — Independent M1 output byte/pixel integrity audit**
+  - AUTHORIZED now: machine-only exact100 source/output rehash + pixel recomputation.
+  - Token: `R2.10-D3-A3-M1I-03a451c6`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m1_output_integrity_audit.ps1`.
+  - Human/assistant visual review remains forbidden; reconstruction/rendering/scoring/review remain CLOSED.
+  - After PASS: commit exact100 output-hash inventory and formal-close M1 before any reconstruction specification/authorization.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -269,25 +276,19 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M1` **RGBA materialization only**.
+`R2.10-D3-A3-M1-INTEGRITY` **machine-only output byte/pixel integrity audit**.
 
 Authorization token:
 
-`R2.10-D3-A3-M1-E-a4f5a915`
+`R2.10-D3-A3-M1I-03a451c6`
 
-Allowed:
-
-- decode the exact frozen D3-A3 fresh100 RGB/PBM source files;
-- re-verify all 200 source byte hashes;
-- apply only the frozen historically qualified RGBA transform;
-- write exactly 100 RGBA PNGs;
-- reopen and require pixel-exact equality;
-- write M1 manifest/result artifacts.
+Allowed: rehash exact frozen source/output bytes; machine-decode exact RGB/PBM and generated RGBA PNGs; recompute the frozen RGBA transform; emit an audit JSON and exact100 output-hash inventory.
 
 Not authorized:
 
-- source/cohort/view substitution;
-- network reacquisition;
+- network/source reacquisition;
+- source/output mutation or substitution;
+- human or assistant visual inspection;
 - reconstruction;
 - neutral rendering;
 - candidate scoring;
@@ -296,6 +297,6 @@ Not authorized:
 - threshold/product-risk evaluation;
 - holdout access.
 
-After `D3_A3_M1_RGBA_MATERIALIZATION_PASS`, STOP. Next gate: freeze exact100 RGBA hashes + independent M1 integrity audit.
+Only `D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_PASS` can formal-close M1 and allow a separate reconstruction specification gate.
 
 `holdout100 = SEALED`.

@@ -1,0 +1,19 @@
+{
+  "stage": "R2.10-D3-A3-M1",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
+  "case_count": 100,
+  "png_count": 100,
+  "manifest": "D:\\I2A\\r2_10_d3_a3_m1\\manifest.json",
+  "manifest_sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+  "source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+  "source_hash_mismatches": 0,
+  "degenerate_masks": [],
+  "reopen_mismatch_pixels": 0,
+  "reconstruction_performed": false,
+  "neutral_rendering_performed": false,
+  "scoring_performed": false,
+  "review_labels_accessed": false,
+  "gt_utility_metrics_accessed": false,
+  "holdout_accessed": false
+}
