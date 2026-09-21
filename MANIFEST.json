@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D3-A2-SPEC",
-  "current_protocol": "blinded reviewer-bundle materialization + label-collection specification only; no fresh case exposure",
+  "current_stage": "R2.10-D3-A2-AUTHORIZATION",
+  "current_protocol": "D3-A2 specification formally closed; phased execution gate exists but is closed",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D3_A2_SPEC_LOCK_FROZEN_ZERO_REVIEW_QA_NEXT",
+  "status": "R2_10_D3_A2_SPEC_FORMALLY_CLOSED_READY_NOT_AUTHORIZED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "independent zero-review QA of exact D3-A2 specification lock; no fresh reviewer execution",
+  "next_action": "explicitly authorize D3-A2 Phase M bundle materialization only; keep human review and labels unauthorized",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,7 +1423,7 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A2_SPEC_LOCK_FROZEN_ZERO_REVIEW_QA_NEXT",
+    "status": "D3_A2_SPEC_FORMALLY_CLOSED_READY_NOT_AUTHORIZED",
     "stage": "R2.10-D3-A",
     "specification_only": true,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
@@ -1464,6 +1464,12 @@
     "d3_a2_integrity_contract": "contracts/r2_10_d3_a2_integrity_contamination.json",
     "d3_a2_protocol": "docs/R2_10_D3_A2_BLINDED_REVIEW_PROTOCOL.md",
     "d3_a2_protocol_git_blob_sha": "9d4dbe57973cb1e3761b3c1f70c677024173d312",
-    "d3_a2_spec_lock": "contracts/r2_10_d3_a2_spec_lock.json"
+    "d3_a2_spec_lock": "contracts/r2_10_d3_a2_spec_lock.json",
+    "d3_a2_spec_formally_closed": true,
+    "d3_a2_zero_review_qa": "evidence/r2_10_d3_a2_spec_zero_review_qa.json",
+    "d3_a2_zero_review_qa_git_blob_sha": "51bb46dd15a42029134ba2f7b6557497479a0e31",
+    "d3_a2_zero_review_qa_verdict": "D3_A2_SPEC_ZERO_REVIEW_QA_PASS",
+    "d3_a2_authorization_gate": "contracts/r2_10_d3_a2_review_authorization.json",
+    "d3_a2_authorization_gate_git_blob_sha": "df2d5d7964002d4dd00600bf5a872178d7341ca3"
   }
 }
