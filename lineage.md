@@ -2938,3 +2938,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Bound D3-A2 prospectively to D3-A1 reviewer rubric blob `7fcf162f106542777aeb7b6f89411223c26e1f13` and zero-fresh QA blob `b5f511bd5e8cfceeecdbd2ae3b291a0eddcd979f`.
 - Bound reviewer source evidence to formal-closed fresh RGBA manifest SHA-256 `706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7` and neutral render set SHA-256 `07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e` (100 cases × 26 views = 2,600 PNGs).
 - Scores/ranks/bottleneck/threshold/risk/historical labels/GT/holdout remain forbidden inputs. No source case opened and no reviewer bundle materialized. Master checklist A2.1 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A2.2 blinded reviewer-bundle materialization spec frozen
+
+- Frozen copy-only reviewer bundle spec and fail-closed implementation: exact fresh manifest SHA, exact D2-A result SHA, exact 100 cases, exact 26 frozen render views and canonical render-set digest must verify before output.
+- Reviewer root contains only opaque Hxxx directories, source.png, view_01..view_26 and static local HTML; private case mapping/provenance is written to a separate disjoint root and must not be exposed to the reviewer.
+- No rerendering, scoring, ECDF/joint access, labels, GT, thresholds/risk or holdout are permitted. Implementation requires a future separate D3-A2 authorization token and is not executable under current governance. Master checklist A2.2 marked complete.
