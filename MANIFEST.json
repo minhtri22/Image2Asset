@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D3-A1",
-  "current_protocol": "operational reviewer rubric lock formally closed; D3-A2 specification eligible only",
+  "current_stage": "R2.10-D3-A2-SPEC",
+  "current_protocol": "blinded reviewer-bundle materialization + label-collection specification only; no fresh case exposure",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D3_A1_FORMALLY_CLOSED_RUBRIC_LOCK_PASS",
+  "status": "R2_10_D3_A2_INPUT_BINDING_PASS_BUNDLE_SPEC_NEXT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "design and independently QA R2.10-D3-A2 blinded reviewer-bundle materialization + label collection protocol before any fresh100 case is shown",
+  "next_action": "freeze blinded reviewer-bundle materialization specification; execution remains unauthorized",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,7 +1423,7 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A1_FORMALLY_CLOSED_RUBRIC_LOCK_PASS",
+    "status": "D3_A2_INPUT_BINDING_PASS_BUNDLE_SPEC_NEXT",
     "stage": "R2.10-D3-A",
     "specification_only": true,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
@@ -1455,6 +1455,8 @@
     "d3_a1_zero_fresh_qa_git_blob_sha": "b5f511bd5e8cfceeecdbd2ae3b291a0eddcd979f",
     "d3_a1_verdict": "D3_A1_OPERATIONAL_REVIEWER_RUBRIC_LOCK_PASS",
     "d3_a2_specification_eligible": true,
-    "reviewer_bundle_materialization_authorized": false
+    "reviewer_bundle_materialization_authorized": false,
+    "d3_a2_input_binding": "contracts/r2_10_d3_a2_input_binding.json",
+    "d3_a2_execution_authorized": false
   }
 }
