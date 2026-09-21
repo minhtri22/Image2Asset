@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A2-AUTHORIZATION",
-  "status": "AUTHORIZED_PHASE_R_HUMAN_REVIEW",
-  "authorized": true,
+  "status": "STOPPED_D3_A2_REVIEW_CONTAMINATION",
+  "authorized": false,
   "spec_lock_git_blob_sha": "a4fab259fd9a0a626ed8e66f5a2760994dbdc928",
   "protocol_git_blob_sha": "9d4dbe57973cb1e3761b3c1f70c677024173d312",
   "zero_review_qa_git_blob_sha": "51bb46dd15a42029134ba2f7b6557497479a0e31",
@@ -9,7 +9,7 @@
   "authorization_token": "R2.10-D3-A2-R-f73838e2",
   "phases": {
     "bundle_materialization_authorized": false,
-    "human_review_authorized": true,
+    "human_review_authorized": false,
     "label_validation_authorized": false
   },
   "transition_rules": [
@@ -95,7 +95,7 @@
     "network_content": false
   },
   "phase_r": {
-    "status": "AUTHORIZED_PRIMARY_BLINDED_HUMAN_REVIEW",
+    "status": "STOPPED_CONTAMINATED",
     "authorization_token": "R2.10-D3-A2-R-f73838e2",
     "reviewer_root": "D:\\I2A\\r2_10_d3_a2_review_bundle",
     "exact_review_ids": "H001..H100",
@@ -119,6 +119,37 @@
     "threshold_selection_authorized": false,
     "risk_budget_evaluation_authorized": false,
     "holdout100": "SEALED",
-    "next_gate_after_complete_review": "Phase L opaque-label freeze + reviewer attestation + independent D3_A2_OPAQUE_LABEL_INTEGRITY_AUDIT_PASS"
+    "next_gate_after_complete_review": "Phase L opaque-label freeze + reviewer attestation + independent D3_A2_OPAQUE_LABEL_INTEGRITY_AUDIT_PASS",
+    "human_primary_completion_valid": false,
+    "contamination_verdict": "D3_A2_EXACT100_PRIMARY_REVIEW_INVALIDATED_BY_CASE_SPECIFIC_CROSS_REVIEW_EXPOSURE",
+    "contaminated_review_ids": "at least H001..H020",
+    "diagnostic_assistant_review": {
+      "path": "evidence/r2_10_d3_a2_assistant_review_diagnostic.csv",
+      "git_blob_sha": "627e1547530e254c6519c3e553ab9c77a1a5347c",
+      "role": "DIAGNOSTIC_ONLY_NOT_CANONICAL_PRIMARY",
+      "label_counts": {
+        "accept": 7,
+        "borderline": 17,
+        "reject": 76
+      },
+      "raw_csv_sha256": "27d8f7146d8b99548c786b4cc8b62d01e453d6bfbc6b8f7c54f2ad09dab20e38",
+      "label_set_sha256": "6f1faed4f9381b05b6a320d5b07622f5e779f8d70c4fbfdf9572e806aafdf72d"
+    }
+  },
+  "contamination_adjudication": {
+    "evidence_path": "evidence/r2_10_d3_a2_review_contamination_adjudication.json",
+    "evidence_git_blob_sha": "c5a86d40937bebb5405cd8122a4ae59edee8fda5",
+    "formal_stop_path": "docs/R2_10_D3_A2_REVIEW_CONTAMINATION_FORMAL_STOP.md",
+    "formal_stop_git_blob_sha": "a8459eea81df83db6df32c7cc7d1eccb7476e3b9",
+    "phase_l_authorized": false,
+    "d3_b_authorized": false
+  },
+  "next_program": {
+    "stage": "R2.10-D3-A3",
+    "status": "SPECIFICATION_ONLY",
+    "plan_path": "docs/R2_10_D3_A3_REVIEWER_MODALITY_RESET_PLAN.md",
+    "plan_git_blob_sha": "4bf4e1b4feb77f649cfbef2153a3c185b5a57576",
+    "execution_authorized": false,
+    "holdout100": "SEALED"
   }
 }
