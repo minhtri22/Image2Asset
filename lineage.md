@@ -3006,3 +3006,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - One-shot attempt marker is written before materializer fresh-data access; authorization is consumed by attempt, automatic retry false. If execution stops after marker, do not rerun before adjudication.
 - Static authorization QA PASS 13/13; evidence blob `238c1d5b005e31dd4bf1793b15e37664e51eca92`.
 - Human review=false, label validation=false, mapping/score/evaluation/threshold/risk false, holdout SEALED. Successful materialization still requires independent blinded-bundle integrity audit before any reviewer access.
+
+
+---
+
+## 2026-09-21 — D3-A2 Phase M pre-attempt Windows PowerShell compatibility repair
+
+- First Phase-M invocation stopped at PowerShell parameter binding: `Set-Content -Encoding utf8NoBOM` is unsupported by Windows PowerShell 5.1. The launcher did not reach the post-marker message or materializer invocation; classification `PRE_ATTEMPT_WINDOWS_POWERSHELL_5_1_COMPATIBILITY_REPAIR`.
+- Repaired only marker serialization using `.NET System.IO.File.WriteAllText(..., UTF8Encoding(false))`; scientific spec, materializer blob `9095e9fe36afb4816832854e2a4c9c0e3a5f5d7e`, token and Phase-M semantics unchanged.
+- Repaired launcher blob `0257ef76e2a6fa0b298fcfc2c098611033d73130`; authorization gate rebound to it. Existing-marker check remains fail-closed and marker write remains before materializer fresh-data access.
+- Compatibility-repair QA PASS 14/14; evidence blob `4bfa436fa12522d56d23afdfba270b6e9792b7ef`. Phase M remains authorized one-shot; human review=false, labels=false, downstream locked, holdout SEALED.
