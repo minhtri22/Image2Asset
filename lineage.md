@@ -2757,3 +2757,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Direct execution of historical XFeat scripts is not scientifically valid for fresh100 because those scripts hard-code historical 120/3,120 cardinality and an >=8-match feasibility adjudication. Using that adjudication on fresh candidate data could censor low-structural-signal cases.
 - Opened D2-C0 zero-fresh/zero-model compatibility qualification. Adapter reuses historical XFeat primitives and frozen score functions, parameterizes cardinality only, and treats the historical >=8 rule as diagnostic rather than a fresh-case exclusion/failure gate.
 - C0 must reproduce archived historical 3,120 pair-derived coverage/view scores and all 120 case scores/best views before fresh XFeat can be authorized. XFeat fresh execution, ECDF/rank, joint score, labels, GT, thresholds and holdout100 remain locked.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-C0 PASS / D2-C fresh XFeat authorized
+
+- D2-C0 zero-fresh/zero-model compatibility qualification PASS: report SHA-256 `8ef6dbbc70aa5ffaff322bf2e2d795407cbc39536cd621af5930361cc571f8e1`; archived 3,120 pair rows / 120 cases / 26 views; coverage parity 0.0; view-score parity 0.0; case-score, best-view and metadata mismatches all 0.
+- Qualified adapter frozen at Git blob `7b7468f2ca03aa1cd333907d73887c76533cfc5e`. C0 accessed no fresh100 data and loaded no model.
+- Independent adjudication authorizes exactly one D2-C fresh100 XFeat extraction/scoring attempt: exact 100 source cases × exact audited 26 renders = 2,600 pair rows. Low/zero-match cases remain in cohort; historical >=8 feasibility rule is diagnostic only and cannot censor/fail a case.
+- D2-C re-hashes fresh source bytes and the audited 2,600-render corpus before model load, then writes one raw XFeat score per case plus pair/provenance evidence. DINO rerun, ECDF/rank, joint score, labels, GT, thresholds and holdout100 remain locked.
