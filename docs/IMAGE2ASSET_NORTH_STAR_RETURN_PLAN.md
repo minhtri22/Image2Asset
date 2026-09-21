@@ -143,6 +143,16 @@ A1.8 PASS. **Specification-only until a separate D3-A2 authorization gate opens 
 - [x] **A2.7 — Separate execution authorization gate contract established (CLOSED)**
   - Gate: `contracts/r2_10_d3_a2_review_authorization.json`; status `READY_NOT_AUTHORIZED`; all execution phases false.
 
+Execution checklist:
+
+- [x] **A2-M.1 — Phase M one-shot bundle materialization authorization**
+  - Token: `R2.10-D3-A2-M-51bb46dd`
+  - Authorization QA: `D3_A2_PHASE_M_AUTHORIZATION_QA_PASS` (13/13).
+  - Human review and label validation remain false.
+- [ ] **A2-M.2 — Execute one-shot blinded bundle materialization**
+- [ ] **A2-B — Independent blinded-bundle integrity audit**
+- [ ] **A2-R — Explicit human-review authorization after bundle audit PASS**
+
 Execution checklist (blocked until A2.7 authorization):
 
 - [ ] Freeze deterministic reviewer presentation order independent of all candidate scores.
