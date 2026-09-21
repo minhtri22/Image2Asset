@@ -1,0 +1,49 @@
+{
+  "stage": "R2.10-D2-D-AUTHORIZATION",
+  "status": "AUTHORIZED_ONE_SHOT",
+  "authorized": true,
+  "authorization_token": "R2.10-D2-D-d97a7c93",
+  "d2_b_audit_sha256": "491e893e9d9ec4e07d4d15e1cc38b7976c30c2b53b46bde281db28c524285660",
+  "d2_c_audit_sha256": "d97a7c93cf60b6b3f9c2ace9b6f1785bcfbc24efa5a4718f7742033094d3da6d",
+  "fresh_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+  "dino_raw_csv_sha256": "9d184cb392fb7801ac34d1e24df0e7daffe4ef79661440ba723f0e2b9c36cf93",
+  "dino_raw_score_set_sha256": "e8ad61f4b6f6185f191fc6756ead831c790470dd15f1ba352a75c9dee83dac88",
+  "xfeat_raw_csv_sha256": "473b29fb8757771f6327021ed1c21b7e1ff9750209175692cdb4e700c9aef16b",
+  "xfeat_raw_score_set_sha256": "6c6746d7a542835641c9e6f021e2b6c0202689e95505098efb0d2cdcf80e2b82",
+  "ecdf_reference_path": "evidence/r2_10_a/ECDF_REFERENCE.json",
+  "ecdf_reference_git_blob_sha": "3459bf51b8c0656e831902909ea5e7d86f9647e2",
+  "ecdf_definition": "(count(ref < s) + 0.5*count(ref == s))/120",
+  "reference_rows_per_specialist": 120,
+  "case_count": 100,
+  "execution_constraints": {
+    "one_shot": true,
+    "automatic_retry": false,
+    "exact_reference_blob_only": true,
+    "two_separate_rank_outputs_required": true,
+    "current_fresh_data_refit_forbidden": true
+  },
+  "permitted": [
+    "read the two formally closed raw specialist score CSVs",
+    "read the frozen label-free ECDF reference",
+    "compute DINO empirical midrank CDF values",
+    "compute XFeat empirical midrank CDF values",
+    "write two separate 100-row rank-plane CSVs plus hashes/provenance"
+  ],
+  "forbidden": [
+    "joint score computation",
+    "min(dino_rank,xfeat_rank)",
+    "combined two-rank case table",
+    "ECDF refit/update",
+    "review labels",
+    "GT utility metrics",
+    "threshold selection",
+    "risk-budget evaluation",
+    "holdout100"
+  ],
+  "downstream": {
+    "joint_score_authorized": false,
+    "label_evaluation_authorized": false
+  },
+  "holdout100": "SEALED",
+  "issued_date": "2026-09-21"
+}
