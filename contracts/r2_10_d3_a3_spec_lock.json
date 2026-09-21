@@ -1,0 +1,98 @@
+{
+  "stage": "R2.10-D3-A3.5",
+  "status": "SPEC_LOCK_FROZEN_PENDING_ZERO_REVIEW_QA",
+  "date": "2026-09-21",
+  "components": {
+    "reviewer_modality": {
+      "path": "contracts/r2_10_d3_a3_reviewer_modality.json",
+      "git_blob_sha": "fee2267643e347bdc83c8de62cdb9de26a357929"
+    },
+    "presentation": {
+      "path": "contracts/r2_10_d3_a3_presentation.json",
+      "git_blob_sha": "3f5d11a81a88011f8de370360586a9f702e37f52"
+    },
+    "fresh_cohort": {
+      "path": "contracts/r2_10_d3_a3_fresh_cohort_lock.json",
+      "git_blob_sha": "5fcd60e93d9a4282cee0294af50a0085cdd0abf1"
+    },
+    "contamination": {
+      "path": "contracts/r2_10_d3_a3_contamination.json",
+      "git_blob_sha": "30055d3d06e844826f9c69214c3086fd658ff0c8"
+    },
+    "availability_evidence": {
+      "path": "evidence/r2_10_d3_a3_availability_audit_result.json",
+      "git_blob_sha": "6c823cd865baf6d600e81aaaffa51f7fd08356bb"
+    },
+    "availability_formal_close": {
+      "path": "docs/R2_10_D3_A3_AVAILABILITY_FORMAL_CLOSE.md",
+      "git_blob_sha": "725b9f363b4c7ce498e7a0db36172c07b4f8d7a4"
+    },
+    "source_acquisition_protocol": {
+      "path": "docs/R2_10_D3_A3_SELECTIVE_SOURCE_ACQUISITION.md",
+      "git_blob_sha": "948e3ad7b287d47ff0e193243ac97813b2ade3d2"
+    },
+    "source_acquisition_runner": {
+      "path": "r2_10_d3/acquire_d3_a3_fresh_sources.py",
+      "git_blob_sha": "b05bd351b3e316c4fd9e7d60cad72e0635274aee"
+    },
+    "source_acquisition_tests": {
+      "path": "r2_10_d3/test_d3_a3_source_acquisition.py",
+      "git_blob_sha": "e1df69b1d87531689a4d176e768d7fb4a6c02863"
+    },
+    "governing_reviewer_rubric": {
+      "path": "docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md",
+      "git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13"
+    },
+    "availability_authorization_closed": {
+      "path": "contracts/r2_10_d3_a3_availability_authorization.json",
+      "git_blob_sha": "484ec02b1b72659515db83df94edf077590ed9a3"
+    }
+  },
+  "frozen_invariants": {
+    "reviewer_modality": "assistant_visual_reviewer",
+    "reviewer_model_identity": "GPT-5.6 Sol",
+    "reviewer_passes": 1,
+    "reviewer_substitution_after_outcome": false,
+    "label_class": "assistant-rubric utility labels",
+    "human_utility_claim_authorized": false,
+    "exact_identities": [
+      "051_large_clamp",
+      "052_extra_large_clamp",
+      "054_softball",
+      "055_baseball",
+      "056_tennis_ball",
+      "057_racquetball",
+      "058_golf_ball",
+      "059_chain",
+      "061_foam_brick",
+      "062_dice"
+    ],
+    "exact_views": [
+      "v00",
+      "v02",
+      "v04",
+      "v06",
+      "v08",
+      "v10",
+      "v12",
+      "v14",
+      "v16",
+      "v18"
+    ],
+    "exact_case_count": 100,
+    "ordered_case_id_sha256": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
+    "source_hashes_required_before_primary_review": true,
+    "source_hashes_currently_pending": true,
+    "source_acquisition_is_source_only": true,
+    "current_execution_authorized": false,
+    "reconstruction_authorized": false,
+    "neutral_rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "label_validation_authorized": false,
+    "d3_b_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "zero_review_qa_required_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
+  "next_if_pass": "open separate one-shot D3-A3-M0 selective-source-acquisition authorization only"
+}
