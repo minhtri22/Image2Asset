@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D2-B",
-  "current_protocol": "one-shot raw DINO specialist scoring over frozen fresh100 sources and audited neutral render set",
+  "current_stage": "R2.10-D2-B-SCORE-PLANE-AUDIT",
+  "current_protocol": "zero-model independent audit of frozen fresh100 raw DINO score plane",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_A_FORMALLY_CLOSED_D2_B_AUTHORIZED",
+  "status": "R2_10_D2_B_PASS_PENDING_INDEPENDENT_SCORE_PLANE_AUDIT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_B_RAW_DINO_WINDOWS.ps1 exactly once; return report SHA + raw_dino_score_set_sha256; no XFeat/ECDF/joint/labels/GT/holdout",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_B_INTEGRITY_AUDIT_WINDOWS.ps1; return audit report SHA + raw_dino_score_set_sha256; no DINO rerun or XFeat",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "D2_A_FORMALLY_CLOSED_D2_B_AUTHORIZED",
+    "status": "D2_B_RAW_DINO_PASS_PENDING_INDEPENDENT_SCORE_PLANE_AUDIT",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1280,7 +1280,7 @@
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
     "rendering_authorized": false,
-    "dino_scoring_authorized": true,
+    "dino_scoring_authorized": false,
     "xfeat_scoring_authorized": false,
     "rank_transform_authorized": false,
     "joint_score_authorized": false,
@@ -1319,6 +1319,19 @@
     "d2_b_protocol": "docs/R2_10_D2_B_RAW_DINO_SCORING.md",
     "d2_b_runner": "r2_10_d2/run_d2_b_raw_dino.py",
     "d2_b_tests": "r2_10_d2/test_d2_b_raw_dino.py",
-    "d2_b_wrapper": "RUN_R2_10_D2_B_RAW_DINO_WINDOWS.ps1"
+    "d2_b_wrapper": "RUN_R2_10_D2_B_RAW_DINO_WINDOWS.ps1",
+    "d2_b_authorization_consumed": true,
+    "d2_b_result_report_sha256": "a21540780faf898862cfb41d6cdc41b09baf14beb8bd722833b2ee52a4920cd3",
+    "d2_b_result_verdict": "D2_B_RAW_DINO_SCORING_PASS",
+    "raw_dino_score_csv_sha256": "9d184cb392fb7801ac34d1e24df0e7daffe4ef79661440ba723f0e2b9c36cf93",
+    "raw_dino_provenance_sha256": "04c17e39579f3bff12dd295b4cce4ddaabfe1a682af1ba374cb216418745f8e9",
+    "raw_dino_score_set_sha256": "e8ad61f4b6f6185f191fc6756ead831c790470dd15f1ba352a75c9dee83dac88",
+    "raw_dino_score_min": 0.3259230852127075,
+    "raw_dino_score_max": 0.5631062388420105,
+    "d2_b_audit_protocol": "docs/R2_10_D2_B_SCORE_PLANE_AUDIT_PROTOCOL.md",
+    "d2_b_auditor": "r2_10_d2/audit_d2_b_raw_dino.py",
+    "d2_b_audit_tests": "r2_10_d2/test_d2_b_raw_dino_audit.py",
+    "d2_b_audit_wrapper": "RUN_R2_10_D2_B_INTEGRITY_AUDIT_WINDOWS.ps1",
+    "d2_b_formally_closed": false
   }
 }
