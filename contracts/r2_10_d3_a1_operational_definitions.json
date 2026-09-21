@@ -1,0 +1,34 @@
+{
+  "stage": "R2.10-D3-A1.3",
+  "status": "OPERATIONAL_DEFINITIONS_FROZEN",
+  "governing_semantic_binding": "contracts/r2_10_d3_a1_r2_2_semantic_binding.json",
+  "scope": "operational definitions only; no label decision procedure yet",
+  "definitions": {
+    "major_geometry_repair": "Any repair that would require rebuilding, replacing, substantially reshaping, or structurally reconnecting a major semantic component; materially correcting global form/proportion/silhouette; or repairing a substantial geometric region before the asset is safe for automatic preview/generative publication.",
+    "minor_local_cleanup": "A localized cleanup that preserves all major semantic components and the global form, such as small surface smoothing, tiny isolated artifacts, or limited thin-part refinement that does not change the asset's recognizable structure.",
+    "major_semantic_component": "A visually or functionally defining component whose absence, gross deformation, duplication, disconnection, or implausible attachment materially changes the recognizable structure of the object represented in the source image.",
+    "global_form": "The overall recognizable 3D shape, dominant proportions, silhouette family, and spatial arrangement of major semantic components.",
+    "local_geometry_collapse": "A localized region that is visibly imploded, flattened, fused, stretched, duplicated, disconnected, or otherwise malformed relative to the coherent 3D form implied by the source image.",
+    "structurally_unusable": "A generated asset whose visible geometric defects imply major geometry repair before automatic preview/generative publication.",
+    "source_ambiguity": "A case where the source image itself does not provide enough evidence to confidently decide whether a generated geometric feature is correct or materially wrong.",
+    "hidden_surface_uncertainty": "Uncertainty about surfaces weakly or not constrained by the single source view. Hidden-surface uncertainty alone is not a reject condition; only visible implausible generated geometry or resulting structural incoherence may affect the utility decision.",
+    "appearance_or_material_difference": "Color, material, texture, shading, or photometric mismatch that does not itself imply geometric repair. Under the R2.2 reconstruction-quality target, appearance-only differences are not sufficient for reject.",
+    "clean_segmentation_condition": "The target is conditioned on a clean segmentation input. The reviewer must not downgrade reconstruction utility for segmentation errors that are outside this frozen scope.",
+    "repair_burden": "The amount of geometric intervention required before automatic preview/generative publication: none/minor, uncertain/moderate, or major. This term supports the three-state utility semantics but is not itself a numerical score."
+  },
+  "guards": {
+    "no_candidate_score_reference": true,
+    "no_dino_or_xfeat_reference": true,
+    "no_threshold_reference": true,
+    "no_risk_budget_reference": true,
+    "no_gt_metric_dependency": true,
+    "no_fresh100_case_specific_definition": true,
+    "semantic_redefinition_allowed": false
+  },
+  "governance": {
+    "fresh100_case_inspection_authorized": false,
+    "label_materialization_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "issued_date": "2026-09-21"
+}
