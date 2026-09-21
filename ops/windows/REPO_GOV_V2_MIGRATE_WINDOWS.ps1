@@ -107,8 +107,13 @@ if ($LASTEXITCODE -ne 0) { throw "Tracked unstaged modifications exist. Commit/s
 & git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) { throw "Tracked staged modifications exist. Commit/stash them before migration." }
 
+$tracked = @(& git ls-files)
+if ($LASTEXITCODE -ne 0) { throw "git ls-files failed" }
+
 $untracked = @(Get-UntrackedTopEntries)
-$legacyLocalEntries = @($untracked | Where-Object { Test-LegacyLocalEntry $_ })
+$statusLegacyEntries = @($untracked | Where-Object { Test-LegacyLocalEntry $_ })
+$ignoredLegacyEntries = @(Get-LegacyLocalRootEntries $tracked)
+$legacyLocalEntries = @(($statusLegacyEntries + $ignoredLegacyEntries) | ForEach-Object { $_.TrimEnd("/") } | Sort-Object -Unique)
 $unknownUntracked = @($untracked | Where-Object { $_ -ne $QaLocalRel -and -not (Test-LegacyLocalEntry $_) })
 if ($unknownUntracked.Count -ne 0) {
     throw ("Unknown untracked content requires classification before migration:" + [Environment]::NewLine + ($unknownUntracked -join [Environment]::NewLine))
@@ -122,8 +127,6 @@ if (Test-Path -LiteralPath $QaLocal) {
     $qa = Assert-QaPass $QaLocal
 }
 
-$tracked = @(& git ls-files)
-if ($LASTEXITCODE -ne 0) { throw "git ls-files failed" }
 $plan = @()
 foreach ($rel in $tracked) {
     $target = Get-TargetPath $rel
@@ -637,6 +640,19 @@ catch {
 }
 ) { return $true }
     return $false
+}
+
+function Get-LegacyLocalRootEntries([string[]]$TrackedPaths) {
+    $rows = @()
+    foreach ($item in @(Get-ChildItem -LiteralPath $RepoRoot -Force)) {
+        if ($item.Name -eq ".git") { continue }
+        $rel = $item.Name
+        if ($rel -eq $QaLocalRel) { continue }
+        if (-not (Test-LegacyLocalEntry $rel)) { continue }
+        $trackedHere = @($TrackedPaths | Where-Object { $_ -eq $rel -or $_ -like "$rel/*" })
+        if ($trackedHere.Count -eq 0) { $rows += $rel }
+    }
+    return @($rows | Sort-Object -Unique)
 }
 
 function Get-LocalArtifactInventory([string[]]$Entries) {
