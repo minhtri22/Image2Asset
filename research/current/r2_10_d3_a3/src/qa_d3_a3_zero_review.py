@@ -2,8 +2,14 @@ from __future__ import annotations
 import argparse,ast,hashlib,json,subprocess
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parent.parent
-LOCK=ROOT/"contracts"/"r2_10_d3_a3_spec_lock.json"
+def _repo_root(start: Path) -> Path:
+    for p in [start, *start.parents]:
+        if (p / ".git").exists():
+            return p
+    raise RuntimeError("cannot locate repository root")
+
+ROOT=_repo_root(Path(__file__).resolve())
+LOCK=ROOT/"governance"/"contracts"/"r2_10_d3_a3_spec_lock.json"
 
 EXPECTED_IDS=[
 "051_large_clamp","052_extra_large_clamp","054_softball","055_baseball",
@@ -41,13 +47,13 @@ def main():
     a=ap.parse_args()
 
     lock=json.loads(LOCK.read_text(encoding="utf-8"))
-    modality=load_json("contracts/r2_10_d3_a3_reviewer_modality.json")
-    presentation=load_json("contracts/r2_10_d3_a3_presentation.json")
-    cohort=load_json("contracts/r2_10_d3_a3_fresh_cohort_lock.json")
-    contamination=load_json("contracts/r2_10_d3_a3_contamination.json")
+    modality=load_json("governance/contracts/r2_10_d3_a3_reviewer_modality.json")
+    presentation=load_json("governance/contracts/r2_10_d3_a3_presentation.json")
+    cohort=load_json("governance/contracts/r2_10_d3_a3_fresh_cohort_lock.json")
+    contamination=load_json("governance/contracts/r2_10_d3_a3_contamination.json")
     availability=load_json("evidence/r2_10_d3_a3_availability_audit_result.json")
-    availability_auth=load_json("contracts/r2_10_d3_a3_availability_authorization.json")
-    acquire_path=ROOT/"r2_10_d3"/"acquire_d3_a3_fresh_sources.py"
+    availability_auth=load_json("governance/contracts/r2_10_d3_a3_availability_authorization.json")
+    acquire_path=ROOT/"research"/"current"/"r2_10_d3_a3"/"src"/"acquire_d3_a3_fresh_sources.py"
     acquire_src=acquire_path.read_text(encoding="utf-8")
     acquire_objects=literal_assignment(acquire_path,"OBJECTS")
     acquire_expected=literal_assignment(acquire_path,"EXPECTED")

@@ -1,0 +1,45 @@
+{
+    "governance":  "REPO-GOV-V2",
+    "status":  "COMPLETE",
+    "verdict":  "REPO_GOV_V2_MIGRATION_PASS",
+    "scientific_checkpoint_head":  "f1b43aeb6681a179d8e2a383f9c1962b851ce3fb",
+    "migration_base_head":  "c9a98fc8e596e079e95036ddded5581feb48040e",
+    "migration_branch":  "repo-gov-v2-migration",
+    "pre_migration_zero_review_qa":  {
+                                         "verdict":  "D3_A3_ZERO_REVIEW_QA_PASS",
+                                         "checks_passed":  15,
+                                         "checks_failed":  0
+                                     },
+    "post_migration_zero_review_qa":  {
+                                          "verdict":  "D3_A3_ZERO_REVIEW_QA_PASS",
+                                          "checks_passed":  15,
+                                          "checks_failed":  0
+                                      },
+    "tracked_moves":  301,
+    "local_legacy_entries_preserved":  54,
+    "local_legacy_files_preserved":  231,
+    "local_legacy_bytes_preserved":  408819074,
+    "local_legacy_inventory":  "governance/migrations/repo_gov_v2_local_artifacts.json",
+    "tracked_root_entries":  [
+                                 ".github",
+                                 ".gitignore",
+                                 "evidence",
+                                 "governance",
+                                 "GOVERNANCE.md",
+                                 "ops",
+                                 "PROJECT_STATE.json",
+                                 "README.md",
+                                 "research"
+                             ],
+    "unexpected_root_entries":  [
+
+                                ],
+    "scientific_execution_performed":  false,
+    "dataset_access_performed":  false,
+    "source_acquisition_performed":  false,
+    "reconstruction_performed":  false,
+    "scoring_performed":  false,
+    "review_performed":  false,
+    "holdout_accessed":  false,
+    "holdout100":  "SEALED"
+}
