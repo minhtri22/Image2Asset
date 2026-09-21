@@ -642,3 +642,8 @@ D2-C0 reproduced archived historical XFeat coverage/view/case-score semantics ex
 ### R2.10-D2-C PASS pending pair-score audit
 
 D2-C produced a complete 100-case / 2,600-pair raw XFeat evidence plane, retaining all 12 low-match cases. The raw pair set is frozen as `29027c8699a757b5f396a60413d143f62b5a63bdbe82cd76cbb322a6f4e80dbe` and the raw XFeat case-score plane as `6c6746d7a542835641c9e6f021e2b6c0202689e95505098efb0d2cdcf80e2b82`. The one-shot XFeat authorization is consumed. A zero-model independent formula/tie-break audit is required before D2-C can close; normalization/fusion/evaluation remain locked.
+
+
+### R2.10-D2-D frozen ECDF normalization
+
+D2-C is formally closed after an independent zero-model pair/score audit. D2-D now authorizes one deterministic application of the preregistered 120-row empirical midrank CDF to the closed DINO and XFeat raw score planes. Two separate rank artifacts are required; conjunctive `min(DINO_rank, XFeat_rank)`, labels, GT metrics, thresholds and holdout remain locked pending independent normalization audit.
