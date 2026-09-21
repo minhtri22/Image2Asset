@@ -3221,3 +3221,93 @@ D3_A3_AVAILABILITY_LAUNCHER_COMPATIBILITY_REPAIR_PASS
 ```
 
 A3.2 network-probe-only authorization remains valid and is rebound to the repaired launcher. `holdout100` remains **SEALED**.
+
+---
+
+## R2.10-D3-A3.2/A3.4 — fresh availability PASS and exact case-set lock
+
+Date: 2026-09-21.
+
+The repaired A3.2 network-probe-only launcher executed at repo HEAD:
+
+```text
+6accc03d503bd1222f4d6aa44f5a70b3db7380ea
+```
+
+Contract tests: `4 passed`.
+
+Availability result:
+
+```text
+D3_A3_FRESH_COHORT_AVAILABILITY_PASS
+reachable_with_positive_size = 12 / 13
+```
+
+`028_skillet_lid` was not reachable in that invocation. The preregistered deterministic first-10 rule selected:
+
+```text
+051_large_clamp
+052_extra_large_clamp
+054_softball
+055_baseball
+056_tennis_ball
+057_racquetball
+058_golf_ball
+059_chain
+061_foam_brick
+062_dice
+```
+
+No archive body download, extraction, image inspection, reconstruction, scoring, review-label access, private mapping or holdout access occurred.
+
+A3.4 then froze the exact 10-identity × 10-view = 100-case order. Ordered case-ID SHA-256:
+
+```text
+03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac
+```
+
+Raw RGB/PBM byte hashes remain pending by design because source acquisition has not yet been authorized. They are mandatory before any primary review.
+
+A source-only selective-acquisition specification and implementation were frozen. They permit exact-archive download and extraction of only the 100 RGB + 100 PBM frozen members; they explicitly forbid RGBA generation, reconstruction, rendering, scoring, review and holdout access.
+
+---
+
+## R2.10-D3-A3.5 — zero-review QA CI infrastructure failure, no scientific verdict
+
+The D3-A3 spec lock was frozen pending independent zero-review QA.
+
+GitHub Actions run:
+
+```text
+35617119456
+```
+
+Attempt 1:
+
+```text
+job_id = 106390556089
+runner_id = 0
+steps = []
+conclusion = failure
+```
+
+Attempt 2:
+
+```text
+job_id = 106390774575
+runner_id = 0
+steps = []
+conclusion = failure
+```
+
+Both attempts are classified:
+
+```text
+INFRASTRUCTURE_FAILURE_NO_QA_VERDICT
+```
+
+No QA test or QA script started, and no scientific/data access occurred. The spec was not changed to chase a PASS.
+
+Next valid action is the same frozen static QA on the workstation using `RUN_R2_10_D3_A3_ZERO_REVIEW_QA_WINDOWS.ps1`. A3.6 remains closed until `D3_A3_ZERO_REVIEW_QA_PASS`.
+
+`holdout100` remains **SEALED**.
