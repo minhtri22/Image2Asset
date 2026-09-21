@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D2-A",
-  "current_protocol": "one-shot label-free neutral render materialization over formally closed fresh100 reconstruction corpus",
+  "current_stage": "R2.10-D2-A-INTEGRITY-AUDIT",
+  "current_protocol": "zero-render independent audit of frozen 2600-PNG neutral render set",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_PREFLIGHT_PASS_D2_A_AUTHORIZED",
+  "status": "R2_10_D2_A_PASS_PENDING_INDEPENDENT_INTEGRITY_AUDIT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_A_NEUTRAL_RENDER_WINDOWS.ps1 exactly once; return D2-A report SHA + render_set_sha256; do not rerun on failure",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_A_INTEGRITY_AUDIT_WINDOWS.ps1; return audit report SHA + render_set_sha256; no rendering or scoring",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "PREFLIGHT_PASS_D2_A_AUTHORIZED",
+    "status": "D2_A_MATERIALIZATION_PASS_PENDING_INDEPENDENT_INTEGRITY_AUDIT",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1279,7 +1279,7 @@
     "wrapper": "RUN_R2_10_D2_PREFLIGHT_WINDOWS.ps1",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
-    "rendering_authorized": true,
+    "rendering_authorized": false,
     "dino_scoring_authorized": false,
     "xfeat_scoring_authorized": false,
     "rank_transform_authorized": false,
@@ -1299,6 +1299,19 @@
     "render_wrapper": "RUN_R2_10_D2_A_NEUTRAL_RENDER_WINDOWS.ps1",
     "render_expected_cases": 100,
     "render_views_per_case": 26,
-    "render_expected_pngs": 2600
+    "render_expected_pngs": 2600,
+    "d2_a_authorization_consumed": true,
+    "d2_a_result_report_sha256": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
+    "d2_a_result_verdict": "D2_A_NEUTRAL_RENDER_MATERIALIZATION_PASS",
+    "d2_a_return_code_anomaly": "POST_RESULT_RETURN_CODE_ANOMALY",
+    "render_set_sha256": "07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e",
+    "render_case_count": 100,
+    "render_png_count": 2600,
+    "render_total_bytes": 48600390,
+    "integrity_audit_protocol": "docs/R2_10_D2_A_INTEGRITY_AUDIT_PROTOCOL.md",
+    "integrity_auditor": "r2_10_d2/audit_d2_a_render_integrity.py",
+    "integrity_audit_tests": "r2_10_d2/test_d2_a_render_integrity.py",
+    "integrity_audit_wrapper": "RUN_R2_10_D2_A_INTEGRITY_AUDIT_WINDOWS.ps1",
+    "d2_a_formally_closed": false
   }
 }
