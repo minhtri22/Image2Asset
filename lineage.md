@@ -2817,3 +2817,14 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Bottleneck counts: DINO=92, XFeat=7, BOTH=1. Joint score range `[0.0, 0.9333333333333333]`. Result governance records no model/scoring, ECDF recomputation, alternate fusion, labels, GT, threshold, risk-budget or holdout access.
 - One-shot D2-E authorization consumed; further joint composition disabled. Opened zero-model independent joint-plane audit to recompute exact min rule, frozen rank strings, bottleneck attribution and both canonical joint digests from the two closed rank planes.
 - Label evaluation, threshold selection, product-risk adjudication and holdout100 remain unauthorized until D2-E formal-close after audit PASS.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-E formal close / D3-A label protocol recovery gate
+
+- Independent D2-E joint-plane audit PASS: report SHA-256 `4394b18671356d2c4b77b48a777ade0d563d11dfffd350c2588edbe24c5db396`; 100/100 cases; max joint-score abs diff 0.0; bottleneck counts DINO=92 / XFeat=7 / BOTH=1; 7/7 checks PASS.
+- D2-E formally closed. Canonical joint score-set SHA-256 remains `1eecdb59755745cda65bc015028367828b03a97538e769c4dcb67b0c2cef3831`; full joint-plane SHA-256 remains `cfa0db5e466bc285fb5e25b122c680a709730a5f818550548eea134248db0520`.
+- Repository/history review recovered the historical three-label schema `accept / borderline / reject` and evaluator semantics, but no operational review rubric explaining how a reviewer assigns those classes. The original label-freeze commit `f747041856141ab476cedb214dc8fd33e4bf8a33` added the 120-row table only.
+- Opened R2.10-D3-A as specification-only `D3_A_LABEL_PROTOCOL_RECOVERY_REQUIRED`. Fresh100 human review, label materialization/attachment, discrimination evaluation, threshold search, risk-budget evaluation and holdout access all remain unauthorized.
+- Next valid path is either recover a rubric demonstrably predating R2.10 candidate evaluation or freeze a new prospective rubric before inspecting any fresh100 case or candidate score. Historical 120 label values remain spent and forbidden for this candidate.
