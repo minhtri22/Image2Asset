@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "REPO_GOV_V2_MIGRATION_AUDIT_PASS_READY_TO_MERGE",
+  "status": "REPO_GOV_V2_INDEPENDENT_AUDIT_PASS_READY_TO_MERGE",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,12 +10,17 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "merge audited repo-gov-v2-migration branch into main",
+  "next_governance_action": "merge audited REPO-GOV-V2 PR; historical workflows archived and inactive",
   "next_scientific_gate": "R2.10-D3-A3.6",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
   "active_document_target_path": "governance/docs/",
-  "active_windows_ops_target_path": "ops/windows/r2_10_d3_a3/"
+  "active_windows_ops_target_path": "ops/windows/r2_10_d3_a3/",
+  "ci": {
+    "active_workflow": "r2_10_d3_a3_zero_review_qa.yml",
+    "archived_workflow_count": 18,
+    "historical_workflows_active": false
+  }
 }

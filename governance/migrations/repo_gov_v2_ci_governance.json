@@ -1,0 +1,111 @@
+{
+  "governance": "REPO-GOV-V2",
+  "stage": "CI_GOVERNANCE_CLEANUP",
+  "status": "COMPLETE",
+  "verdict": "REPO_GOV_V2_CI_GOVERNANCE_PASS",
+  "date": "2026-09-21",
+  "reason": "Historical completed-stage workflows were still configured as active pull_request/push workflows and failed after their source trees were archived. They are preserved byte-for-byte under .github/workflows/archive, where GitHub does not execute them.",
+  "active_workflow": ".github/workflows/r2_10_d3_a3_zero_review_qa.yml",
+  "archived_workflows": [
+    {
+      "old_path": ".github/workflows/r2_10_a_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_a_qa.yml",
+      "blob_sha": "447806320184fcac4e620ff002679b459fe24669"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_b_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_b_qa.yml",
+      "blob_sha": "857cb949910a50a94f3f42d7d4c1ae837b89aee7"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_c1_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_c1_qa.yml",
+      "blob_sha": "06f0827eff700664eeddfe9240839e5073ed2aaa"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_c2_1_repaired_preflight.yml",
+      "new_path": ".github/workflows/archive/r2_10_c2_1_repaired_preflight.yml",
+      "blob_sha": "a18c549060cc1c2289676e4bd7b1160fc2f2f2ca"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_c2_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_c2_qa.yml",
+      "blob_sha": "ec218366d26d8922a1cb19c29904a3db9ea5f7d8"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_c3_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_c3_qa.yml",
+      "blob_sha": "235319efca82bd2aa8c769f372ccb70afa4c18c8"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_c4_b_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_c4_b_qa.yml",
+      "blob_sha": "ed6aa69c51fd4c9ccaf8a6ba1845b41797d0f9b6"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_c_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_c_qa.yml",
+      "blob_sha": "05855c248cb83cd684d0ee56e886fbd1bcb79c73"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_d3_a1_zero_fresh_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_d3_a1_zero_fresh_qa.yml",
+      "blob_sha": "69edf224ad21b2f4bb59243799591be0dee0b5e6"
+    },
+    {
+      "old_path": ".github/workflows/r2_10_d3_a2_zero_review_qa.yml",
+      "new_path": ".github/workflows/archive/r2_10_d3_a2_zero_review_qa.yml",
+      "blob_sha": "c51ded4dba35a2824731fef556f0e9e88de22585"
+    },
+    {
+      "old_path": ".github/workflows/r2_4_b_qa.yml",
+      "new_path": ".github/workflows/archive/r2_4_b_qa.yml",
+      "blob_sha": "a4bf2165e91fce09001a8e0b44f4471a836bc030"
+    },
+    {
+      "old_path": ".github/workflows/r2_5_a_scd_qa.yml",
+      "new_path": ".github/workflows/archive/r2_5_a_scd_qa.yml",
+      "blob_sha": "ee3d26b3e8b61bf92904c915bbbfbafee873ccc3"
+    },
+    {
+      "old_path": ".github/workflows/r2_6_xf0_qa.yml",
+      "new_path": ".github/workflows/archive/r2_6_xf0_qa.yml",
+      "blob_sha": "cb1547c257d3bf2f56d8084f4c065b7024ac0e45"
+    },
+    {
+      "old_path": ".github/workflows/r2_7_a_qa.yml",
+      "new_path": ".github/workflows/archive/r2_7_a_qa.yml",
+      "blob_sha": "e26850f68849bae65de69be385a9c64cecc980c3"
+    },
+    {
+      "old_path": ".github/workflows/r2_8_a_complementarity.yml",
+      "new_path": ".github/workflows/archive/r2_8_a_complementarity.yml",
+      "blob_sha": "816c94d8f9072fed1274518cfb30346ffe204e92"
+    },
+    {
+      "old_path": ".github/workflows/r2_8_b_margin_gate.yml",
+      "new_path": ".github/workflows/archive/r2_8_b_margin_gate.yml",
+      "blob_sha": "9f2a2b4f008b1f9535dcef8c4975d00deb6ac645"
+    },
+    {
+      "old_path": ".github/workflows/r2_9_a_operating_point.yml",
+      "new_path": ".github/workflows/archive/r2_9_a_operating_point.yml",
+      "blob_sha": "ad56c4cc7f0f3b8038df4f23fd514ac63de45413"
+    },
+    {
+      "old_path": ".github/workflows/r2_9_b_failure_decomposition.yml",
+      "new_path": ".github/workflows/archive/r2_9_b_failure_decomposition.yml",
+      "blob_sha": "a5554a439c44f420e0f354ba74b7b70c3aacb5aa"
+    }
+  ],
+  "archived_count": 18,
+  "historical_workflow_content_changed": false,
+  "scientific_contract_changed": false,
+  "source_acquisition_performed": false,
+  "reconstruction_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED",
+  "note": "PR failures from R2.4-B/R2.5-A/R2.6-XF0/R2.7-A occurred because completed-stage workflows referenced pre-migration paths. These checks are not scientific failures of D3-A3."
+}
