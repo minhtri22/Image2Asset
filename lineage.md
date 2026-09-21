@@ -2767,3 +2767,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Qualified adapter frozen at Git blob `7b7468f2ca03aa1cd333907d73887c76533cfc5e`. C0 accessed no fresh100 data and loaded no model.
 - Independent adjudication authorizes exactly one D2-C fresh100 XFeat extraction/scoring attempt: exact 100 source cases × exact audited 26 renders = 2,600 pair rows. Low/zero-match cases remain in cohort; historical >=8 feasibility rule is diagnostic only and cannot censor/fail a case.
 - D2-C re-hashes fresh source bytes and the audited 2,600-render corpus before model load, then writes one raw XFeat score per case plus pair/provenance evidence. DINO rerun, ECDF/rank, joint score, labels, GT, thresholds and holdout100 remain locked.
+
+
+---
+
+## 2026-09-21 — R2.10-D2-C raw XFeat PASS / independent pair-score audit required
+
+- D2-C fresh100 raw XFeat result PASS: report SHA-256 `9334aedf51548c979c8f79240723af8a45aac0cc88978478ca8b78d77235c7be`; 100 cases × 26 views = 2,600 pair rows; 12 low-match cases retained; raw pair-set SHA-256 `29027c8699a757b5f396a60413d143f62b5a63bdbe82cd76cbb322a6f4e80dbe`; raw XFeat score-set SHA-256 `6c6746d7a542835641c9e6f021e2b6c0202689e95505098efb0d2cdcf80e2b82`.
+- One-shot D2-C authorization consumed and fresh XFeat rerun disabled. Result governance records no censoring/selective retry and no ECDF/rank/joint score/labels/GT/threshold/holdout access.
+- Opened zero-model independent pair/score-plane audit. It must recompute coverage, view score, case max/tie-break, low-match count and both canonical set digests directly from raw pair evidence without importing the qualified adapter or XFeat/Torch.
+- ECDF/rank transform, conjunctive composition and evaluation remain unauthorized until D2-C is formally closed after independent audit PASS.
