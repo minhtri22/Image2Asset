@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D3-A2-SPEC",
   "current_protocol": "blinded reviewer-bundle materialization + label-collection specification only; no fresh case exposure",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D3_A2_LABEL_PROTOCOL_FROZEN_INTEGRITY_GATES_NEXT",
+  "status": "R2_10_D3_A2_INTEGRITY_GATES_FROZEN_SPEC_LOCK_NEXT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "freeze pre-review bundle integrity, case-specific contamination, reviewer attestation and post-review label-integrity gates",
+  "next_action": "assemble immutable D3-A2 specification lock over exact Git blobs; execution remains unauthorized",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,7 +1423,7 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A2_LABEL_PROTOCOL_FROZEN_INTEGRITY_GATES_NEXT",
+    "status": "D3_A2_INTEGRITY_GATES_FROZEN_SPEC_LOCK_NEXT",
     "stage": "R2.10-D3-A",
     "specification_only": true,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
@@ -1460,6 +1460,7 @@
     "d3_a2_execution_authorized": false,
     "d3_a2_bundle_spec": "contracts/r2_10_d3_a2_bundle_materialization.json",
     "d3_a2_label_protocol": "contracts/r2_10_d3_a2_label_collection.json",
-    "d3_a2_bundle_blindness_amendment": "PRE_EXECUTION_SPECIFICATION_REPAIR_HASHES_PRIVATE_ONLY"
+    "d3_a2_bundle_blindness_amendment": "PRE_EXECUTION_SPECIFICATION_REPAIR_HASHES_PRIVATE_ONLY",
+    "d3_a2_integrity_contract": "contracts/r2_10_d3_a2_integrity_contamination.json"
   }
 }
