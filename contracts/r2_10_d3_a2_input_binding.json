@@ -1,0 +1,59 @@
+{
+  "stage": "R2.10-D3-A2.1",
+  "status": "D3_A2_INPUT_BINDING_PASS",
+  "purpose": "bind exact audited inputs for later blinded reviewer-bundle materialization without opening fresh cases",
+  "north_star_control": "docs/IMAGE2ASSET_NORTH_STAR_RETURN_PLAN.md",
+  "d3_a1": {
+    "formal_close_path": "docs/R2_10_D3_A1_FORMAL_CLOSE.md",
+    "formal_close_git_blob_sha": "57e64aa69a0df84d595efc6f026d397a1f6db090",
+    "reviewer_rubric_path": "docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md",
+    "reviewer_rubric_git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+    "zero_fresh_qa_path": "evidence/r2_10_d3_a1_zero_fresh_qa.json",
+    "zero_fresh_qa_git_blob_sha": "b5f511bd5e8cfceeecdbd2ae3b291a0eddcd979f",
+    "verdict": "D3_A1_OPERATIONAL_REVIEWER_RUBRIC_LOCK_PASS"
+  },
+  "source_rgba": {
+    "formal_audit_path": "docs/R2_10_C4_B_FORMAL_AUDIT.md",
+    "formal_audit_git_blob_sha": "50abf0b0ae572026c38da7b109a7a213c6b8e9d0",
+    "workstation_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+    "source_hash_digest_sha256": "5199d908b4f786503d8e4b1d0780487b427420e8702cb2b341ac208f39c0b239",
+    "case_count": 100,
+    "formal_verdict": "FRESH_RGBA_MATERIALIZATION_PASS"
+  },
+  "neutral_render_set": {
+    "formal_close_path": "docs/R2_10_D2_A_FORMAL_CLOSE.md",
+    "formal_close_git_blob_sha": "8ce49b8cce75ce19dcc6bb87665f019b86fe94df",
+    "result_report_sha256": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
+    "integrity_audit_report_sha256": "60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d",
+    "render_set_sha256": "07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e",
+    "case_count": 100,
+    "views_per_case": 26,
+    "png_count": 2600,
+    "formal_verdict": "D2_A_INDEPENDENT_RENDER_INTEGRITY_AUDIT_PASS"
+  },
+  "blind_order": {
+    "salt": "R2.10-D3-A2-BLIND-ORDER-v1",
+    "rule": "SHA256(salt + NUL + case_id), ascending hex; assign H001..H100 after sorting"
+  },
+  "forbidden_inputs": [
+    "DINO raw score/rank",
+    "XFeat raw score/rank",
+    "joint score",
+    "bottleneck identity",
+    "thresholds",
+    "risk/coverage results",
+    "historical labels",
+    "GT mesh/metrics",
+    "holdout information"
+  ],
+  "current_authorization": {
+    "source_case_open": false,
+    "reviewer_bundle_materialization": false,
+    "human_review": false,
+    "label_materialization": false,
+    "label_attachment": false,
+    "evaluation": false,
+    "holdout_access": false
+  },
+  "issued_date": "2026-09-21"
+}
