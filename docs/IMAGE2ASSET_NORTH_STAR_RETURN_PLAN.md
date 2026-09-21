@@ -67,7 +67,7 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
 - [x] **NS-0.1** Audit Git history and objective continuity.
   - Evidence: `docs/IMAGE2ASSET_GIT_HISTORY_OBJECTIVE_AUDIT_2026_09_21.md`
 - [x] **NS-0.2** Establish this North-Star control document and mandatory update discipline.
-- [ ] **NS-0.3** Complete D3-A1 operational reviewer-rubric lock without fresh-case inspection.
+- [x] **NS-0.3** Complete D3-A1 operational reviewer-rubric lock without fresh-case inspection.
 
 ### R2.10-D3-A1 — Operational Reviewer Rubric Lock
 
@@ -114,12 +114,13 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
   - No label materialization.
   - Result: `RUBRIC_LOCK_FROZEN_PENDING_INDEPENDENT_ZERO_FRESH_QA`; reviewer rubric blob `7fcf162f106542777aeb7b6f89411223c26e1f13`; lock `contracts/r2_10_d3_a1_operational_reviewer_rubric_lock.json`.
 
-- [ ] **A1.8 — Independent zero-fresh QA**
+- [x] **A1.8 — Independent zero-fresh QA**
   - Verify R2.2 semantic identity.
   - Verify no score-dependent or GT-dependent rule.
   - Verify evidence-bundle and blindness constraints.
   - Verify no fresh100 case inspection/materialization.
   - Required verdict: `D3_A1_OPERATIONAL_REVIEWER_RUBRIC_LOCK_PASS`.
+  - Result: PASS, 10/10 checks; evidence `evidence/r2_10_d3_a1_zero_fresh_qa.json` blob `b5f511bd5e8cfceeecdbd2ae3b291a0eddcd979f`. D3-A1 formal close: `docs/R2_10_D3_A1_FORMAL_CLOSE.md`.
 
 ### R2.10-D3-A2 — Blinded fresh100 review
 
