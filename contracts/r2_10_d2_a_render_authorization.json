@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D2-A-AUTHORIZATION",
-  "status": "AUTHORIZED_ONE_SHOT",
-  "authorized": true,
+  "status": "CONSUMED_PASS_PENDING_AUDIT",
+  "authorized": false,
   "authorization_token": "R2.10-D2-A-ff8609c0",
   "preflight_report_sha256": "ff8609c04d3775d4b1f6f42f8625cf064e6fd528dd653e48b7e75e9aa805e0f4",
   "d2_contract_sha256": "e6e4bd1baf4c6a72007bbaaed989a284699e78b0893e4a697009e6e9de5e5bc4",
@@ -43,5 +43,18 @@
     "joint_score_authorized": false
   },
   "holdout100": "SEALED",
-  "issued_date": "2026-09-21"
+  "issued_date": "2026-09-21",
+  "consumed": {
+    "result_report_sha256": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
+    "result_status": "COMPLETE",
+    "result_verdict": "D2_A_NEUTRAL_RENDER_MATERIALIZATION_PASS",
+    "render_set_sha256": "07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e",
+    "case_count": 100,
+    "views_per_case": 26,
+    "png_count": 2600,
+    "render_total_bytes": 48600390,
+    "wrapper_return_code_anomaly": "POST_RESULT_RETURN_CODE_ANOMALY",
+    "further_rendering_authorized": false,
+    "independent_integrity_audit_required": true
+  }
 }
