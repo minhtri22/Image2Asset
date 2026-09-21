@@ -3,7 +3,7 @@
   "current_stage": "R2.10-D3-A1",
   "current_protocol": "operational reviewer rubric lock under exact R2.2 utility semantics; zero fresh-case access",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D3_A1_COMPONENTS_FROZEN_ASSEMBLE_LOCK_NEXT",
+  "status": "R2_10_D3_A1_RUBRIC_LOCK_FROZEN_ZERO_FRESH_QA_NEXT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "assemble immutable D3-A1 rubric lock binding exact component Git blobs; no fresh100 access",
+  "next_action": "independent zero-fresh QA of exact rubric lock; no fresh100 evidence materialization/review/labels",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,7 +1423,7 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A1_COMPONENTS_FROZEN_ASSEMBLE_LOCK_NEXT",
+    "status": "D3_A1_RUBRIC_LOCK_FROZEN_ZERO_FRESH_QA_NEXT",
     "stage": "R2.10-D3-A",
     "specification_only": true,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
@@ -1446,6 +1446,10 @@
     "d3_a1_operational_definitions": "contracts/r2_10_d3_a1_operational_definitions.json",
     "d3_a1_reviewer_evidence_bundle": "contracts/r2_10_d3_a1_reviewer_evidence_bundle.json",
     "d3_a1_decision_rules": "contracts/r2_10_d3_a1_decision_rules.json",
-    "d3_a1_blinding_uncertainty": "contracts/r2_10_d3_a1_blinding_uncertainty.json"
+    "d3_a1_blinding_uncertainty": "contracts/r2_10_d3_a1_blinding_uncertainty.json",
+    "d3_a1_reviewer_rubric": "docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md",
+    "d3_a1_reviewer_rubric_git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+    "d3_a1_lock": "contracts/r2_10_d3_a1_operational_reviewer_rubric_lock.json",
+    "d3_a1_formally_closed": false
   }
 }
