@@ -1,0 +1,87 @@
+{
+  "governance": "REPO-GOV-V2",
+  "stage": "INDEPENDENT_MIGRATION_AUDIT",
+  "status": "COMPLETE",
+  "verdict": "REPO_GOV_V2_INDEPENDENT_AUDIT_PASS",
+  "audited_layout_commit_sha": "25157e87b2fb6a9bf49583bb989dabaf7c40dc31",
+  "audit_date": "2026-09-21",
+  "checks": {
+    "migration_report_pass": true,
+    "root_clean": true,
+    "no_scientific_execution": true,
+    "holdout_sealed": true,
+    "path_map_exact_301": true,
+    "path_map_unique": true,
+    "moved_blobs_preserved_before_rebind": true,
+    "content_changes_only_approved_active_rebinds": true,
+    "local_inventory_exact": true,
+    "local_bytes_exact": true,
+    "local_targets_unique_and_scoped": true,
+    "local_hashes_well_formed": true,
+    "pre_migration_qa_pass": true,
+    "post_migration_qa_pass": true,
+    "post_migration_no_science": true
+  },
+  "path_map": {
+    "moved_file_count": 301,
+    "unique_old_paths": 301,
+    "unique_new_paths": 301,
+    "move_blob_mismatches": 0,
+    "approved_content_rebinds": [
+      {
+        "old_path": "RUN_R2_10_D3_A3_ZERO_REVIEW_QA_WINDOWS.ps1",
+        "new_path": "ops/windows/r2_10_d3_a3/zero_review_qa.ps1",
+        "blob_before": "d006760327027d1aeff02bf3be3d2eb802dec3f0",
+        "blob_after_move": "d006760327027d1aeff02bf3be3d2eb802dec3f0",
+        "blob_after_rebind": "63f3d1e22a92ed04043455e71dc62a3ead46e696"
+      },
+      {
+        "old_path": "contracts/r2_10_d3_a3_spec_lock.json",
+        "new_path": "governance/contracts/r2_10_d3_a3_spec_lock.json",
+        "blob_before": "e3fa7b39950d9f15fab6a5073a76cafe5b64a1c4",
+        "blob_after_move": "e3fa7b39950d9f15fab6a5073a76cafe5b64a1c4",
+        "blob_after_rebind": "f0e5fee3fa7484ebc47d76d6da618179c20ef544"
+      },
+      {
+        "old_path": "r2_10_d3/qa_d3_a3_zero_review.py",
+        "new_path": "research/current/r2_10_d3_a3/src/qa_d3_a3_zero_review.py",
+        "blob_before": "7de1d948a9e54a184c068b2db9bb4ea67b9e6311",
+        "blob_after_move": "7de1d948a9e54a184c068b2db9bb4ea67b9e6311",
+        "blob_after_rebind": "5ce1a42ffd02fd964e846fb0e1e363a5eae88eba"
+      },
+      {
+        "old_path": "r2_10_d3/test_d3_a3_zero_review_qa.py",
+        "new_path": "research/current/r2_10_d3_a3/src/test_d3_a3_zero_review_qa.py",
+        "blob_before": "1148e197338ada4ce10a07b798e4bbcbdbebe7f8",
+        "blob_after_move": "1148e197338ada4ce10a07b798e4bbcbdbebe7f8",
+        "blob_after_rebind": "84da55f1c74e5066742bc1473bb9c3fae9b67cb4"
+      }
+    ]
+  },
+  "local_runtime_evidence": {
+    "entries": 54,
+    "files": 231,
+    "bytes": 408819074,
+    "inventory_sum_bytes": 408819074,
+    "tracked_in_repository": false,
+    "local_root": "evidence/local/legacy-root",
+    "hashes_recorded": true
+  },
+  "scientific_boundary": {
+    "pre_migration_zero_review_qa": "D3_A3_ZERO_REVIEW_QA_PASS",
+    "post_migration_zero_review_qa": "D3_A3_ZERO_REVIEW_QA_PASS",
+    "checks": "15/15 both sides",
+    "source_acquisition_performed": false,
+    "reconstruction_performed": false,
+    "scoring_performed": false,
+    "review_performed": false,
+    "holdout_accessed": false,
+    "holdout100": "SEALED"
+  },
+  "formatting_recovery": {
+    "issue": "git diff --cached --check flagged CRLF/trailing-whitespace in PowerShell-generated governance metadata",
+    "effect_on_scientific_state": "none",
+    "action": "normalize .gitignore, PROJECT_STATE.json, and migration-generated JSON metadata to LF before merge"
+  },
+  "merge_gate": "PASS_AFTER_FORMAT_NORMALIZATION"
+}

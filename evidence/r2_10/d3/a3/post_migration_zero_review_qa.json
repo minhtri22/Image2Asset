@@ -1,0 +1,302 @@
+{
+  "stage": "R2.10-D3-A3.5",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
+  "checks_passed": 15,
+  "checks_failed": 0,
+  "check_count": 15,
+  "checks": [
+    {
+      "name": "component_git_blobs_exact",
+      "pass": true,
+      "detail": {
+        "reviewer_modality": {
+          "expected": "fee2267643e347bdc83c8de62cdb9de26a357929",
+          "actual": "fee2267643e347bdc83c8de62cdb9de26a357929",
+          "pass": true
+        },
+        "presentation": {
+          "expected": "3f5d11a81a88011f8de370360586a9f702e37f52",
+          "actual": "3f5d11a81a88011f8de370360586a9f702e37f52",
+          "pass": true
+        },
+        "fresh_cohort": {
+          "expected": "5fcd60e93d9a4282cee0294af50a0085cdd0abf1",
+          "actual": "5fcd60e93d9a4282cee0294af50a0085cdd0abf1",
+          "pass": true
+        },
+        "contamination": {
+          "expected": "30055d3d06e844826f9c69214c3086fd658ff0c8",
+          "actual": "30055d3d06e844826f9c69214c3086fd658ff0c8",
+          "pass": true
+        },
+        "availability_evidence": {
+          "expected": "6c823cd865baf6d600e81aaaffa51f7fd08356bb",
+          "actual": "6c823cd865baf6d600e81aaaffa51f7fd08356bb",
+          "pass": true
+        },
+        "availability_formal_close": {
+          "expected": "725b9f363b4c7ce498e7a0db36172c07b4f8d7a4",
+          "actual": "725b9f363b4c7ce498e7a0db36172c07b4f8d7a4",
+          "pass": true
+        },
+        "source_acquisition_protocol": {
+          "expected": "948e3ad7b287d47ff0e193243ac97813b2ade3d2",
+          "actual": "948e3ad7b287d47ff0e193243ac97813b2ade3d2",
+          "pass": true
+        },
+        "source_acquisition_runner": {
+          "expected": "b05bd351b3e316c4fd9e7d60cad72e0635274aee",
+          "actual": "b05bd351b3e316c4fd9e7d60cad72e0635274aee",
+          "pass": true
+        },
+        "source_acquisition_tests": {
+          "expected": "e1df69b1d87531689a4d176e768d7fb4a6c02863",
+          "actual": "e1df69b1d87531689a4d176e768d7fb4a6c02863",
+          "pass": true
+        },
+        "governing_reviewer_rubric": {
+          "expected": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+          "actual": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+          "pass": true
+        },
+        "availability_authorization_closed": {
+          "expected": "484ec02b1b72659515db83df94edf077590ed9a3",
+          "actual": "484ec02b1b72659515db83df94edf077590ed9a3",
+          "pass": true
+        }
+      }
+    },
+    {
+      "name": "reviewer_modality_exact",
+      "pass": true,
+      "detail": {
+        "modality": "assistant_visual_reviewer",
+        "product": "ChatGPT",
+        "model_identity": "GPT-5.6 Sol",
+        "reviewers": 1,
+        "passes": 1,
+        "replacement_after_outcome": false,
+        "numeric_confidence": false
+      }
+    },
+    {
+      "name": "assistant_label_semantics_not_human_claim",
+      "pass": true,
+      "detail": {
+        "label_class": "assistant-rubric utility labels",
+        "human_utility_claim_authorized": false,
+        "deterministic_benchmark_truth_claim_authorized": false,
+        "limitation": "ChatGPT model identity can be recorded but the hosted model is not a bitwise-reproducible frozen executable"
+      }
+    },
+    {
+      "name": "presentation_evidence_semantics_locked",
+      "pass": true,
+      "detail": {
+        "presentation": {
+          "original_frame_always_visible": true,
+          "deterministic_zoom_allowed": true,
+          "zoom_method": "derive alpha/non-background bounding box, expand by fixed 10% margin, preserve aspect ratio, nearest available display scaling only; do not alter source pixels",
+          "background_for_transparency": "fixed neutral mid-gray display canvas; image bytes remain unchanged",
+          "render_order": "frozen view_01..view_26",
+          "interaction": "select among frozen static views only",
+          "source_comparison": "source remains visible beside selected frozen render",
+          "thumbnails": "all 26 frozen views may be shown as navigation"
+        },
+        "forbidden": [
+          "camera/view synthesis",
+          "case-specific enhancement",
+          "geometry processing",
+          "interactive GLB rotation",
+          "lighting/material changes",
+          "per-case manually chosen crop",
+          "rerendering",
+          "score/identity overlays"
+        ]
+      }
+    },
+    {
+      "name": "availability_pass_and_selection_exact",
+      "pass": true,
+      "detail": {
+        "verdict": "D3_A3_FRESH_COHORT_AVAILABILITY_PASS",
+        "selected": [
+          "051_large_clamp",
+          "052_extra_large_clamp",
+          "054_softball",
+          "055_baseball",
+          "056_tennis_ball",
+          "057_racquetball",
+          "058_golf_ball",
+          "059_chain",
+          "061_foam_brick",
+          "062_dice"
+        ]
+      }
+    },
+    {
+      "name": "availability_probe_was_zero_science",
+      "pass": true,
+      "detail": {
+        "archive_download_performed": false,
+        "extraction_performed": false,
+        "image_inspection_performed": false,
+        "reconstruction_performed": false,
+        "scoring_performed": false,
+        "review_labels_accessed": false,
+        "private_mapping_accessed": false,
+        "holdout_accessed": false
+      }
+    },
+    {
+      "name": "exact_fresh_identity_set",
+      "pass": true,
+      "detail": [
+        "051_large_clamp",
+        "052_extra_large_clamp",
+        "054_softball",
+        "055_baseball",
+        "056_tennis_ball",
+        "057_racquetball",
+        "058_golf_ball",
+        "059_chain",
+        "061_foam_brick",
+        "062_dice"
+      ]
+    },
+    {
+      "name": "exact100_ordered_case_set_digest",
+      "pass": true,
+      "detail": {
+        "views": [
+          "v00",
+          "v02",
+          "v04",
+          "v06",
+          "v08",
+          "v10",
+          "v12",
+          "v14",
+          "v16",
+          "v18"
+        ],
+        "computed_digest": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac"
+      }
+    },
+    {
+      "name": "source_hash_binding_required_before_review",
+      "pass": true,
+      "detail": {
+        "status": "PENDING_SELECTIVE_ACQUISITION",
+        "required_before_primary_review": true,
+        "required_rgb_files": 100,
+        "required_pbm_files": 100,
+        "source_manifest_sha256": null
+      }
+    },
+    {
+      "name": "contamination_gate_bound_to_same_case_set",
+      "pass": true,
+      "detail": {
+        "status": "IDENTITIES_AND_ORDERED_CASE_SET_FROZEN",
+        "cohort_lock": "contracts/r2_10_d3_a3_fresh_cohort_lock.json",
+        "identities": [
+          "051_large_clamp",
+          "052_extra_large_clamp",
+          "054_softball",
+          "055_baseball",
+          "056_tennis_ball",
+          "057_racquetball",
+          "058_golf_ball",
+          "059_chain",
+          "061_foam_brick",
+          "062_dice"
+        ],
+        "identity_count": 10,
+        "views_per_identity": 10,
+        "case_count": 100,
+        "selection_rule": "first 10 reachable remaining eligible identities in canonical numeric order",
+        "ordered_case_id_sha256": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
+        "source_manifest_sha256": null,
+        "source_hash_status": "PENDING_SELECTIVE_ACQUISITION_MUST_FREEZE_BEFORE_REVIEW"
+      }
+    },
+    {
+      "name": "source_acquisition_runner_exact",
+      "pass": true,
+      "detail": {
+        "objects": [
+          "051_large_clamp",
+          "052_extra_large_clamp",
+          "054_softball",
+          "055_baseball",
+          "056_tennis_ball",
+          "057_racquetball",
+          "058_golf_ball",
+          "059_chain",
+          "061_foam_brick",
+          "062_dice"
+        ],
+        "views": [
+          "v00",
+          "v02",
+          "v04",
+          "v06",
+          "v08",
+          "v10",
+          "v12",
+          "v14",
+          "v16",
+          "v18"
+        ]
+      }
+    },
+    {
+      "name": "source_acquisition_runner_source_only",
+      "pass": true,
+      "detail": [
+        "\"rgba_generation_performed\":False",
+        "\"reconstruction_performed\":False",
+        "\"neutral_rendering_performed\":False",
+        "\"scoring_performed\":False",
+        "\"review_labels_accessed\":False",
+        "\"private_mapping_accessed\":False",
+        "\"gt_utility_metrics_accessed\":False",
+        "\"holdout_accessed\":False"
+      ]
+    },
+    {
+      "name": "availability_authorization_closed",
+      "pass": true,
+      "detail": {
+        "status": "CONSUMED_COMPLETE_PASS",
+        "authorized": false
+      }
+    },
+    {
+      "name": "all_post_spec_execution_still_closed",
+      "pass": true,
+      "detail": {
+        "current_execution_authorized": false,
+        "reconstruction_authorized": false,
+        "neutral_rendering_authorized": false,
+        "scoring_authorized": false,
+        "review_authorized": false,
+        "label_validation_authorized": false,
+        "d3_b_authorized": false
+      }
+    },
+    {
+      "name": "holdout_sealed_everywhere",
+      "pass": true,
+      "detail": "holdout100=SEALED"
+    }
+  ],
+  "fresh_image_access_performed": false,
+  "source_acquisition_performed": false,
+  "reconstruction_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false
+}

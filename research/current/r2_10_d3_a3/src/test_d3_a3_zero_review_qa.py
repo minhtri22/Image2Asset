@@ -2,7 +2,7 @@ from pathlib import Path
 import ast
 
 ROOT=Path(__file__).resolve().parent.parent
-QA=ROOT/"r2_10_d3"/"qa_d3_a3_zero_review.py"
+QA=Path(__file__).with_name("qa_d3_a3_zero_review.py")
 SRC=QA.read_text(encoding="utf-8")
 
 def test_qa_script_parses():

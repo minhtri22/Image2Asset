@@ -29,3 +29,7 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+
+
+# REPO-GOV-V2 local runtime evidence (preserved locally, not committed)
+/evidence/local/
