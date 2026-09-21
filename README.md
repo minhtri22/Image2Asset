@@ -632,3 +632,8 @@ D2-B produced 100 raw DINO scores using the pinned historical DINO path. The raw
 ### R2.10-D2-C0 XFeat compatibility
 
 D2-B is formally closed after the independent raw-DINO score-plane audit. Fresh XFeat is not yet authorized: the historical XF0/R2.7 scripts encode 120-case study-control assumptions, including a mechanical-feasibility gate that must not censor weak fresh cases. D2-C0 therefore qualifies a zero-fresh compatibility adapter against archived unlabeled historical XFeat evidence; only exact historical parity can open fresh D2-C.
+
+
+### R2.10-D2-C raw XFeat
+
+D2-C0 reproduced archived historical XFeat coverage/view/case-score semantics exactly with zero fresh-data/model access. The qualified adapter is frozen at `7b7468f2ca03aa1cd333907d73887c76533cfc5e`. One fresh100 raw-XFeat attempt is now authorized over the exact audited 2,600-render set, retaining all low/zero-match cases. Score normalization/fusion, labels, GT metrics, thresholds and holdout remain locked.
