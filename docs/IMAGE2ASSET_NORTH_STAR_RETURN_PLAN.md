@@ -176,10 +176,22 @@ Phase-R execution checklist:
   - Plan: `docs/R2_10_D3_A3_REVIEWER_MODALITY_RESET_PLAN.md`.
   - Current D3-A2 exact100 is spent for confirmatory review.
   - `holdout100` remains SEALED.
-- [ ] **A3.1 — Freeze one primary reviewer modality before any fresh-case exposure**
+- [x] **A3.1 — Freeze one primary reviewer modality before any fresh-case exposure**
+  - Primary modality: ChatGPT assistant visual reviewer, model identity `GPT-5.6 Sol`.
+  - Result labels will be explicitly `assistant-rubric utility labels`; no human-utility claim is authorized.
+  - Contract: `contracts/r2_10_d3_a3_reviewer_modality.json`.
 - [ ] **A3.2 — Audit availability of a genuinely fresh non-holdout cohort**
-- [ ] **A3.3 — Freeze deterministic enlarged presentation using the same source + 26 render evidence semantics**
+  - PREREGISTERED and network-probe-only authorization OPEN.
+  - Remaining eligible singleton identities: 13; D3-A2 spent identities excluded; holdout sealed.
+  - PASS requires >=10 reachable Berkeley RGB-D archives; deterministic selection = first 10 canonical reachable IDs.
+  - Launcher: `RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1`.
+- [x] **A3.3 — Freeze deterministic enlarged presentation using the same source + 26 render evidence semantics**
+  - Original frame always visible; deterministic zoom may expose existing pixels only.
+  - No rerendering, GLB rotation, camera synthesis, material/lighting change or per-case manual crop.
+  - Contract: `contracts/r2_10_d3_a3_presentation.json`.
 - [ ] **A3.4 — Freeze contamination contract and exact cohort hashes**
+  - Contamination rules FROZEN; exact cohort hash binding awaits A3.2 PASS.
+  - Contract: `contracts/r2_10_d3_a3_contamination.json`.
 - [ ] **A3.5 — Independent zero-review QA**
 - [ ] **A3.6 — Separate execution authorization**
 
@@ -230,20 +242,22 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3` **specification-only** reviewer-modality reset.
+`R2.10-D3-A3.2` **network availability audit only**.
+
+Allowed: HEAD / one-byte range fallback against the 13 frozen remaining Berkeley RGB-D archive URLs and writing the availability JSON.
 
 Not authorized:
 
-- any further canonical labeling on the contaminated D3-A2 exact100 cohort;
-- D3-A2 Phase L validation/canonicalization;
-- Hxxx→case_id mapping;
-- candidate-score attachment;
+- archive download/extraction;
+- fresh image inspection;
+- fresh cohort materialization;
+- reconstruction or scoring;
+- any D3-A3 primary review;
+- label canonicalization;
 - D3-B discrimination evaluation;
-- threshold selection;
-- product-risk evaluation;
-- any D3-A3 fresh-data materialization or review;
+- threshold/product-risk evaluation;
 - holdout access.
 
-Next gate: freeze reviewer modality and identify a genuinely fresh **non-holdout** cohort before any new case exposure.
+If and only if A3.2 returns `D3_A3_FRESH_COHORT_AVAILABILITY_PASS`, bind the deterministic first 10 reachable identities and continue A3.4 → A3.5.
 
 `holdout100 = SEALED`.
