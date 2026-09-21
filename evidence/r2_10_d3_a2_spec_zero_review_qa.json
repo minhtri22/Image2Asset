@@ -1,0 +1,106 @@
+{
+  "stage": "R2.10-D3-A2-SPEC-ZERO-REVIEW-QA",
+  "status": "COMPLETE",
+  "verdict": "D3_A2_SPEC_ZERO_REVIEW_QA_PASS",
+  "method": "independent connector-side exact Git-blob reconciliation and semantic/static invariant audit; no workstation fresh/review data accessed",
+  "spec_lock_git_blob_sha": "a4fab259fd9a0a626ed8e66f5a2760994dbdc928",
+  "protocol_git_blob_sha": "9d4dbe57973cb1e3761b3c1f70c677024173d312",
+  "component_count": 13,
+  "exact_component_matches": 13,
+  "component_mismatches": [],
+  "checks": [
+    {
+      "name": "exact_protocol_blob",
+      "status": "PASS"
+    },
+    {
+      "name": "exact_13_component_blobs",
+      "status": "PASS"
+    },
+    {
+      "name": "d3_a1_and_audited_input_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "exact_source_and_render_identities",
+      "status": "PASS"
+    },
+    {
+      "name": "bundle_spec_filesystem_blindness",
+      "status": "PASS"
+    },
+    {
+      "name": "reviewer_manifest_hash_cross_reference_removed",
+      "status": "PASS"
+    },
+    {
+      "name": "materializer_authorization_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "name": "opaque_three_state_label_protocol",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical_label_csv_and_digest_binding",
+      "status": "PASS"
+    },
+    {
+      "name": "case_specific_contamination_exact100_gate",
+      "status": "PASS"
+    },
+    {
+      "name": "bundle_auditor_rebinds_original_evidence_and_blind_order",
+      "status": "PASS"
+    },
+    {
+      "name": "label_auditor_rebinds_bundle_mapping_attestation_and_csv",
+      "status": "PASS"
+    },
+    {
+      "name": "all_execution_authorizations_false",
+      "status": "PASS"
+    },
+    {
+      "name": "threshold_risk_holdout_locked",
+      "status": "PASS"
+    },
+    {
+      "name": "no_execution_result_artifact_admitted",
+      "status": "PASS"
+    }
+  ],
+  "checks_passed": 15,
+  "checks_failed": 0,
+  "zero_review_guarantees": {
+    "fresh_case_opened": false,
+    "reviewer_bundle_materialized": false,
+    "human_review_performed": false,
+    "labels_created": false,
+    "private_mapping_joined_to_labels": false,
+    "candidate_scores_read_for_review": false,
+    "threshold_or_risk_evaluation": false,
+    "holdout_accessed": false
+  },
+  "github_actions_infrastructure": {
+    "workflow": "R2.10 D3-A2 Zero-Review Spec QA",
+    "run_id": 35587642383,
+    "head_sha": "ad906fa5a170d81d880dcdd5d68e93b7e29ee29b",
+    "job_id": 106294590092,
+    "runner_id": 0,
+    "steps": [],
+    "classification": "INFRASTRUCTURE_FAILURE_NO_QA_VERDICT",
+    "scientific_contract_changed_due_to_infra": false
+  },
+  "adjudication": {
+    "d3_a2_spec_close_eligible": true,
+    "execution_authorization_gate_may_be_created": true,
+    "bundle_materialization_authorized": false,
+    "human_review_authorized": false,
+    "label_validation_authorized": false,
+    "mapping_join_authorized": false,
+    "discrimination_evaluation_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "date": "2026-09-21"
+}
