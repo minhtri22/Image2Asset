@@ -47,3 +47,19 @@ Required post-migration gate:
 - holdout100 SEALED
 
 Only after review/merge may A3.6 be considered.
+
+## Local untracked runtime artifacts
+
+Historical runtime outputs that exist locally but were never tracked by Git are not treated as migration corruption. They are classified separately from tracked repository content.
+
+Recognized legacy local artifacts are preserved byte-for-byte under:
+
+    evidence/local/legacy-root/
+
+The migration records SHA-256 and byte size for every preserved local file in:
+
+    governance/migrations/repo_gov_v2_local_artifacts.json
+
+The directory `evidence/local/` is added to `.gitignore`; local runtime artifacts are therefore not silently promoted into repository history. Unknown untracked content still causes a hard stop and requires explicit classification.
+
+The current D3-A3.5 workstation QA artifact is not classified as legacy-local evidence. It is separately validated as PASS 15/15 and moved into structured tracked evidence.
