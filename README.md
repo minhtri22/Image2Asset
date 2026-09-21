@@ -637,3 +637,8 @@ D2-B is formally closed after the independent raw-DINO score-plane audit. Fresh 
 ### R2.10-D2-C raw XFeat
 
 D2-C0 reproduced archived historical XFeat coverage/view/case-score semantics exactly with zero fresh-data/model access. The qualified adapter is frozen at `7b7468f2ca03aa1cd333907d73887c76533cfc5e`. One fresh100 raw-XFeat attempt is now authorized over the exact audited 2,600-render set, retaining all low/zero-match cases. Score normalization/fusion, labels, GT metrics, thresholds and holdout remain locked.
+
+
+### R2.10-D2-C PASS pending pair-score audit
+
+D2-C produced a complete 100-case / 2,600-pair raw XFeat evidence plane, retaining all 12 low-match cases. The raw pair set is frozen as `29027c8699a757b5f396a60413d143f62b5a63bdbe82cd76cbb322a6f4e80dbe` and the raw XFeat case-score plane as `6c6746d7a542835641c9e6f021e2b6c0202689e95505098efb0d2cdcf80e2b82`. The one-shot XFeat authorization is consumed. A zero-model independent formula/tie-break audit is required before D2-C can close; normalization/fusion/evaluation remain locked.
