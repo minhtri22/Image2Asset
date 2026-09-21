@@ -173,34 +173,39 @@ Phase-R execution checklist:
 
 - [x] **A3.0 — Open specification-only recovery program**
   - Purpose: recover a clean label path without same-cohort rescue.
-  - Plan: `docs/R2_10_D3_A3_REVIEWER_MODALITY_RESET_PLAN.md`.
+  - Plan: `governance/docs/R2_10_D3_A3_REVIEWER_MODALITY_RESET_PLAN.md`.
   - Current D3-A2 exact100 is spent for confirmatory review.
   - `holdout100` remains SEALED.
 - [x] **A3.1 — Freeze one primary reviewer modality before any fresh-case exposure**
   - Primary modality: ChatGPT assistant visual reviewer, model identity `GPT-5.6 Sol`.
   - Result labels will be explicitly `assistant-rubric utility labels`; no human-utility claim is authorized.
-  - Contract: `contracts/r2_10_d3_a3_reviewer_modality.json`.
+  - Contract: `governance/contracts/r2_10_d3_a3_reviewer_modality.json`.
 - [x] **A3.2 — Audit availability of a genuinely fresh non-holdout cohort**
   - Result: `D3_A3_FRESH_COHORT_AVAILABILITY_PASS`; 12/13 reachable with positive size.
   - Deterministic selected first10: `051,052,054,055,056,057,058,059,061,062`.
   - No archive download/extraction/image inspection/science execution occurred.
-  - Evidence: `evidence/r2_10_d3_a3_availability_audit_result.json`; formal close: `docs/R2_10_D3_A3_AVAILABILITY_FORMAL_CLOSE.md`.
+  - Evidence: `evidence/r2_10_d3_a3_availability_audit_result.json`; formal close: `governance/docs/R2_10_D3_A3_AVAILABILITY_FORMAL_CLOSE.md`.
   - Pre-probe Windows PowerShell 5.1 compatibility repair remains documented separately.
 - [x] **A3.3 — Freeze deterministic enlarged presentation using the same source + 26 render evidence semantics**
   - Original frame always visible; deterministic zoom may expose existing pixels only.
   - No rerendering, GLB rotation, camera synthesis, material/lighting change or per-case manual crop.
-  - Contract: `contracts/r2_10_d3_a3_presentation.json`.
+  - Contract: `governance/contracts/r2_10_d3_a3_presentation.json`.
 - [x] **A3.4 — Freeze contamination contract and exact cohort case-set hash**
   - Exact identities/views/case count frozen: 10 identities × 10 source views = 100 cases.
   - Ordered case-ID SHA-256: `03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac`.
   - Actual RGB/PBM byte hashes are intentionally pending selective acquisition and must be bound before any primary review.
-  - Cohort lock: `contracts/r2_10_d3_a3_fresh_cohort_lock.json`; contamination contract updated.
-- [ ] **A3.5 — Independent zero-review QA**
-  - D3-A3 spec lock frozen; source-acquisition implementation/spec frozen but execution remains false.
-  - GitHub Actions run `35617119456`, attempts 1 and 2: `runner_id=0`, `steps=[]` → `INFRASTRUCTURE_FAILURE_NO_QA_VERDICT`.
-  - Workstation static-QA launcher is the only next action: `RUN_R2_10_D3_A3_ZERO_REVIEW_QA_WINDOWS.ps1`.
-- [ ] **A3.6 — Separate execution authorization**
-  - CLOSED. If A3.5 PASS, first execution authorization may open only D3-A3-M0 selective source acquisition; reconstruction/render/review remain separately closed.
+  - Cohort lock: `governance/contracts/r2_10_d3_a3_fresh_cohort_lock.json`; contamination contract updated.
+- [x] **A3.5 — Independent zero-review QA**
+  - Pre-migration workstation QA: `D3_A3_ZERO_REVIEW_QA_PASS` 15/15.
+  - Post-migration QA: `D3_A3_ZERO_REVIEW_QA_PASS` 15/15.
+  - REPO-GOV-V2 migration independently audited and formally closed.
+  - Runner-less GitHub Actions attempts remain classified `INFRASTRUCTURE_FAILURE_NO_QA_VERDICT`.
+- [x] **A3.6 — Separate execution authorization**
+  - AUTHORIZED: D3-A3-M0 selective source acquisition only.
+  - Token: `R2.10-D3-A3-M0-6e830b21`.
+  - Launcher: `ops/windows/r2_10_d3_a3/source_acquisition.ps1`.
+  - Reconstruction/render/scoring/review remain separately closed.
+  - After M0 PASS: freeze exact source hashes and run independent M0 integrity audit before any next execution stage.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -249,22 +254,32 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3.5` **zero-review static QA only**.
+`R2.10-D3-A3-M0` **selective source acquisition only**.
 
-The QA may read repository contracts/specifications and compute Git/blob/case-set identities. It may not access the dataset, network, source images, reconstruction outputs or reviewer cases.
+Authorization token:
+
+`R2.10-D3-A3-M0-6e830b21`
+
+Allowed:
+
+- download exactly the 10 frozen Berkeley RGB-D archives;
+- require frozen compressed byte counts;
+- extract only the frozen 100 RGB + 100 PBM source members;
+- hash every extracted source file;
+- delete temporary archives;
+- deterministically resume the same logical attempt after transport interruption when completed-object evidence re-verifies.
 
 Not authorized:
 
-- D3-A3 selective source acquisition;
-- archive download/extraction;
+- cohort/view substitution;
+- image review or label creation;
 - RGBA materialization;
 - reconstruction or neutral rendering;
-- scoring;
-- primary review or label validation;
+- candidate scoring;
 - D3-B discrimination;
 - threshold/product-risk evaluation;
 - holdout access.
 
-GitHub Actions attempts for A3.5 produced no runner and no steps, so they carry no QA verdict. Run the frozen workstation QA. Only `D3_A3_ZERO_REVIEW_QA_PASS` may open A3.6.
+After `D3_A3_SELECTIVE_SOURCE_ACQUISITION_PASS`, STOP. Next gate: source-hash freeze + independent M0 integrity audit.
 
 `holdout100 = SEALED`.

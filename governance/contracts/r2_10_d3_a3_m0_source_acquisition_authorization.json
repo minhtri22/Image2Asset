@@ -1,0 +1,93 @@
+{
+  "stage": "R2.10-D3-A3.6",
+  "execution_stage": "R2.10-D3-A3-M0",
+  "status": "AUTHORIZED_SELECTIVE_SOURCE_ACQUISITION_ONLY",
+  "authorized": true,
+  "date": "2026-09-21",
+  "authorization_token": "R2.10-D3-A3-M0-6e830b21",
+  "authorization_basis": {
+    "repo_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
+    "repo_governance_formal_close_git_blob_sha": "a3338cb65f638c8f0f6f26431fe4eddc8a65b5fc",
+    "zero_review_qa": "D3_A3_ZERO_REVIEW_QA_PASS",
+    "zero_review_checks": "15/15 before and after migration"
+  },
+  "scope": "Download exactly the 10 frozen Berkeley RGB-D archives, verify frozen compressed byte counts, extract only the exact 100 RGB and 100 PBM members, hash every extracted source file, and delete temporary archives.",
+  "cohort": {
+    "identities": [
+      "051_large_clamp",
+      "052_extra_large_clamp",
+      "054_softball",
+      "055_baseball",
+      "056_tennis_ball",
+      "057_racquetball",
+      "058_golf_ball",
+      "059_chain",
+      "061_foam_brick",
+      "062_dice"
+    ],
+    "views": [
+      "v00",
+      "v02",
+      "v04",
+      "v06",
+      "v08",
+      "v10",
+      "v12",
+      "v14",
+      "v16",
+      "v18"
+    ],
+    "identity_count": 10,
+    "views_per_identity": 10,
+    "case_count": 100,
+    "ordered_case_id_sha256": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/source_acquisition.ps1",
+  "launcher_git_blob_sha": "d20e63f4a8bb889e8045e9a0d9fb4918acdfd567",
+  "bindings": {
+    "governance/contracts/r2_10_d3_a3_spec_lock.json": "f0e5fee3fa7484ebc47d76d6da618179c20ef544",
+    "governance/contracts/r2_10_d3_a3_fresh_cohort_lock.json": "5fcd60e93d9a4282cee0294af50a0085cdd0abf1",
+    "governance/contracts/r2_10_d3_a3_contamination.json": "30055d3d06e844826f9c69214c3086fd658ff0c8",
+    "governance/docs/R2_10_D3_A3_SELECTIVE_SOURCE_ACQUISITION.md": "948e3ad7b287d47ff0e193243ac97813b2ade3d2",
+    "research/current/r2_10_d3_a3/src/acquire_d3_a3_fresh_sources.py": "b05bd351b3e316c4fd9e7d60cad72e0635274aee",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_source_acquisition.py": "e1df69b1d87531689a4d176e768d7fb4a6c02863",
+    "evidence/r2_10/d3/a3/post_migration_zero_review_qa.json": "bc361d888d59e8adfe383a07d2b00175385009d3"
+  },
+  "one_logical_attempt": true,
+  "marker_written_before_first_source_network_access": true,
+  "deterministic_resume": {
+    "allowed": true,
+    "condition": "same authorization token, same ordered cohort digest, same bound blobs, and existing completed-object evidence re-verifies byte hashes",
+    "cohort_substitution": false,
+    "rule_change": false
+  },
+  "output_policy": {
+    "dataset_root_default": "D:\\I2A\\r2-ycb",
+    "run_root_default": "D:\\I2A\\r2_10_d3_a3_m0",
+    "runtime_outputs_in_repo_root": false
+  },
+  "forbidden": [
+    "identity substitution",
+    "view substitution",
+    "full archive extraction",
+    "image review or utility labeling",
+    "RGBA generation",
+    "reconstruction",
+    "neutral rendering",
+    "candidate scoring",
+    "threshold/risk evaluation",
+    "holdout access"
+  ],
+  "downstream": {
+    "source_hash_freeze_authorized_after_pass": false,
+    "rgba_materialization_authorized": false,
+    "reconstruction_authorized": false,
+    "rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "d3_b_authorized": false
+  },
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_SELECTIVE_SOURCE_ACQUISITION_PASS",
+  "next_gate_after_pass": "freeze source hashes and run independent M0 integrity audit before any RGBA, reconstruction, rendering, scoring, or review"
+}
