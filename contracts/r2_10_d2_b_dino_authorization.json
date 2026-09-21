@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D2-B-AUTHORIZATION",
-  "status": "CONSUMED_PASS_PENDING_AUDIT",
+  "status": "CONSUMED_PASS_AUDIT_VERIFIED_CLOSED",
   "authorized": false,
   "authorization_token": "R2.10-D2-B-60bb4ce6",
   "d2_a_integrity_audit_sha256": "60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d",
@@ -63,6 +63,9 @@
     "score_min": 0.3259230852127075,
     "score_max": 0.5631062388420105,
     "further_dino_scoring_authorized": false,
-    "independent_score_plane_audit_required": true
+    "independent_score_plane_audit_required": true,
+    "integrity_audit_report_sha256": "491e893e9d9ec4e07d4d15e1cc38b7976c30c2b53b46bde281db28c524285660",
+    "integrity_audit_verdict": "D2_B_INDEPENDENT_RAW_DINO_SCORE_PLANE_AUDIT_PASS",
+    "d2_b_formally_closed": true
   }
 }
