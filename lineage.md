@@ -3016,3 +3016,66 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Repaired only marker serialization using `.NET System.IO.File.WriteAllText(..., UTF8Encoding(false))`; scientific spec, materializer blob `9095e9fe36afb4816832854e2a4c9c0e3a5f5d7e`, token and Phase-M semantics unchanged.
 - Repaired launcher blob `0257ef76e2a6fa0b298fcfc2c098611033d73130`; authorization gate rebound to it. Existing-marker check remains fail-closed and marker write remains before materializer fresh-data access.
 - Compatibility-repair QA PASS 14/14; evidence blob `4bfa436fa12522d56d23afdfba270b6e9792b7ef`. Phase M remains authorized one-shot; human review=false, labels=false, downstream locked, holdout SEALED.
+
+
+---
+
+## R2.10-D3-A2 — Phase M completion, Phase B audit PASS, Phase R authorization
+
+Date: 2026-09-21.
+
+The repaired Phase-M one-shot launcher executed at repo HEAD:
+
+```text
+42f1b62ad1175c535648bce86df002ce8434a7d0
+```
+
+The attempt marker was written before fresh-data access, consuming the one-shot Phase-M authorization. Materialization completed:
+
+```text
+D3_A2_BLINDED_BUNDLE_MATERIALIZATION_PASS
+100 cases × 26 neutral views
+human_review_authorized = false
+label_validation_authorized = false
+```
+
+Frozen Phase-M output hashes:
+
+```text
+marker SHA-256                 2ff3b3905e653b65bb39838197916bde5c5ef2b12d1d2b1e0f15db7c78d87134
+private mapping SHA-256        ea85b0c00fc5741bb4d964d48e8f747c9100b5df65141dc214386d65ac49a320
+materialization result SHA-256 cf8505f34209f2bd9ffbedd24da00527d5d76ed72cae563bd86b2d147475cbe0
+reviewer manifest SHA-256      bf2c1f33bb91e1df97953ceb4eba16739966fda50864d8cab74187014e0b39e0
+```
+
+The frozen independent auditor blob `38f1d469acbdc9654c1ba1dbdbc865c1763ebd4a` then completed with:
+
+```text
+D3_A2_BLINDED_BUNDLE_INTEGRITY_AUDIT_PASS
+```
+
+Authoritative workstation audit report SHA-256:
+
+```text
+f73838e2989db0e0484b9b397e621ee1e832b534194451c50e403903b43f6ce8
+```
+
+Reviewer bundle-set SHA-256:
+
+```text
+068aebadd2e9a52445e6ff5cf11fdf395ff4438192eaf6d568d6270d9574dee0
+```
+
+Audit findings:
+
+- case-specific identifier leak: false;
+- canonical-hash leak: false;
+- network/script content: false.
+
+Phase B is formally closed PASS. The authorization gate was transitioned to Phase R with token `R2.10-D3-A2-R-f73838e2`.
+
+Authorized now: exactly one blinded human pass over H001..H100 using only the frozen reviewer bundle and D3-A1 rubric.
+
+Still forbidden: private mapping lookup, candidate-score attachment, label validation before review completion, discrimination, threshold selection, product-risk evaluation, and holdout access.
+
+`holdout100` remains **SEALED**.
