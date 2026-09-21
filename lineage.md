@@ -2900,3 +2900,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Major-repair triggers cover global-form failure, missing/grossly malformed major components, material local collapse/disconnection and internally incoherent geometry requiring substantial mesh rebuilding.
 - Source ambiguity or hidden-surface uncertainty alone cannot cause reject; appearance/material mismatch alone cannot cause reject. Accept is affirmative rather than the default absence of reject.
 - Candidate scores/ranks, bottleneck, thresholds/risk, GT metrics, historical-label analogy and object-specific exceptions are forbidden. Fresh100 remains unopened. Master checklist A1.5 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A1.6 blindness / uncertainty rules frozen
+
+- Frozen one blinded primary human review pass. Reviewer sees only opaque review ID, exact source RGBA and canonical neutral 26-view evidence; case/object/dataset identity, all specialist/joint scores, bottleneck, thresholds/risk, historical labels and GT/oracle evidence are hidden.
+- Presentation order is score-independent: ascending SHA-256 of fixed salt `R2.10-D3-A2-BLIND-ORDER-v1` + NUL + case_id, then reviewer-facing IDs H001..H100.
+- Uncertainty policy: incomplete evidence is not labelable; unresolved source/hidden-surface/moderate repair uncertainty maps to `borderline`; numeric reviewer confidence is forbidden. No post-result relabeling.
+- Any pre-label score/GT/historical-label exposure contaminates that case; exact100 label PASS then cannot be silently repaired by substitution. Fresh100 remains unopened. Master checklist A1.6 marked complete.
