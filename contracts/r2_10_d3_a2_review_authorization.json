@@ -1,15 +1,15 @@
 {
   "stage": "R2.10-D3-A2-AUTHORIZATION",
-  "status": "AUTHORIZED_PHASE_M_ONE_SHOT",
+  "status": "AUTHORIZED_PHASE_R_HUMAN_REVIEW",
   "authorized": true,
   "spec_lock_git_blob_sha": "a4fab259fd9a0a626ed8e66f5a2760994dbdc928",
   "protocol_git_blob_sha": "9d4dbe57973cb1e3761b3c1f70c677024173d312",
   "zero_review_qa_git_blob_sha": "51bb46dd15a42029134ba2f7b6557497479a0e31",
   "zero_review_qa_verdict": "D3_A2_SPEC_ZERO_REVIEW_QA_PASS",
-  "authorization_token": "R2.10-D3-A2-M-51bb46dd",
+  "authorization_token": "R2.10-D3-A2-R-f73838e2",
   "phases": {
-    "bundle_materialization_authorized": true,
-    "human_review_authorized": false,
+    "bundle_materialization_authorized": false,
+    "human_review_authorized": true,
     "label_validation_authorized": false
   },
   "transition_rules": [
@@ -30,7 +30,7 @@
   },
   "issued_date": "2026-09-21",
   "phase_m": {
-    "status": "AUTHORIZED_ONE_SHOT",
+    "status": "CONSUMED_COMPLETE",
     "launcher_path": "RUN_R2_10_D3_A2_PHASE_M_BUNDLE_WINDOWS.ps1",
     "launcher_git_blob_sha": "0257ef76e2a6fa0b298fcfc2c098611033d73130",
     "materializer_path": "r2_10_d3/materialize_d3_a2_blinded_bundle.py",
@@ -74,6 +74,51 @@
       "authorization_consumed": false,
       "scientific_contract_changed": false,
       "authorization_token_reused": true
-    }
+    },
+    "authorization_consumed": true,
+    "materialization_verdict": "D3_A2_BLINDED_BUNDLE_MATERIALIZATION_PASS",
+    "private_mapping_sha256": "ea85b0c00fc5741bb4d964d48e8f747c9100b5df65141dc214386d65ac49a320",
+    "materialization_result_sha256": "cf8505f34209f2bd9ffbedd24da00527d5d76ed72cae563bd86b2d147475cbe0",
+    "reviewer_manifest_sha256": "bf2c1f33bb91e1df97953ceb4eba16739966fda50864d8cab74187014e0b39e0"
+  },
+  "prior_authorization_token": "R2.10-D3-A2-M-51bb46dd",
+  "phase_b": {
+    "status": "FORMALLY_CLOSED_PASS",
+    "verdict": "D3_A2_BLINDED_BUNDLE_INTEGRITY_AUDIT_PASS",
+    "workstation_audit_report_sha256": "f73838e2989db0e0484b9b397e621ee1e832b534194451c50e403903b43f6ce8",
+    "reviewer_bundle_set_sha256": "068aebadd2e9a52445e6ff5cf11fdf395ff4438192eaf6d568d6270d9574dee0",
+    "auditor_path": "r2_10_d3/audit_d3_a2_bundle_integrity.py",
+    "auditor_git_blob_sha": "38f1d469acbdc9654c1ba1dbdbc865c1763ebd4a",
+    "audited_repo_head": "42f1b62ad1175c535648bce86df002ce8434a7d0",
+    "case_specific_identifier_leak": false,
+    "canonical_hash_leak": false,
+    "network_content": false
+  },
+  "phase_r": {
+    "status": "AUTHORIZED_PRIMARY_BLINDED_HUMAN_REVIEW",
+    "authorization_token": "R2.10-D3-A2-R-f73838e2",
+    "reviewer_root": "D:\\I2A\\r2_10_d3_a2_review_bundle",
+    "exact_review_ids": "H001..H100",
+    "reviewers": 1,
+    "passes": 1,
+    "allowed_labels": [
+      "accept",
+      "borderline",
+      "reject"
+    ],
+    "primary_columns": [
+      "review_id",
+      "review_label"
+    ],
+    "numeric_confidence_authorized": false,
+    "private_mapping_access_authorized": false,
+    "candidate_score_access_authorized": false,
+    "label_validation_authorized": false,
+    "mapping_join_authorized": false,
+    "discrimination_evaluation_authorized": false,
+    "threshold_selection_authorized": false,
+    "risk_budget_evaluation_authorized": false,
+    "holdout100": "SEALED",
+    "next_gate_after_complete_review": "Phase L opaque-label freeze + reviewer attestation + independent D3_A2_OPAQUE_LABEL_INTEGRITY_AUDIT_PASS"
   }
 }
