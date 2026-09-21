@@ -617,3 +617,8 @@ D2 exact-reuse preflight passed all 8 checks. One bounded D2-A attempt is author
 ### R2.10-D2-A PASS pending integrity audit
 
 D2-A produced a complete 2,600-PNG neutral-render set and a frozen render-set digest `07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e`. A post-result wrapper return-code anomaly is recorded separately and D2-A will not be rerun. The one-shot authorization is consumed. A zero-render independent integrity audit must now re-hash/decode the full render tree before D2-A can close; all specialist scoring and downstream evaluation remain locked.
+
+
+### R2.10-D2-B raw DINO
+
+D2-A is formally closed after an independent 2,604-check audit verified the exact 2,600-render corpus. D2-B now authorizes one raw DINO scoring attempt using the exact frozen fresh100 source PNGs, audited neutral renders and historical pinned DINO implementation/model. A compatibility staging tree is byte-verified and changes no scientific semantics. XFeat, ECDF/rank composition, labels, GT metrics, thresholds and holdout remain unauthorized.
