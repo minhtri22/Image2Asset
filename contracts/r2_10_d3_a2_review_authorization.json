@@ -1,0 +1,32 @@
+{
+  "stage": "R2.10-D3-A2-AUTHORIZATION",
+  "status": "READY_NOT_AUTHORIZED",
+  "authorized": false,
+  "spec_lock_git_blob_sha": "a4fab259fd9a0a626ed8e66f5a2760994dbdc928",
+  "protocol_git_blob_sha": "9d4dbe57973cb1e3761b3c1f70c677024173d312",
+  "zero_review_qa_git_blob_sha": "51bb46dd15a42029134ba2f7b6557497479a0e31",
+  "zero_review_qa_verdict": "D3_A2_SPEC_ZERO_REVIEW_QA_PASS",
+  "authorization_token": null,
+  "phases": {
+    "bundle_materialization_authorized": false,
+    "human_review_authorized": false,
+    "label_validation_authorized": false
+  },
+  "transition_rules": [
+    "Phase M may be opened only by an explicit authorization update after D3-A2 SPEC formal close; it may set bundle_materialization_authorized=true while human_review_authorized and label_validation_authorized remain false",
+    "human_review_authorized may become true only after D3_A2_BLINDED_BUNDLE_INTEGRITY_AUDIT_PASS is independently verified and bound by report SHA256",
+    "label_validation_authorized may become true only after the primary H001..H100 review is complete under the frozen rubric and reviewer attestation is completed",
+    "no phase may authorize Hxxx-to-case mapping, candidate score attachment, discrimination evaluation, threshold selection, risk evaluation, or holdout access"
+  ],
+  "one_shot_materialization": true,
+  "automatic_retry": false,
+  "current_downstream": {
+    "mapping_join_authorized": false,
+    "candidate_score_attachment_authorized": false,
+    "discrimination_evaluation_authorized": false,
+    "threshold_selection_authorized": false,
+    "risk_budget_evaluation_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "issued_date": "2026-09-21"
+}
