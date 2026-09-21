@@ -1,0 +1,42 @@
+{
+  "stage": "R2.10-D3-A3-M1",
+  "name": "Fresh100 RGBA Materialization",
+  "status": "FROZEN_PENDING_ZERO_MATERIALIZATION_QA",
+  "date": "2026-09-22",
+  "purpose": "Create exact100 RGBA reconstruction inputs from the byte-verified D3-A3 M0 RGB/PBM source cohort.",
+  "parent": {
+    "m0_formal_close": "D3_A3_M0_SOURCE_INTEGRITY_AUDIT_PASS",
+    "m0_integrity_audit_sha256": "0d45b0a179f4659b27b27c4e7c78eb7781c2b02a5dcf58bffd8f82fc9ca2f2b7",
+    "source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a"
+  },
+  "historical_materializer_basis": {
+    "qualification_evidence_path": "evidence/r2_10_c4_a/R2_10_C4_A_MATERIALIZER_QUALIFICATION.json",
+    "qualification_evidence_git_blob_sha": "02d952ca46447f5483cc6709d0214dd18e8584e2",
+    "qualification_verdict": "RGBA_MATERIALIZER_QUALIFIED",
+    "historical_cases": 500,
+    "background_rgb_policy": "preserve_source_rgb",
+    "full_rgba_mismatch_pixels": 0,
+    "prior_fresh100_formal_audit_path": "governance/docs/R2_10_C4_B_FORMAL_AUDIT.md",
+    "prior_fresh100_formal_audit_git_blob_sha": "50abf0b0ae572026c38da7b109a7a213c6b8e9d0"
+  },
+  "materializer": {
+    "pbm_background_value": 255,
+    "foreground_rule": "pixel != 255",
+    "alpha_rule": "foreground=255, background=0",
+    "background_rgb_policy": "preserve_source_rgb",
+    "source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+    "output_mode": "RGBA",
+    "require_non_degenerate_mask": true,
+    "require_pixel_exact_reopen": true
+  },
+  "pass_rule": "exact100 cases; all 200 source hashes exact; zero degenerate masks; 100 PNGs; zero reopen mismatch pixels; exact frozen cohort",
+  "execution_authorized": false,
+  "downstream": {
+    "reconstruction_authorized": false,
+    "rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "d3_b_authorized": false
+  },
+  "holdout100": "SEALED"
+}

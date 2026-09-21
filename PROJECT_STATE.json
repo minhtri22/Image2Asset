@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M0_SOURCE_INTEGRITY_AUDIT_AUTHORIZED",
+  "status": "D3_A3_M1_SPEC_FROZEN_ZERO_MATERIALIZATION_QA_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run independent exact200 byte-hash integrity audit and stop",
-  "next_scientific_gate": "R2.10-D3-A3-M0-INTEGRITY",
+  "next_governance_action": "run M1 zero-materialization static/synthetic QA",
+  "next_scientific_gate": "R2.10-D3-A3-M1-ZERO-MATERIALIZATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -26,9 +26,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "byte-hash integrity audit only",
-  "authorization_token": "R2.10-D3-A3-M0I-b4e2d691",
-  "active_launcher": "ops/windows/r2_10_d3_a3/source_integrity_audit.ps1",
+  "authorized_scope": "static repository checks plus synthetic transform tests only",
+  "authorization_token": null,
+  "active_launcher": "ops/windows/r2_10_d3_a3/m1_zero_materialization_qa.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -39,12 +39,13 @@
   },
   "governance_audit_authorized": true,
   "source_acquisition": {
-    "status": "COMPLETE_PASS_AUTHORIZATION_CONSUMED",
+    "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
     "attempt_marker_sha256": "930e32a9fdf64a9e2cac061a328b769031a19c6e36d442dfb8a0167185a091f1",
     "canonical_source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
     "rgb_count": 100,
     "mask_count": 100,
-    "file_count": 200
+    "file_count": 200,
+    "integrity_audit_sha256": "0d45b0a179f4659b27b27c4e7c78eb7781c2b02a5dcf58bffd8f82fc9ca2f2b7"
   }
 }

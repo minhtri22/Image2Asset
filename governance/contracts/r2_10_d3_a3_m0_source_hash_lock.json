@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D3-A3-M0-SOURCE-HASH-FREEZE",
-  "status": "FROZEN_PENDING_INDEPENDENT_BYTE_AUDIT",
+  "status": "FROZEN_VERIFIED_INDEPENDENT_BYTE_AUDIT_PASS",
   "date": "2026-09-22",
   "source_acquisition_verdict": "D3_A3_SELECTIVE_SOURCE_ACQUISITION_PASS",
   "source_acquisition_result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -18,7 +18,15 @@
   "ordered_case_id_sha256": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
   "source_hashes_frozen": true,
   "mutation_after_freeze": false,
-  "independent_byte_audit_required": true,
+  "independent_byte_audit_required": false,
+  "independent_byte_audit": {
+    "verdict": "D3_A3_M0_SOURCE_INTEGRITY_AUDIT_PASS",
+    "audit_artifact_sha256": "0d45b0a179f4659b27b27c4e7c78eb7781c2b02a5dcf58bffd8f82fc9ca2f2b7",
+    "audit_git_blob_sha": "2a2e6c3ac0fd309c911418fcec8f766130c95682",
+    "checks_passed": 9,
+    "checks_failed": 0,
+    "source_files_rehashed": 200
+  },
   "downstream": {
     "rgba_materialization_authorized": false,
     "reconstruction_authorized": false,

@@ -1,0 +1,53 @@
+{
+  "stage": "R2.10-D3-A3-M1-ZERO-MATERIALIZATION-QA",
+  "status": "SPEC_LOCK_FROZEN_PENDING_ZERO_MATERIALIZATION_QA",
+  "date": "2026-09-22",
+  "components": {
+    "m0_integrity_audit": {
+      "path": "evidence/r2_10/d3/a3/m0_source_integrity_audit.json",
+      "git_blob_sha": "2a2e6c3ac0fd309c911418fcec8f766130c95682",
+      "sha256": "0d45b0a179f4659b27b27c4e7c78eb7781c2b02a5dcf58bffd8f82fc9ca2f2b7"
+    },
+    "m0_source_manifest": {
+      "path": "evidence/r2_10/d3/a3/m0_source_hash_manifest.json",
+      "git_blob_sha": "3f39fd17cfd71fc1e0f5258f68c5ec2c78c706d0",
+      "canonical_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a"
+    },
+    "m0_formal_close": {
+      "path": "governance/docs/R2_10_D3_A3_M0_FORMAL_CLOSE.md",
+      "git_blob_sha": "602bac7bc3d37955241e9e375be1c86f1132069e"
+    },
+    "historical_materializer_qualification": {
+      "path": "evidence/r2_10_c4_a/R2_10_C4_A_MATERIALIZER_QUALIFICATION.json",
+      "git_blob_sha": "02d952ca46447f5483cc6709d0214dd18e8584e2"
+    },
+    "historical_prior_fresh100_audit": {
+      "path": "governance/docs/R2_10_C4_B_FORMAL_AUDIT.md",
+      "git_blob_sha": "50abf0b0ae572026c38da7b109a7a213c6b8e9d0"
+    },
+    "m1_spec": {
+      "path": "governance/docs/R2_10_D3_A3_M1_RGBA_MATERIALIZATION_SPEC.md",
+      "git_blob_sha": "7ce0bce1c036712cc333232f9acc2a479a4e0c9f"
+    },
+    "m1_contract": {
+      "path": "governance/contracts/r2_10_d3_a3_m1_rgba_materialization.json",
+      "git_blob_sha": "e813f9aa5aebca17bf1466dc150c813bfa79fc26"
+    },
+    "m1_runner": {
+      "path": "research/current/r2_10_d3_a3/src/materialize_d3_a3_m1_rgba.py",
+      "git_blob_sha": "c4439755b746f0f72b67d30a3cb4ec67aaf426f7"
+    },
+    "m1_tests": {
+      "path": "research/current/r2_10_d3_a3/src/test_d3_a3_m1_rgba_materialization.py",
+      "git_blob_sha": "a0d1b2dfb9285cb0289a3f37155dc516d16681c1"
+    }
+  },
+  "execution_authorized": false,
+  "fresh_image_decode_authorized": false,
+  "rgba_materialization_authorized": false,
+  "reconstruction_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "holdout100": "SEALED",
+  "required_qa_verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS"
+}

@@ -1,0 +1,14 @@
+{
+  "stage": "R2.10-D3-A3-M1",
+  "status": "READY_NOT_AUTHORIZED",
+  "authorized": false,
+  "date": "2026-09-22",
+  "required_prior_verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS",
+  "rgba_materialization_authorized": false,
+  "reconstruction_authorized": false,
+  "rendering_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "holdout100": "SEALED"
+}
