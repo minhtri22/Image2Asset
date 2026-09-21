@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D3-A3-SPECIFICATION",
-  "current_protocol": "reviewer-modality reset after D3-A2 exact100 primary-review contamination",
+  "current_stage": "R2.10-D3-A3-A2-AVAILABILITY-AUDIT",
+  "current_protocol": "network-probe-only fresh non-holdout cohort availability audit",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "D3_A2_REVIEW_CONTAMINATED_D3_A3_SPEC_ONLY",
+  "status": "D3_A3_AVAILABILITY_AUDIT_AUTHORIZED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "freeze one primary reviewer modality, audit a genuinely fresh non-holdout cohort, freeze deterministic enlarged presentation, then run zero-review QA before any new review",
+  "next_action": "pull main and run RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1; do not download/extract images or start review",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1423,8 +1423,8 @@
     "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
   },
   "r2_10_d3": {
-    "status": "D3_A2_REVIEW_CONTAMINATED_D3_A3_SPEC_ONLY",
-    "stage": "R2.10-D3-A3-SPECIFICATION",
+    "status": "D3_A3_AVAILABILITY_AUDIT_AUTHORIZED",
+    "stage": "R2.10-D3-A3.2",
     "specification_only": false,
     "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
     "protocol": "docs/R2_10_D3_A_LABEL_PROTOCOL_RECOVERY_GATE.md",
@@ -1515,6 +1515,28 @@
     "d3_a2_formal_stop_git_blob_sha": "a8459eea81df83db6df32c7cc7d1eccb7476e3b9",
     "d3_a3_plan": "docs/R2_10_D3_A3_REVIEWER_MODALITY_RESET_PLAN.md",
     "d3_a3_plan_git_blob_sha": "4bf4e1b4feb77f649cfbef2153a3c185b5a57576",
-    "d3_a3_execution_authorized": false
+    "d3_a3_execution_authorized": false,
+    "d3_a3_reviewer_modality": "contracts/r2_10_d3_a3_reviewer_modality.json",
+    "d3_a3_reviewer_modality_git_blob_sha": "fee2267643e347bdc83c8de62cdb9de26a357929",
+    "d3_a3_primary_reviewer_model": "GPT-5.6 Sol",
+    "d3_a3_label_class": "assistant-rubric utility labels",
+    "d3_a3_human_utility_claim_authorized": false,
+    "d3_a3_presentation": "contracts/r2_10_d3_a3_presentation.json",
+    "d3_a3_presentation_git_blob_sha": "3f5d11a81a88011f8de370360586a9f702e37f52",
+    "d3_a3_contamination_contract": "contracts/r2_10_d3_a3_contamination.json",
+    "d3_a3_contamination_contract_git_blob_sha": "f5e2917d65d48624ef651d0a1254445a99bb5aa3",
+    "d3_a3_availability_protocol": "docs/R2_10_D3_A3_FRESH_COHORT_AVAILABILITY_AUDIT.md",
+    "d3_a3_availability_protocol_git_blob_sha": "53c42caa6453d9c6f9dcbe424d3749c831c52966",
+    "d3_a3_availability_runner": "r2_10_d3/audit_d3_a3_fresh_cohort_availability.py",
+    "d3_a3_availability_runner_git_blob_sha": "afad71a9a8bd77f42c63afad32b9d378c4a1419b",
+    "d3_a3_availability_tests": "r2_10_d3/test_d3_a3_fresh_cohort_availability.py",
+    "d3_a3_availability_tests_git_blob_sha": "5c137526c6a7cd27a28c876e94cf8805f5894f4a",
+    "d3_a3_availability_launcher": "RUN_R2_10_D3_A3_AVAILABILITY_AUDIT_WINDOWS.ps1",
+    "d3_a3_availability_launcher_git_blob_sha": "34ead76d2695b816595c68ed6c9f9f0482115269",
+    "d3_a3_availability_authorization": "contracts/r2_10_d3_a3_availability_authorization.json",
+    "d3_a3_availability_authorization_git_blob_sha": "7f94ecb41c16d1013d9cfb6c4f007d57a11f5f10",
+    "d3_a3_availability_audit_authorized": true,
+    "d3_a3_fresh_materialization_authorized": false,
+    "d3_a3_review_authorized": false
   }
 }
