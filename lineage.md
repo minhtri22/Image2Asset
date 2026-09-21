@@ -2910,3 +2910,12 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Presentation order is score-independent: ascending SHA-256 of fixed salt `R2.10-D3-A2-BLIND-ORDER-v1` + NUL + case_id, then reviewer-facing IDs H001..H100.
 - Uncertainty policy: incomplete evidence is not labelable; unresolved source/hidden-surface/moderate repair uncertainty maps to `borderline`; numeric reviewer confidence is forbidden. No post-result relabeling.
 - Any pre-label score/GT/historical-label exposure contaminates that case; exact100 label PASS then cannot be silently repaired by substitution. Fresh100 remains unopened. Master checklist A1.6 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A1.7 immutable operational reviewer rubric assembled
+
+- Assembled reviewer-facing rubric `docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md` at Git blob `7fcf162f106542777aeb7b6f89411223c26e1f13` and bound all A1.1–A1.6 component blobs in `contracts/r2_10_d3_a1_operational_reviewer_rubric_lock.json`.
+- Lock explicitly preserves R2.2 utility semantics and records the orchestration-layer aggregate D2-E exposure limitation; mitigation is structural: no rubric decision/presentation rule may depend on candidate scores, distribution, bottleneck counts, thresholds or fresh labels.
+- All downstream authorizations remain false. D3-A1 is not closed until independent zero-fresh QA passes. Master checklist A1.7 marked complete.
