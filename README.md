@@ -627,3 +627,8 @@ D2-A is formally closed after an independent 2,604-check audit verified the exac
 ### R2.10-D2-B PASS pending score-plane audit
 
 D2-B produced 100 raw DINO scores using the pinned historical DINO path. The raw score plane is frozen as `e8ad61f4b6f6185f191fc6756ead831c790470dd15f1ba352a75c9dee83dac88`. Its one-shot authorization is consumed. A zero-model audit must verify CSV/provenance/order/metadata/score digest before D2-B can close. XFeat and all score composition/evaluation remain locked.
+
+
+### R2.10-D2-C0 XFeat compatibility
+
+D2-B is formally closed after the independent raw-DINO score-plane audit. Fresh XFeat is not yet authorized: the historical XF0/R2.7 scripts encode 120-case study-control assumptions, including a mechanical-feasibility gate that must not censor weak fresh cases. D2-C0 therefore qualifies a zero-fresh compatibility adapter against archived unlabeled historical XFeat evidence; only exact historical parity can open fresh D2-C.
