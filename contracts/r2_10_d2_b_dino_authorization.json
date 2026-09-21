@@ -1,0 +1,54 @@
+{
+  "stage": "R2.10-D2-B-AUTHORIZATION",
+  "status": "AUTHORIZED_ONE_SHOT",
+  "authorized": true,
+  "authorization_token": "R2.10-D2-B-60bb4ce6",
+  "d2_a_integrity_audit_sha256": "60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d",
+  "d2_a_render_result_sha256": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
+  "render_set_sha256": "07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e",
+  "fresh_manifest_sha256": "706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7",
+  "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
+  "case_count": 100,
+  "views_per_case": 26,
+  "dino": {
+    "model_id": "facebook/dino-vitb16",
+    "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+    "pytorch_model_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+    "scorer_git_blob_sha": "dbb7a656a114b9a168320a1d2f8ef23dbbfb6c9f",
+    "scoring_lib_git_blob_sha": "f33e781faae20c51a1735ae1d7a116caac626b5c",
+    "source_validator_git_blob_sha": "81dcaeb26e00168ee4b8eb483672b81b221fdb95",
+    "device": "xpu"
+  },
+  "execution_constraints": {
+    "one_shot": true,
+    "automatic_retry": false,
+    "marker_before_model_load": true,
+    "exact_historical_scorer_only": true,
+    "compatibility_staging_byte_identity_required": true
+  },
+  "permitted": [
+    "byte-copy fresh100 source PNGs into a dedicated compatibility staging tree",
+    "write a 100-row technical case manifest with review_id equal to case_id",
+    "load the exact pinned DINO model on XPU",
+    "generate exactly 100 raw DINO case scores over the exact audited 26-view render set",
+    "hash and validate raw DINO score artifacts"
+  ],
+  "forbidden": [
+    "XFeat model load/extraction/scoring",
+    "ECDF application or refit",
+    "DINO rank computation",
+    "joint score computation",
+    "review labels",
+    "GT utility metrics",
+    "threshold selection",
+    "holdout100"
+  ],
+  "downstream": {
+    "d2_c_xfeat_authorized": false,
+    "rank_transform_authorized": false,
+    "joint_score_authorized": false,
+    "label_evaluation_authorized": false
+  },
+  "holdout100": "SEALED",
+  "issued_date": "2026-09-21"
+}
