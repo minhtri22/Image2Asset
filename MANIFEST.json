@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D2-E-JOINT-AUDIT",
-  "current_protocol": "zero-model independent recompute of preregistered conjunctive joint-score plane; no evaluation",
+  "current_stage": "R2.10-D3-A",
+  "current_protocol": "specification-only fresh-development label-protocol recovery/freeze gate; no fresh case review or label access",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_E_PASS_PENDING_INDEPENDENT_JOINT_AUDIT",
+  "status": "R2_10_D2_E_FORMALLY_CLOSED_D3_A_LABEL_PROTOCOL_RECOVERY_REQUIRED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_E_INTEGRITY_AUDIT_WINDOWS.ps1; return audit report SHA + joint_score_set_sha256 + joint_plane_sha256; do not open labels/threshold/risk evaluation",
+  "next_action": "recover a pre-existing accept/borderline/reject operational rubric predating R2.10, or freeze a new prospective rubric before inspecting fresh100 cases/scores; no workstation evaluation run is authorized",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "D2_E_COMPOSITION_PASS_PENDING_INDEPENDENT_JOINT_AUDIT",
+    "status": "D2_E_FORMALLY_CLOSED",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1418,6 +1418,25 @@
     "d2_e_auditor": "r2_10_d2/audit_d2_e_joint_composition.py",
     "d2_e_audit_tests": "r2_10_d2/test_d2_e_joint_composition_audit.py",
     "d2_e_audit_wrapper": "RUN_R2_10_D2_E_INTEGRITY_AUDIT_WINDOWS.ps1",
-    "d2_e_formally_closed": false
+    "d2_e_formally_closed": true,
+    "d2_e_integrity_audit_report_sha256": "4394b18671356d2c4b77b48a777ade0d563d11dfffd350c2588edbe24c5db396",
+    "d2_e_integrity_verdict": "D2_E_INDEPENDENT_CONJUNCTIVE_JOINT_AUDIT_PASS"
+  },
+  "r2_10_d3": {
+    "status": "D3_A_LABEL_PROTOCOL_RECOVERY_REQUIRED",
+    "stage": "R2.10-D3-A",
+    "specification_only": true,
+    "gate_contract": "contracts/r2_10_d3_a_label_protocol_gate.json",
+    "protocol": "docs/R2_10_D3_A_LABEL_PROTOCOL_RECOVERY_GATE.md",
+    "historical_label_schema_git_blob_sha": "d3d8ef96fdf1e71b954f241062f17d4c436c582e",
+    "historical_evaluator_git_blob_sha": "9226dc3f6a5291a02f262d6e87bc77147c662831",
+    "operational_rubric_recovered": false,
+    "fresh_case_human_review_authorized": false,
+    "label_materialization_authorized": false,
+    "label_attachment_authorized": false,
+    "discrimination_evaluation_authorized": false,
+    "threshold_selection_authorized": false,
+    "risk_budget_evaluation_authorized": false,
+    "holdout100": "SEALED"
   }
 }
