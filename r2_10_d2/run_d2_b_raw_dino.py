@@ -5,6 +5,7 @@ from pathlib import Path
 STAGE="R2.10-D2-B"
 AUTH_TOKEN="R2.10-D2-B-60bb4ce6"
 EXPECTED_AUDIT_SHA="60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d"
+EXPECTED_D2_CONTRACT_SHA="e6e4bd1baf4c6a72007bbaaed989a284699e78b0893e4a697009e6e9de5e5bc4"
 EXPECTED_RENDER_RESULT_SHA="02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62"
 EXPECTED_RENDER_SET_SHA="07683aa9838217ca9605bc4f3b969a04990302ec0c794c2e88b6c689e72eb22e"
 EXPECTED_MANIFEST_SHA="706f2a2edfe3207f0d93e36cdd7d20d02fa1d169eb3c9eca96d96e8657f551d7"
@@ -46,6 +47,7 @@ def main()->int:
     ap=argparse.ArgumentParser()
     ap.add_argument("--authorization",default=str(root/"contracts/r2_10_d2_b_dino_authorization.json"))
     ap.add_argument("--d2-a-audit",default=str(root/"r2_10_d2_a_integrity_audit.json"))
+    ap.add_argument("--d2-contract",default=str(root/"contracts/r2_10_d2_label_free_scoring_freeze.json"))
     ap.add_argument("--d2-a-result",default=str(root/"r2_10_d2_a_render_result.json"))
     ap.add_argument("--fresh-manifest",default=r"D:\I2A\r2-ycb\fresh_dev100_r2_10\manifest.json")
     ap.add_argument("--render-root",default=r"D:\I2A\r2_10_d2_neutral_renders")
@@ -56,7 +58,7 @@ def main()->int:
     ap.add_argument("--out",default=str(root/"r2_10_d2_b_dino_result.json"))
     a=ap.parse_args()
 
-    authp=Path(a.authorization).resolve(); auditp=Path(a.d2_a_audit).resolve()
+    authp=Path(a.authorization).resolve(); auditp=Path(a.d2_a_audit).resolve(); contractp=Path(a.d2_contract).resolve()
     render_resultp=Path(a.d2_a_result).resolve(); manifestp=Path(a.fresh_manifest).resolve()
     renderroot=Path(a.render_root).resolve(); dino=Path(a.dino_model_dir).resolve()
     py=Path(a.python_exe).resolve(); staging=Path(a.staging_root).resolve()
@@ -72,6 +74,11 @@ def main()->int:
     auth=read_json(authp)
     require(auth.get("authorized") is True and auth.get("status")=="AUTHORIZED_ONE_SHOT","D2-B authorization inactive")
     require(auth.get("authorization_token")==AUTH_TOKEN,"D2-B token mismatch")
+    require(auth.get("d2_contract_sha256")==EXPECTED_D2_CONTRACT_SHA,"D2-B authorization contract SHA mismatch")
+    require(contractp.exists() and sha256_file(contractp)==EXPECTED_D2_CONTRACT_SHA,"D2 contract identity mismatch")
+    dc=read_json(contractp)
+    require(dc.get("stage")=="R2.10-D2" and dc.get("candidate_id")=="PO-DINO-XFEAT-CONJ-v1","D2 contract semantic identity mismatch")
+    require(dc["composition"]["d2_scope"]=="RAW_SPECIALIST_SCORES_ONLY","D2 contract scoring scope drift")
 
     require(auditp.exists() and sha256_file(auditp)==EXPECTED_AUDIT_SHA,"D2-A audit identity mismatch")
     aud=read_json(auditp)
