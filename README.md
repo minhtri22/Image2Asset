@@ -622,3 +622,8 @@ D2-A produced a complete 2,600-PNG neutral-render set and a frozen render-set di
 ### R2.10-D2-B raw DINO
 
 D2-A is formally closed after an independent 2,604-check audit verified the exact 2,600-render corpus. D2-B now authorizes one raw DINO scoring attempt using the exact frozen fresh100 source PNGs, audited neutral renders and historical pinned DINO implementation/model. A compatibility staging tree is byte-verified and changes no scientific semantics. XFeat, ECDF/rank composition, labels, GT metrics, thresholds and holdout remain unauthorized.
+
+
+### R2.10-D2-B PASS pending score-plane audit
+
+D2-B produced 100 raw DINO scores using the pinned historical DINO path. The raw score plane is frozen as `e8ad61f4b6f6185f191fc6756ead831c790470dd15f1ba352a75c9dee83dac88`. Its one-shot authorization is consumed. A zero-model audit must verify CSV/provenance/order/metadata/score digest before D2-B can close. XFeat and all score composition/evaluation remain locked.
