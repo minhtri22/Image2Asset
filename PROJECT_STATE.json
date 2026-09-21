@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M1_SPEC_FROZEN_ZERO_MATERIALIZATION_QA_PENDING",
+  "status": "D3_A3_M1_ZERO_QA_REPAIR_READY_RERUN",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run M1 zero-materialization static/synthetic QA",
+  "next_governance_action": "rerun the same M1 zero-materialization QA after bounded static-scanner repair",
   "next_scientific_gate": "R2.10-D3-A3-M1-ZERO-MATERIALIZATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -26,7 +26,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "static repository checks plus synthetic transform tests only",
+  "authorized_scope": "rerun static repository checks plus synthetic transform/scanner regression tests only",
   "authorization_token": null,
   "active_launcher": "ops/windows/r2_10_d3_a3/m1_zero_materialization_qa.ps1",
   "downstream_authorized": {
@@ -47,5 +47,16 @@
     "mask_count": 100,
     "file_count": 200,
     "integrity_audit_sha256": "0d45b0a179f4659b27b27c4e7c78eb7781c2b02a5dcf58bffd8f82fc9ca2f2b7"
+  },
+  "m1_zero_materialization_qa": {
+    "first_attempt_verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_FAIL",
+    "checks_passed": 6,
+    "checks_failed": 1,
+    "classification": "QA_FALSE_POSITIVE_STATIC_SCANNER",
+    "repair_contract": "governance/contracts/r2_10_d3_a3_m1_qa_repair.json",
+    "scientific_failure": false,
+    "runner_changed": false,
+    "transform_changed": false,
+    "rerun_required": true
   }
 }

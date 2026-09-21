@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, json, subprocess
+import argparse, ast, json, subprocess
 from pathlib import Path
 
 EXPECTED = {
@@ -15,6 +15,47 @@ EXPECTED = {
     "governance/contracts/r2_10_d3_a3_m1_spec_lock.json": "2870804d7c300e33222024e0fda528344fd2d6fb",
     "governance/contracts/r2_10_d3_a3_m1_execution_authorization.json": "717b1488bd3e558eeee35b9c1c890950d454b8e7",
 }
+
+def scan_runner_source(source: str) -> dict:
+    tree=ast.parse(source)
+    import_roots=set()
+    symbols=set()
+    string_literals=[]
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                import_roots.add(alias.name.split('.')[0])
+        elif isinstance(node, ast.ImportFrom):
+            if node.module:
+                import_roots.add(node.module.split('.')[0])
+        elif isinstance(node, ast.Name):
+            symbols.add(node.id)
+        elif isinstance(node, ast.Attribute):
+            symbols.add(node.attr)
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            string_literals.append(node.value)
+
+    forbidden_import_set={'requests','urllib','http','socket','subprocess'}
+    forbidden_symbol_set={'urlopen','TripoSR','BlenderAdapter','DINO','XFeat'}
+    allowed_review_metadata={'review_labels_accessed'}
+
+    forbidden_imports=sorted(import_roots & forbidden_import_set)
+    forbidden_symbols=sorted(symbols & forbidden_symbol_set)
+    forbidden_review_literals=sorted({
+        s for s in string_literals
+        if 'review_label' in s.lower() and s not in allowed_review_metadata
+    })
+    network_literals=sorted({
+        s for s in string_literals
+        if 'http://' in s.lower() or 'https://' in s.lower()
+    })
+    return {
+        'forbidden_imports': forbidden_imports,
+        'forbidden_symbols': forbidden_symbols,
+        'forbidden_review_literals': forbidden_review_literals,
+        'network_literals': network_literals,
+        'allowed_negative_governance_key_present': 'review_labels_accessed' in string_literals,
+    }
 
 def git_blob(root: Path, rel: str) -> str:
     return subprocess.run(["git","-C",str(root),"hash-object","--",rel],capture_output=True,text=True,check=True).stdout.strip()
@@ -51,8 +92,12 @@ def main() -> int:
     check('execution_remains_closed', auth.get('authorized') is False and auth.get('rgba_materialization_authorized') is False and auth.get('reconstruction_authorized') is False and auth.get('scoring_authorized') is False and auth.get('review_authorized') is False and auth.get('holdout100')=='SEALED', auth)
 
     runner=(root/'research/current/r2_10_d3_a3/src/materialize_d3_a3_m1_rgba.py').read_text(encoding='utf-8')
-    forbidden=['requests.','urlopen(','TripoSR','BlenderAdapter(','DINO','XFeat','review_label']
-    check('runner_has_no_forbidden_downstream_or_network', not any(x in runner for x in forbidden), {'forbidden_hits':[x for x in forbidden if x in runner]})
+    scan=scan_runner_source(runner)
+    check(
+        'runner_has_no_forbidden_downstream_or_network',
+        not scan['forbidden_imports'] and not scan['forbidden_symbols'] and not scan['forbidden_review_literals'] and not scan['network_literals'],
+        scan
+    )
 
     check('zero_fresh_access_by_qa', True, {'dataset_access':False,'image_decode':False,'rgba_materialization':False,'reconstruction':False,'review':False,'holdout_access':False})
 

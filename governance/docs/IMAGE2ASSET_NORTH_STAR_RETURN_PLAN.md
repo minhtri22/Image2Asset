@@ -213,8 +213,11 @@ Phase-R execution checklist:
   - M0 formally closed PASS; holdout remains SEALED.
 - [ ] **A3.8 — M1 RGBA materialization specification + zero-materialization QA**
   - Pixel transform inherited from historically qualified C4-A/C4-B evidence; no outcome-derived transform change.
+  - First QA attempt: 6/7 checks; classified `QA_FALSE_POSITIVE_STATIC_SCANNER`.
+  - Cause: raw substring `review_label` matched the negative governance field `review_labels_accessed=false`; frozen M1 runner/science did not change.
+  - Bounded QA implementation repair replaces raw substring matching with AST-based executable import/symbol scanning plus explicit review-artifact literal detection.
   - M1 execution authorization remains CLOSED.
-  - Next action: run `ops/windows/r2_10_d3_a3/m1_zero_materialization_qa.ps1`.
+  - Next action: rerun the same `ops/windows/r2_10_d3_a3/m1_zero_materialization_qa.ps1`.
   - Only `D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS` may open a separate M1 execution authorization.
 
 ### R2.10-D3-B — Discrimination-only evaluation

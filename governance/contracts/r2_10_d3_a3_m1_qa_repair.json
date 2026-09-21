@@ -1,0 +1,38 @@
+{
+  "stage": "R2.10-D3-A3-M1-ZERO-MATERIALIZATION-QA",
+  "status": "BOUNDED_QA_IMPLEMENTATION_REPAIR",
+  "date": "2026-09-22",
+  "failed_attempt": {
+    "verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_FAIL",
+    "checks_passed": 6,
+    "checks_failed": 1,
+    "failing_check": "runner_has_no_forbidden_downstream_or_network",
+    "reported_hit": "review_label",
+    "fresh_image_access_performed": false,
+    "rgba_materialization_performed": false,
+    "reconstruction_performed": false,
+    "scoring_performed": false,
+    "review_performed": false,
+    "holdout_accessed": false
+  },
+  "adjudication": {
+    "classification": "QA_FALSE_POSITIVE_STATIC_SCANNER",
+    "cause": "Raw substring 'review_label' matched the negative governance metadata key 'review_labels_accessed': False in the frozen M1 runner.",
+    "scientific_failure": false,
+    "runner_changed": false,
+    "m1_transform_changed": false,
+    "source_manifest_changed": false,
+    "cohort_changed": false,
+    "execution_authorization_changed": false
+  },
+  "repair": {
+    "old_qa_git_blob_sha": "c60aca6d14070b51ff05af5bcbfbe9342e037747",
+    "new_qa_git_blob_sha": "151fd31f586a623ab17d541ea8e83ad5ae3e91b4",
+    "regression_test_path": "research/current/r2_10_d3_a3/src/test_d3_a3_m1_zero_materialization_qa.py",
+    "regression_test_git_blob_sha": "a8e2af09b38eb5bde4503879343ce85f4960825f",
+    "launcher_git_blob_sha": "27685277edb6880159e94ac818da56b9b9843d9c",
+    "rule": "Replace raw substring matching with AST-based executable import/symbol scanning plus explicit review-artifact literal detection. The negative governance key review_labels_accessed is allowed."
+  },
+  "next_action": "rerun the same zero-materialization QA gate; M1 execution remains closed",
+  "holdout100": "SEALED"
+}
