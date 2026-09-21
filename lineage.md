@@ -3079,3 +3079,56 @@ Authorized now: exactly one blinded human pass over H001..H100 using only the fr
 Still forbidden: private mapping lookup, candidate-score attachment, label validation before review completion, discrimination, threshold selection, product-risk evaluation, and holdout access.
 
 `holdout100` remains **SEALED**.
+
+---
+
+## R2.10-D3-A2 — primary-review contamination formal stop / D3-A3 opened specification-only
+
+Date: 2026-09-21.
+
+The D3-A2 bundle itself remained integrity-clean, but the primary-review stream became case-specifically contaminated before canonical labels were frozen.
+
+Observed sequence:
+
+```text
+project owner reviewed H001..H020
+        ↓
+owner disclosed all 20 as reject
+        ↓
+assistant reviewed overlapping H001..H020 and then H001..H100
+        ↓
+assistant judgments were disclosed back to owner
+```
+
+The frozen contamination contract classifies a historical review label linked to a review case before primary-label freeze as fatal case-specific exposure. It also requires exact100: any contaminated case prevents label-integrity PASS.
+
+Formal adjudication:
+
+```text
+D3_A2_EXACT100_PRIMARY_REVIEW_INVALIDATED_BY_CASE_SPECIFIC_CROSS_REVIEW_EXPOSURE
+```
+
+This is a review-integrity failure, not a reconstruction-quality verdict.
+
+The assistant's 100-case review is preserved only as diagnostic evidence:
+
+```text
+accept       7
+borderline  17
+reject      76
+total      100
+
+raw CSV SHA-256:
+27d8f7146d8b99548c786b4cc8b62d01e453d6bfbc6b8f7c54f2ad09dab20e38
+
+label-set SHA-256:
+6f1faed4f9381b05b6a320d5b07622f5e779f8d70c4fbfdf9572e806aafdf72d
+```
+
+No private mapping, candidate score, GT metric, threshold result or holdout data was used for that diagnostic review.
+
+D3-A2 Phase L is not eligible; D3-B remains closed.
+
+A new D3-A3 reviewer-modality reset program is opened **specification-only**. It must freeze a single reviewer modality and bind a genuinely fresh non-holdout cohort before any new case exposure. The contaminated D3-A2 exact100 may not be reused for confirmatory rescue.
+
+`holdout100` remains **SEALED**.
