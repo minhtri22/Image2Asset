@@ -1,0 +1,67 @@
+{
+  "stage": "R2.10-D3-A2.3",
+  "status": "LABEL_COLLECTION_PROTOCOL_FROZEN",
+  "governing_rubric": "docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md",
+  "reviewer_input": {
+    "reviewer_manifest": "REVIEWER_MANIFEST.json from authorized A2 bundle materialization",
+    "visible_ids": "H001..H100 only",
+    "primary_label_template_columns": [
+      "review_id",
+      "review_label"
+    ],
+    "allowed_labels": [
+      "accept",
+      "borderline",
+      "reject"
+    ],
+    "rows": 100,
+    "order": "H001..H100"
+  },
+  "primary_review": {
+    "reviewers": 1,
+    "passes": 1,
+    "label_required_for_every_case": true,
+    "numeric_confidence_forbidden": true,
+    "score_or_identity_lookup_forbidden": true,
+    "post_hoc_relabeling_for_candidate_performance": false
+  },
+  "optional_notes": {
+    "allowed": true,
+    "separate_file": true,
+    "columns": [
+      "review_id",
+      "review_note"
+    ],
+    "excluded_from_primary_label_digest": true,
+    "excluded_from_candidate_or_threshold_tuning": true
+  },
+  "canonicalization": {
+    "primary_csv": "review_id,review_label with LF newline; H001..H100 ascending",
+    "label_set_digest": "SHA256 over each row as review_id + NUL + review_label + LF in H001..H100 order",
+    "case_id_mapping_before_integrity_audit": false
+  },
+  "validator_pass_requires": [
+    "exactly 100 rows",
+    "exact IDs H001..H100, once each",
+    "no blank labels",
+    "labels only accept/borderline/reject",
+    "no extra primary columns",
+    "no case_id/object_id/score fields",
+    "no duplicate IDs",
+    "canonical CSV and label-set digest emitted"
+  ],
+  "post_collection_boundary": {
+    "candidate_score_attachment": false,
+    "private_mapping_join": false,
+    "discrimination_evaluation": false,
+    "threshold_selection": false,
+    "risk_budget_evaluation": false,
+    "next_gate": "independent D3-A2 label-integrity audit"
+  },
+  "current_authorization": {
+    "template_generation": false,
+    "human_review": false,
+    "label_validation": false
+  },
+  "issued_date": "2026-09-21"
+}
