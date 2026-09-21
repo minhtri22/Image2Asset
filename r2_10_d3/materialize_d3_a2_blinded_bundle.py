@@ -76,7 +76,9 @@ def main():
         (d/"index.html").write_text(html_page(hid),encoding="utf-8",newline="\n")
         mapping.append({"review_id":hid,"case_id":cid,"blind_key_sha256":blind_key(cid),
                         "source_png_sha256":c["png_sha256"],"views":view_hashes})
-        reviewer_manifest.append({"review_id":hid,"source_png_sha256":c["png_sha256"],"views":view_hashes})
+        reviewer_manifest.append({"review_id":hid,"source":"source.png",
+                                  "views":[f"view_{i:02d}.png" for i in range(1,27)],
+                                  "index":"index.html"})
     (review/"REVIEWER_MANIFEST.json").write_text(json.dumps({"stage":STAGE,"case_count":100,"cases":reviewer_manifest},indent=2)+"\n",encoding="utf-8")
     (private/"private_mapping.json").write_text(json.dumps({"stage":STAGE,"authorization_token":auth[TOKEN_KEY],"cases":mapping},indent=2)+"\n",encoding="utf-8")
     result={"stage":STAGE,"status":"COMPLETE","verdict":"D3_A2_BLINDED_BUNDLE_MATERIALIZATION_PASS",
