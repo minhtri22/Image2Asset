@@ -2919,3 +2919,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - Assembled reviewer-facing rubric `docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md` at Git blob `7fcf162f106542777aeb7b6f89411223c26e1f13` and bound all A1.1–A1.6 component blobs in `contracts/r2_10_d3_a1_operational_reviewer_rubric_lock.json`.
 - Lock explicitly preserves R2.2 utility semantics and records the orchestration-layer aggregate D2-E exposure limitation; mitigation is structural: no rubric decision/presentation rule may depend on candidate scores, distribution, bottleneck counts, thresholds or fresh labels.
 - All downstream authorizations remain false. D3-A1 is not closed until independent zero-fresh QA passes. Master checklist A1.7 marked complete.
+
+
+---
+
+## 2026-09-21 — D3-A1 operational reviewer rubric lock PASS / formal close
+
+- Independent zero-fresh connector audit PASS: `D3_A1_OPERATIONAL_REVIEWER_RUBRIC_LOCK_PASS`, 10/10 checks, evidence Git blob `b5f511bd5e8cfceeecdbd2ae3b291a0eddcd979f`. Exact reviewer rubric remains blob `7fcf162f106542777aeb7b6f89411223c26e1f13`; R2.2 governing target remains blob `effe59ec3caba763b826503d70b4a38d20607ccd`.
+- QA verified exact component blobs, unchanged R2.2 semantics, bounded recovery boundary, anti-drift operational definitions, fixed 26-view evidence, conservative three-state precedence, blindness/uncertainty/contamination rules, no known D2-E aggregate-value leakage, and all downstream authorizations false.
+- Dedicated GitHub Actions run `35584405923` had two infrastructure-only attempts with `runner_id=0` and `steps=[]`; classification `INFRASTRUCTURE_FAILURE_NO_QA_VERDICT`, no rubric/scientific contract change.
+- D3-A1 formally closed. Master checklist A1.8 and NS-0.3 marked complete. D3-A2 is specification-eligible only; fresh100 reviewer materialization/review, labels, evaluation, thresholds/risk and holdout remain unauthorized.
