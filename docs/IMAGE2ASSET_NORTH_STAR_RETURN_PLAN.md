@@ -102,10 +102,11 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
   - No threshold/risk-budget logic.
   - Result: `THREE_STATE_DECISION_RULES_FROZEN`; conservative precedence `major failure → reject; affirmative publish-safe → accept; otherwise → borderline`; artifact `contracts/r2_10_d3_a1_decision_rules.json`.
 
-- [ ] **A1.6 — Freeze blindness + uncertainty rules**
+- [x] **A1.6 — Freeze blindness + uncertainty rules**
   - Candidate scores/ranks/bottleneck/ordering hidden.
   - Threshold/risk results hidden.
   - Uncertainty handling frozen before review.
+  - Result: `BLINDNESS_UNCERTAINTY_RULES_FROZEN`; score-independent SHA-256 presentation order, one blinded primary human pass, unresolved uncertainty → `borderline`; artifact `contracts/r2_10_d3_a1_blinding_uncertainty.json`.
 
 - [ ] **A1.7 — Assemble immutable rubric lock**
   - Bind exact Git blobs for A1.1–A1.6.
