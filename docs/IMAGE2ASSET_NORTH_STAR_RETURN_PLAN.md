@@ -138,8 +138,10 @@ A1.8 PASS. **Specification-only until a separate D3-A2 authorization gate opens 
   - Result: pre-review bundle audit + post-review opaque-label integrity audit frozen; case-specific exposure is disqualifying; aggregate D2-E exposure is documented background only.
 - [x] **A2.5 — Assemble immutable D3-A2 specification lock**
   - Result: `D3_A2_SPEC_LOCK_FROZEN_PENDING_ZERO_REVIEW_QA`; protocol blob `9d4dbe57973cb1e3761b3c1f70c677024173d312`; all execution authorizations remain false.
-- [ ] **A2.6 — Independent zero-review QA of D3-A2 specification**
-- [ ] **A2.7 — Separate execution authorization gate**
+- [x] **A2.6 — Independent zero-review QA of D3-A2 specification**
+  - Result: `D3_A2_SPEC_ZERO_REVIEW_QA_PASS`; 15/15 checks; QA evidence blob `51bb46dd15a42029134ba2f7b6557497479a0e31`.
+- [x] **A2.7 — Separate execution authorization gate contract established (CLOSED)**
+  - Gate: `contracts/r2_10_d3_a2_review_authorization.json`; status `READY_NOT_AUTHORIZED`; all execution phases false.
 
 Execution checklist (blocked until A2.7 authorization):
 
