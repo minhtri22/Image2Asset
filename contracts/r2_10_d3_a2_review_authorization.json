@@ -32,7 +32,7 @@
   "phase_m": {
     "status": "AUTHORIZED_ONE_SHOT",
     "launcher_path": "RUN_R2_10_D3_A2_PHASE_M_BUNDLE_WINDOWS.ps1",
-    "launcher_git_blob_sha": "104115764de9dcb538d5a5f67499df9de365fa1b",
+    "launcher_git_blob_sha": "0257ef76e2a6fa0b298fcfc2c098611033d73130",
     "materializer_path": "r2_10_d3/materialize_d3_a2_blinded_bundle.py",
     "materializer_git_blob_sha": "9095e9fe36afb4816832854e2a4c9c0e3a5f5d7e",
     "spec_formal_close_git_blob_sha": "87754d12045f2ccbf596931d3074c6bcbf95fe78",
@@ -63,6 +63,17 @@
       "holdout access"
     ],
     "next_required_gate": "independent D3_A2_BLINDED_BUNDLE_INTEGRITY_AUDIT_PASS",
-    "human_review_after_materialization_without_audit": false
+    "human_review_after_materialization_without_audit": false,
+    "compatibility_repair": {
+      "classification": "PRE_ATTEMPT_WINDOWS_POWERSHELL_5_1_COMPATIBILITY_REPAIR",
+      "prior_launcher_git_blob_sha": "104115764de9dcb538d5a5f67499df9de365fa1b",
+      "repaired_launcher_git_blob_sha": "0257ef76e2a6fa0b298fcfc2c098611033d73130",
+      "prior_failure": "Set-Content -Encoding utf8NoBOM unsupported by Windows PowerShell 5.1",
+      "marker_write_completed": false,
+      "fresh_data_access_started": false,
+      "authorization_consumed": false,
+      "scientific_contract_changed": false,
+      "authorization_token_reused": true
+    }
   }
 }
