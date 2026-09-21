@@ -124,7 +124,19 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
 
 ### R2.10-D3-A2 — Blinded fresh100 review
 
-Blocked until A1.8 PASS.
+A1.8 PASS. **Specification-only until a separate D3-A2 authorization gate opens execution.**
+
+- [x] **A2.1 — Bind exact audited inputs**
+  - D3-A1 rubric/QA, source RGBA manifest, D2-A render set, exact100/exact26 identities bound by hash.
+  - Result: `D3_A2_INPUT_BINDING_PASS`; artifact `contracts/r2_10_d3_a2_input_binding.json`.
+- [ ] **A2.2 — Freeze blinded reviewer-bundle materialization specification**
+- [ ] **A2.3 — Freeze label-collection schema/procedure**
+- [ ] **A2.4 — Freeze bundle/label integrity + contamination gates**
+- [ ] **A2.5 — Assemble immutable D3-A2 specification lock**
+- [ ] **A2.6 — Independent zero-review QA of D3-A2 specification**
+- [ ] **A2.7 — Separate execution authorization gate**
+
+Execution checklist (blocked until A2.7 authorization):
 
 - [ ] Freeze deterministic reviewer presentation order independent of all candidate scores.
 - [ ] Materialize reviewer-facing evidence bundles only.
