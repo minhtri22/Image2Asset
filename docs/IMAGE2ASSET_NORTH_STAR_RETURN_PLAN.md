@@ -84,10 +84,11 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
   - Historical candidate scores/labels may not be used to invent new decision boundaries.
   - Result: `RECOVERY_PARTIAL_SCHEMA_ONLY`; no pre-R2.10 operational reviewer rubric recovered. Evidence: `docs/R2_10_D3_A1_HISTORICAL_RUBRIC_RECOVERY.md`.
 
-- [ ] **A1.3 — Fill only missing operational definitions**
+- [x] **A1.3 — Fill only missing operational definitions**
   - Translate R2.2 utility semantics into observable review criteria.
   - No candidate-dependent rule.
   - No GT-dependent production criterion.
+  - Result: `OPERATIONAL_DEFINITIONS_FROZEN`; artifact `contracts/r2_10_d3_a1_operational_definitions.json`.
 
 - [ ] **A1.4 — Freeze reviewer evidence bundle**
   - Define exactly what a reviewer sees.
