@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D2-D",
-  "current_protocol": "one-shot frozen empirical midrank CDF normalization of two closed raw specialist planes; no joint composition",
+  "current_stage": "R2.10-D2-D-NORMALIZATION-AUDIT",
+  "current_protocol": "zero-model independent recompute of both frozen ECDF rank planes; no joint composition",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_C_FORMALLY_CLOSED_D2_D_AUTHORIZED",
+  "status": "R2_10_D2_D_PASS_PENDING_INDEPENDENT_NORMALIZATION_AUDIT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_D_ECDF_NORMALIZATION_WINDOWS.ps1 exactly once; return report SHA + DINO/XFeat rank-set SHA256; no joint score",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_D_INTEGRITY_AUDIT_WINDOWS.ps1; return audit report SHA + both rank-set SHA256 values; do not compute joint score",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "D2_C_FORMALLY_CLOSED_D2_D_AUTHORIZED",
+    "status": "D2_D_ECDF_PASS_PENDING_INDEPENDENT_NORMALIZATION_AUDIT",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1282,7 +1282,7 @@
     "rendering_authorized": false,
     "dino_scoring_authorized": false,
     "xfeat_scoring_authorized": false,
-    "rank_transform_authorized": true,
+    "rank_transform_authorized": false,
     "joint_score_authorized": false,
     "labels_access_authorized": false,
     "gt_utility_metrics_access_authorized": false,
@@ -1376,6 +1376,19 @@
     "d2_d_tests": "r2_10_d2/test_d2_d_ecdf_normalization.py",
     "d2_d_wrapper": "RUN_R2_10_D2_D_ECDF_NORMALIZATION_WINDOWS.ps1",
     "d2_d_ecdf_reference": "evidence/r2_10_a/ECDF_REFERENCE.json",
-    "d2_d_ecdf_reference_git_blob_sha": "3459bf51b8c0656e831902909ea5e7d86f9647e2"
+    "d2_d_ecdf_reference_git_blob_sha": "3459bf51b8c0656e831902909ea5e7d86f9647e2",
+    "d2_d_authorization_consumed": true,
+    "d2_d_result_report_sha256": "3a014da7344231a01959df4fbd4cf7bc579f3c969ef8bb545b7bd80d08fab9f5",
+    "d2_d_result_verdict": "D2_D_FROZEN_ECDF_NORMALIZATION_PASS",
+    "dino_rank_csv_sha256": "462d72ffe84bcd5fe10a7300827633c773b7efe180e087af0f93f7500da552d0",
+    "dino_rank_set_sha256": "2e382d0c4ff40d9f7955107dddd5b6015f6ea22446311b744e5dbcf746714212",
+    "xfeat_rank_csv_sha256": "c33bb6d713ee72b5ef32f60d56dd51e47e3622264c49359ee8af90fc18025a2e",
+    "xfeat_rank_set_sha256": "a2eb5274a85980ffe385326bf1f25df24f20e92404f9a10e51d1c2d718f223a3",
+    "d2_d_provenance_sha256": "5c01dfceb4e4341b7a9598b20fb6f6732be33ecd25daad2efa3024d6c2d52ab2",
+    "d2_d_audit_protocol": "docs/R2_10_D2_D_NORMALIZATION_AUDIT_PROTOCOL.md",
+    "d2_d_auditor": "r2_10_d2/audit_d2_d_ecdf_normalization.py",
+    "d2_d_audit_tests": "r2_10_d2/test_d2_d_ecdf_normalization_audit.py",
+    "d2_d_audit_wrapper": "RUN_R2_10_D2_D_INTEGRITY_AUDIT_WINDOWS.ps1",
+    "d2_d_formally_closed": false
   }
 }
