@@ -1,0 +1,35 @@
+{
+  "stage": "R2.10-D3-A3-M1-ZERO-MATERIALIZATION-QA",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS",
+  "date": "2026-09-22",
+  "workstation_head": "a4f5a91512eb736e55858351f80bf02b93602fe4",
+  "pytest": {
+    "passed": 9,
+    "failed": 0
+  },
+  "checks_passed": 7,
+  "checks_failed": 0,
+  "check_count": 7,
+  "component_git_blobs_exact": true,
+  "m0_integrity_pass": true,
+  "historical_materializer_qualified": true,
+  "m1_transform_semantics_exact": true,
+  "execution_remains_closed_at_qa_time": true,
+  "runner_has_no_forbidden_downstream_or_network": true,
+  "zero_fresh_access_by_qa": true,
+  "fresh_image_access_performed": false,
+  "rgba_materialization_performed": false,
+  "reconstruction_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED",
+  "repair_context": {
+    "first_attempt": "D3_A3_M1_ZERO_MATERIALIZATION_QA_FAIL",
+    "classification": "QA_FALSE_POSITIVE_STATIC_SCANNER",
+    "repair_contract": "governance/contracts/r2_10_d3_a3_m1_qa_repair.json",
+    "rerun_pass": true
+  },
+  "source": "workstation terminal return supplied by operator"
+}

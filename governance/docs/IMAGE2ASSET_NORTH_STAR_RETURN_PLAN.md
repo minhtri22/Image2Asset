@@ -211,14 +211,16 @@ Phase-R execution checklist:
   - Canonical source-manifest SHA-256: `b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a`.
   - Integrity-audit SHA-256: `0d45b0a179f4659b27b27c4e7c78eb7781c2b02a5dcf58bffd8f82fc9ca2f2b7`.
   - M0 formally closed PASS; holdout remains SEALED.
-- [ ] **A3.8 — M1 RGBA materialization specification + zero-materialization QA**
-  - Pixel transform inherited from historically qualified C4-A/C4-B evidence; no outcome-derived transform change.
-  - First QA attempt: 6/7 checks; classified `QA_FALSE_POSITIVE_STATIC_SCANNER`.
-  - Cause: raw substring `review_label` matched the negative governance field `review_labels_accessed=false`; frozen M1 runner/science did not change.
-  - Bounded QA implementation repair replaces raw substring matching with AST-based executable import/symbol scanning plus explicit review-artifact literal detection.
-  - M1 execution authorization remains CLOSED.
-  - Next action: rerun the same `ops/windows/r2_10_d3_a3/m1_zero_materialization_qa.ps1`.
-  - Only `D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS` may open a separate M1 execution authorization.
+- [x] **A3.8 — M1 RGBA materialization specification + zero-materialization QA**
+  - Rerun PASS: `D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS`; 9 pytest tests PASS and 7/7 QA checks PASS.
+  - First-attempt false positive is preserved separately; no M1 runner/transform/science change was made.
+  - No fresh image decode/materialization/reconstruction/scoring/review/holdout access occurred during QA.
+- [ ] **A3.9 — Separate M1 RGBA materialization execution**
+  - AUTHORIZED now: exact100 RGBA materialization only.
+  - Token: `R2.10-D3-A3-M1-E-a4f5a915`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m1_materialize_rgba.ps1`.
+  - Reconstruction/rendering/scoring/review remain CLOSED.
+  - After PASS: freeze exact100 RGBA output hashes and run independent M1 integrity audit before any reconstruction authorization.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -265,20 +267,27 @@ After final quality-gate adjudication:
 
 ## Current authorization
 
-No fresh-data scientific execution is authorized.
+Authorized now:
 
-Authorized next action:
+`R2.10-D3-A3-M1` **RGBA materialization only**.
 
-`R2.10-D3-A3-M1-ZERO-MATERIALIZATION-QA` — static repository checks plus synthetic 2×2 transform tests only.
+Authorization token:
 
-Launcher:
+`R2.10-D3-A3-M1-E-a4f5a915`
 
-`ops/windows/r2_10_d3_a3/m1_zero_materialization_qa.ps1`
+Allowed:
 
-Forbidden until QA PASS + separate execution authorization:
+- decode the exact frozen D3-A3 fresh100 RGB/PBM source files;
+- re-verify all 200 source byte hashes;
+- apply only the frozen historically qualified RGBA transform;
+- write exactly 100 RGBA PNGs;
+- reopen and require pixel-exact equality;
+- write M1 manifest/result artifacts.
 
-- decode any D3-A3 fresh RGB/PBM for materialization;
-- create D3-A3 RGBA PNGs;
+Not authorized:
+
+- source/cohort/view substitution;
+- network reacquisition;
 - reconstruction;
 - neutral rendering;
 - candidate scoring;
@@ -286,5 +295,7 @@ Forbidden until QA PASS + separate execution authorization:
 - D3-B discrimination;
 - threshold/product-risk evaluation;
 - holdout access.
+
+After `D3_A3_M1_RGBA_MATERIALIZATION_PASS`, STOP. Next gate: freeze exact100 RGBA hashes + independent M1 integrity audit.
 
 `holdout100 = SEALED`.

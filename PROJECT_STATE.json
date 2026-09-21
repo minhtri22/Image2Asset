@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M1_ZERO_QA_REPAIR_READY_RERUN",
+  "status": "D3_A3_M1_RGBA_MATERIALIZATION_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "rerun the same M1 zero-materialization QA after bounded static-scanner repair",
-  "next_scientific_gate": "R2.10-D3-A3-M1-ZERO-MATERIALIZATION-QA",
-  "scientific_execution_authorized": false,
+  "next_governance_action": "execute authorized exact100 M1 RGBA materialization and stop after PASS/FAIL artifact",
+  "next_scientific_gate": "R2.10-D3-A3-M1",
+  "scientific_execution_authorized": true,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,18 +26,18 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "rerun static repository checks plus synthetic transform/scanner regression tests only",
-  "authorization_token": null,
-  "active_launcher": "ops/windows/r2_10_d3_a3/m1_zero_materialization_qa.ps1",
+  "authorized_scope": "exact100 RGBA materialization only",
+  "authorization_token": "R2.10-D3-A3-M1-E-a4f5a915",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m1_materialize_rgba.ps1",
   "downstream_authorized": {
-    "rgba_materialization": false,
+    "rgba_materialization": true,
     "reconstruction": false,
     "rendering": false,
     "scoring": false,
     "review": false,
     "d3_b": false
   },
-  "governance_audit_authorized": true,
+  "governance_audit_authorized": false,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -50,13 +50,11 @@
   },
   "m1_zero_materialization_qa": {
     "first_attempt_verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_FAIL",
-    "checks_passed": 6,
-    "checks_failed": 1,
-    "classification": "QA_FALSE_POSITIVE_STATIC_SCANNER",
-    "repair_contract": "governance/contracts/r2_10_d3_a3_m1_qa_repair.json",
-    "scientific_failure": false,
-    "runner_changed": false,
-    "transform_changed": false,
-    "rerun_required": true
+    "first_attempt_classification": "QA_FALSE_POSITIVE_STATIC_SCANNER",
+    "rerun_verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS",
+    "pytest_passed": 9,
+    "checks_passed": 7,
+    "checks_failed": 0,
+    "repair_contract": "governance/contracts/r2_10_d3_a3_m1_qa_repair.json"
   }
 }

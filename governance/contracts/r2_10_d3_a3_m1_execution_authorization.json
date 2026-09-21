@@ -1,14 +1,44 @@
 {
   "stage": "R2.10-D3-A3-M1",
-  "status": "READY_NOT_AUTHORIZED",
-  "authorized": false,
+  "status": "AUTHORIZED_RGBA_MATERIALIZATION_ONLY",
+  "authorized": true,
   "date": "2026-09-22",
   "required_prior_verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS",
-  "rgba_materialization_authorized": false,
+  "rgba_materialization_authorized": true,
   "reconstruction_authorized": false,
   "rendering_authorized": false,
   "scoring_authorized": false,
   "review_authorized": false,
   "d3_b_authorized": false,
-  "holdout100": "SEALED"
+  "holdout100": "SEALED",
+  "authorization_token": "R2.10-D3-A3-M1-E-a4f5a915",
+  "authorization_basis": {
+    "required_prior_verdict": "D3_A3_M1_ZERO_MATERIALIZATION_QA_PASS",
+    "qa_return_path": "evidence/r2_10/d3/a3/m1_zero_materialization_qa_return.json",
+    "qa_return_git_blob_sha": "3326c6d47bbbb7c3146d62c30f5f26a13abac339",
+    "workstation_head": "a4f5a91512eb736e55858351f80bf02b93602fe4",
+    "pytest_passed": 9,
+    "qa_checks_passed": 7,
+    "qa_checks_failed": 0
+  },
+  "scope": "Decode only the exact frozen D3-A3 fresh100 RGB/PBM source cohort, re-verify all 200 source hashes, apply the frozen qualified RGBA transform, write exactly 100 RGBA PNGs, reopen pixel-exactly, and emit manifest/result artifacts.",
+  "launcher": "ops/windows/r2_10_d3_a3/m1_materialize_rgba.ps1",
+  "launcher_git_blob_sha": "ff59e9522e4eeebeb490cb2d35d69d0163342658",
+  "bindings": {
+    "evidence/r2_10/d3/a3/m0_source_hash_manifest.json": "3f39fd17cfd71fc1e0f5258f68c5ec2c78c706d0",
+    "governance/contracts/r2_10_d3_a3_m1_spec_lock.json": "2870804d7c300e33222024e0fda528344fd2d6fb",
+    "governance/contracts/r2_10_d3_a3_m1_rgba_materialization.json": "e813f9aa5aebca17bf1466dc150c813bfa79fc26",
+    "governance/contracts/r2_10_d3_a3_m1_qa_repair.json": "ba16c07a2aea43ffe0cb2312b985d1d280d2934f",
+    "evidence/r2_10/d3/a3/m1_zero_materialization_qa_return.json": "3326c6d47bbbb7c3146d62c30f5f26a13abac339",
+    "research/current/r2_10_d3_a3/src/materialize_d3_a3_m1_rgba.py": "c4439755b746f0f72b67d30a3cb4ec67aaf426f7",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m1_rgba_materialization.py": "a0d1b2dfb9285cb0289a3f37155dc516d16681c1",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m1_zero_materialization_qa.py": "a8e2af09b38eb5bde4503879343ce85f4960825f"
+  },
+  "source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+  "case_count": 100,
+  "one_logical_attempt": true,
+  "deterministic_resume_allowed": true,
+  "resume_rule": "same authorization token, same frozen bindings, same source manifest; completed result may not be rerun",
+  "success_verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
+  "next_if_pass": "freeze exact100 RGBA hashes and run an independent M1 byte/pixel integrity audit before any reconstruction authorization"
 }
