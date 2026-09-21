@@ -17,10 +17,13 @@ ok(m.EXPECTED_LABELS["accept"]=="safe for automatic publish as preview/generativ
 ok(m.EXPECTED_LABELS["borderline"]=="must abstain; manual review, retry, or fallback is required","borderline")
 ok(m.EXPECTED_LABELS["reject"]=="must not publish automatically","reject")
 src=TARGET.read_text(encoding="utf-8")
-ok("D:\\\\I2A" not in src,"no workstation path")
-ok("fresh_dev100_r2_10" not in src,"no fresh manifest path")
-ok("r2_10_d2_e_joint_scores.csv" not in src,"no joint plane read")
-ok("FROZEN_REVIEW_LABELS_METRICS.csv" not in src,"no historical label table read")
+forbidden=[
+  "D"+":",
+  "fresh_"+"dev100_r2_10",
+  "r2_10_d2_e_"+"joint_scores.csv",
+  "FROZEN_REVIEW_"+"LABELS_METRICS.csv"
+]
+ok(all(x not in src for x in forbidden),"no workstation/fresh/label data access token")
 ok("D3_A1_OPERATIONAL_REVIEWER_RUBRIC_LOCK_PASS" in src,"PASS verdict")
 ok('"d3_a2_authorized":False' in src,"D3-A2 remains locked")
 ok('"fresh100_case_inspection_performed":False' in src,"zero fresh")
