@@ -3132,3 +3132,52 @@ D3-A2 Phase L is not eligible; D3-B remains closed.
 A new D3-A3 reviewer-modality reset program is opened **specification-only**. It must freeze a single reviewer modality and bind a genuinely fresh non-holdout cohort before any new case exposure. The contaminated D3-A2 exact100 may not be reused for confirmatory rescue.
 
 `holdout100` remains **SEALED**.
+
+---
+
+## R2.10-D3-A3 — reviewer modality/presentation frozen; fresh-cohort availability audit authorized
+
+Date: 2026-09-21.
+
+Following the D3-A2 review-integrity formal stop, D3-A3 remains a clean **new-cohort** program.
+
+A3.1 froze the project-owner-selected primary reviewer modality before any D3-A3 fresh-case exposure:
+
+```text
+primary reviewer = ChatGPT assistant visual reviewer
+model identity   = GPT-5.6 Sol
+passes           = 1
+reviewer replace = forbidden after outcomes
+label class      = assistant-rubric utility labels
+human-utility claim = NOT AUTHORIZED
+```
+
+The governing D3-A1 rubric remains unchanged.
+
+A3.3 froze a presentation-only repair for the usability defect observed in D3-A2. It keeps the original frame visible and permits deterministic magnification of already-existing pixels on a neutral display background. It does not authorize rerendering, new cameras, GLB rotation, lighting/material changes or case-specific enhancement.
+
+Fresh-cohort availability is derived from the original R2.10-C1 eligible singleton universe. The 10 identities used by D3-A2 are spent. Thirteen eligible non-holdout identities remain:
+
+```text
+028_skillet_lid
+051_large_clamp
+052_extra_large_clamp
+054_softball
+055_baseball
+056_tennis_ball
+057_racquetball
+058_golf_ball
+059_chain
+061_foam_brick
+062_dice
+071_nine_hole_peg_test
+077_rubiks_cube
+```
+
+A3.2 is authorized as **network probe only**. PASS requires at least 10 canonical Berkeley RGB-D archives reachable with positive size; deterministic allocation is the first 10 reachable identities in canonical numeric order.
+
+No image download/inspection, reconstruction, scoring, label access, private mapping or holdout access is authorized by A3.2.
+
+A3.4 contamination rules are frozen, but exact cohort hashes remain pending A3.2 PASS.
+
+`holdout100` remains **SEALED**.
