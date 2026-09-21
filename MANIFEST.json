@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D2-E",
-  "current_protocol": "one-shot deterministic conjunctive composition joint_score=min(DINO_rank,XFeat_rank); no evaluation",
+  "current_stage": "R2.10-D2-E-JOINT-AUDIT",
+  "current_protocol": "zero-model independent recompute of preregistered conjunctive joint-score plane; no evaluation",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_D_FORMALLY_CLOSED_D2_E_AUTHORIZED",
+  "status": "R2_10_D2_E_PASS_PENDING_INDEPENDENT_JOINT_AUDIT",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_E_JOINT_COMPOSITION_WINDOWS.ps1 exactly once; return report SHA + joint_score_set_sha256 + joint_plane_sha256; no labels/threshold/risk evaluation",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_E_INTEGRITY_AUDIT_WINDOWS.ps1; return audit report SHA + joint_score_set_sha256 + joint_plane_sha256; do not open labels/threshold/risk evaluation",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "D2_D_FORMALLY_CLOSED_D2_E_AUTHORIZED",
+    "status": "D2_E_COMPOSITION_PASS_PENDING_INDEPENDENT_JOINT_AUDIT",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1283,7 +1283,7 @@
     "dino_scoring_authorized": false,
     "xfeat_scoring_authorized": false,
     "rank_transform_authorized": false,
-    "joint_score_authorized": true,
+    "joint_score_authorized": false,
     "labels_access_authorized": false,
     "gt_utility_metrics_access_authorized": false,
     "threshold_selection_authorized": false,
@@ -1399,6 +1399,25 @@
     "d2_e_wrapper": "RUN_R2_10_D2_E_JOINT_COMPOSITION_WINDOWS.ps1",
     "d2_e_candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "d2_e_composition_rule": "joint_score=min(dino_rank,xfeat_rank)",
-    "risk_budget_evaluation_authorized": false
+    "risk_budget_evaluation_authorized": false,
+    "d2_e_authorization_consumed": true,
+    "d2_e_result_report_sha256": "781f64cd8e98f5e0de2eec64adab42b62dce9414d3b07730d6fa8ddd1cab9cde",
+    "d2_e_result_verdict": "D2_E_DETERMINISTIC_CONJUNCTIVE_COMPOSITION_PASS",
+    "joint_csv_sha256": "4b2b16d5b60396f0b0462f7702b508a3258f06f4f5270052fd90de5f8db91d66",
+    "joint_score_set_sha256": "1eecdb59755745cda65bc015028367828b03a97538e769c4dcb67b0c2cef3831",
+    "joint_plane_sha256": "cfa0db5e466bc285fb5e25b122c680a709730a5f818550548eea134248db0520",
+    "d2_e_provenance_sha256": "32b9e29e5d25422931c647247c24416663e3aa07de1c1c4f5a9d1afb6db5b58a",
+    "d2_e_joint_score_min": 0,
+    "d2_e_joint_score_max": 0.9333333333333333,
+    "d2_e_bottleneck_counts": {
+      "DINO": 92,
+      "XFEAT": 7,
+      "BOTH": 1
+    },
+    "d2_e_audit_protocol": "docs/R2_10_D2_E_JOINT_AUDIT_PROTOCOL.md",
+    "d2_e_auditor": "r2_10_d2/audit_d2_e_joint_composition.py",
+    "d2_e_audit_tests": "r2_10_d2/test_d2_e_joint_composition_audit.py",
+    "d2_e_audit_wrapper": "RUN_R2_10_D2_E_INTEGRITY_AUDIT_WINDOWS.ps1",
+    "d2_e_formally_closed": false
   }
 }
