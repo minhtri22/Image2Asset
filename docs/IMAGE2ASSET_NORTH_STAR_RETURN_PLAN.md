@@ -161,10 +161,27 @@ Phase-R execution checklist:
 
 - [x] Freeze deterministic reviewer presentation order independent of all candidate scores.
 - [x] Materialize reviewer-facing evidence bundles only.
-- [ ] Collect exactly 100 blinded `accept / borderline / reject` labels under locked rubric.
-- [ ] No candidate score attachment during review.
-- [ ] Independent label-integrity audit.
-- [ ] Freeze canonical fresh-label artifact SHA-256.
+- [x] **Primary-review attempt adjudicated — INVALIDATED BY CASE-SPECIFIC CROSS-REVIEW EXPOSURE.**
+  - Human H001..H020 labels were disclosed before the assistant full review; assistant judgments were then disclosed back before a canonical human primary pass was frozen.
+  - Frozen exact100 contamination rule therefore prevents `D3_A2_OPAQUE_LABEL_INTEGRITY_AUDIT_PASS`.
+  - Assistant 100-case review is preserved **diagnostic-only**: 7 accept / 17 borderline / 76 reject.
+- [x] No candidate score attachment occurred during the review attempt.
+- [ ] Independent label-integrity audit — **NOT ELIGIBLE on this exact100 cohort**.
+- [ ] Freeze canonical fresh-label artifact SHA-256 — **NOT ELIGIBLE on this exact100 cohort**.
+
+### R2.10-D3-A3 — Reviewer-modality reset / fresh cohort
+
+- [x] **A3.0 — Open specification-only recovery program**
+  - Purpose: recover a clean label path without same-cohort rescue.
+  - Plan: `docs/R2_10_D3_A3_REVIEWER_MODALITY_RESET_PLAN.md`.
+  - Current D3-A2 exact100 is spent for confirmatory review.
+  - `holdout100` remains SEALED.
+- [ ] **A3.1 — Freeze one primary reviewer modality before any fresh-case exposure**
+- [ ] **A3.2 — Audit availability of a genuinely fresh non-holdout cohort**
+- [ ] **A3.3 — Freeze deterministic enlarged presentation using the same source + 26 render evidence semantics**
+- [ ] **A3.4 — Freeze contamination contract and exact cohort hashes**
+- [ ] **A3.5 — Independent zero-review QA**
+- [ ] **A3.6 — Separate execution authorization**
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -213,20 +230,20 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A2 Phase R` — one primary blinded human review of H001..H100 under the frozen D3-A1 rubric.
+`R2.10-D3-A3` **specification-only** reviewer-modality reset.
 
-Authorization token:
+Not authorized:
 
-`R2.10-D3-A2-R-f73838e2`
-
-Still not authorized:
-
-- label validation/canonicalization before primary review completion;
-- Hxxx→case_id mapping or private-mapping disclosure to the reviewer;
-- candidate score/rank/joint-score attachment;
-- discrimination evaluation;
+- any further canonical labeling on the contaminated D3-A2 exact100 cohort;
+- D3-A2 Phase L validation/canonicalization;
+- Hxxx→case_id mapping;
+- candidate-score attachment;
+- D3-B discrimination evaluation;
 - threshold selection;
 - product-risk evaluation;
+- any D3-A3 fresh-data materialization or review;
 - holdout access.
 
-After all 100 opaque labels are complete, stop before Phase L until the label-freeze/attestation/integrity gate is explicitly opened.
+Next gate: freeze reviewer modality and identify a genuinely fresh **non-holdout** cohort before any new case exposure.
+
+`holdout100 = SEALED`.
