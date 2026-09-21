@@ -1,9 +1,9 @@
 {
   "project": "Image2Asset",
-  "current_stage": "R2.10-D2-A-INTEGRITY-AUDIT",
-  "current_protocol": "zero-render independent audit of frozen 2600-PNG neutral render set",
+  "current_stage": "R2.10-D2-B",
+  "current_protocol": "one-shot raw DINO specialist scoring over frozen fresh100 sources and audited neutral render set",
   "candidate": "PO-DINO-XFEAT-CONJ-v1",
-  "status": "R2_10_D2_A_PASS_PENDING_INDEPENDENT_INTEGRITY_AUDIT",
+  "status": "R2_10_D2_A_FORMALLY_CLOSED_D2_B_AUTHORIZED",
   "predecessor_findings": [
     "R2.1-A FAIL_SILHOUETTE_FAMILY",
     "R2.1-B INCONCLUSIVE_NOT_PROMOTED",
@@ -117,7 +117,7 @@
     }
   },
   "holdout100": "SEALED",
-  "next_action": "workstation: git pull; run RUN_R2_10_D2_A_INTEGRITY_AUDIT_WINDOWS.ps1; return audit report SHA + render_set_sha256; no rendering or scoring",
+  "next_action": "workstation: git pull; run RUN_R2_10_D2_B_RAW_DINO_WINDOWS.ps1 exactly once; return report SHA + raw_dino_score_set_sha256; no XFeat/ECDF/joint/labels/GT/holdout",
   "canonical_candidate_contract": "contracts/po_xfeat_mvc_v1.json",
   "r2_4_b_fmd": {
     "status": "DIAGNOSTIC_COMPLETE",
@@ -1271,7 +1271,7 @@
     }
   },
   "r2_10_d2": {
-    "status": "D2_A_MATERIALIZATION_PASS_PENDING_INDEPENDENT_INTEGRITY_AUDIT",
+    "status": "D2_A_FORMALLY_CLOSED_D2_B_AUTHORIZED",
     "contract": "contracts/r2_10_d2_label_free_scoring_freeze.json",
     "protocol": "docs/R2_10_D2_LABEL_FREE_SCORING_FREEZE.md",
     "preflight": "r2_10_d2/preflight_d2.py",
@@ -1280,7 +1280,7 @@
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
     "rendering_authorized": false,
-    "dino_scoring_authorized": false,
+    "dino_scoring_authorized": true,
     "xfeat_scoring_authorized": false,
     "rank_transform_authorized": false,
     "joint_score_authorized": false,
@@ -1312,6 +1312,13 @@
     "integrity_auditor": "r2_10_d2/audit_d2_a_render_integrity.py",
     "integrity_audit_tests": "r2_10_d2/test_d2_a_render_integrity.py",
     "integrity_audit_wrapper": "RUN_R2_10_D2_A_INTEGRITY_AUDIT_WINDOWS.ps1",
-    "d2_a_formally_closed": false
+    "d2_a_formally_closed": true,
+    "d2_a_integrity_audit_report_sha256": "60bb4ce6694ec8ac82eff03c62f404ca11a53ee1131df18d836411e4483c907d",
+    "d2_a_integrity_verdict": "D2_A_INDEPENDENT_RENDER_INTEGRITY_AUDIT_PASS",
+    "d2_b_authorization": "contracts/r2_10_d2_b_dino_authorization.json",
+    "d2_b_protocol": "docs/R2_10_D2_B_RAW_DINO_SCORING.md",
+    "d2_b_runner": "r2_10_d2/run_d2_b_raw_dino.py",
+    "d2_b_tests": "r2_10_d2/test_d2_b_raw_dino.py",
+    "d2_b_wrapper": "RUN_R2_10_D2_B_RAW_DINO_WINDOWS.ps1"
   }
 }
