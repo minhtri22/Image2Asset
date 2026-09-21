@@ -409,8 +409,13 @@ if (-not $qa) {
     Write-Host "Pre-migration QA       : PASS 15/15"
 }
 
-if ((& git branch --list $BranchName).Trim()) {
+& git show-ref --verify --quiet "refs/heads/$BranchName"
+$branchProbe = $LASTEXITCODE
+if ($branchProbe -eq 0) {
     throw "Local migration branch already exists: $BranchName"
+}
+if ($branchProbe -ne 1) {
+    throw "Unable to determine whether local migration branch exists: $BranchName"
 }
 
 Invoke-Git switch -c $BranchName
