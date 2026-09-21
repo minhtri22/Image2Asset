@@ -2995,3 +2995,14 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - GitHub Actions run `35587642383` had no runner (`runner_id=0`, `steps=[]`) and is recorded as `INFRASTRUCTURE_FAILURE_NO_QA_VERDICT`; scientific spec unchanged.
 - Created separate phased authorization gate `contracts/r2_10_d3_a2_review_authorization.json` at blob `df2d5d7964002d4dd00600bf5a872178d7341ca3`, status `READY_NOT_AUTHORIZED`. Materialization, human review and label validation are all false.
 - D3-A2 specification formally closed. Master checklist A2.6/A2.7 marked complete. Only explicit Phase-M authorization may come next; fresh100 remains unseen by reviewer and holdout remains sealed.
+
+
+---
+
+## 2026-09-21 — D3-A2 Phase M one-shot authorization opened
+
+- Opened only Phase M bundle materialization with token `R2.10-D3-A2-M-51bb46dd`; authorization gate blob `60133d71f97d187b6e2cd07ffad298073102a56a`.
+- Bound launcher blob `104115764de9dcb538d5a5f67499df9de365fa1b` and frozen materializer blob `9095e9fe36afb4816832854e2a4c9c0e3a5f5d7e`.
+- One-shot attempt marker is written before materializer fresh-data access; authorization is consumed by attempt, automatic retry false. If execution stops after marker, do not rerun before adjudication.
+- Static authorization QA PASS 13/13; evidence blob `238c1d5b005e31dd4bf1793b15e37664e51eca92`.
+- Human review=false, label validation=false, mapping/score/evaluation/threshold/risk false, holdout SEALED. Successful materialization still requires independent blinded-bundle integrity audit before any reviewer access.
