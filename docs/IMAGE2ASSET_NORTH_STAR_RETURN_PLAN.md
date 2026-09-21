@@ -108,10 +108,11 @@ No fresh100 case image/render/GLB or fresh review label may be inspected during 
   - Uncertainty handling frozen before review.
   - Result: `BLINDNESS_UNCERTAINTY_RULES_FROZEN`; score-independent SHA-256 presentation order, one blinded primary human pass, unresolved uncertainty → `borderline`; artifact `contracts/r2_10_d3_a1_blinding_uncertainty.json`.
 
-- [ ] **A1.7 — Assemble immutable rubric lock**
+- [x] **A1.7 — Assemble immutable rubric lock**
   - Bind exact Git blobs for A1.1–A1.6.
   - No fresh100 access.
   - No label materialization.
+  - Result: `RUBRIC_LOCK_FROZEN_PENDING_INDEPENDENT_ZERO_FRESH_QA`; reviewer rubric blob `7fcf162f106542777aeb7b6f89411223c26e1f13`; lock `contracts/r2_10_d3_a1_operational_reviewer_rubric_lock.json`.
 
 - [ ] **A1.8 — Independent zero-fresh QA**
   - Verify R2.2 semantic identity.
