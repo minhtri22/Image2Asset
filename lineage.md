@@ -2840,3 +2840,13 @@ NEXT            INSTALL PINNED XFEAT DEPENDENCY → RERUN XF0
 - R2.2 target contract commit `e481f678d2304a3be75ef7f7d472893e62a74b8f` already freezes utility semantics: `accept` = safe auto-publish preview/generative asset without major geometry repair; `borderline` = abstain/manual review/retry/fallback; `reject` = must not auto-publish. Current D3 gap is therefore an **operational reviewer-rubric specification gap**, not absence of a utility target.
 - R2.3 risk-budget, R2.6/R2.7 specialist architecture, R2.8 complementarity, R2.9 publish-side blocker and R2.10 conjunctive fresh-development program are recorded as measurement/architecture/candidate refinements under the same product objective; no stage/status/holdout authorization changed by this audit.
 - Full audit: `docs/IMAGE2ASSET_GIT_HISTORY_OBJECTIVE_AUDIT_2026_09_21.md`.
+
+
+---
+
+## 2026-09-21 — North-Star return plan / master checklist established
+
+- Added `docs/IMAGE2ASSET_NORTH_STAR_RETURN_PLAN.md` as the active control document from D3 onward. It binds the project back to the original North Star: 2D image → reproducible/usable 3D asset → trustworthy publish/abstain/reject decision on commodity hardware.
+- The checklist records D3-A1 rubric lock, blinded fresh100 labels, discrimination-only evaluation, product-risk qualification, one-shot holdout and return to the full end-to-end system. Every completed step must update this checklist and append `lineage.md` before the next gate opens.
+- D3-A1 is explicitly limited to operationalizing the already-frozen R2.2 utility target. Fresh100 review/labels, thresholds, risk evaluation and holdout remain unauthorized.
+- Governance note: aggregate D2-E outputs are already known to orchestration, so D3-A1 must derive review rules only from R2.2/historical product semantics and pass independent zero-fresh anti-drift QA.
