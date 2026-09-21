@@ -1459,6 +1459,7 @@
     "d3_a2_input_binding": "contracts/r2_10_d3_a2_input_binding.json",
     "d3_a2_execution_authorized": false,
     "d3_a2_bundle_spec": "contracts/r2_10_d3_a2_bundle_materialization.json",
-    "d3_a2_label_protocol": "contracts/r2_10_d3_a2_label_collection.json"
+    "d3_a2_label_protocol": "contracts/r2_10_d3_a2_label_collection.json",
+    "d3_a2_bundle_blindness_amendment": "PRE_EXECUTION_SPECIFICATION_REPAIR_HASHES_PRIVATE_ONLY"
   }
 }
