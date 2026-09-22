@@ -303,29 +303,34 @@ Phase-R execution checklist:
   - Reviewer ZIP SHA-256: `4b8bf884e8699d655446573a1bdd8709a24ab5be322c0bec8052d4fefc7f6786`.
   - No review labels, scoring or holdout access occurred.
   - M4 formally closed.
-- [ ] **A3.17 — Primary blinded assistant review**
-  - REVIEW CONTRACT FROZEN / AUTHORIZED.
-  - Token: `R2.10-D3-A3-M5-PRIMARY-REVIEW-v1`.
-  - Reviewer: ChatGPT / GPT-5.6 Sol, one reviewer, one primary pass, no numeric confidence.
-  - Labels: exactly one of `accept`, `borderline`, `reject`.
-  - Governing rubric blob: `7fcf162f106542777aeb7b6f89411223c26e1f13`.
-  - Private mapping/seed, scores, GT, thresholds and holdout remain forbidden until labels are frozen.
-  - Presentation plumbing: run `ops/windows/r2_10_d3_a3/m5_build_primary_reviewbook.ps1` to export a 100-page lossless blinded reviewbook PDF from the existing case sheets.
-  - Reviewbook export creates no labels and accesses no private mapping.
+- [x] **A3.17 — Primary blinded assistant review**
+  - COMPLETE: `D3_A3_PRIMARY_REVIEW_COMPLETE`.
+  - Reviewer: ChatGPT / GPT-5.6 Sol, one reviewer, one pass, no numeric confidence.
+  - Opaque labels frozen before any private mapping or candidate-score access.
+  - Counts: accept = 5, borderline = 9, reject = 86.
+  - Labels CSV SHA-256: `9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d`.
+  - Canonical label-set digest: `0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e`.
+  - Review-result SHA-256: `b7f297a7db617910b24b50d64532bbb95985258caebef0b5521cf350f935699c`.
+  - Label-integrity verdict: `D3_A3_OPAQUE_LABEL_INTEGRITY_PASS`.
+  - M5 formally closed; holdout remained sealed.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
-Blocked until fresh-label artifact audit PASS.
+Fresh labels are frozen and integrity-checked. The historical D2-E joint-score plane belongs to the spent D3-A2 cohort and is **not reusable** for D3-A3.
 
-- [ ] Join immutable labels to immutable joint-score plane.
-- [ ] Evaluate only:
-  - object-balanced accept-vs-nonaccept discrimination;
-  - object-balanced reject-vs-nonreject discrimination;
-  - ordinal concordance;
-  - preregistered object-cluster uncertainty.
-- [ ] No threshold selection.
-- [ ] No product-risk frontier.
-- [ ] Candidate closes without same-cohort rescue if discrimination gate fails.
+- [ ] **D3-B Lean macro — new-cohort score materialization + discrimination**
+  - AUTHORIZED: `R2.10-D3-A3-D3B-LEAN-v1`.
+  - Launcher: `ops/windows/r2_10_d3_a3/d3b_score_and_discriminate.ps1`.
+  - Reuse the frozen candidate only: exact DINO model/revision, exact XFeat commit/weights/formula, frozen 120-row ECDF references, and `joint_score=min(dino_rank,xfeat_rank)`.
+  - Score the new D3-A3 exact100 label-free first; checkpoint in five two-object blocks.
+  - Freeze the new score plane before opening the private R-ID mapping.
+  - Then evaluate preregistered ordinal pairwise concordance with object-cluster bootstrap/permutation uncertainty.
+  - Secondary AUCs are descriptive only and cannot rescue the primary gate.
+  - No candidate tuning or alternate-fusion search.
+  - No threshold selection.
+  - No product-risk frontier.
+  - No holdout access.
+  - Candidate closes without same-cohort rescue if the preregistered discrimination gate is not supported.
 
 ### R2.10-D3-C — Operating point / product-risk qualification
 
@@ -360,20 +365,18 @@ After final quality-gate adjudication:
 
 Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
 
-M4 blinded reviewer-package materialization is formally closed PASS: exact100 cases, exact source/26-view evidence, zero reviewer-facing identity-leak findings, no labels created.
-
-Primary-review scientific semantics are now frozen **before image exposure**.
+M5 primary blinded assistant review is formally closed. The opaque label artifact is frozen: accept 5, borderline 9, reject 86. No private mapping or candidate score was accessed before label freeze.
 
 Authorized now:
 
-`R2.10-D3-A3-M5-PRIMARY-REVIEW` — one deterministic reviewbook export plus the single primary blinded assistant-review pass.
+`R2.10-D3-A3-D3B-LEAN` — one macro for frozen-candidate score materialization on the **new D3-A3 cohort** followed by preregistered threshold-free discrimination.
 
-Token: `R2.10-D3-A3-M5-PRIMARY-REVIEW-v1`.
+Token: `R2.10-D3-A3-D3B-LEAN-v1`.
 
-Run `ops/windows/r2_10_d3_a3/m5_build_primary_reviewbook.ps1`. It re-verifies the blinded reviewer-root digest and reviewer ZIP SHA, then losslessly embeds the existing `R001..R100/case_sheet.png` images into a 100-page PDF without resampling.
+The historical D2-E joint-score plane is from the spent D3-A2 identities and must not be joined to the D3-A3 labels. The macro therefore recomputes the already-frozen PO-DINO-XFEAT-CONJ-v1 candidate on D3-A3 evidence with no tuning/refit.
 
-The export is presentation-only and creates no labels. Upload only the resulting `d3_a3_primary_reviewbook.pdf` and `reviewbook_result.json`.
+Execution order is fixed: score label-free → freeze/hash score plane → only then read private mapping and join frozen labels → compute ordinal concordance plus object-cluster uncertainty.
 
-During primary review I may see only opaque R IDs, source/zoom presentation and the 26 frozen renders. Private mapping/seed, candidate scores/order, GT, thresholds/risk results, historical labels and holdout information remain forbidden.
+Scoring is resumable in five two-object blocks. No candidate tuning, alternate-fusion search, threshold selection, product-risk evaluation or holdout access is authorized.
 
 `holdout100 = SEALED`.

@@ -1,0 +1,145 @@
+{
+  "stage": "R2.10-D3-A3-D3B-LEAN",
+  "status": "AUTHORIZED_LEAN_NEW_COHORT_SCORE_AND_DISCRIMINATION",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-D3B-LEAN-v1",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "purpose": "Materialize the already-frozen PO-DINO-XFEAT-CONJ-v1 candidate on the NEW D3-A3 cohort and perform one threshold-free discrimination evaluation after the opaque labels are frozen.",
+  "cohort_distinction": {
+    "d3_a2_spent_identities": [
+      "022_windex_bottle",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver",
+      "044_flat_screwdriver"
+    ],
+    "d3_a3_new_identities": [
+      "051_large_clamp",
+      "052_extra_large_clamp",
+      "054_softball",
+      "055_baseball",
+      "056_tennis_ball",
+      "057_racquetball",
+      "058_golf_ball",
+      "059_chain",
+      "061_foam_brick",
+      "062_dice"
+    ],
+    "d3_a3_ordered_case_id_sha256": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
+    "rule": "Never join the historical D2-E score plane from the spent D3-A2 cohort to D3-A3 labels. Recompute frozen candidate scores on D3-A3 evidence."
+  },
+  "frozen_labels": {
+    "labels_csv_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+    "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+    "review_result_sha256": "b7f297a7db617910b24b50d64532bbb95985258caebef0b5521cf350f935699c",
+    "counts": {
+      "accept": 5,
+      "borderline": 9,
+      "reject": 86,
+      "total": 100
+    },
+    "utility_encoding": {
+      "reject": 0,
+      "borderline": 1,
+      "accept": 2
+    }
+  },
+  "frozen_candidate": {
+    "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+    "dino": {
+      "model_id": "facebook/dino-vitb16",
+      "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+      "weight_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+      "scorer_git_blob_sha": "dbb7a656a114b9a168320a1d2f8ef23dbbfb6c9f",
+      "scoring_lib_git_blob_sha": "f33e781faae20c51a1735ae1d7a116caac626b5c",
+      "source_validator_git_blob_sha": "81dcaeb26e00168ee4b8eb483672b81b221fdb95",
+      "device": "xpu"
+    },
+    "xfeat": {
+      "source_commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+      "weight_git_blob_sha1": "9da942e9c7406b8add3746bf98d4b1840233cd92",
+      "adapter_git_blob_sha": "7b7468f2ca03aa1cd333907d73887c76533cfc5e",
+      "top_k": 1024,
+      "detection_threshold": 0.05,
+      "device": "cpu",
+      "matcher": "mutual nearest-neighbor descriptor cosine with no cutoff",
+      "score_formula": "max_26_views((mutual_matches/sqrt(source_keypoints*render_keypoints))*median_match_cosine)"
+    },
+    "ecdf": {
+      "reference_path": "evidence/r2_10_a/ECDF_REFERENCE.json",
+      "reference_git_blob_sha": "3459bf51b8c0656e831902909ea5e7d86f9647e2",
+      "reference_rows_per_specialist": 120,
+      "definition": "(count(ref < s) + 0.5*count(ref == s))/120",
+      "refit_forbidden": true
+    },
+    "composition": "joint_score=min(dino_rank,xfeat_rank)",
+    "orientation": "higher joint score = more publishable"
+  },
+  "execution_order": [
+    "verify frozen labels but do not read private mapping",
+    "verify exact D3-A3 M1/M3 evidence and frozen model/runtime/source identities",
+    "materialize DINO raw scores label-free in five resumable two-object blocks",
+    "materialize XFeat raw scores label-free in five resumable two-object blocks",
+    "apply frozen label-free ECDF references",
+    "compute deterministic conjunctive joint score",
+    "freeze/hash the D3-A3 candidate score plane",
+    "only after score-plane freeze, read the private Rxxx-to-case mapping and join frozen labels",
+    "compute preregistered threshold-free discrimination metrics"
+  ],
+  "discrimination": {
+    "primary_metric": "ordinal_pairwise_concordance",
+    "utility_order": "reject < borderline < accept",
+    "ties": "score ties count 0.5",
+    "dependence_control": {
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 20260922,
+        "unit": "object identity"
+      },
+      "permutation": {
+        "resamples": 10000,
+        "seed": 20260923,
+        "unit": "whole object label profile",
+        "alternative": "higher concordance"
+      }
+    },
+    "decision_rule": "DISCRIMINATION_SUPPORTED iff primary point estimate > 0.5 AND object-cluster bootstrap 95% lower bound > 0.5 AND whole-object label-profile permutation one-sided p <= 0.05. Otherwise DISCRIMINATION_NOT_SUPPORTED.",
+    "secondary_descriptive_only": [
+      "AUC accept vs borderline+reject",
+      "AUC accept+borderline vs reject",
+      "joint-score min/q25/median/q75/max by label"
+    ],
+    "secondary_rescue_allowed": false
+  },
+  "resumability": {
+    "allowed": true,
+    "unit": "two-object scoring block",
+    "rule": "completed block artifacts may be reused only after identity/count/provenance validation; no candidate tuning or case-specific retry"
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv": "123800cf249da35e2167654ece03de6c83f23e34",
+    "evidence/r2_10/d3/a3/d3_a3_primary_review_result.json": "36980a1d0e1337245e74560445be8ca10f8d89c3",
+    "governance/docs/R2_10_D3_A3_M5_PRIMARY_REVIEW_FORMAL_CLOSE.md": "525061ee46b3167209698c5a46bfd12c7a2baff7",
+    "research/current/r2_10_d3_a3/src/run_d3_a3_d3b_lean.py": "7d215de1f0ac9cc4b41f47f834f1a0897f0eea58",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_d3b_lean.py": "8cf36499dab09e8c85c2a0ed719f2ce487a30024",
+    "evidence/r2_10_a/ECDF_REFERENCE.json": "3459bf51b8c0656e831902909ea5e7d86f9647e2"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/d3b_score_and_discriminate.ps1",
+  "launcher_git_blob_sha": "d909a8234dd9fa9a2bdc5685fb53ace7292d78f7",
+  "candidate_scoring_authorized": true,
+  "private_mapping_access_authorized": true,
+  "discrimination_evaluation_authorized": true,
+  "candidate_tuning_authorized": false,
+  "alternate_fusion_search_authorized": false,
+  "threshold_selection_authorized": false,
+  "risk_budget_evaluation_authorized": false,
+  "holdout_access_authorized": false,
+  "holdout100": "SEALED",
+  "next_if_complete": "formal adjudication of DISCRIMINATION_SUPPORTED vs DISCRIMINATION_NOT_SUPPORTED; no automatic threshold/risk/holdout opening"
+}

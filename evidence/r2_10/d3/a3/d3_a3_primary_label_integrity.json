@@ -1,0 +1,27 @@
+{
+  "stage": "R2.10-D3-A3-M5-LABEL-INTEGRITY",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_OPAQUE_LABEL_INTEGRITY_PASS",
+  "labels_csv_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+  "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+  "review_result_sha256": "b7f297a7db617910b24b50d64532bbb95985258caebef0b5521cf350f935699c",
+  "row_count": 100,
+  "unique_review_ids": 100,
+  "expected_review_id_order": "R001..R100",
+  "allowed_labels": [
+    "accept",
+    "borderline",
+    "reject"
+  ],
+  "counts": {
+    "accept": 5,
+    "borderline": 9,
+    "reject": 86
+  },
+  "private_mapping_accessed": false,
+  "candidate_scores_accessed": false,
+  "mapping_join_performed": false,
+  "threshold_selection_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}

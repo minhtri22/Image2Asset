@@ -1,0 +1,38 @@
+{
+  "stage": "R2.10-D3-A3-M5-PRIMARY-REVIEW",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_PRIMARY_REVIEW_COMPLETE",
+  "reviewer": {
+    "modality": "assistant_visual_reviewer",
+    "product": "ChatGPT",
+    "model_identity": "GPT-5.6 Sol",
+    "reviewers": 1,
+    "passes": 1,
+    "numeric_confidence": false,
+    "label_class": "assistant-rubric utility labels"
+  },
+  "evidence": {
+    "reviewer_bundle_sha256": "4b8bf884e8699d655446573a1bdd8709a24ab5be322c0bec8052d4fefc7f6786",
+    "reviewer_bundle_digest": "61f00c26f1f4a6e66e8c26210a496330ce3bd9192adf544ef5392c90ac2a17e6",
+    "materialization_result_sha256": "99b43f9fd908e958a7691362b9bcad3988dba99f013c86228a6fbe7f3a097d13",
+    "case_count": 100,
+    "views_per_case": 26,
+    "zip_entries": 3004,
+    "zip_test_corrupt_entry": null
+  },
+  "labels": {
+    "accept": 5,
+    "borderline": 9,
+    "reject": 86,
+    "total": 100
+  },
+  "labels_csv": "/mnt/data/d3_a3_primary_review_labels.csv",
+  "labels_csv_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+  "review_performed": true,
+  "private_mapping_accessed": false,
+  "candidate_scores_accessed": false,
+  "gt_accessed": false,
+  "historical_case_labels_accessed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}

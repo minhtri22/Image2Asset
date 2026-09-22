@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M5-PRIMARY-REVIEW",
-  "status": "AUTHORIZED_PRIMARY_REVIEWBOOK_AND_REVIEW",
-  "authorized": true,
+  "status": "CONSUMED_PRIMARY_REVIEW_COMPLETE",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M5-PRIMARY-REVIEW-v1",
   "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
@@ -83,14 +83,36 @@
   },
   "launcher": "ops/windows/r2_10_d3_a3/m5_build_primary_reviewbook.ps1",
   "launcher_git_blob_sha": "85987f9d11536f35dc5a8cbc4be21a938e031363",
-  "reviewbook_export_authorized": true,
-  "review_authorized": true,
-  "labels_materialization_authorized": true,
+  "reviewbook_export_authorized": false,
+  "review_authorized": false,
+  "labels_materialization_authorized": false,
   "private_mapping_access_authorized": false,
   "scoring_authorized": false,
   "d3_b_authorized": false,
   "threshold_selection_authorized": false,
   "holdout100": "SEALED",
   "success_condition": "100 uncontaminated primary labels frozen for R001..R100 with exactly one of accept/borderline/reject each",
-  "next_after_review": "freeze primary labels before any private mapping or candidate-score access; then open a separate lean D3-B analysis macro"
+  "next_after_review": "M5 formally closed; candidate scoring on the new D3-A3 cohort may be performed only under a separately frozen discrimination protocol; no threshold/risk/holdout.",
+  "primary_review_result": {
+    "verdict": "D3_A3_PRIMARY_REVIEW_COMPLETE",
+    "labels_csv_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+    "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+    "review_result_sha256": "b7f297a7db617910b24b50d64532bbb95985258caebef0b5521cf350f935699c",
+    "repo_labels_path": "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv",
+    "repo_labels_git_blob_sha": "123800cf249da35e2167654ece03de6c83f23e34",
+    "repo_result_path": "evidence/r2_10/d3/a3/d3_a3_primary_review_result.json",
+    "repo_result_git_blob_sha": "36980a1d0e1337245e74560445be8ca10f8d89c3",
+    "counts": {
+      "accept": 5,
+      "borderline": 9,
+      "reject": 86,
+      "total": 100
+    },
+    "reviewer": "GPT-5.6 Sol",
+    "passes": 1,
+    "private_mapping_accessed": false,
+    "candidate_scores_accessed": false,
+    "gt_accessed": false,
+    "holdout_accessed": false
+  }
 }

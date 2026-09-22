@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_A3_M5_PRIMARY_REVIEW_AUTHORIZED_REVIEWBOOK_PENDING",
+  "status": "D3_A3_D3B_LEAN_SCORE_AND_DISCRIMINATION_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run lossless blinded reviewbook export, upload reviewbook PDF + reviewbook_result, then execute single primary assistant review pass",
-  "next_scientific_gate": "R2.10-D3-A3-M5-PRIMARY-REVIEW",
+  "next_governance_action": "run one-click D3-B new-cohort frozen candidate scoring plus threshold-free discrimination; return d3_b_discrimination_result.json",
+  "next_scientific_gate": "R2.10-D3-A3-D3B-LEAN",
   "scientific_execution_authorized": true,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -26,16 +26,16 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "lossless blinded reviewbook export plus one primary blinded assistant-review pass",
-  "authorization_token": "R2.10-D3-A3-M5-PRIMARY-REVIEW-v1",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m5_build_primary_reviewbook.ps1",
+  "authorized_scope": "fresh D3-A3 candidate score materialization plus preregistered discrimination only",
+  "authorization_token": "R2.10-D3-A3-D3B-LEAN-v1",
+  "active_launcher": "ops/windows/r2_10_d3_a3/d3b_score_and_discriminate.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
     "rendering": false,
-    "scoring": false,
-    "review": true,
-    "d3_b": false
+    "scoring": true,
+    "review": false,
+    "d3_b": true
   },
   "governance_audit_authorized": false,
   "source_acquisition": {
@@ -250,22 +250,37 @@
     "holdout100": "SEALED"
   },
   "m5_primary_review": {
-    "status": "AUTHORIZED_REVIEWBOOK_PENDING",
+    "status": "M5_FORMALLY_CLOSED_PASS",
     "token": "R2.10-D3-A3-M5-PRIMARY-REVIEW-v1",
     "reviewer_modality": "assistant_visual_reviewer",
     "reviewer_model_identity": "GPT-5.6 Sol",
     "reviewers": 1,
     "passes": 1,
-    "labels": [
-      "accept",
-      "borderline",
-      "reject"
-    ],
     "numeric_confidence": false,
-    "reviewbook_export_authorized": true,
-    "review_authorized": true,
-    "labels_materialization_authorized": true,
-    "private_mapping_access_authorized": false,
-    "scoring_authorized": false
+    "verdict": "D3_A3_PRIMARY_REVIEW_COMPLETE",
+    "labels_csv_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+    "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+    "review_result_sha256": "b7f297a7db617910b24b50d64532bbb95985258caebef0b5521cf350f935699c",
+    "label_integrity_verdict": "D3_A3_OPAQUE_LABEL_INTEGRITY_PASS",
+    "counts": {
+      "accept": 5,
+      "borderline": 9,
+      "reject": 86,
+      "total": 100
+    },
+    "private_mapping_accessed_before_freeze": false,
+    "candidate_scores_accessed_before_freeze": false
+  },
+  "d3_b": {
+    "status": "AUTHORIZED_LEAN_NEW_COHORT_SCORE_AND_DISCRIMINATION",
+    "token": "R2.10-D3-A3-D3B-LEAN-v1",
+    "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+    "cohort": "D3-A3 fresh exact100",
+    "cohort_case_digest": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
+    "historical_d2_e_plane_reuse_forbidden": true,
+    "checkpoint_unit": "two-object scoring block",
+    "discrimination_primary": "ordinal_pairwise_concordance",
+    "threshold_selection_authorized": false,
+    "risk_budget_evaluation_authorized": false
   }
 }
