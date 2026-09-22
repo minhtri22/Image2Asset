@@ -50,14 +50,15 @@
     "governance/docs/R2_10_D3_N1_BOUNDED_DESIGN.md": "7bac67a960fb9f1f090c3bae5f7dd61903f81510",
     "governance/contracts/r2_10_d3_n1_design_lock.json": "229f414f4719532a777eda28f2c1732560072e7f",
     "governance/docs/R2_10_D3_N1_BOUNDED_DESIGN_QA.md": "d7573d93c3864a0dcb5589397d8a7ea6110e8553",
-    "research/current/r2_10_d3_a3/src/run_d3_n1_development.py": "355d0588f6ea141b216fad40690cd00b35aa4154",
-    "research/current/r2_10_d3_a3/src/test_d3_n1_development.py": "59d4aca58173dc2ef32538d16645089fcd894ebb",
+    "research/current/r2_10_d3_a3/src/run_d3_n1_development.py": "a79ec6637e1cef6531e36c0828ff72c95bd218a0",
+    "research/current/r2_10_d3_a3/src/test_d3_n1_development.py": "1fef59129138eba55da956e0ad4beeb4773ddda3",
     "research/archive/r2_4_b/scripts/po_dino_lib.py": "f33e781faae20c51a1735ae1d7a116caac626b5c",
     "research/archive/r2_10_d2/xfeat_fresh_adapter.py": "7b7468f2ca03aa1cd333907d73887c76533cfc5e",
     "evidence/r2_10_d3_a2_assistant_review_diagnostic.csv": "627e1547530e254c6519c3e553ab9c77a1a5347c",
     "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv": "1a6d7fa06c5e48e4ae3301a27b696feae6d6a833",
     "research/archive/r2_4_b/scripts/dino_source.py": "81dcaeb26e00168ee4b8eb483672b81b221fdb95",
-    "governance/docs/R2_10_D3_N1_DEVELOPMENT_IMPLEMENTATION_QA.md": "4799d354f44ed95f04ddef45828a8eb1151f5858"
+    "governance/docs/R2_10_D3_N1_DEVELOPMENT_IMPLEMENTATION_QA.md": "4799d354f44ed95f04ddef45828a8eb1151f5858",
+    "governance/migrations/repo_gov_v2_local_artifacts.json": "bd3d938bcd461d64fc0ac85ac7e0d52a4293eda0"
   },
   "launcher": "ops/windows/r2_10_d3_a3/d3_n1_development.ps1",
   "launcher_git_blob_sha": "4644c25d2bb77c4ada7d68f8d717078f489abbfa",
@@ -109,6 +110,33 @@
       "RUN_R2_10_D2_C_RAW_XFEAT_WINDOWS.ps1 used $root/r2_10_d2_c_xfeat_raw_scores.csv",
       "RUN_R2_10_D2_E_JOINT_COMPOSITION_WINDOWS.ps1 used $root/r2_10_d2_e_joint_scores.csv"
     ],
+    "same_development_authorization_continues": true
+  },
+  "plumbing_repair_2": {
+    "classification": "REPO_GOV_V2_LOCAL_RUNTIME_EVIDENCE_RELOCATION_BINDING_FAILURE",
+    "failed_head": "4cb5a7abee15101d8c7206c70a8da0e074f83b5f",
+    "static_tests_passed": 8,
+    "scientific_execution_started": false,
+    "model_loaded": false,
+    "control_inference_started": false,
+    "scpc_materialization_started": false,
+    "spent_labels_read": false,
+    "private_mapping_read": false,
+    "candidate_freeze_performed": false,
+    "holdout_accessed": false,
+    "cause": "The previous repair restored historical pre-migration repository-root paths but did not account for REPO-GOV-V2 migration moving all untracked runtime evidence into evidence/local/legacy-root.",
+    "repair": [
+      "bind D2-A/B/C/E runtime evidence to evidence/local/legacy-root",
+      "validate the tracked REPO-GOV-V2 local-artifact inventory blob before opening any runtime evidence",
+      "validate inventory source_path, target_path and expected SHA-256 for all four required D3-A2 artifacts",
+      "preserve scientific design/formulas/gates/model identities unchanged"
+    ],
+    "required_local_runtime_artifacts": {
+      "r2_10_d2_a_render_result.json": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
+      "r2_10_d2_b_dino_raw_scores.csv": "9d184cb392fb7801ac34d1e24df0e7daffe4ef79661440ba723f0e2b9c36cf93",
+      "r2_10_d2_c_xfeat_raw_scores.csv": "473b29fb8757771f6327021ed1c21b7e1ff9750209175692cdb4e700c9aef16b",
+      "r2_10_d2_e_joint_scores.csv": "4b2b16d5b60396f0b0462f7702b508a3258f06f4f5270052fd90de5f8db91d66"
+    },
     "same_development_authorization_continues": true
   }
 }

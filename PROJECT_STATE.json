@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_N1_DEVELOPMENT_AUTHORIZED_AFTER_PRE_MODEL_PATH_REPAIR",
+  "status": "D3_N1_DEVELOPMENT_AUTHORIZED_AFTER_REPO_GOV_LOCAL_EVIDENCE_REBIND",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "rerun the same D3-N1 development-only macro after bounded historical runtime-artifact path repair",
+  "next_governance_action": "rerun the same D3-N1 development-only macro; required D3-A2 runtime evidence is bound to evidence/local/legacy-root via the tracked REPO-GOV-V2 inventory",
   "next_scientific_gate": "R2.10-D3-N1-DEVELOPMENT",
   "scientific_execution_authorized": true,
   "holdout100": "SEALED",
@@ -319,7 +319,7 @@
       "open_findings": 0,
       "git_blob_sha": "4799d354f44ed95f04ddef45828a8eb1151f5858"
     },
-    "development_authorization_git_blob_sha": "c08f07c154e46dd95dd1d5abb0e6d12533474f9f",
+    "development_authorization_git_blob_sha": "dbea84bfac97bb977d5b9440fec7462fc591e265",
     "launcher": "ops/windows/r2_10_d3_a3/d3_n1_development.ps1",
     "spent_case_count": 200,
     "implementation_authorized": true,
@@ -329,8 +329,8 @@
     "threshold_authorized": false,
     "product_risk_authorized": false,
     "holdout_authorized": false,
-    "runner_git_blob_sha": "355d0588f6ea141b216fad40690cd00b35aa4154",
-    "test_git_blob_sha": "59d4aca58173dc2ef32538d16645089fcd894ebb",
+    "runner_git_blob_sha": "a79ec6637e1cef6531e36c0828ff72c95bd218a0",
+    "test_git_blob_sha": "1fef59129138eba55da956e0ad4beeb4773ddda3",
     "plumbing_repair": {
       "classification": "PRE_MODEL_HISTORICAL_RUNTIME_ARTIFACT_PATH_BINDING_FAILURE",
       "failed_head": "c59790be949cdfcfcd061ff6d073b6528bc517d5",
@@ -342,6 +342,25 @@
       "private_mapping_read": false,
       "holdout_accessed": false,
       "repair_document": "governance/docs/R2_10_D3_N1_PREMODEL_ARTIFACT_PATH_REPAIR.md",
+      "same_authorization_continues": true
+    },
+    "local_runtime_evidence": {
+      "root": "evidence/local/legacy-root",
+      "migration_inventory": "governance/migrations/repo_gov_v2_local_artifacts.json",
+      "migration_inventory_git_blob_sha": "bd3d938bcd461d64fc0ac85ac7e0d52a4293eda0",
+      "binding_verified_from_migration_inventory": true
+    },
+    "plumbing_repair_2": {
+      "classification": "REPO_GOV_V2_LOCAL_RUNTIME_EVIDENCE_RELOCATION_BINDING_FAILURE",
+      "failed_head": "4cb5a7abee15101d8c7206c70a8da0e074f83b5f",
+      "static_tests_passed": 8,
+      "model_loaded": false,
+      "control_inference_started": false,
+      "scpc_materialization_started": false,
+      "spent_labels_read": false,
+      "private_mapping_read": false,
+      "holdout_accessed": false,
+      "repair_document": "governance/docs/R2_10_D3_N1_REPO_GOV_LOCAL_EVIDENCE_REPAIR.md",
       "same_authorization_continues": true
     }
   }

@@ -394,6 +394,30 @@ def verify_render_corpus(report_path:Path,root:Path,expected_report_sha:str,expe
         if "bytes" in r: require(p.stat().st_size==int(r["bytes"]),f"render byte drift: {p}")
     require(len(seen)==expected_count,"render corpus unique-count mismatch")
 
+def verify_local_legacy_runtime_bindings(repo:Path,a):
+    invp=repo/"governance"/"migrations"/"repo_gov_v2_local_artifacts.json"
+    require(invp.is_file(),"REPO-GOV-V2 local artifact inventory missing")
+    require(git_blob(repo,invp)=="bd3d938bcd461d64fc0ac85ac7e0d52a4293eda0","local artifact inventory Git blob drift")
+    inv=read_json(invp)
+    require(inv.get("status")=="PRESERVED_LOCAL_NOT_COMMITTED","local artifact inventory status mismatch")
+    require(inv.get("local_root")=="evidence/local/legacy-root","local artifact root mismatch")
+    by_source={r["source_path"]:r for r in inv.get("files",[])}
+    expected=[
+      ("r2_10_d2_a_render_result.json",Path(a.d3a2_render_result),D3A2_RENDER_RESULT_SHA),
+      ("r2_10_d2_b_dino_raw_scores.csv",Path(a.d3a2_dino_raw),D3A2_DINO_RAW_SHA),
+      ("r2_10_d2_c_xfeat_raw_scores.csv",Path(a.d3a2_xfeat_raw),D3A2_XFEAT_RAW_SHA),
+      ("r2_10_d2_e_joint_scores.csv",Path(a.d3a2_joint),D3A2_JOINT_SHA),
+    ]
+    for source,p,sha in expected:
+        require(source in by_source,f"local artifact inventory missing source: {source}")
+        row=by_source[source]
+        expected_rel="evidence/local/legacy-root/"+source
+        require(row.get("target_path")==expected_rel,f"local artifact target mismatch: {source}")
+        require(row.get("sha256")==sha,f"local artifact inventory SHA mismatch: {source}")
+        require(p.as_posix().replace("\\","/").endswith(expected_rel),f"runner path not bound to preserved local evidence: {source} -> {p}")
+        require(p.is_file(),f"preserved local runtime artifact missing: {p}")
+        require(sha256_file(p)==sha,f"preserved local runtime artifact SHA drift: {p}")
+
 def build_meta(repo:Path,a)->list[dict]:
     # D3-A2 frozen inputs.
     m2p=Path(a.d3a2_manifest); require(sha256_file(m2p)==D3A2_MANIFEST_SHA,"D3-A2 manifest SHA mismatch")
@@ -460,12 +484,12 @@ def main()->int:
     ap.add_argument("--authorization",required=True)
     ap.add_argument("--d3a2-manifest",default=r"D:\I2A\r2-ycb\fresh_dev100_r2_10\manifest.json")
     ap.add_argument("--d3a2-render-root",default=r"D:\I2A\r2_10_d2_neutral_renders")
-    # Historical D2 workstation wrappers wrote these frozen artifacts at repository root.
-    # They are intentionally untracked runtime evidence, so do not redirect them to the archived source-code tree.
-    ap.add_argument("--d3a2-render-result",default=r"r2_10_d2_a_render_result.json")
-    ap.add_argument("--d3a2-dino-raw",default=r"r2_10_d2_b_dino_raw_scores.csv")
-    ap.add_argument("--d3a2-xfeat-raw",default=r"r2_10_d2_c_xfeat_raw_scores.csv")
-    ap.add_argument("--d3a2-joint",default=r"r2_10_d2_e_joint_scores.csv")
+    # REPO-GOV-V2 explicitly moved historical untracked runtime evidence here.
+    # This location is local/ignored but its inventory and all expected SHA-256 values are tracked and frozen.
+    ap.add_argument("--d3a2-render-result",default=r"evidence\local\legacy-root\r2_10_d2_a_render_result.json")
+    ap.add_argument("--d3a2-dino-raw",default=r"evidence\local\legacy-root\r2_10_d2_b_dino_raw_scores.csv")
+    ap.add_argument("--d3a2-xfeat-raw",default=r"evidence\local\legacy-root\r2_10_d2_c_xfeat_raw_scores.csv")
+    ap.add_argument("--d3a2-joint",default=r"evidence\local\legacy-root\r2_10_d2_e_joint_scores.csv")
     ap.add_argument("--d3a2-mapping",default=r"D:\I2A\r2_10_d3_a2_private\private_mapping.json")
     ap.add_argument("--d3a2-labels",default=r"evidence\r2_10_d3_a2_assistant_review_diagnostic.csv")
     ap.add_argument("--d3a3-manifest",default=r"D:\I2A\r2_10_d3_a3_m1\manifest.json")
@@ -486,6 +510,7 @@ def main()->int:
     require(auth.get("holdout100")=="SEALED","holdout state mismatch")
     require(auth.get("fresh_validation_authorized") is False and auth.get("candidate_freeze_authorized") is False,"downstream scope unexpectedly open")
 
+    verify_local_legacy_runtime_bindings(repo,a)
     meta=build_meta(repo,a)
     # Reverify both frozen render corpora before any model load or checkpoint reuse.
     verify_render_corpus(Path(a.d3a2_render_result),Path(a.d3a2_render_root),D3A2_RENDER_RESULT_SHA,2600)
