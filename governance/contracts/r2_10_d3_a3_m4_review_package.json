@@ -1,0 +1,77 @@
+{
+  "stage": "R2.10-D3-A3-M4-REVIEW-PACKAGE",
+  "status": "AUTHORIZED_LEAN_REVIEW_PACKAGE_MATERIALIZATION",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M4-REVIEW-PACKAGE-v1",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "purpose": "One-click deterministic materialization and self-audit of the blinded exact100 reviewer package after formal M3 evidence close.",
+  "frozen_inputs": {
+    "m3_finalize_result_sha256": "2db3da5c6138e30567a60e0fda4e325476f5c8cdc28c932c6282d688ab226bee",
+    "m3_canonical_inventory_sha256": "8c1b446956a25f84ef6025136915b0ca9189024c29b0af9becb257daeae1f33f",
+    "m3_render_set_sha256": "e55dc72dd3ced67580bc363df18cd13bdc772b4008a6fd2a39f70dd1ff14aa4d",
+    "m1_manifest_sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+    "cases": 100,
+    "views_per_case": 26
+  },
+  "reviewer_semantics": {
+    "reviewer_modality": "assistant_visual_reviewer",
+    "reviewer_model_identity": "GPT-5.6 Sol",
+    "passes": 1,
+    "labels": [
+      "accept",
+      "borderline",
+      "reject"
+    ],
+    "label_class": "assistant-rubric utility labels",
+    "reviewer_id_format": "R001..R100",
+    "private_mapping_visible_to_reviewer": false,
+    "score_visibility": false,
+    "gt_visibility": false,
+    "holdout_visibility": false
+  },
+  "blinding": {
+    "method": "secret 256-bit local seed + SHA-256 sort; seed/private mapping never included in reviewer ZIP",
+    "seed_created_locally": true,
+    "seed_committed_to_repo": false,
+    "reviewer_order_reproducible_from_private_seed": true
+  },
+  "presentation": {
+    "exact_source_rgba_copied": true,
+    "exact_26_render_pngs_copied": true,
+    "deterministic_source_zoom": "alpha bbox expanded 10%",
+    "case_sheet": "derived presentation-only aid on fixed mid-gray background",
+    "html_case_page": true,
+    "original_evidence_files_preserved": true
+  },
+  "macro_steps": [
+    "verify exact M1/M3 local hashes and 100x26 evidence identities",
+    "create secret blinded order and opaque R001..R100 IDs",
+    "copy exact source RGBA and 26 canonical render PNGs per case",
+    "create deterministic zoom, HTML and case_sheet presentation aids",
+    "scan reviewer-facing text artifacts for case/object identity leakage",
+    "rehash all copied scientific evidence",
+    "create reviewer-only ZIP excluding private mapping/seed",
+    "write materialization result"
+  ],
+  "bindings": {
+    "evidence/r2_10/d3/a3/m3_lean_finalize_result.json": "a64513f97bca459945d42bd79c68ebab553cf1db",
+    "governance/docs/R2_10_D3_A3_M3_FORMAL_CLOSE.md": "ef7543e2c939774226541b5dec58b9c8994f67c4",
+    "governance/contracts/r2_10_d3_a3_reviewer_modality.json": "fee2267643e347bdc83c8de62cdb9de26a357929",
+    "governance/contracts/r2_10_d3_a3_presentation.json": "3f5d11a81a88011f8de370360586a9f702e37f52",
+    "governance/docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+    "research/current/r2_10_d3_a3/src/build_d3_a3_review_package.py": "ecb975de502dba74007ea24ae3992e1926d089d3",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_review_package.py": "fe240f7cfc75e41a421fd2b70171c38ccc704455"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m4_build_review_package.ps1",
+  "launcher_git_blob_sha": "80bdb6c89a34152aa042c94da0e85d5f1073a797",
+  "review_package_materialization_authorized": true,
+  "review_authorized": false,
+  "labels_materialization_authorized": false,
+  "scoring_authorized": false,
+  "d3_b_authorized": false,
+  "threshold_selection_authorized": false,
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_REVIEW_PACKAGE_MATERIALIZATION_PASS",
+  "next_if_pass": "stop at primary-review boundary; upload reviewer_bundle.zip and materialization_result.json only; never upload private mapping/seed"
+}

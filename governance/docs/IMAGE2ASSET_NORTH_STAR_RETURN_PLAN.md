@@ -286,15 +286,23 @@ Phase-R execution checklist:
   - Result SHA-256: `0afe32b91e40d2995112da3699bf096c20785327a8ae55bbe2bd82dab7b5eec2`.
   - Canonical admission remained false; no canonical PNG was changed.
   - The strict PNG-byte repeatability guard is classified as recovery diagnostics, not a frozen reviewer-science invariant.
-- [ ] **A3.15-LEAN — Recover + finalize M3 in one macro-stage**
-  - AUTHORIZED now under Lean Research Governance.
-  - Token: `R2.10-D3-A3-M3-LEAN-FINALIZE-v1`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m3_lean_recover_finalize.ps1`.
-  - No Blender rerun.
-  - One click performs: verify F2/temp evidence → decoded overlap comparison under a predeclared criterion → admit exactly 180 missing PNGs with no overwrite → final exact2600 structural/hash audit → canonical inventory.
-  - Overlap criterion is fixed before pixel inspection: alpha exact; visible RGB max delta <= 1 LSB.
-  - The macro is resumable for plumbing failures under unchanged frozen inputs.
-  - Scoring/review/D3-B/threshold/holdout remain CLOSED.
+- [x] **A3.15-LEAN — Recover + finalize M3 in one macro-stage**
+  - PASS: `D3_A3_M3_LEAN_RECOVERY_FINALIZE_PASS`.
+  - Workstation result SHA-256: `2db3da5c6138e30567a60e0fda4e325476f5c8cdc28c932c6282d688ab226bee`.
+  - Both overlap controls were decoded-RGBA exact despite differing PNG-container SHA values; alpha exact, max visible RGB delta = 0.
+  - Exact final canonical set: 100 × 26 = 2,600 PNGs.
+  - Original 2,420 PNGs preserved byte-for-byte; exactly 180 missing PNGs admitted with no overwrite.
+  - Canonical inventory SHA-256: `8c1b446956a25f84ef6025136915b0ca9189024c29b0af9becb257daeae1f33f`.
+  - Render-set SHA-256: `e55dc72dd3ced67580bc363df18cd13bdc772b4008a6fd2a39f70dd1ff14aa4d`.
+  - M3 formally closed.
+- [ ] **A3.16 — Lean blinded review-package materialization**
+  - AUTHORIZED now: one-click materialization + self-audit only.
+  - Token: `R2.10-D3-A3-M4-REVIEW-PACKAGE-v1`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m4_build_review_package.ps1`.
+  - Inputs: exact M1 source RGBA + exact M3 canonical 26-view renders.
+  - Produces secret-blinded `R001..R100` reviewer package, exact evidence copies, deterministic source zoom/case sheets/HTML, blank label template, self-audit, and reviewer-only ZIP.
+  - Private seed/mapping are excluded from the reviewer ZIP.
+  - Primary review/labels remain CLOSED until this macro PASSes.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -343,18 +351,16 @@ After final quality-gate adjudication:
 
 Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
 
+M3 evidence materialization is formally closed with exact 2,600 canonical neutral-render PNGs.
+
 Authorized now:
 
-`R2.10-D3-A3-M3-LEAN-FINALIZE` — deterministic M3 recovery + canonical admission + final integrity audit in one macro-stage.
+`R2.10-D3-A3-M4-REVIEW-PACKAGE` — deterministic blinded review-package materialization + self-audit in one macro-stage.
 
-Token: `R2.10-D3-A3-M3-LEAN-FINALIZE-v1`.
+Token: `R2.10-D3-A3-M4-REVIEW-PACKAGE-v1`.
 
-No Blender rendering is authorized. The existing seven-case / 182-PNG temp render is reused.
+The macro verifies exact M1/M3 evidence, creates a local secret blinding seed, maps cases to opaque `R001..R100` IDs, copies exact source/26-view evidence, builds deterministic presentation aids, performs identity-leak and copy-integrity checks, and writes a reviewer-only ZIP.
 
-The macro first re-verifies the immutable 2,420-prefix and exact temp set, then compares the two boundary overlap controls at decoded RGBA level. The criterion was frozen before reading the overlap pixels: alpha exact, visible RGB channel delta <= 1 LSB.
+The secret seed and private review-ID→case-ID mapping must never be uploaded to the primary reviewer.
 
-If the criterion passes, the macro atomically admits exactly the 180 missing files without overwrite and immediately audits the final 100×26 = 2,600 canonical render set. If it fails, admission stops before any copy and returns diagnostics.
-
-Plumbing/admission interruptions are resumable under unchanged frozen inputs; no rerender is allowed.
-
-Scoring, review, D3-B, threshold work and `holdout100` remain closed.
+Primary review, label materialization, scoring, D3-B, threshold work and `holdout100` remain closed.

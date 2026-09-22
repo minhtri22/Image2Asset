@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_A3_M3_LEAN_RECOVERY_FINALIZE_AUTHORIZED",
+  "status": "D3_A3_M4_REVIEW_PACKAGE_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run one-click M3 lean recovery/finalize macro and return final result",
-  "next_scientific_gate": "R2.10-D3-A3-M3-LEAN-FINALIZE",
+  "next_governance_action": "run one-click blinded review-package materialization/self-audit and return reviewer-only ZIP plus result",
+  "next_scientific_gate": "R2.10-D3-A3-M4-REVIEW-PACKAGE",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -26,9 +26,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "deterministic M3 recovery + missing-file admission + final canonical audit; no rendering",
-  "authorization_token": "R2.10-D3-A3-M3-LEAN-FINALIZE-v1",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m3_lean_recover_finalize.ps1",
+  "authorized_scope": "deterministic blinded review-package materialization + self-audit only",
+  "authorization_token": "R2.10-D3-A3-M4-REVIEW-PACKAGE-v1",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m4_build_review_package.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -134,7 +134,7 @@
     }
   },
   "m3_neutral_rendering": {
-    "status": "F2_TEMP_RENDER_COMPLETE_BYTE_OVERLAP_GUARD_STOPPED_LEAN_FINALIZE_AUTHORIZED",
+    "status": "M3_FORMALLY_CLOSED_PASS",
     "input_case_count": 100,
     "input_artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
     "renderer_git_blob_sha": "0fb056cd1982769720e7a8f085e19f424858d2f5",
@@ -195,7 +195,7 @@
       "canonical_admission_performed": false
     },
     "lean_finalize": {
-      "status": "AUTHORIZED",
+      "status": "COMPLETE_PASS",
       "token": "R2.10-D3-A3-M3-LEAN-FINALIZE-v1",
       "rendering_authorized": false,
       "canonical_admission_authorized": true,
@@ -207,7 +207,27 @@
         "alpha_exact": true,
         "max_visible_rgb_abs_delta_lsb": 1
       },
-      "resumable_plumbing": true
+      "resumable_plumbing": true,
+      "verdict": "D3_A3_M3_LEAN_RECOVERY_FINALIZE_PASS",
+      "result_sha256": "2db3da5c6138e30567a60e0fda4e325476f5c8cdc28c932c6282d688ab226bee",
+      "overlap_equivalent": true,
+      "canonical_png_count_final": 2600,
+      "canonical_inventory_sha256": "8c1b446956a25f84ef6025136915b0ca9189024c29b0af9becb257daeae1f33f",
+      "render_set_sha256": "e55dc72dd3ced67580bc363df18cd13bdc772b4008a6fd2a39f70dd1ff14aa4d",
+      "scoring_performed": false,
+      "review_performed": false,
+      "holdout_accessed": false
     }
+  },
+  "m4_review_package": {
+    "status": "AUTHORIZED",
+    "token": "R2.10-D3-A3-M4-REVIEW-PACKAGE-v1",
+    "case_count": 100,
+    "views_per_case": 26,
+    "reviewer_id_format": "R001..R100",
+    "review_package_materialization_authorized": true,
+    "review_authorized": false,
+    "labels_materialization_authorized": false,
+    "private_mapping_must_remain_hidden": true
   }
 }
