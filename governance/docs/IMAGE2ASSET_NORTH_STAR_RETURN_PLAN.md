@@ -234,17 +234,19 @@ Phase-R execution checklist:
   - Exact100 input hashes, historical package/runtime hashes, TripoSR commit, checkpoint, Python/Torch/XPU identity and disk floor all matched.
   - No reconstruction occurred during preflight.
 - [ ] **A3.12 — Separate M2 exact historical TripoSR reconstruction execution**
-  - First execution start stopped **before the first model invocation** with `ModuleNotFoundError: No module named 'trimesh'` while the ambient orchestration Python imported frozen `run_real_staging.py`.
-  - Classification: `HARNESS_ENV_IMPORT_FAILURE_NO_CASE_ATTEMPT`; not a scientific failure and not a case failure.
-  - Attempt marker exists; no `[001/100] RUN`, no per-case FAILED evidence, no aggregate reconstruction result.
-  - Original reconstruction authorization is SUSPENDED; reconstruction is currently CLOSED.
-- [ ] **A3.12-E0 — Harness interpreter/import qualification**
-  - AUTHORIZED now: import/dependency qualification only.
-  - Token: `R2.10-D3-A3-M2-E0-e4a75476`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m2_harness_env_qualification.ps1`.
-  - May verify the ambient `trimesh` gap and import the exact frozen historical staging module under the preserved worker Python.
-  - No adapter construction, registry execution, checkpoint inference, reconstruction, package install, runtime mutation, rendering/scoring/review/holdout.
-  - PASS may open only a bounded orchestration-interpreter repair + same-logical-attempt resume authorization; it does not itself authorize reconstruction.
+  - First execution start stopped **before the first model invocation** with `ModuleNotFoundError: No module named 'trimesh'`; adjudicated `HARNESS_ENV_IMPORT_FAILURE_NO_CASE_ATTEMPT`, not a scientific/case failure.
+  - Existing logical-attempt marker is preserved; zero case attempts and zero explicit case failures occurred before the stop.
+  - M2-E0 qualification PASS proved ambient Python 3.13.12 lacks `trimesh` while preserved worker Python 3.12.10 / Torch 2.13.0+xpu contains NumPy 1.26.4 + trimesh 4.0.5 and imports the frozen historical runner successfully.
+  - Bounded repair changed only the PowerShell orchestration interpreter to `D:\I2A\r1-xpu\venv\Scripts\python.exe`.
+  - Original scientific execution token is reauthorized for the **same logical attempt**; M2 runner/contract/input/model/checkpoint/parameters/timeout/concurrency are unchanged.
+  - AUTHORIZED now: resume exact100 reconstruction only with `ops/windows/r2_10_d3_a3/m2_reconstruct.ps1`.
+  - Stop on first explicit case failure; no automatic retry/rescue.
+  - Rendering/Blender/scoring/review/D3-B/threshold/holdout remain CLOSED.
+- [x] **A3.12-E0 — Harness interpreter/import qualification**
+  - PASS: `D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS`, 4/4 checks.
+  - Workstation evidence SHA-256: `0517ea19f6d01a4dfa62ebf9e39e7c5fee970648cd137732506d211de494b476`.
+  - No model execution, adapter/registry construction, case output or scientific outcome occurred.
+  - Repair token: `R2.10-D3-A3-M2-E1-0517ea19`; repair scope is orchestration-interpreter only.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -293,25 +295,22 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M2-E0` **harness interpreter/import qualification only**.
+`R2.10-D3-A3-M2-EXECUTION` **same-logical-attempt reconstruction resume only**.
 
-Authorization token:
+Original scientific authorization token:
 
-`R2.10-D3-A3-M2-E0-e4a75476`
+`R2.10-D3-A3-M2-E-5c89c79e`
 
-The prior M2 reconstruction authorization is suspended because the orchestration runner stopped before adapter construction and before the first case attempt while importing the frozen historical staging module with an ambient Python lacking `trimesh`.
+Bounded repair token:
 
-Allowed: hash frozen historical files; verify the observed ambient dependency gap; probe the preserved worker Python; import the frozen historical staging module under that preserved worker Python; verify expected symbols and Python/Torch/XPU identity; write a qualification report.
+`R2.10-D3-A3-M2-E1-0517ea19`
 
-Not authorized:
+The existing attempt marker must be reused. The only repair is that the PowerShell launcher invokes the unchanged M2 orchestration runner with the preserved worker interpreter `D:\I2A\r1-xpu\venv\Scripts\python.exe` instead of the ambient Python 3.13.12 interpreter that lacked `trimesh`.
 
-- install/upgrade any Python package;
-- modify preserved runtime, checkpoint, model, parameters, input set, or M2 contract;
-- construct/run reconstruction adapter or invoke TripoSR;
-- create M2 case outputs;
-- Blender/rendering/scoring/review/D3-B/threshold work;
-- holdout access.
+Unchanged: exact100 inputs, M2 runner, M2 contract, historical package, TripoSR commit/checkpoint, XPU, MC=256, chunk=4096, foreground ratio=0.85, timeout=1200 s/case, concurrency=1 and stop-on-first-explicit-failure policy.
 
-Only `D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS` may permit a later bounded launcher/interpreter repair and separate same-logical-attempt resume authorization.
+Not authorized: package installation/runtime mutation, model/checkpoint/parameter changes, new scientific attempt, Blender/rendering/scoring/review/D3-B/threshold work, or holdout access.
+
+After `D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100`, STOP for independent reconstruction evidence audit.
 
 `holdout100 = SEALED`.

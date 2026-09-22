@@ -1,0 +1,52 @@
+{
+  "stage": "R2.10-D3-A3-M2-E1",
+  "status": "BOUNDED_ORCHESTRATION_INTERPRETER_REPAIR_AND_SAME_ATTEMPT_RESUME_AUTHORIZATION",
+  "date": "2026-09-22",
+  "repair_token": "R2.10-D3-A3-M2-E1-0517ea19",
+  "parent_execution_token": "R2.10-D3-A3-M2-E-5c89c79e",
+  "same_logical_attempt": true,
+  "qualification": {
+    "verdict": "D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS",
+    "workstation_sha256": "0517ea19f6d01a4dfa62ebf9e39e7c5fee970648cd137732506d211de494b476",
+    "repo_evidence_path": "evidence/r2_10/d3/a3/m2_harness_env_qualification.json",
+    "repo_evidence_git_blob_sha": "3c96b1a435ffe9a36bccda20c1b92ae813cf0ffa",
+    "checks_passed": 4,
+    "checks_failed": 0,
+    "ambient_python": "3.13.12 conda-forge",
+    "ambient_trimesh_present": false,
+    "preserved_worker_python": "3.12.10",
+    "preserved_worker_torch": "2.13.0+xpu",
+    "preserved_worker_trimesh": "4.0.5",
+    "preserved_worker_historical_import_ok": true
+  },
+  "failure_classification": "HARNESS_ENV_IMPORT_FAILURE_NO_CASE_ATTEMPT",
+  "prior_attempt_state": {
+    "attempt_marker_exists": true,
+    "first_case_started": false,
+    "explicit_case_failures": 0,
+    "aggregate_result_written": false,
+    "scientific_outcome_observed": false
+  },
+  "repair": {
+    "type": "ORCHESTRATION_INTERPRETER_ONLY",
+    "old_launcher_git_blob_sha": "7c987261951d848dae42c1c1f5218c2a073d7f9f",
+    "new_launcher_git_blob_sha": "05035f7ab890916d6948e9b182b128db317e465b",
+    "old_execution_invocation": "ambient python run_d3_a3_m2_reconstruction.py",
+    "new_execution_invocation": "D:\\I2A\\r1-xpu\\venv\\Scripts\\python.exe run_d3_a3_m2_reconstruction.py",
+    "runner_changed": false,
+    "m2_contract_changed": false,
+    "input_set_changed": false,
+    "model_changed": false,
+    "checkpoint_changed": false,
+    "triposr_runtime_changed": false,
+    "reconstruction_parameters_changed": false,
+    "timeout_changed": false,
+    "concurrency_changed": false
+  },
+  "authorization_rule": "Resume the existing logical attempt with the original scientific execution token and existing attempt marker. Do not create a new scientific attempt.",
+  "rendering_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "holdout100": "SEALED"
+}

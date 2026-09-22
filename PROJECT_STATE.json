@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M2_HARNESS_ENV_QUALIFICATION_AUTHORIZED",
+  "status": "D3_A3_M2_RECONSTRUCTION_RESUME_AUTHORIZED_AFTER_HARNESS_REPAIR",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run M2-E0 harness interpreter/import qualification only and stop",
-  "next_scientific_gate": "R2.10-D3-A3-M2-E0",
-  "scientific_execution_authorized": false,
+  "next_governance_action": "resume the existing M2 logical attempt with repaired launcher; stop on first explicit case failure or after exact100 completion",
+  "next_scientific_gate": "R2.10-D3-A3-M2-EXECUTION",
+  "scientific_execution_authorized": true,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,18 +26,18 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "harness interpreter/import qualification only",
-  "authorization_token": "R2.10-D3-A3-M2-E0-e4a75476",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m2_harness_env_qualification.ps1",
+  "authorized_scope": "same-logical-attempt exact100 historical TripoSR reconstruction resume only",
+  "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m2_reconstruct.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
-    "reconstruction": false,
+    "reconstruction": true,
     "rendering": false,
     "scoring": false,
     "review": false,
     "d3_b": false
   },
-  "governance_audit_authorized": true,
+  "governance_audit_authorized": false,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -69,7 +69,7 @@
     "output_hash_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff"
   },
   "m2_reconstruction": {
-    "status": "SUSPENDED_PRE_MODEL_HARNESS_ENV_FAILURE",
+    "status": "RESUME_AUTHORIZED_AFTER_E0_PASS_BOUNDED_INTERPRETER_REPAIR",
     "preflight_verdict": "D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS",
     "preflight_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
     "preflight_checks_passed": 13,
@@ -78,7 +78,7 @@
     "input_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff",
     "triposr_commit": "4feebafc0d09fb7006deec09d25a978b03e793de",
     "checkpoint_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
-    "reconstruction_authorized": false,
+    "reconstruction_authorized": true,
     "rendering_authorized": false,
     "scoring_authorized": false,
     "review_authorized": false,
@@ -94,9 +94,25 @@
       "scientific_failure": false
     },
     "harness_env_qualification": {
-      "status": "AUTHORIZED",
-      "token": "R2.10-D3-A3-M2-E0-e4a75476",
-      "reconstruction_authorized": false
+      "status": "COMPLETE_PASS",
+      "verdict": "D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS",
+      "workstation_sha256": "0517ea19f6d01a4dfa62ebf9e39e7c5fee970648cd137732506d211de494b476",
+      "checks_passed": 4,
+      "checks_failed": 0,
+      "ambient_python": "3.13.12 conda-forge",
+      "ambient_trimesh_present": false,
+      "preserved_worker_python": "3.12.10",
+      "preserved_worker_torch": "2.13.0+xpu",
+      "preserved_worker_trimesh": "4.0.5"
+    },
+    "interpreter_repair": {
+      "token": "R2.10-D3-A3-M2-E1-0517ea19",
+      "scope": "orchestration interpreter only",
+      "old_launcher_blob": "7c987261951d848dae42c1c1f5218c2a073d7f9f",
+      "new_launcher_blob": "05035f7ab890916d6948e9b182b128db317e465b",
+      "new_interpreter": "D:\\I2A\\r1-xpu\\venv\\Scripts\\python.exe",
+      "same_logical_attempt": true,
+      "original_scientific_token_preserved": true
     }
   }
 }

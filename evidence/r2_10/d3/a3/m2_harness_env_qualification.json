@@ -1,0 +1,71 @@
+{
+  "stage": "R2.10-D3-A3-M2-E0",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS",
+  "checks_passed": 4,
+  "checks_failed": 0,
+  "check_count": 4,
+  "checks": [
+    {
+      "name": "historical_files_exact",
+      "pass": true,
+      "detail": {
+        "actual": {
+          "runner": "c95fb2ab87ce24505d4512e3ec9029d1acef6ec9e5a078e65a1b20695e0f2bb4",
+          "models": "a0b29f7afd0ac552877eebaba9104a29f4a0514b1ffc4d8eccbb31f5fbb9657d",
+          "worker": "6f2f6bdaee5bb1d0e0377f361e6c5159ce2ac2f01b0d2ed45d2c28b2cab44810"
+        }
+      }
+    },
+    {
+      "name": "observed_ambient_gap_reproduced",
+      "pass": true,
+      "detail": {
+        "python": "3.13.12 | packaged by conda-forge | (main, Feb  5 2026, 05:41:12) [MSC v.1944 64 bit (AMD64)]",
+        "trimesh_present": false
+      }
+    },
+    {
+      "name": "preserved_worker_python_can_import_frozen_historical_runner",
+      "pass": true,
+      "detail": {
+        "python": "3.12.10",
+        "torch": "2.13.0+xpu",
+        "xpu": true,
+        "xpu_count": 1,
+        "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+        "modules": {
+          "numpy": {
+            "present": true,
+            "version": "1.26.4"
+          },
+          "trimesh": {
+            "present": true,
+            "version": "4.0.5"
+          }
+        },
+        "historical_import_ok": true,
+        "has_adapter": true,
+        "has_registry": true
+      }
+    },
+    {
+      "name": "no_model_execution_performed",
+      "pass": true,
+      "detail": {
+        "adapter_constructed": false,
+        "registry_constructed": false,
+        "checkpoint_inference_loaded": false,
+        "reconstruct_called": false,
+        "case_output_created": false
+      }
+    }
+  ],
+  "scientific_outcome_observed": false,
+  "reconstruction_performed": false,
+  "rendering_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}

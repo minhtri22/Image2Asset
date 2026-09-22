@@ -107,7 +107,10 @@ $pyArgs = @(
     "--output-root", $OutputRoot,
     "--out", $ResultPath
 )
-& python @pyArgs
+$WorkerPython = Join-Path $RuntimeRoot "venv\Scripts\python.exe"
+if (-not (Test-Path -LiteralPath $WorkerPython)) { throw "Preserved worker Python missing: $WorkerPython" }
+Write-Host "Orchestration interpreter =" $WorkerPython
+& $WorkerPython @pyArgs
 $rc = $LASTEXITCODE
 if ($rc -ne 0) {
     Write-Host ""
