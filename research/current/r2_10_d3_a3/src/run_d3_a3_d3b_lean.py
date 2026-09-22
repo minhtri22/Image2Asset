@@ -215,15 +215,19 @@ def main()->int:
     require(auth.get("holdout100")=="SEALED","holdout state mismatch")
 
     # Frozen label boundary: verify before any mapping or score materialization.
+    # Repository text artifacts are already Git-blob-bound by the launcher.
+    # Validate their scientific semantics here rather than platform-sensitive
+    # working-tree byte serialization.
     labels_path=Path(a.labels); review_path=Path(a.review_result)
-    require(sha256_file(labels_path)==EXPECTED_LABELS_SHA,"labels SHA mismatch")
-    require(sha256_file(review_path)==EXPECTED_REVIEW_RESULT_SHA,"review-result SHA mismatch")
     labels=load_csv(labels_path)
     require(len(labels)==100 and [r["review_id"] for r in labels]==[f"R{i:03d}" for i in range(1,101)],"opaque label identity/order mismatch")
     require(set(r["review_label"] for r in labels)<=set(LABEL_UTILITY),"invalid label")
     require(labels_digest(labels)==EXPECTED_LABELSET_SHA,"label-set digest mismatch")
     require(Counter(r["review_label"] for r in labels)==Counter({"reject":86,"borderline":9,"accept":5}),"frozen label counts mismatch")
     review=read_json(review_path)
+    require(review.get("verdict")=="D3_A3_PRIMARY_REVIEW_COMPLETE","review-result verdict mismatch")
+    require(review.get("labels_csv_sha256")==EXPECTED_LABELS_SHA,"review-result canonical labels SHA mismatch")
+    require(review.get("labels",{}).get("total")==100,"review-result label total mismatch")
     require(review.get("private_mapping_accessed") is False and review.get("candidate_scores_accessed") is False,"review contamination flag")
     require(review.get("holdout100")=="SEALED","review holdout mismatch")
 

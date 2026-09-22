@@ -123,10 +123,10 @@
     "rule": "completed block artifacts may be reused only after identity/count/provenance validation; no candidate tuning or case-specific retry"
   },
   "bindings": {
-    "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv": "123800cf249da35e2167654ece03de6c83f23e34",
+    "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv": "1a6d7fa06c5e48e4ae3301a27b696feae6d6a833",
     "evidence/r2_10/d3/a3/d3_a3_primary_review_result.json": "36980a1d0e1337245e74560445be8ca10f8d89c3",
     "governance/docs/R2_10_D3_A3_M5_PRIMARY_REVIEW_FORMAL_CLOSE.md": "525061ee46b3167209698c5a46bfd12c7a2baff7",
-    "research/current/r2_10_d3_a3/src/run_d3_a3_d3b_lean.py": "7d215de1f0ac9cc4b41f47f834f1a0897f0eea58",
+    "research/current/r2_10_d3_a3/src/run_d3_a3_d3b_lean.py": "653a732b10806b1f2e442c885a0802c6af0192f4",
     "research/current/r2_10_d3_a3/src/test_d3_a3_d3b_lean.py": "8cf36499dab09e8c85c2a0ed719f2ce487a30024",
     "evidence/r2_10_a/ECDF_REFERENCE.json": "3459bf51b8c0656e831902909ea5e7d86f9647e2"
   },
@@ -161,6 +161,24 @@
       "holdout_accessed": false,
       "old_launcher_git_blob_sha": "d909a8234dd9fa9a2bdc5685fb53ace7292d78f7",
       "new_launcher_git_blob_sha": "f4cee48c316d83435b412adc96ac46ee5e60aec1"
+    },
+    {
+      "date": "2026-09-22",
+      "classification": "REPO_LABEL_ARTIFACT_TRANSCRIPTION_OMISSION_PRE_SCORING",
+      "observed": "Committed CSV omitted R066 while the frozen primary-review artifact/digest specifies exact R001..R100.",
+      "scope": "repository evidence serialization only; scientific labels remain the already-frozen primary review",
+      "repair": "restore R066,reject in the repository CSV and validate scientific label semantics by exact opaque IDs/order, allowed labels, frozen canonical label-set digest, counts, and review-result fields; Git blob bindings continue to protect repository artifact identity",
+      "canonical_labels_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+      "canonical_label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+      "missing_row_restored": "R066,reject",
+      "old_repo_labels_git_blob_sha": "123800cf249da35e2167654ece03de6c83f23e34",
+      "new_repo_labels_git_blob_sha": "1a6d7fa06c5e48e4ae3301a27b696feae6d6a833",
+      "old_runner_git_blob_sha": "7d215de1f0ac9cc4b41f47f834f1a0897f0eea58",
+      "new_runner_git_blob_sha": "653a732b10806b1f2e442c885a0802c6af0192f4",
+      "scoring_started": false,
+      "private_mapping_accessed": false,
+      "discrimination_started": false,
+      "holdout_accessed": false
     }
   ]
 }

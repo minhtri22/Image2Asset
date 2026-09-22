@@ -99,7 +99,7 @@
     "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
     "review_result_sha256": "b7f297a7db617910b24b50d64532bbb95985258caebef0b5521cf350f935699c",
     "repo_labels_path": "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv",
-    "repo_labels_git_blob_sha": "123800cf249da35e2167654ece03de6c83f23e34",
+    "repo_labels_git_blob_sha": "1a6d7fa06c5e48e4ae3301a27b696feae6d6a833",
     "repo_result_path": "evidence/r2_10/d3/a3/d3_a3_primary_review_result.json",
     "repo_result_git_blob_sha": "36980a1d0e1337245e74560445be8ca10f8d89c3",
     "counts": {
@@ -113,6 +113,14 @@
     "private_mapping_accessed": false,
     "candidate_scores_accessed": false,
     "gt_accessed": false,
-    "holdout_accessed": false
+    "holdout_accessed": false,
+    "repo_artifact_repair": {
+      "classification": "REPO_LABEL_ARTIFACT_TRANSCRIPTION_OMISSION",
+      "restored_row": "R066,reject",
+      "canonical_labels_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+      "canonical_label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+      "review_semantics_changed": false,
+      "relabeling_performed": false
+    }
   }
 }

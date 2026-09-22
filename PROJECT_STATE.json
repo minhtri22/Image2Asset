@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_A3_D3B_AUTHORIZED_AFTER_PYTEST_INTERPRETER_REPAIR",
+  "status": "D3_A3_D3B_AUTHORIZED_AFTER_LABEL_ARTIFACT_REPAIR",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "rerun the same D3-B lean macro after launcher-only pytest interpreter repair",
+  "next_governance_action": "rerun the same D3-B lean macro after restoring the missing frozen R066 label row",
   "next_scientific_gate": "R2.10-D3-A3-D3B-LEAN",
   "scientific_execution_authorized": true,
   "holdout100": "SEALED",
@@ -272,7 +272,7 @@
     "candidate_scores_accessed_before_freeze": false
   },
   "d3_b": {
-    "status": "AUTHORIZED_AFTER_PLUMBING_REPAIR",
+    "status": "AUTHORIZED_AFTER_LABEL_ARTIFACT_REPAIR",
     "token": "R2.10-D3-A3-D3B-LEAN-v1",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "cohort": "D3-A3 fresh exact100",
@@ -292,6 +292,16 @@
       "test_interpreter": "ambient python",
       "old_launcher_git_blob_sha": "d909a8234dd9fa9a2bdc5685fb53ace7292d78f7",
       "new_launcher_git_blob_sha": "f4cee48c316d83435b412adc96ac46ee5e60aec1"
+    },
+    "label_artifact_repair": {
+      "classification": "REPO_LABEL_ARTIFACT_TRANSCRIPTION_OMISSION_PRE_SCORING",
+      "restored_row": "R066,reject",
+      "canonical_labels_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+      "canonical_label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+      "scientific_review_changed": false,
+      "scoring_started": false,
+      "private_mapping_accessed": false,
+      "discrimination_started": false
     }
   }
 }
