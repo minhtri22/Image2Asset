@@ -1,0 +1,51 @@
+{
+  "stage": "R2.10-D3-A3-M2-EXECUTION",
+  "status": "AUTHORIZED_RECONSTRUCTION_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
+  "authorization_basis": {
+    "preflight_verdict": "D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS",
+    "preflight_workstation_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
+    "preflight_repo_return_path": "evidence/r2_10/d3/a3/m2_zero_reconstruction_preflight_return.json",
+    "preflight_repo_return_git_blob_sha": "bacffb841420bcaf9c610cf2940554ec3bca9458",
+    "adjudication_path": "governance/docs/R2_10_D3_A3_M2_PREFLIGHT_ADJUDICATION.md",
+    "adjudication_git_blob_sha": "e007b5a2fc852e55f8ec185a2fe355a31b5a66ef",
+    "checks_passed": 13,
+    "checks_failed": 0,
+    "input_case_count": 100
+  },
+  "scope": "Sequential exact100 reconstruction only through the exact historical R2 TripoSR adapter/runtime/checkpoint already frozen in the M2 contract.",
+  "bindings": {
+    "governance/docs/R2_10_D3_A3_M1_FORMAL_CLOSE.md": "7699aac96bbcfba12545dc15bfadbc8449564794",
+    "evidence/r2_10/d3/a3/m1_output_hash_inventory.json": "aa43846b54833de5cb6facdabd48a25edc05c853",
+    "evidence/r2_10/d3/a3/m2_zero_reconstruction_preflight_return.json": "bacffb841420bcaf9c610cf2940554ec3bca9458",
+    "governance/docs/R2_10_D3_A3_M2_PREFLIGHT_ADJUDICATION.md": "e007b5a2fc852e55f8ec185a2fe355a31b5a66ef",
+    "governance/contracts/r2_10_d3_a3_m2_reconstruction.json": "1a3c49749e6339629df3d892bbae1009f73ad19e",
+    "governance/contracts/r2_10_d3_a3_m2_preflight_authorization.json": "5c39f4d352f5481825263fe2ad76fb3776339f41",
+    "research/current/r2_10_d3_a3/src/run_d3_a3_m2_reconstruction.py": "de710fbbb187823aaa40a6f043245cad71dbec1d",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m2_reconstruction_execution.py": "a6c9a5a00c40e2bf463febce5495c8e2c6c6b5c8"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m2_reconstruct.ps1",
+  "launcher_git_blob_sha": "7c987261951d848dae42c1c1f5218c2a073d7f9f",
+  "execution": {
+    "input_case_count": 100,
+    "output_root": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction",
+    "concurrency": 1,
+    "timeout_s_per_case": 1200,
+    "stop_on_first_explicit_failure": true,
+    "resume_hash_valid_successes_only": true,
+    "retry_after_explicit_failure_requires_separate_adjudication": true,
+    "one_logical_attempt": true
+  },
+  "reconstruction_authorized": true,
+  "rendering_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "threshold_selection_authorized": false,
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
+  "next_if_pass": "freeze reconstruction result/artifact hashes and run independent reconstruction evidence audit before any rendering authorization",
+  "next_if_fail": "preserve partial evidence, stop, adjudicate the exact failure; no parameter/model/runtime rescue and no automatic retry"
+}

@@ -1,0 +1,145 @@
+{
+  "stage": "R2.10-D3-A3-M2-P0",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS",
+  "checks_passed": 13,
+  "checks_failed": 0,
+  "check_count": 13,
+  "checks": [
+    {
+      "name": "contract_stage_and_execution_closed",
+      "pass": true,
+      "detail": {
+        "stage": "R2.10-D3-A3-M2",
+        "reconstruction_authorized": false
+      }
+    },
+    {
+      "name": "preflight_authorization_exact",
+      "pass": true,
+      "detail": {
+        "status": "AUTHORIZED_ZERO_RECONSTRUCTION_PREFLIGHT_ONLY",
+        "token": "R2.10-D3-A3-M2-P0-dd196143",
+        "reconstruction_authorized": false,
+        "holdout100": "SEALED"
+      }
+    },
+    {
+      "name": "m1_frozen_artifacts_exact",
+      "pass": true,
+      "detail": {
+        "expected": {
+          "result": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
+          "manifest": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+          "marker": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689"
+        },
+        "actual": {
+          "result": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
+          "manifest": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+          "marker": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689"
+        }
+      }
+    },
+    {
+      "name": "exact100_inventory_contract_identity",
+      "pass": true,
+      "detail": {
+        "inventory_cases": 100,
+        "contract_cases": 100,
+        "same": true
+      }
+    },
+    {
+      "name": "exact100_input_png_hashes",
+      "pass": true,
+      "detail": {
+        "verified": 100,
+        "failures": [],
+        "disk_count": 100,
+        "expected_count": 100
+      }
+    },
+    {
+      "name": "historical_package_hashes_exact",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "name": "triposr_runtime_hashes_exact",
+      "pass": true,
+      "detail": {
+        "failures": []
+      }
+    },
+    {
+      "name": "triposr_commit_identity_exact",
+      "pass": true,
+      "detail": {
+        "git_head": "4feebafc0d09fb7006deec09d25a978b03e793de",
+        "marker": "4feebafc0d09fb7006deec09d25a978b03e793de",
+        "expected": "4feebafc0d09fb7006deec09d25a978b03e793de"
+      }
+    },
+    {
+      "name": "checkpoint_sha256_exact",
+      "pass": true,
+      "detail": {
+        "expected": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
+        "actual": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee"
+      }
+    },
+    {
+      "name": "python_torch_xpu_identity_exact",
+      "pass": true,
+      "detail": {
+        "python": "3.12.10",
+        "torch": "2.13.0+xpu",
+        "xpu": true,
+        "count": 1,
+        "name": "Intel(R) Arc(TM) 140V GPU (16GB)"
+      }
+    },
+    {
+      "name": "free_disk_floor",
+      "pass": true,
+      "detail": {
+        "free_bytes": 44732866560,
+        "floor_bytes": 10737418240,
+        "path": "D:\\I2A"
+      }
+    },
+    {
+      "name": "planned_output_root_has_no_prior_execution_artifacts",
+      "pass": true,
+      "detail": {
+        "existing_files": []
+      }
+    },
+    {
+      "name": "governance_boundaries_closed",
+      "pass": true,
+      "detail": {
+        "reconstruction_authorized": false,
+        "rendering_authorized": false,
+        "scoring_authorized": false,
+        "review_authorized": false,
+        "holdout100": "SEALED"
+      }
+    }
+  ],
+  "input_case_count": 100,
+  "reconstruction_performed": false,
+  "rendering_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED",
+  "workstation_artifact": {
+    "path": "D:\\I2A\\r2_10_d3_a3_m2\\preflight_result.json",
+    "sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
+    "repo_head": "dad7c2dd4d775e995a13c8351fcb35f860647a96"
+  },
+  "source": "workstation terminal return supplied by operator"
+}

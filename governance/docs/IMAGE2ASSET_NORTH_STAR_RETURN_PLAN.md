@@ -228,13 +228,19 @@ Phase-R execution checklist:
   - Integrity-audit SHA-256: `03c2b86e3a9a272535cdc02250c07f679667462086a0a869d4d6b8208225e929`.
   - Output-hash inventory SHA-256: `69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff`.
   - M1 formally closed PASS; no visual review or reconstruction occurred.
-- [ ] **A3.11 — M2 reconstruction specification + zero-reconstruction workstation preflight**
-  - Exact100 M1 RGBA inputs are bound to the exact historical TripoSR reuse path.
-  - Reconstruction execution remains CLOSED.
-  - AUTHORIZED now: zero-reconstruction preflight only.
-  - Token: `R2.10-D3-A3-M2-P0-dd196143`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m2_reconstruction_preflight.ps1`.
-  - Only `D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS` plus independent adjudication may open a later separate reconstruction execution authorization.
+- [x] **A3.11 — M2 reconstruction specification + zero-reconstruction workstation preflight**
+  - PASS: `D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS`, 13/13 checks.
+  - Workstation preflight SHA-256: `5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77`.
+  - Exact100 input hashes, historical package/runtime hashes, TripoSR commit, checkpoint, Python/Torch/XPU identity and disk floor all matched.
+  - No reconstruction occurred during preflight.
+- [ ] **A3.12 — Separate M2 exact historical TripoSR reconstruction execution**
+  - AUTHORIZED now: exact100 reconstruction only, sequential concurrency=1.
+  - Token: `R2.10-D3-A3-M2-E-5c89c79e`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m2_reconstruct.ps1`.
+  - Stop on first explicit failure; no automatic retry or parameter/model/runtime rescue.
+  - Hash-valid completed cases may resume within the same logical attempt.
+  - Rendering/Blender/scoring/review/D3-B/threshold/holdout remain CLOSED.
+  - After 100/100 PASS: freeze reconstruction evidence and run an independent evidence audit before any rendering authorization.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -283,19 +289,20 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M2-P0` **zero-reconstruction workstation preflight only**.
+`R2.10-D3-A3-M2-EXECUTION` **exact historical TripoSR reconstruction only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M2-P0-dd196143`
+`R2.10-D3-A3-M2-E-5c89c79e`
 
-Allowed: verify exact100 M1 PNG hashes; verify M1 result/manifest/marker hashes; verify exact historical package/runtime/checkpoint/TripoSR Git identity; probe Python/Torch/XPU identity; verify disk floor and closed governance state.
+Execution is exact100, sequential (`concurrency=1`), timeout `1200 s/case`, using the frozen historical package/runtime/checkpoint and the exact verified M1 PNG set.
+
+Failure policy: stop on the first explicit FAILED case. Do not auto-retry an explicit failure; preserve evidence and adjudicate it first. Hash-valid prior SUCCESS cases may be resumed only under the same authorization/token and unchanged frozen bindings.
 
 Not authorized:
 
-- any TripoSR model inference or reconstruction;
-- any model/runtime/checkpoint/parameter change;
-- source/output substitution;
+- model/checkpoint/runtime/parameter changes;
+- source/input substitution;
 - Blender processing;
 - neutral rendering;
 - DINO/XFeat/candidate scoring;
@@ -304,6 +311,6 @@ Not authorized:
 - threshold/product-risk evaluation;
 - holdout access.
 
-A preflight PASS is necessary but not sufficient for reconstruction. A separate reconstruction execution authorization must be committed afterward.
+After `D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100`, STOP. Reconstruction evidence must be independently audited before rendering can open.
 
 `holdout100 = SEALED`.

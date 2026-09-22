@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M2-P0",
-  "status": "AUTHORIZED_ZERO_RECONSTRUCTION_PREFLIGHT_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_PASS",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M2-P0-dd196143",
   "purpose": "Verify exact100 M1 inputs and exact historical TripoSR runtime/provenance before any model execution.",
@@ -30,7 +30,17 @@
   "d3_b_authorized": false,
   "holdout100": "SEALED",
   "success_verdict": "D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS",
-  "next_if_pass": "independent preflight adjudication and separate M2 reconstruction execution authorization; do not execute reconstruction directly from preflight PASS",
+  "next_if_pass": "separate bounded M2 reconstruction-only execution authorization",
   "launcher": "ops/windows/r2_10_d3_a3/m2_reconstruction_preflight.ps1",
-  "launcher_git_blob_sha": "0b124da0f9a0757ed9987e3bdfeeebecda7d2444"
+  "launcher_git_blob_sha": "0b124da0f9a0757ed9987e3bdfeeebecda7d2444",
+  "preflight_result": {
+    "verdict": "D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS",
+    "workstation_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
+    "repo_return_path": "evidence/r2_10/d3/a3/m2_zero_reconstruction_preflight_return.json",
+    "repo_return_git_blob_sha": "bacffb841420bcaf9c610cf2940554ec3bca9458",
+    "checks_passed": 13,
+    "checks_failed": 0,
+    "input_case_count": 100,
+    "reconstruction_performed": false
+  }
 }
