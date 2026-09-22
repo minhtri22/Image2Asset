@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_A3_D3B_LEAN_SCORE_AND_DISCRIMINATION_AUTHORIZED",
+  "status": "D3_A3_D3B_AUTHORIZED_AFTER_PYTEST_INTERPRETER_REPAIR",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run one-click D3-B new-cohort frozen candidate scoring plus threshold-free discrimination; return d3_b_discrimination_result.json",
+  "next_governance_action": "rerun the same D3-B lean macro after launcher-only pytest interpreter repair",
   "next_scientific_gate": "R2.10-D3-A3-D3B-LEAN",
   "scientific_execution_authorized": true,
   "holdout100": "SEALED",
@@ -272,7 +272,7 @@
     "candidate_scores_accessed_before_freeze": false
   },
   "d3_b": {
-    "status": "AUTHORIZED_LEAN_NEW_COHORT_SCORE_AND_DISCRIMINATION",
+    "status": "AUTHORIZED_AFTER_PLUMBING_REPAIR",
     "token": "R2.10-D3-A3-D3B-LEAN-v1",
     "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
     "cohort": "D3-A3 fresh exact100",
@@ -281,6 +281,17 @@
     "checkpoint_unit": "two-object scoring block",
     "discrimination_primary": "ordinal_pairwise_concordance",
     "threshold_selection_authorized": false,
-    "risk_budget_evaluation_authorized": false
+    "risk_budget_evaluation_authorized": false,
+    "plumbing_repair": {
+      "classification": "PYTEST_ABSENT_IN_PINNED_XPU_RUNTIME_PRECHECK_FAILURE",
+      "scientific_runner_started": false,
+      "scoring_started": false,
+      "private_mapping_accessed": false,
+      "discrimination_started": false,
+      "pinned_scientific_python": "D:\\I2A\\r1-xpu\\venv\\Scripts\\python.exe",
+      "test_interpreter": "ambient python",
+      "old_launcher_git_blob_sha": "d909a8234dd9fa9a2bdc5685fb53ace7292d78f7",
+      "new_launcher_git_blob_sha": "f4cee48c316d83435b412adc96ac46ee5e60aec1"
+    }
   }
 }

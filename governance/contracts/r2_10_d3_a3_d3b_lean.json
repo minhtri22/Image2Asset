@@ -131,7 +131,7 @@
     "evidence/r2_10_a/ECDF_REFERENCE.json": "3459bf51b8c0656e831902909ea5e7d86f9647e2"
   },
   "launcher": "ops/windows/r2_10_d3_a3/d3b_score_and_discriminate.ps1",
-  "launcher_git_blob_sha": "d909a8234dd9fa9a2bdc5685fb53ace7292d78f7",
+  "launcher_git_blob_sha": "f4cee48c316d83435b412adc96ac46ee5e60aec1",
   "candidate_scoring_authorized": true,
   "private_mapping_access_authorized": true,
   "discrimination_evaluation_authorized": true,
@@ -141,5 +141,26 @@
   "risk_budget_evaluation_authorized": false,
   "holdout_access_authorized": false,
   "holdout100": "SEALED",
-  "next_if_complete": "formal adjudication of DISCRIMINATION_SUPPORTED vs DISCRIMINATION_NOT_SUPPORTED; no automatic threshold/risk/holdout opening"
+  "next_if_complete": "formal adjudication of DISCRIMINATION_SUPPORTED vs DISCRIMINATION_NOT_SUPPORTED; no automatic threshold/risk/holdout opening",
+  "plumbing_repairs": [
+    {
+      "date": "2026-09-22",
+      "classification": "PYTEST_ABSENT_IN_PINNED_XPU_RUNTIME_PRECHECK_FAILURE",
+      "observed": "D:\\\\I2A\\\\r1-xpu\\\\venv\\\\Scripts\\\\python.exe: No module named pytest",
+      "scope": "launcher pre-run contract-test interpreter only",
+      "repair": "run repository/static pytest with ambient `python`; keep pinned XPU Python unchanged for the actual D3-B scientific runner",
+      "scientific_runner_changed": false,
+      "candidate_changed": false,
+      "model_or_weights_changed": false,
+      "scoring_formula_changed": false,
+      "labels_or_mapping_changed": false,
+      "evidence_accessed": false,
+      "scoring_started": false,
+      "private_mapping_accessed": false,
+      "discrimination_started": false,
+      "holdout_accessed": false,
+      "old_launcher_git_blob_sha": "d909a8234dd9fa9a2bdc5685fb53ace7292d78f7",
+      "new_launcher_git_blob_sha": "f4cee48c316d83435b412adc96ac46ee5e60aec1"
+    }
+  ]
 }

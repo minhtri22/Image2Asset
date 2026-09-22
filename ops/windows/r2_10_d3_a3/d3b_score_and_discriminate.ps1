@@ -57,7 +57,11 @@ foreach ($binding in $Auth.bindings.PSObject.Properties) {
 $SelfBlob = (& git hash-object -- $MyInvocation.MyCommand.Path).Trim()
 if ($SelfBlob -ne [string]$Auth.launcher_git_blob_sha) { throw "Launcher blob drift." }
 
-& $Python -m pytest $Test -q
+# Contract tests are repository/static tests and do not require the pinned
+# XPU scientific runtime. Run them with the ambient project Python, which
+# already carries pytest. Keep the pinned interpreter exclusively for the
+# actual frozen D3-B scoring/discrimination runner.
+python -m pytest $Test -q
 if ($LASTEXITCODE -ne 0) { throw "D3-B contract tests failed." }
 
 $Args = @(
