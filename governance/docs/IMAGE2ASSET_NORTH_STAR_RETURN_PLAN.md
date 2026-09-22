@@ -349,16 +349,23 @@ Fresh labels are frozen and integrity-checked. The historical D2-E joint-score p
   - Implementation QA `D3_N1_DEVELOPMENT_IMPLEMENTATION_QA_PASS` (35/35, open findings 0).
   - Rehash all 5,200 spent render PNGs before model load/checkpoint reuse.
   - Pilot exact objects `022_windex_bottle` + `030_fork`; development plane freezes before spent labels/mappings are read.
-- [ ] **D3-N1.3 — Development-only execution**
-  - AUTHORIZED: `governance/contracts/r2_10_d3_n1_development_authorization.json`.
-  - Launcher: `ops/windows/r2_10_d3_a3/d3_n1_development.ps1`.
-  - static tests → unlabeled pilot → 200-case IRCA+SCPC → score freeze → CAL/GEO/ARCH.
-  - If any gate fails: mechanism falsified; no alternate search on this spent plane.
-  - If all pass: only `candidate_freeze_eligible=true`; macro does not freeze candidate.
-- [ ] **D3-N1.4 — Candidate freeze + fresh non-holdout confirmation**
-  - CLOSED until all survival gates PASS.
-  - Then freeze exactly one `IRCA-DINO-XFEAT-SCPC-v1` and acquire/audit a genuinely fresh non-holdout cohort.
-  - D3-A3 cannot confirm it; `holdout100` cannot solve cohort scarcity.
+- [x] **D3-N1.3 — Development-only execution**
+  - COMPLETE: `D3_N1_DEVELOPMENT_COMPLETE`.
+  - Classification: **MECHANISM_FALSIFIED**.
+  - Workstation result SHA-256: `39524c39a8c3335cbe992d68b2aa34989dae111d5b3bc8fa877f92630a110129`.
+  - `F_cross=0.419155072955548`, `G_all=0.4387755102040816`, `Q_all=0.42131896833170096`.
+  - `candidate_freeze_eligible=false`.
+  - No alternate control/geometry/fusion search is allowed on D3-A2/D3-A3.
+- [x] **D3-N1.4 — Candidate-freeze adjudication**
+  - CLOSED NEGATIVE: `IRCA-DINO-XFEAT-SCPC-v1` is **not frozen**.
+  - No fresh confirmation is authorized for the falsified prototype.
+  - Formal adjudication: `governance/docs/R2_10_D3_N1_FORMAL_ADJUDICATION_AND_D3_N2_THEORY_GATE.md`.
+- [ ] **D3-N2 — Observability / identifiability theory gate**
+  - SPECIFICATION/THEORY ONLY; no model inference.
+  - Build a failure-observability matrix across source-only, deterministic self-render, mesh-only, reconstruction-stability, external-prior, and true-multiview/GT evidence.
+  - Review exactly three mechanism families: mesh structural pathology; reconstruction disagreement/stability; external 3D plausibility prior.
+  - Reject families on observability/cost grounds before implementation.
+  - Promote at most one family after theory + cost + falsification contract are frozen.
 
 ### R2.10-D3-C — Operating point / product-risk qualification
 
@@ -393,14 +400,22 @@ After final quality-gate adjudication:
 
 Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
 
-D3-B remains formally closed `DISCRIMINATION_NOT_SUPPORTED`; D3-C remains blocked.
+D3-N1 completed all 200 spent development cases and is formally adjudicated **MECHANISM_FALSIFIED**.
 
-D3-N1 bounded design and implementation QA are complete. Authorized now: `R2.10-D3-N1-DEVELOPMENT` — one development-only macro on spent D3-A2 + D3-A3.
+Reported decisive metrics:
 
-It runs exact IRCA + SCPC, starts with the unlabeled 20-case feasibility pilot, materializes/checkpoints 200 spent cases, freezes the development score plane, and only then reads spent labels/mappings for CAL/GEO/ARCH survival gates.
+- raw joint all-pair concordance: `0.529143475572047`
+- IRCA `F_all`: `0.42131896833170096`
+- IRCA `F_cross`: `0.419155072955548`
+- SCPC `G_all`: `0.4387755102040816`
+- fixed prototype `Q_all`: `0.42131896833170096`
+- fixed prototype `Q_cross`: `0.419155072955548`
+- `candidate_freeze_eligible=false`
 
-No candidate freeze, fresh acquisition/validation, threshold selection, product-risk work or holdout access is authorized.
+No D3-N1 rerun, alternate controls, alternate geometry metric, fusion search, score flip, candidate freeze, or fresh confirmation is authorized.
 
-If all gates survive, the next boundary freezes exactly one `IRCA-DINO-XFEAT-SCPC-v1` candidate before a genuinely fresh non-holdout confirmation cohort. If falsified, return to theory without alternate search on the spent plane.
+Authorized now: **R2.10-D3-N2 specification/theory only** — observability/identifiability review plus cost model. No scientific execution.
+
+D3-C remains blocked.
 
 `holdout100 = SEALED`.

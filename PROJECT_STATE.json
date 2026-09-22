@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_N1_DEVELOPMENT_AUTHORIZED_AFTER_REPO_GOV_LOCAL_EVIDENCE_REBIND",
+  "status": "D3_N1_FORMALLY_CLOSED_MECHANISM_FALSIFIED_D3_N2_THEORY_ONLY",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "rerun the same D3-N1 development-only macro; required D3-A2 runtime evidence is bound to evidence/local/legacy-root via the tracked REPO-GOV-V2 inventory",
-  "next_scientific_gate": "R2.10-D3-N1-DEVELOPMENT",
-  "scientific_execution_authorized": true,
+  "next_governance_action": "complete D3-N2 observability/identifiability theory review and cost rejection before any new implementation",
+  "next_scientific_gate": "R2.10-D3-N2-THEORY",
+  "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,14 +26,14 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-N1 development-only IRCA+SCPC on spent D3-A2/D3-A3; no candidate freeze/fresh/threshold/risk/holdout",
+  "authorized_scope": "D3-N2 specification/theory only; no inference, no candidate implementation, no fresh confirmation, no threshold/risk/holdout",
   "authorization_token": null,
-  "active_launcher": "ops/windows/r2_10_d3_a3/d3_n1_development.ps1",
+  "active_launcher": null,
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
     "rendering": false,
-    "scoring": true,
+    "scoring": false,
     "review": false,
     "d3_b": false
   },
@@ -302,7 +302,7 @@
     "same_cohort_rescue_authorized": false
   },
   "d3_n1": {
-    "status": "DEVELOPMENT_AUTHORIZED",
+    "status": "FORMALLY_CLOSED_MECHANISM_FALSIFIED",
     "design_document": "governance/docs/R2_10_D3_N1_BOUNDED_DESIGN.md",
     "design_document_git_blob_sha": "7bac67a960fb9f1f090c3bae5f7dd61903f81510",
     "design_lock_git_blob_sha": "229f414f4719532a777eda28f2c1732560072e7f",
@@ -362,6 +362,40 @@
       "holdout_accessed": false,
       "repair_document": "governance/docs/R2_10_D3_N1_REPO_GOV_LOCAL_EVIDENCE_REPAIR.md",
       "same_authorization_continues": true
-    }
+    },
+    "execution_verdict": "D3_N1_DEVELOPMENT_COMPLETE",
+    "classification": "MECHANISM_FALSIFIED",
+    "workstation_result_sha256": "39524c39a8c3335cbe992d68b2aa34989dae111d5b3bc8fa877f92630a110129",
+    "exact_result_json_tracked": false,
+    "result_archival_pending_housekeeping_only": true,
+    "raw_joint_all": 0.529143475572047,
+    "F_all": 0.42131896833170096,
+    "G_all": 0.4387755102040816,
+    "Q_all": 0.42131896833170096,
+    "F_cross": 0.419155072955548,
+    "Q_cross": 0.419155072955548,
+    "F_G_spearman": 0.7334792288418788,
+    "CAL_survive": false,
+    "GEO_survive": false,
+    "ARCH_survive": false,
+    "candidate_freeze_eligible": false,
+    "candidate_frozen": false,
+    "fresh_confirmation_authorized": false,
+    "same_plane_search_authorized": false,
+    "formal_adjudication": "governance/docs/R2_10_D3_N1_FORMAL_ADJUDICATION_AND_D3_N2_THEORY_GATE.md"
+  },
+  "d3_n2": {
+    "status": "THEORY_SPECIFICATION_ONLY",
+    "implementation_authorized": false,
+    "scientific_execution_authorized": false,
+    "candidate_family_limit": 3,
+    "promotion_limit": 1,
+    "required_outputs": [
+      "failure observability matrix",
+      "evidence independence test",
+      "three-family mechanism review",
+      "commodity-hardware cost/falsification review"
+    ],
+    "holdout_authorized": false
   }
 }
