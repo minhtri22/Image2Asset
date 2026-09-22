@@ -1,0 +1,96 @@
+{
+  "stage": "R2.10-D3-A3-M5-PRIMARY-REVIEW",
+  "status": "AUTHORIZED_PRIMARY_REVIEWBOOK_AND_REVIEW",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M5-PRIMARY-REVIEW-v1",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "purpose": "Freeze the primary blinded assistant review before image exposure and allow one deterministic lossless reviewbook export from the already blinded M4 reviewer package.",
+  "materialization_basis": {
+    "verdict": "D3_A3_REVIEW_PACKAGE_MATERIALIZATION_PASS",
+    "case_count": 100,
+    "views_per_case": 26,
+    "exact_source_png_count": 100,
+    "exact_render_png_count": 2600,
+    "case_sheet_count": 100,
+    "reviewer_id_format": "R001..R100",
+    "reviewer_bundle_digest": "61f00c26f1f4a6e66e8c26210a496330ce3bd9192adf544ef5392c90ac2a17e6",
+    "reviewer_zip_sha256": "4b8bf884e8699d655446573a1bdd8709a24ab5be322c0bec8052d4fefc7f6786",
+    "reviewer_identity_leaks": [],
+    "holdout100": "SEALED"
+  },
+  "primary_review": {
+    "reviewer_modality": "assistant_visual_reviewer",
+    "product": "ChatGPT",
+    "model_identity": "GPT-5.6 Sol",
+    "reviewers": 1,
+    "passes": 1,
+    "labels": [
+      "accept",
+      "borderline",
+      "reject"
+    ],
+    "label_class": "assistant-rubric utility labels",
+    "numeric_confidence": false,
+    "optional_short_defect_note": true,
+    "replacement_after_outcome": false,
+    "posthoc_relabeling_from_candidate_performance": false,
+    "governing_rubric_git_blob_sha": "7fcf162f106542777aeb7b6f89411223c26e1f13"
+  },
+  "reviewer_visibility": {
+    "allowed": [
+      "opaque review ID R001..R100",
+      "source original-frame presentation",
+      "deterministic 10% alpha-bbox source zoom",
+      "26 frozen neutral renders in frozen order",
+      "lossless case-sheet reviewbook page"
+    ],
+    "forbidden": [
+      "private review-ID to case-ID mapping",
+      "blinding seed",
+      "case/object/dataset identity lookup",
+      "candidate DINO/XFeat/joint scores or ordering",
+      "bottleneck identity",
+      "threshold/risk results",
+      "historical labels",
+      "GT mesh or GT metrics",
+      "holdout information"
+    ]
+  },
+  "reviewbook_export": {
+    "authorized": true,
+    "page_count": 100,
+    "page_order": "R001..R100",
+    "source": "existing reviewer/<Rxxx>/case_sheet.png only",
+    "transform": "lossless decoded-RGB embedding into PDF; no resampling; one case sheet per page",
+    "private_mapping_access": false,
+    "labels_created_by_export": false
+  },
+  "execution_rules": {
+    "evidence_integrity_failure": "do not label affected case; stop and return to package QA",
+    "unresolved_utility_uncertainty": "borderline",
+    "one_primary_pass": true,
+    "freeze_labels_before_any_private_mapping_or_score_access": true
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/m4_review_package_materialization_result.json": "736ffbd27996f0201310905782dbdce07a2af30b",
+    "governance/docs/R2_10_D3_A3_M4_FORMAL_CLOSE.md": "b0937ec419e2ed43c69637030cacf7c350bf3122",
+    "governance/contracts/r2_10_d3_a3_reviewer_modality.json": "fee2267643e347bdc83c8de62cdb9de26a357929",
+    "governance/contracts/r2_10_d3_a3_presentation.json": "3f5d11a81a88011f8de370360586a9f702e37f52",
+    "governance/docs/R2_10_D3_A1_OPERATIONAL_REVIEWER_RUBRIC.md": "7fcf162f106542777aeb7b6f89411223c26e1f13",
+    "research/current/r2_10_d3_a3/src/build_d3_a3_primary_reviewbook.py": "fb33e4a1116573f3a7c43b41eef6dfeb410e1bf0",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_primary_reviewbook.py": "84b794cb70c0600c8f7d923c9994bc9be5cbd924"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m5_build_primary_reviewbook.ps1",
+  "launcher_git_blob_sha": "85987f9d11536f35dc5a8cbc4be21a938e031363",
+  "reviewbook_export_authorized": true,
+  "review_authorized": true,
+  "labels_materialization_authorized": true,
+  "private_mapping_access_authorized": false,
+  "scoring_authorized": false,
+  "d3_b_authorized": false,
+  "threshold_selection_authorized": false,
+  "holdout100": "SEALED",
+  "success_condition": "100 uncontaminated primary labels frozen for R001..R100 with exactly one of accept/borderline/reject each",
+  "next_after_review": "freeze primary labels before any private mapping or candidate-score access; then open a separate lean D3-B analysis macro"
+}

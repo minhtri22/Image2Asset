@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_A3_M4_REVIEW_PACKAGE_AUTHORIZED_AFTER_LAUNCHER_QUOTING_REPAIR",
+  "status": "D3_A3_M5_PRIMARY_REVIEW_AUTHORIZED_REVIEWBOOK_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "rerun same M4 one-click blinded review-package macro after launcher-only PowerShell quoting repair",
-  "next_scientific_gate": "R2.10-D3-A3-M4-REVIEW-PACKAGE",
-  "scientific_execution_authorized": false,
+  "next_governance_action": "run lossless blinded reviewbook export, upload reviewbook PDF + reviewbook_result, then execute single primary assistant review pass",
+  "next_scientific_gate": "R2.10-D3-A3-M5-PRIMARY-REVIEW",
+  "scientific_execution_authorized": true,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,18 +26,18 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "deterministic blinded review-package materialization + self-audit only",
-  "authorization_token": "R2.10-D3-A3-M4-REVIEW-PACKAGE-v1",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m4_build_review_package.ps1",
+  "authorized_scope": "lossless blinded reviewbook export plus one primary blinded assistant-review pass",
+  "authorization_token": "R2.10-D3-A3-M5-PRIMARY-REVIEW-v1",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m5_build_primary_reviewbook.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
     "rendering": false,
     "scoring": false,
-    "review": false,
+    "review": true,
     "d3_b": false
   },
-  "governance_audit_authorized": true,
+  "governance_audit_authorized": false,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -220,7 +220,7 @@
     }
   },
   "m4_review_package": {
-    "status": "AUTHORIZED_AFTER_PLUMBING_REPAIR",
+    "status": "M4_FORMALLY_CLOSED_PASS",
     "token": "R2.10-D3-A3-M4-REVIEW-PACKAGE-v1",
     "case_count": 100,
     "views_per_case": 26,
@@ -237,6 +237,35 @@
       "labels_materialized": false,
       "old_launcher_git_blob_sha": "80bdb6c89a34152aa042c94da0e85d5f1073a797",
       "new_launcher_git_blob_sha": "d6c90af5edfd0d8762c6c3cedfde5ec9a79b8e93"
-    }
+    },
+    "verdict": "D3_A3_REVIEW_PACKAGE_MATERIALIZATION_PASS",
+    "exact_source_png_count": 100,
+    "exact_render_png_count": 2600,
+    "case_sheet_count": 100,
+    "reviewer_bundle_digest": "61f00c26f1f4a6e66e8c26210a496330ce3bd9192adf544ef5392c90ac2a17e6",
+    "reviewer_zip_sha256": "4b8bf884e8699d655446573a1bdd8709a24ab5be322c0bec8052d4fefc7f6786",
+    "reviewer_identity_leaks": [],
+    "review_performed": false,
+    "labels_materialized": false,
+    "holdout100": "SEALED"
+  },
+  "m5_primary_review": {
+    "status": "AUTHORIZED_REVIEWBOOK_PENDING",
+    "token": "R2.10-D3-A3-M5-PRIMARY-REVIEW-v1",
+    "reviewer_modality": "assistant_visual_reviewer",
+    "reviewer_model_identity": "GPT-5.6 Sol",
+    "reviewers": 1,
+    "passes": 1,
+    "labels": [
+      "accept",
+      "borderline",
+      "reject"
+    ],
+    "numeric_confidence": false,
+    "reviewbook_export_authorized": true,
+    "review_authorized": true,
+    "labels_materialization_authorized": true,
+    "private_mapping_access_authorized": false,
+    "scoring_authorized": false
   }
 }

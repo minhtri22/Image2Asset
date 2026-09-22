@@ -295,14 +295,23 @@ Phase-R execution checklist:
   - Canonical inventory SHA-256: `8c1b446956a25f84ef6025136915b0ca9189024c29b0af9becb257daeae1f33f`.
   - Render-set SHA-256: `e55dc72dd3ced67580bc363df18cd13bdc772b4008a6fd2a39f70dd1ff14aa4d`.
   - M3 formally closed.
-- [ ] **A3.16 — Lean blinded review-package materialization**
-  - AUTHORIZED now: one-click materialization + self-audit only.
-  - Token: `R2.10-D3-A3-M4-REVIEW-PACKAGE-v1`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m4_build_review_package.ps1`.
-  - Inputs: exact M1 source RGBA + exact M3 canonical 26-view renders.
-  - Produces secret-blinded `R001..R100` reviewer package, exact evidence copies, deterministic source zoom/case sheets/HTML, blank label template, self-audit, and reviewer-only ZIP.
-  - Private seed/mapping are excluded from the reviewer ZIP.
-  - Primary review/labels remain CLOSED until this macro PASSes.
+- [x] **A3.16 — Lean blinded review-package materialization**
+  - PASS: `D3_A3_REVIEW_PACKAGE_MATERIALIZATION_PASS`.
+  - Exact100 cases, 100 exact source PNGs, 2,600 exact render PNGs, 100 case sheets.
+  - Reviewer IDs: `R001..R100`; reviewer-facing identity leakage findings: 0.
+  - Reviewer-bundle digest: `61f00c26f1f4a6e66e8c26210a496330ce3bd9192adf544ef5392c90ac2a17e6`.
+  - Reviewer ZIP SHA-256: `4b8bf884e8699d655446573a1bdd8709a24ab5be322c0bec8052d4fefc7f6786`.
+  - No review labels, scoring or holdout access occurred.
+  - M4 formally closed.
+- [ ] **A3.17 — Primary blinded assistant review**
+  - REVIEW CONTRACT FROZEN / AUTHORIZED.
+  - Token: `R2.10-D3-A3-M5-PRIMARY-REVIEW-v1`.
+  - Reviewer: ChatGPT / GPT-5.6 Sol, one reviewer, one primary pass, no numeric confidence.
+  - Labels: exactly one of `accept`, `borderline`, `reject`.
+  - Governing rubric blob: `7fcf162f106542777aeb7b6f89411223c26e1f13`.
+  - Private mapping/seed, scores, GT, thresholds and holdout remain forbidden until labels are frozen.
+  - Presentation plumbing: run `ops/windows/r2_10_d3_a3/m5_build_primary_reviewbook.ps1` to export a 100-page lossless blinded reviewbook PDF from the existing case sheets.
+  - Reviewbook export creates no labels and accesses no private mapping.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -351,16 +360,20 @@ After final quality-gate adjudication:
 
 Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
 
-M3 evidence materialization is formally closed with exact 2,600 canonical neutral-render PNGs.
+M4 blinded reviewer-package materialization is formally closed PASS: exact100 cases, exact source/26-view evidence, zero reviewer-facing identity-leak findings, no labels created.
+
+Primary-review scientific semantics are now frozen **before image exposure**.
 
 Authorized now:
 
-`R2.10-D3-A3-M4-REVIEW-PACKAGE` — deterministic blinded review-package materialization + self-audit in one macro-stage.
+`R2.10-D3-A3-M5-PRIMARY-REVIEW` — one deterministic reviewbook export plus the single primary blinded assistant-review pass.
 
-Token: `R2.10-D3-A3-M4-REVIEW-PACKAGE-v1`.
+Token: `R2.10-D3-A3-M5-PRIMARY-REVIEW-v1`.
 
-The macro verifies exact M1/M3 evidence, creates a local secret blinding seed, maps cases to opaque `R001..R100` IDs, copies exact source/26-view evidence, builds deterministic presentation aids, performs identity-leak and copy-integrity checks, and writes a reviewer-only ZIP.
+Run `ops/windows/r2_10_d3_a3/m5_build_primary_reviewbook.ps1`. It re-verifies the blinded reviewer-root digest and reviewer ZIP SHA, then losslessly embeds the existing `R001..R100/case_sheet.png` images into a 100-page PDF without resampling.
 
-The secret seed and private review-ID→case-ID mapping must never be uploaded to the primary reviewer.
+The export is presentation-only and creates no labels. Upload only the resulting `d3_a3_primary_reviewbook.pdf` and `reviewbook_result.json`.
 
-Primary review, label materialization, scoring, D3-B, threshold work and `holdout100` remain closed.
+During primary review I may see only opaque R IDs, source/zoom presentation and the 26 frozen renders. Private mapping/seed, candidate scores/order, GT, thresholds/risk results, historical labels and holdout information remain forbidden.
+
+`holdout100 = SEALED`.
