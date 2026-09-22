@@ -265,13 +265,21 @@ Phase-R execution checklist:
   - Classification: `TIMEOUT_CENSORED_RENDER_MATERIALIZATION_PENDING_FORENSICS`.
   - This is not M3 PASS and not a geometry-quality verdict.
   - Automatic rerun is forbidden; the existing render root is preserved as evidence.
-- [ ] **A3.15-F0 — Read-only partial-output forensic inventory**
-  - AUTHORIZED now: forensic inventory only.
-  - Token: `R2.10-D3-A3-M3-F0-84e8fdfd`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m3_timeout_forensic_audit.ps1`.
-  - Must verify result/marker/manifest bindings, hash and structurally validate existing PNGs, classify cases complete/partial/untouched, and test sequential-prefix consistency.
-  - No Blender invocation, file deletion/overwrite/rename, visual inspection, scoring, review, D3-B, threshold work or holdout.
-  - Next action depends on `COMPLETE_ON_DISK`, `PREFIX_PARTIAL`, or `INCONSISTENT`.
+- [x] **A3.15-F0 — Read-only partial-output forensic inventory**
+  - PASS: `D3_A3_M3_TIMEOUT_FORENSIC_AUDIT_PASS`, 9/9 checks.
+  - Workstation forensic-audit SHA-256: `43690c07ff18248886abd49182e206063a5413554a585f62d09386fb0d9a5fa2`.
+  - Materialization state: `PREFIX_PARTIAL`.
+  - Exact state: 93 complete cases, 1 partial boundary case, 6 untouched cases, 2,420 structurally valid PNGs.
+  - Partial-render inventory SHA-256: `af348857a1faa19d3e03d2c2e7df3628329b0325a0403265b9a9fb6d6b913b4c`.
+  - The partial state is a clean sequential prefix with zero malformed/unexpected files and no active Blender process.
+  - No rendering or file mutation occurred during F0.
+- [ ] **A3.15-F1 — Exact continuation-plan derivation**
+  - AUTHORIZED now: read-only plan derivation only.
+  - Token: `R2.10-D3-A3-M3-F1-af348857`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m3_continuation_plan.ps1`.
+  - Must rehash all 2,420 existing PNGs, derive the exact boundary case and its 2 existing/24 missing views, derive the exact six untouched cases, and freeze a deterministic continuation plan.
+  - Planned conservative strategy, if later separately authorized: render the exact 7 remaining cases to a separate temporary root with the unchanged historical renderer, validate the 2 boundary overlaps, then admit only the 180 previously missing PNGs without overwriting any existing canonical file.
+  - Rendering remains CLOSED.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -320,24 +328,24 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M3-F0` **read-only timeout forensic inventory only**.
+`R2.10-D3-A3-M3-F1` **read-only exact continuation-plan derivation only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M3-F0-84e8fdfd`
+`R2.10-D3-A3-M3-F1-af348857`
 
-The original M3 one-shot rendering authorization has been consumed by a started execution that timed out after 7200 seconds. No rerun is authorized.
+F0 established a clean `PREFIX_PARTIAL` state: 93 complete cases, one partial boundary case, six untouched cases, and 2,420 valid PNGs. Because 93×26=2,418, the boundary case contains exactly two existing valid views; exactly 180 canonical PNGs remain missing.
 
-Allowed: verify the exact failure result, start marker and manifest; enumerate the existing render root; inspect PNG signatures/IHDR; hash existing PNG bytes; classify each frozen case as complete/partial/untouched; test sequential-prefix consistency; write forensic JSON artifacts.
+Allowed: rehash the exact F0 audit/inventory/render manifest and all 2,420 existing PNGs; derive the exact boundary case, two existing boundary view IDs/hashes, 24 missing boundary views and six untouched case IDs; verify no active Blender process and an empty continuation temp root; write deterministic `continuation_plan.json`.
 
 Not authorized:
 
 - invoke Blender or render any image;
-- delete, overwrite, rename or repair render outputs;
-- visually inspect images or geometry;
+- copy/delete/overwrite/rename any canonical render file;
+- change renderer, inputs, camera, lighting, material or view semantics;
 - scoring, review, D3-B or threshold work;
 - holdout access.
 
-Only after the forensic state is known may a separate continuation/audit decision be made.
+Only an F1 PASS may be adjudicated for a later separate bounded continuation execution authorization.
 
 `holdout100 = SEALED`.

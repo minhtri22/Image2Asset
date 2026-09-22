@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M3_TIMEOUT_FORENSIC_AUTHORIZED",
+  "status": "D3_A3_M3_CONTINUATION_PLAN_DERIVATION_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run read-only M3-F0 timeout forensic inventory and stop",
-  "next_scientific_gate": "R2.10-D3-A3-M3-F0",
+  "next_governance_action": "run read-only M3-F1 continuation-plan derivation and stop",
+  "next_scientific_gate": "R2.10-D3-A3-M3-F1",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -26,9 +26,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "read-only timeout forensic inventory only",
-  "authorization_token": "R2.10-D3-A3-M3-F0-84e8fdfd",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m3_timeout_forensic_audit.ps1",
+  "authorized_scope": "read-only exact continuation-plan derivation only",
+  "authorization_token": "R2.10-D3-A3-M3-F1-af348857",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m3_continuation_plan.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -134,7 +134,7 @@
     }
   },
   "m3_neutral_rendering": {
-    "status": "ONE_SHOT_CONSUMED_TIMEOUT_PENDING_FORENSICS",
+    "status": "PREFIX_PARTIAL_FORENSIC_PASS_PLAN_DERIVATION_AUTHORIZED",
     "input_case_count": 100,
     "input_artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
     "renderer_git_blob_sha": "0fb056cd1982769720e7a8f085e19f424858d2f5",
@@ -160,10 +160,26 @@
       "retry_authorized": false
     },
     "forensic": {
-      "status": "AUTHORIZED",
-      "token": "R2.10-D3-A3-M3-F0-84e8fdfd",
+      "status": "COMPLETE_PASS",
+      "verdict": "D3_A3_M3_TIMEOUT_FORENSIC_AUDIT_PASS",
+      "workstation_audit_sha256": "43690c07ff18248886abd49182e206063a5413554a585f62d09386fb0d9a5fa2",
+      "checks_passed": 9,
+      "checks_failed": 0,
+      "materialization_state": "PREFIX_PARTIAL",
+      "complete_case_count": 93,
+      "partial_case_count": 1,
+      "untouched_case_count": 6,
+      "valid_png_count": 2420,
+      "expected_png_count": 2600,
+      "partial_render_inventory_sha256": "af348857a1faa19d3e03d2c2e7df3628329b0325a0403265b9a9fb6d6b913b4c"
+    },
+    "continuation_plan": {
+      "status": "AUTHORIZED_READ_ONLY_DERIVATION",
+      "token": "R2.10-D3-A3-M3-F1-af348857",
       "rendering_authorized": false,
-      "mutation_authorized": false
+      "preserve_existing_png_count": 2420,
+      "implied_boundary_existing_views": 2,
+      "implied_remaining_canonical_pngs": 180
     }
   }
 }

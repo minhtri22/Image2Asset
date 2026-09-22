@@ -1,0 +1,62 @@
+{
+  "stage": "R2.10-D3-A3-M3-F1",
+  "status": "AUTHORIZED_CONTINUATION_PLAN_DERIVATION_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M3-F1-af348857",
+  "purpose": "Derive the exact bounded continuation plan from the frozen PREFIX_PARTIAL forensic inventory without rendering or mutating outputs.",
+  "forensic_basis": {
+    "verdict": "D3_A3_M3_TIMEOUT_FORENSIC_AUDIT_PASS",
+    "workstation_audit_sha256": "43690c07ff18248886abd49182e206063a5413554a585f62d09386fb0d9a5fa2",
+    "materialization_state": "PREFIX_PARTIAL",
+    "complete_case_count": 93,
+    "partial_case_count": 1,
+    "untouched_case_count": 6,
+    "valid_png_count": 2420,
+    "expected_png_count": 2600,
+    "partial_render_inventory_sha256": "af348857a1faa19d3e03d2c2e7df3628329b0325a0403265b9a9fb6d6b913b4c"
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/m3_timeout_forensic_return.json": "2c3fd5b549e3ad2a54315769751ffbfdb39bece6",
+    "governance/docs/R2_10_D3_A3_M3_F0_FORENSIC_ADJUDICATION.md": "9b5038be9b17646ebd66334bdf2643260b58f08a",
+    "governance/contracts/r2_10_d3_a3_m3_timeout_forensic_authorization.json": "a0939e1b8becd25c30028e4f24ee25b6670eb76d",
+    "research/current/r2_10_d3_a3/src/derive_d3_a3_m3_continuation_plan.py": "51999130753dd4c4a7c49c26523fec36722e6d79",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m3_continuation_plan.py": "89083bf62313858056b7ad87a8153f70a212fc84",
+    "research/archive/r2_4_b/blender/render_neutral_multiview.py": "0fb056cd1982769720e7a8f085e19f424858d2f5"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m3_continuation_plan.ps1",
+  "launcher_git_blob_sha": "036504148a62181a2e1b3351aa62a25b4b42bdba",
+  "required_local_hashes": {
+    "timeout_forensic_audit_sha256": "43690c07ff18248886abd49182e206063a5413554a585f62d09386fb0d9a5fa2",
+    "partial_render_inventory_sha256": "af348857a1faa19d3e03d2c2e7df3628329b0325a0403265b9a9fb6d6b913b4c",
+    "render_manifest_sha256": "19738ea102a668ae6e8bf07fcfd0df6f8f276e117bf13bb0d39be3b3425e3444"
+  },
+  "allowed": [
+    "read and hash the frozen F0 audit, partial render inventory, render manifest and existing render PNGs",
+    "derive exact complete-prefix, boundary and untouched identities",
+    "derive the exact two existing boundary views and 24 missing boundary views",
+    "verify all 2420 existing PNG hashes remain unchanged",
+    "verify the continuation temporary root is empty",
+    "write a deterministic continuation_plan.json"
+  ],
+  "forbidden": [
+    "invoke Blender",
+    "render any view",
+    "copy/delete/overwrite/rename any canonical render file",
+    "modify renderer or frozen inputs",
+    "visual inspection",
+    "scoring",
+    "review or label access",
+    "D3-B",
+    "threshold selection",
+    "holdout access"
+  ],
+  "rendering_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "threshold_selection_authorized": false,
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_M3_CONTINUATION_PLAN_DERIVATION_PASS",
+  "next_if_pass": "independent plan adjudication; only then may a separate bounded continuation execution authorization be considered"
+}
