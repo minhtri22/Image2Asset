@@ -366,11 +366,20 @@ Fresh labels are frozen and integrity-checked. The historical D2-E joint-score p
   - Family 2 reconstruction stability: rejected on current cost; one 200-case extra reconstruction pass extrapolates to ~96 min before any ensemble multiplicity.
   - Family 3 external 3D prior: not promoted because reliability/model-selection and Intel Arc qualification remain unresolved.
   - Exactly one family promoted, satisfying the D3-N2 limit.
-- [ ] **D3-N2-P1 — MSP hard structural-risk specification**
-  - SPECIFICATION ONLY.
-  - Freeze exact mesh measurements, aggregation, synthetic label-free pathology controls, pilot cost and score-freeze-before-label boundary.
-  - Reserved name `MSP-HARD-RISK-v0`; not frozen as a candidate.
-  - Implementation remains closed until P1 spec + zero-science QA PASS.
+- [x] **D3-N2-P1 — MSP hard structural-risk specification**
+  - Exact specification locked: `governance/docs/R2_10_D3_N2_P1_MSP_EXACT_SPECIFICATION.md`.
+  - Machine lock: `governance/contracts/r2_10_d3_n2_p1_msp_spec.json`.
+  - Zero-science QA: `D3_N2_P1_SPECIFICATION_QA_PASS` (60/60, open findings 0).
+  - Frozen primary signal: binary OR over 10 direct structural-risk reasons; no weights.
+  - Synthetic label-free I1..I7 pathology injections frozen.
+  - Exact20 pilot and full200 CPU/RAM cost bounds frozen.
+  - Structural plane must freeze before spent labels/private mappings are read.
+  - Development target is reject-risk enrichment, not accept ranking.
+  - Reserved name `MSP-HARD-RISK-v0`; still not frozen as a candidate.
+- [ ] **D3-N2-P1-IMPL — bounded implementation + static QA**
+  - NEXT VALID TRANSITION.
+  - Implement only the exact P1 lock.
+  - No D3-A2/D3-A3 GLB measurement or label read until implementation/static QA passes and execution is separately authorized.
 
 ### R2.10-D3-C — Operating point / product-risk qualification
 
@@ -405,12 +414,31 @@ After final quality-gate adjudication:
 
 Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
 
-D3-N2 observability/identifiability theory review is complete.
+D3-N2 theory review is complete and D3-N2-P1 exact mesh-structural-pathology specification is now locked.
 
-Exactly one family survives theory review: **mesh structural pathology**, scoped narrowly as a hard structural-risk / abstention signal. Reconstruction stability is rejected on current cost; external-prior work is not promoted because reliability/model-selection remains unqualified.
+P1 zero-science QA returned:
 
-Authorized now: **D3-N2-P1 specification only**.
+`D3_N2_P1_SPECIFICATION_QA_PASS`
 
-No mesh-pathology implementation, candidate freeze, fresh validation, threshold/product-risk work or holdout access is authorized until the exact P1 specification and zero-science QA pass.
+with 60/60 checks and zero open findings.
+
+Current signal scope is deliberately narrow:
+
+- binary hard structural-risk / abstention evidence only;
+- no semantic correctness claim;
+- no hidden-side correctness claim;
+- no candidate freeze.
+
+Authorized next transition: **bounded P1 implementation + static tests only**.
+
+Still not authorized:
+
+- opening D3-A2/D3-A3 GLBs for MSP measurement;
+- feasibility pilot;
+- spent-label/private-mapping access;
+- candidate freeze;
+- fresh confirmation;
+- threshold/product-risk work;
+- holdout access.
 
 `holdout100 = SEALED`.

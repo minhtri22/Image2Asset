@@ -1,0 +1,206 @@
+{
+  "stage": "R2.10-D3-N2-P1",
+  "status": "SPECIFICATION_LOCKED_QA_ONLY",
+  "date": "2026-09-22",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "family": "F1_MESH_STRUCTURAL_PATHOLOGY",
+  "reserved_name": "MSP-HARD-RISK-v0",
+  "role": "auxiliary hard structural-risk / abstention signal only",
+  "theory_basis": {
+    "theory_review_path": "governance/docs/R2_10_D3_N2_OBSERVABILITY_IDENTIFIABILITY_THEORY_REVIEW.md",
+    "theory_review_git_blob_sha": "0da688221ef201678c56467a8c8cf4a19fb8f873",
+    "theory_contract_git_blob_sha": "ffb05a96e6cddc14ea3807149a43dc9d75e79a2c",
+    "promoted_family": "F1_MESH_STRUCTURAL_PATHOLOGY",
+    "implementation_previously_authorized": false
+  },
+  "inputs": {
+    "d3a2": {
+      "case_count": 100,
+      "d1_audit_local_path": "evidence/local/legacy-root/r2_10_d1_complete_evidence_audit.json",
+      "d1_audit_sha256": "a1b987027ee7a0911d95237a1afff36834bee242c5ccdf3ca4dc4c3aadd6ff8b",
+      "artifact_set_sha256": "3f9b14001b66de8027d9c8a35a9bacdf69864c7457b802c0b5bea6e2b1ad50b0",
+      "migration_inventory_git_blob_sha": "bd3d938bcd461d64fc0ac85ac7e0d52a4293eda0",
+      "glb_path_rule": {
+        "replay_resolved_success": "D:\\I2A\\r2_10_d1_f1_retry\\<case_id>\\reconstruction\\raw.glb",
+        "otherwise": "D:\\I2A\\r2_10_d1_reconstruction\\<case_id>\\reconstruction\\raw.glb"
+      }
+    },
+    "d3a3": {
+      "case_count": 100,
+      "aggregate_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+      "integrity_audit_sha256": "9f4c0b28394645015b1c22c43a86bafa75d447b3d1153d8223d1238ae97ace67",
+      "artifact_inventory_path": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_artifact_inventory.json",
+      "artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684"
+    }
+  },
+  "runtime": {
+    "python": "D:\\I2A\\r1-xpu\\venv\\Scripts\\python.exe",
+    "trimesh_version": "4.0.5",
+    "cpu_only": true,
+    "xpu_gpu_initialization_forbidden": true,
+    "load_call": "trimesh.load(path, force=\"scene\", process=False)",
+    "scene_node_order": "lexicographic node name",
+    "apply_scene_graph_transform": true,
+    "repair_or_processing_forbidden": true
+  },
+  "numeric": {
+    "zero_scale_diag_max": 1e-12,
+    "eps_area_formula": "max(D^2 * 1e-12, 1e-18)",
+    "tiny_component_area_fraction_lt": 0.001,
+    "tiny_component_face_fraction_lt": 0.01
+  },
+  "measurements": [
+    "vertex_count",
+    "face_count",
+    "finite_vertex_count",
+    "isolated_vertex_count",
+    "bbox_diagonal",
+    "repeated_index_face_count",
+    "zero_area_face_count",
+    "duplicate_face_count",
+    "unique_edge_count",
+    "boundary_edge_count",
+    "manifold_edge_count",
+    "nonmanifold_edge_count",
+    "winding_conflict_edge_count",
+    "component_count",
+    "largest_component_area_fraction",
+    "tiny_component_count",
+    "tiny_component_total_area_fraction"
+  ],
+  "excluded_v0": {
+    "self_intersection": "NOT_MEASURED_V0",
+    "semantic_shape_correctness": true,
+    "hidden_side_correctness": true,
+    "category_specific_thickness": true,
+    "texture_material_quality": true,
+    "generic_spike_threshold": true
+  },
+  "risk_reasons": [
+    "LOAD_OR_EMPTY",
+    "NONFINITE_VERTEX",
+    "ZERO_SCALE",
+    "ISOLATED_VERTEX",
+    "DEGENERATE_FACE",
+    "DUPLICATE_FACE",
+    "BOUNDARY_EDGE",
+    "NONMANIFOLD_EDGE",
+    "WINDING_CONFLICT",
+    "ORPHAN_FRAGMENT"
+  ],
+  "primary_signal": "MSP_HARD_RISK = 1 iff any risk reason is active; else 0",
+  "weights": false,
+  "synthetic_falsification": {
+    "base": "trimesh.creation.icosphere(subdivisions=3, radius=1.0)",
+    "mutations": [
+      "I1_ISOLATED_VERTEX",
+      "I2_REPEATED_INDEX_DEGENERATE_FACE",
+      "I3_DUPLICATE_FACE",
+      "I4_BOUNDARY_HOLE",
+      "I5_NONMANIFOLD_EDGE",
+      "I6_WINDING_CONFLICT",
+      "I7_TINY_ORPHAN_COMPONENT"
+    ],
+    "repeats": 2,
+    "canonical_non_timing_json_must_match": true,
+    "labels_accessed": false
+  },
+  "pilot": {
+    "cohort": "D3-A2",
+    "object_ids": [
+      "022_windex_bottle",
+      "030_fork"
+    ],
+    "case_count": 20,
+    "repeat_each_case": 2,
+    "elapsed_seconds_max": 300,
+    "extrapolated_full_200_seconds_max": 1800,
+    "peak_host_rss_gib_max": 8,
+    "gpu_xpu_initialized": false,
+    "labels_mapping_accessed": false
+  },
+  "materialization": {
+    "full_case_count": 200,
+    "checkpoint_per_case": true,
+    "plane": "msp_structural_plane.csv",
+    "score_freeze": "msp_score_freeze.json",
+    "labels_mappings_read_only_after_freeze": true
+  },
+  "labels": {
+    "target_positive": "reject",
+    "target_negative": [
+      "borderline",
+      "accept"
+    ],
+    "d3a2": {
+      "labels_path": "evidence/r2_10_d3_a2_assistant_review_diagnostic.csv",
+      "label_set_sha256": "6f1faed4f9381b05b6a320d5b07622f5e779f8d70c4fbfdf9572e806aafdf72d",
+      "private_mapping_sha256": "ea85b0c00fc5741bb4d964d48e8f747c9100b5df65141dc214386d65ac49a320",
+      "development_only": true,
+      "historically_contaminated": true
+    },
+    "d3a3": {
+      "labels_path": "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv",
+      "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+      "private_mapping_sha256": "b30c53d62c721e5bc5a8a657409b427a2341c1e28982bac29efc04dcf8dc9e9a",
+      "spent": true
+    }
+  },
+  "development_metrics": [
+    "risk prevalence",
+    "P(reject)",
+    "P(reject|risk)",
+    "P(reject|no risk)",
+    "precision lift",
+    "P(risk|reject)",
+    "P(risk|nonreject)",
+    "risk-rate ratio",
+    "P(risk|accept)",
+    "one-sided Fisher exact p descriptive only",
+    "leave-one-object-out precision-lift positive-fold fraction"
+  ],
+  "survival_gates": {
+    "M1": "synthetic baseline + I1..I7 + deterministic repeat PASS",
+    "M2": "pilot PASS; full200 <=1800s; RSS<=8GiB; no GPU/XPU",
+    "M3": "0.05 <= pooled P(risk) <= 0.80",
+    "M4": "pooled precision_lift >= 0.08",
+    "M5": "pooled risk-rate ratio >= 1.50; +INF passes",
+    "M6": "pooled P(risk|accept) <= 0.20",
+    "M7": "precision_lift > 0 separately in D3-A2 and D3-A3; zero risk-positive cohort FAILS",
+    "M8": "leave-one-object-out positive-fold fraction >= 0.75"
+  },
+  "stop_rule": {
+    "if_any_gate_fails": "MSP_MECHANISM_FALSIFIED",
+    "forbidden_after_fail": [
+      "remove or soften risk reasons",
+      "tune tiny-component thresholds",
+      "exclude boundary edges",
+      "add self-intersection",
+      "search weights",
+      "search alternate risk score",
+      "freeze candidate",
+      "fresh validation"
+    ],
+    "next_after_fail": "North-Star product-strategy reassessment"
+  },
+  "promotion_if_all_pass": {
+    "classification": "MSP_MECHANISM_SURVIVED",
+    "candidate_freeze_eligible": true,
+    "candidate_freeze_performed": false,
+    "frozen_name_later": "MSP-HARD-RISK-v0",
+    "role_remains": "auxiliary hard structural-risk / abstention evidence",
+    "fresh_nonholdout_confirmation_required": true
+  },
+  "current_authorization": {
+    "zero_science_spec_qa": true,
+    "implementation": false,
+    "mesh_measurement": false,
+    "pilot": false,
+    "spent_label_analysis": false,
+    "candidate_freeze": false,
+    "fresh_validation": false,
+    "threshold_product_risk": false,
+    "holdout_access": false
+  },
+  "holdout100": "SEALED"
+}

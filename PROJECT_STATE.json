@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_N2_THEORY_COMPLETE_F1_MESH_PATHOLOGY_PROMOTED_TO_SPEC_ONLY",
+  "status": "D3_N2_P1_SPEC_QA_PASS_IMPLEMENTATION_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "complete D3-N2-P1 exact mesh structural pathology specification and zero-science QA before implementation",
-  "next_scientific_gate": "R2.10-D3-N2-P1-SPECIFICATION",
+  "next_governance_action": "implement the exact D3-N2-P1 MSP lock and run zero-science static implementation QA; do not measure spent GLBs yet",
+  "next_scientific_gate": "R2.10-D3-N2-P1-IMPLEMENTATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -26,7 +26,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-N2-P1 specification only; mesh structural pathology family selected; implementation/fresh/threshold/risk/holdout closed",
+  "authorized_scope": "bounded MSP implementation + static tests only; no spent mesh execution/labels/fresh/threshold/risk/holdout",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -37,7 +37,7 @@
     "review": false,
     "d3_b": false
   },
-  "governance_audit_authorized": false,
+  "governance_audit_authorized": true,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -399,7 +399,7 @@
     }
   },
   "d3_n2": {
-    "status": "THEORY_REVIEW_COMPLETE",
+    "status": "P1_SPECIFICATION_QA_PASS",
     "theory_document": "governance/docs/R2_10_D3_N2_OBSERVABILITY_IDENTIFIABILITY_THEORY_REVIEW.md",
     "contract": "governance/contracts/r2_10_d3_n2_theory_review.json",
     "families_reviewed": 3,
@@ -411,6 +411,27 @@
     "fresh_validation_authorized": false,
     "threshold_authorized": false,
     "product_risk_authorized": false,
-    "holdout_authorized": false
+    "holdout_authorized": false,
+    "p1": {
+      "status": "SPECIFICATION_LOCKED_QA_PASS",
+      "reserved_name": "MSP-HARD-RISK-v0",
+      "specification": "governance/docs/R2_10_D3_N2_P1_MSP_EXACT_SPECIFICATION.md",
+      "specification_git_blob_sha": "da4f1131df91d99195390ae71a69a6f72bee0182",
+      "machine_lock": "governance/contracts/r2_10_d3_n2_p1_msp_spec.json",
+      "machine_lock_git_blob_sha": "d9141be23d850a705b1fdfbbbcbd3987ec85aa37",
+      "zero_science_qa": "governance/docs/R2_10_D3_N2_P1_MSP_ZERO_SCIENCE_QA.md",
+      "zero_science_qa_git_blob_sha": "744a14be5e3e3ca7b78ab258fcc6a5e091029b8b",
+      "qa_verdict": "D3_N2_P1_SPECIFICATION_QA_PASS",
+      "qa_checks_passed": 60,
+      "qa_checks_failed": 0,
+      "open_findings": 0,
+      "implementation_authorized": false,
+      "spent_mesh_execution_authorized": false,
+      "label_analysis_authorized": false,
+      "candidate_freeze_authorized": false,
+      "fresh_validation_authorized": false,
+      "threshold_product_risk_authorized": false,
+      "holdout_authorized": false
+    }
   }
 }
