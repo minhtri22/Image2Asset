@@ -1,0 +1,42 @@
+{
+  "stage": "R2.10-D3-N1",
+  "status": "SPECIFICATION_ONLY_NEXT_CANDIDATE_REFRAME",
+  "date": "2026-09-22",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "origin": {
+    "d3b_classification": "DISCRIMINATION_NOT_SUPPORTED",
+    "decomposition_result_sha256": "ea3336b702033a00572fe769e089f95d776e9784696ee8b7e2bfbf158f6f8604",
+    "mechanism_summary": "strong within-object ordering but severe cross-object calibration failure; object identity/difficulty dominates absolute score level"
+  },
+  "working_hypotheses": [
+    "label-free instance-conditioned calibration can remove object-dependent DINO/XFeat baseline shift while preserving within-object utility ordering",
+    "geometry/multi-view self-consistency provides complementary evidence not reducible to semantic appearance similarity",
+    "a hierarchical multi-axis gate is more appropriate than a single global min-fused scalar"
+  ],
+  "development_scope": {
+    "allowed": [
+      "spent D3-A2 evidence",
+      "spent D3-A3 evidence",
+      "other explicitly development-visible non-holdout evidence"
+    ],
+    "forbidden": [
+      "D3-A3 as confirmatory rescue",
+      "holdout100",
+      "fresh labels before candidate freeze"
+    ]
+  },
+  "required_before_implementation": [
+    "one exact label-free instance-calibration definition",
+    "one exact geometry/multiview consistency metric definition",
+    "feasibility/cost model on commodity workstation",
+    "development-only ablation plan",
+    "falsification criteria",
+    "fresh non-holdout validation acquisition plan"
+  ],
+  "candidate_execution_authorized": false,
+  "fresh_validation_authorized": false,
+  "threshold_selection_authorized": false,
+  "product_risk_authorized": false,
+  "holdout_access_authorized": false,
+  "holdout100": "SEALED"
+}

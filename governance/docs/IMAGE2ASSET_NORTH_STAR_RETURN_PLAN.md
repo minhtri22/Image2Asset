@@ -329,14 +329,23 @@ Fresh labels are frozen and integrity-checked. The historical D2-E joint-score p
   - Secondary AUC accept-vs-rest: `0.28210526315789475`; nonreject-vs-reject: `0.3712624584717608`.
   - Candidate is formally closed on D3-A3 with **no same-cohort rescue**.
   - No tuning, alternate-fusion search, ECDF refit, threshold selection, risk-budget evaluation or holdout access occurred.
-- [ ] **D3-B-FD — Exploratory failure decomposition**
-  - AUTHORIZED now: read-only/analytic decomposition of the already-frozen score plane and labels.
-  - Launcher: `ops/windows/r2_10_d3_a3/d3b_failure_decomposition.ps1`.
-  - No rescoring.
-  - Compare DINO, XFeat and conjunctive joint-score concordance.
-  - Decompose same-object vs cross-object behavior, per-object behavior, bottleneck-by-label behavior and top discordant object pairs.
-  - Reverse-orientation metric is diagnostic only and cannot authorize a score flip or rescue.
-  - Purpose: design a genuinely new future candidate/hypothesis; any new candidate must receive fresh validation.
+- [x] **D3-B-FD — Exploratory failure decomposition**
+  - COMPLETE: `D3_A3_D3B_FAILURE_DECOMPOSITION_COMPLETE`.
+  - Result SHA-256: `ea3336b702033a00572fe769e089f95d776e9784696ee8b7e2bfbf158f6f8604`.
+  - Joint concordance: all `0.36749`, same-object `0.74419`, cross-object `0.33964`.
+  - DINO: same-object `0.57558`, cross-object `0.30310`.
+  - XFeat: same-object `0.80233`, cross-object `0.37102`.
+  - 1,163 / 1,249 eligible pairs are cross-object (~93.1%).
+  - Mechanism reframe: useful local ordering survives, but absolute score level is strongly object/difficulty dependent and not globally calibrated.
+  - Reverse-orientation diagnostic is not a rescue because within-object orientation is already positive.
+  - Failure decomposition formally closed.
+- [ ] **D3-N1 — Next-candidate theory reframe**
+  - SPECIFICATION ONLY; no candidate execution yet.
+  - Working design: label-free instance-conditioned calibration + a separate geometry/multi-view self-consistency axis.
+  - Do not use object ID/class-specific historical means.
+  - Development may use only spent/non-holdout evidence.
+  - Freeze exactly one new candidate before any fresh validation.
+  - Fresh validation must use a new non-holdout cohort; `holdout100` cannot be used to solve cohort scarcity.
 
 ### R2.10-D3-C — Operating point / product-risk qualification
 
@@ -371,16 +380,14 @@ After final quality-gate adjudication:
 
 Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
 
-D3-B is formally closed **DISCRIMINATION_NOT_SUPPORTED** for `PO-DINO-XFEAT-CONJ-v1` on D3-A3 exact100.
+D3-B confirmatory candidate remains formally closed `DISCRIMINATION_NOT_SUPPORTED`. The exploratory failure decomposition is also complete.
 
-Authorized now:
+Current scientific state: **D3-N1 specification/theory reframe only**.
 
-`R2.10-D3-A3-D3B-FAILURE-DECOMPOSITION` — exploratory read-only decomposition of the already-frozen DINO/XFeat/joint score plane against the already-frozen labels.
+The decomposition shows a Simpson-like calibration pattern: substantial same-object utility ordering survives, but cross-object score levels are strongly object/difficulty dependent and dominate the global failure.
 
-This macro performs no DINO/XFeat inference and should run quickly. It may inspect component concordance, same-object vs cross-object structure, per-object behavior, bottleneck behavior and reverse-orientation diagnostics.
+No new candidate implementation is authorized yet. The next design must define exactly one label-free instance-calibration mechanism and one geometry/multi-view consistency signal, plus falsification and fresh-validation rules.
 
-It may **not** flip orientation for adoption, search alternate fusion, refit ECDF, select threshold, perform product-risk qualification, open holdout, or claim same-cohort confirmatory rescue.
-
-R2.10-D3-C remains blocked.
+D3-C remains blocked. No threshold/product-risk work is open.
 
 `holdout100 = SEALED`.

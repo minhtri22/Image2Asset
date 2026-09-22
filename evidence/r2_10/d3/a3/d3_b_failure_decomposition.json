@@ -1,0 +1,706 @@
+{
+  "stage": "R2.10-D3-A3-D3B-FAILURE-DECOMPOSITION",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_D3B_FAILURE_DECOMPOSITION_COMPLETE",
+  "basis": {
+    "d3b_result_sha256": "f4a312364302d39313f33555777e5c780e79df219b53cc8bcd73038bcc69003d",
+    "candidate_score_csv_sha256": "0dd7921e81b3a93e0e1da622814f5061850a1a696855405c0824f2c07b20f265",
+    "private_mapping_sha256": "b30c53d62c721e5bc5a8a657409b427a2341c1e28982bac29efc04dcf8dc9e9a",
+    "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e"
+  },
+  "classification_scope": "EXPLORATORY_FAILURE_DECOMPOSITION_ONLY",
+  "confirmatory_candidate_status": "CLOSED_DISCRIMINATION_NOT_SUPPORTED",
+  "components": {
+    "dino_rank": {
+      "all_pairs": {
+        "value": 0.32185748598879105,
+        "eligible_pairs": 1249,
+        "concordant": 389,
+        "discordant": 834,
+        "score_ties": 26
+      },
+      "same_object_pairs": {
+        "value": 0.5755813953488372,
+        "eligible_pairs": 86,
+        "concordant": 47,
+        "discordant": 34,
+        "score_ties": 5
+      },
+      "cross_object_pairs": {
+        "value": 0.3030954428202923,
+        "eligible_pairs": 1163,
+        "concordant": 342,
+        "discordant": 800,
+        "score_ties": 21
+      },
+      "reverse_orientation_diagnostic": {
+        "value": 0.678142514011209,
+        "eligible_pairs": 1249,
+        "concordant": 834,
+        "discordant": 389,
+        "score_ties": 26
+      },
+      "auc_accept_vs_rest": {
+        "value": 0.25263157894736843,
+        "positive": 5,
+        "negative": 95,
+        "pair_ties": 10
+      },
+      "auc_nonreject_vs_reject": {
+        "value": 0.3235049833887043,
+        "positive": 14,
+        "negative": 86,
+        "pair_ties": 23
+      },
+      "by_label": {
+        "reject": {
+          "n": 86,
+          "min": 0.016666666666666666,
+          "q25": 0.3333333333333333,
+          "median": 0.7041666666666666,
+          "q75": 0.9416666666666667,
+          "max": 1.0
+        },
+        "borderline": {
+          "n": 9,
+          "min": 0.21666666666666667,
+          "q25": 0.4083333333333333,
+          "median": 0.45,
+          "q75": 0.5833333333333334,
+          "max": 0.7916666666666666
+        },
+        "accept": {
+          "n": 5,
+          "min": 0.19166666666666668,
+          "q25": 0.21666666666666667,
+          "median": 0.25833333333333336,
+          "q75": 0.25833333333333336,
+          "max": 0.9333333333333333
+        }
+      }
+    },
+    "xfeat_rank": {
+      "all_pairs": {
+        "value": 0.40072057646116893,
+        "eligible_pairs": 1249,
+        "concordant": 493,
+        "discordant": 741,
+        "score_ties": 15
+      },
+      "same_object_pairs": {
+        "value": 0.8023255813953488,
+        "eligible_pairs": 86,
+        "concordant": 69,
+        "discordant": 17,
+        "score_ties": 0
+      },
+      "cross_object_pairs": {
+        "value": 0.3710232158211522,
+        "eligible_pairs": 1163,
+        "concordant": 424,
+        "discordant": 724,
+        "score_ties": 15
+      },
+      "reverse_orientation_diagnostic": {
+        "value": 0.599279423538831,
+        "eligible_pairs": 1249,
+        "concordant": 741,
+        "discordant": 493,
+        "score_ties": 15
+      },
+      "auc_accept_vs_rest": {
+        "value": 0.3231578947368421,
+        "positive": 5,
+        "negative": 95,
+        "pair_ties": 5
+      },
+      "auc_nonreject_vs_reject": {
+        "value": 0.4061461794019934,
+        "positive": 14,
+        "negative": 86,
+        "pair_ties": 14
+      },
+      "by_label": {
+        "reject": {
+          "n": 86,
+          "min": 0.008333333333333333,
+          "q25": 0.2875,
+          "median": 0.8166666666666667,
+          "q75": 0.9833333333333333,
+          "max": 1.0
+        },
+        "borderline": {
+          "n": 9,
+          "min": 0.3333333333333333,
+          "q25": 0.45,
+          "median": 0.825,
+          "q75": 0.8666666666666667,
+          "max": 0.8916666666666667
+        },
+        "accept": {
+          "n": 5,
+          "min": 0.008333333333333333,
+          "q25": 0.36666666666666664,
+          "median": 0.4166666666666667,
+          "q75": 0.8,
+          "max": 0.8416666666666667
+        }
+      }
+    },
+    "joint_score": {
+      "all_pairs": {
+        "value": 0.36749399519615694,
+        "eligible_pairs": 1249,
+        "concordant": 450,
+        "discordant": 781,
+        "score_ties": 18
+      },
+      "same_object_pairs": {
+        "value": 0.7441860465116279,
+        "eligible_pairs": 86,
+        "concordant": 63,
+        "discordant": 21,
+        "score_ties": 2
+      },
+      "cross_object_pairs": {
+        "value": 0.33963886500429924,
+        "eligible_pairs": 1163,
+        "concordant": 387,
+        "discordant": 760,
+        "score_ties": 16
+      },
+      "reverse_orientation_diagnostic": {
+        "value": 0.6325060048038431,
+        "eligible_pairs": 1249,
+        "concordant": 781,
+        "discordant": 450,
+        "score_ties": 18
+      },
+      "auc_accept_vs_rest": {
+        "value": 0.28210526315789475,
+        "positive": 5,
+        "negative": 95,
+        "pair_ties": 10
+      },
+      "auc_nonreject_vs_reject": {
+        "value": 0.3712624584717608,
+        "positive": 14,
+        "negative": 86,
+        "pair_ties": 16
+      },
+      "by_label": {
+        "reject": {
+          "n": 86,
+          "min": 0.008333333333333333,
+          "q25": 0.23333333333333334,
+          "median": 0.5625,
+          "q75": 0.9375,
+          "max": 1.0
+        },
+        "borderline": {
+          "n": 9,
+          "min": 0.21666666666666667,
+          "q25": 0.4083333333333333,
+          "median": 0.4166666666666667,
+          "q75": 0.5083333333333333,
+          "max": 0.7916666666666666
+        },
+        "accept": {
+          "n": 5,
+          "min": 0.008333333333333333,
+          "q25": 0.19166666666666668,
+          "median": 0.25833333333333336,
+          "q75": 0.25833333333333336,
+          "max": 0.8416666666666667
+        }
+      }
+    }
+  },
+  "bottleneck_by_label": {
+    "reject": {
+      "DINO": 45,
+      "XFEAT": 30,
+      "BOTH": 11
+    },
+    "borderline": {
+      "DINO": 8,
+      "XFEAT": 1
+    },
+    "accept": {
+      "DINO": 3,
+      "XFEAT": 2
+    }
+  },
+  "per_object": {
+    "051_large_clamp": {
+      "n": 10,
+      "label_counts": {
+        "reject": 6,
+        "borderline": 4
+      },
+      "joint_concordance_within_object": {
+        "value": 1.0,
+        "eligible_pairs": 24,
+        "concordant": 24,
+        "discordant": 0,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.016666666666666666,
+          "q25": 0.15,
+          "median": 0.33333333333333337,
+          "q75": 0.42291666666666666,
+          "max": 0.5416666666666666
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.15833333333333333,
+          "q25": 0.23958333333333334,
+          "median": 0.4083333333333333,
+          "q75": 0.7208333333333333,
+          "max": 0.8666666666666667
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.016666666666666666,
+          "q25": 0.14583333333333331,
+          "median": 0.2,
+          "q75": 0.37083333333333335,
+          "max": 0.5083333333333333
+        }
+      }
+    },
+    "052_extra_large_clamp": {
+      "n": 10,
+      "label_counts": {
+        "reject": 6,
+        "borderline": 4
+      },
+      "joint_concordance_within_object": {
+        "value": 1.0,
+        "eligible_pairs": 24,
+        "concordant": 24,
+        "discordant": 0,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.016666666666666666,
+          "q25": 0.12708333333333333,
+          "median": 0.4375,
+          "q75": 0.5958333333333333,
+          "max": 0.7916666666666666
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.2,
+          "q25": 0.23333333333333334,
+          "median": 0.27083333333333337,
+          "q75": 0.7229166666666665,
+          "max": 0.8916666666666667
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.016666666666666666,
+          "q25": 0.12708333333333333,
+          "median": 0.25416666666666665,
+          "q75": 0.4416666666666667,
+          "max": 0.7916666666666666
+        }
+      }
+    },
+    "054_softball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 5,
+        "accept": 4,
+        "borderline": 1
+      },
+      "joint_concordance_within_object": {
+        "value": 0.4482758620689655,
+        "eligible_pairs": 29,
+        "concordant": 12,
+        "discordant": 15,
+        "score_ties": 2
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.19166666666666668,
+          "q25": 0.22708333333333336,
+          "median": 0.25833333333333336,
+          "q75": 0.30833333333333335,
+          "max": 0.4166666666666667
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.008333333333333333,
+          "q25": 0.17708333333333331,
+          "median": 0.3375,
+          "q75": 0.4041666666666667,
+          "max": 0.8
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.008333333333333333,
+          "q25": 0.16666666666666666,
+          "median": 0.225,
+          "q75": 0.25833333333333336,
+          "max": 0.325
+        }
+      }
+    },
+    "055_baseball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "joint_concordance_within_object": {
+        "value": null,
+        "eligible_pairs": 0,
+        "concordant": 0,
+        "discordant": 0,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.25833333333333336,
+          "q25": 0.40208333333333335,
+          "median": 0.4625,
+          "q75": 0.5020833333333333,
+          "max": 0.7166666666666667
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.3,
+          "q25": 0.5229166666666667,
+          "median": 0.5833333333333333,
+          "q75": 0.7,
+          "max": 0.7583333333333333
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.25833333333333336,
+          "q25": 0.3208333333333333,
+          "median": 0.4041666666666667,
+          "q75": 0.48124999999999996,
+          "max": 0.7166666666666667
+        }
+      }
+    },
+    "056_tennis_ball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 9,
+        "accept": 1
+      },
+      "joint_concordance_within_object": {
+        "value": 0.3333333333333333,
+        "eligible_pairs": 9,
+        "concordant": 3,
+        "discordant": 6,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.4666666666666667,
+          "q25": 0.875,
+          "median": 0.925,
+          "q75": 0.9395833333333334,
+          "max": 0.9416666666666667
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.375,
+          "q25": 0.8291666666666666,
+          "median": 0.9166666666666667,
+          "q75": 0.9708333333333333,
+          "max": 0.9833333333333333
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.375,
+          "q25": 0.8291666666666666,
+          "median": 0.8666666666666667,
+          "q75": 0.925,
+          "max": 0.9416666666666667
+        }
+      }
+    },
+    "057_racquetball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "joint_concordance_within_object": {
+        "value": null,
+        "eligible_pairs": 0,
+        "concordant": 0,
+        "discordant": 0,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.575,
+          "q25": 0.9416666666666667,
+          "median": 0.9791666666666666,
+          "q75": 0.9833333333333333,
+          "max": 0.9916666666666667
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.4083333333333333,
+          "q25": 0.8708333333333333,
+          "median": 0.8916666666666667,
+          "q75": 0.9416666666666667,
+          "max": 0.9833333333333333
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.4083333333333333,
+          "q25": 0.7854166666666667,
+          "median": 0.8875,
+          "q75": 0.9416666666666667,
+          "max": 0.975
+        }
+      }
+    },
+    "058_golf_ball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "joint_concordance_within_object": {
+        "value": null,
+        "eligible_pairs": 0,
+        "concordant": 0,
+        "discordant": 0,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.3333333333333333,
+          "q25": 0.5250000000000001,
+          "median": 0.7749999999999999,
+          "q75": 0.7916666666666666,
+          "max": 0.8166666666666667
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.7833333333333333,
+          "q25": 0.9625,
+          "median": 0.9791666666666666,
+          "q75": 0.9833333333333333,
+          "max": 0.9916666666666667
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.3333333333333333,
+          "q25": 0.5250000000000001,
+          "median": 0.7749999999999999,
+          "q75": 0.7916666666666666,
+          "max": 0.8166666666666667
+        }
+      }
+    },
+    "059_chain": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "joint_concordance_within_object": {
+        "value": null,
+        "eligible_pairs": 0,
+        "concordant": 0,
+        "discordant": 0,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.11666666666666667,
+          "q25": 0.17291666666666666,
+          "median": 0.275,
+          "q75": 0.32083333333333336,
+          "max": 0.4166666666666667
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.008333333333333333,
+          "q25": 0.014583333333333334,
+          "median": 0.06666666666666667,
+          "q75": 0.16041666666666668,
+          "max": 0.3
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.008333333333333333,
+          "q25": 0.014583333333333334,
+          "median": 0.06666666666666667,
+          "q75": 0.16041666666666668,
+          "max": 0.2833333333333333
+        }
+      }
+    },
+    "061_foam_brick": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "joint_concordance_within_object": {
+        "value": null,
+        "eligible_pairs": 0,
+        "concordant": 0,
+        "discordant": 0,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 0.6916666666666667,
+          "q25": 0.9291666666666667,
+          "median": 0.9416666666666667,
+          "q75": 0.9541666666666666,
+          "max": 0.975
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 0.8666666666666667,
+          "q25": 0.9604166666666667,
+          "median": 0.9833333333333333,
+          "q75": 0.9833333333333333,
+          "max": 0.9833333333333333
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 0.6916666666666667,
+          "q25": 0.9291666666666667,
+          "median": 0.9416666666666667,
+          "q75": 0.9541666666666666,
+          "max": 0.975
+        }
+      }
+    },
+    "062_dice": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "joint_concordance_within_object": {
+        "value": null,
+        "eligible_pairs": 0,
+        "concordant": 0,
+        "discordant": 0,
+        "score_ties": 0
+      },
+      "scores": {
+        "dino_rank": {
+          "n": 10,
+          "min": 1.0,
+          "q25": 1.0,
+          "median": 1.0,
+          "q75": 1.0,
+          "max": 1.0
+        },
+        "xfeat_rank": {
+          "n": 10,
+          "min": 1.0,
+          "q25": 1.0,
+          "median": 1.0,
+          "q75": 1.0,
+          "max": 1.0
+        },
+        "joint_score": {
+          "n": 10,
+          "min": 1.0,
+          "q25": 1.0,
+          "median": 1.0,
+          "q75": 1.0,
+          "max": 1.0
+        }
+      }
+    }
+  },
+  "top_joint_discordant_object_pairs": [
+    {
+      "object_pair": "054_softball | 061_foam_brick",
+      "discordant_pairs": 50
+    },
+    {
+      "object_pair": "054_softball | 062_dice",
+      "discordant_pairs": 50
+    },
+    {
+      "object_pair": "054_softball | 057_racquetball",
+      "discordant_pairs": 50
+    },
+    {
+      "object_pair": "054_softball | 058_golf_ball",
+      "discordant_pairs": 50
+    },
+    {
+      "object_pair": "054_softball | 055_baseball",
+      "discordant_pairs": 48
+    },
+    {
+      "object_pair": "054_softball | 056_tennis_ball",
+      "discordant_pairs": 45
+    },
+    {
+      "object_pair": "051_large_clamp | 061_foam_brick",
+      "discordant_pairs": 40
+    },
+    {
+      "object_pair": "052_extra_large_clamp | 062_dice",
+      "discordant_pairs": 40
+    },
+    {
+      "object_pair": "051_large_clamp | 062_dice",
+      "discordant_pairs": 40
+    },
+    {
+      "object_pair": "052_extra_large_clamp | 061_foam_brick",
+      "discordant_pairs": 39
+    },
+    {
+      "object_pair": "051_large_clamp | 057_racquetball",
+      "discordant_pairs": 37
+    },
+    {
+      "object_pair": "051_large_clamp | 058_golf_ball",
+      "discordant_pairs": 34
+    },
+    {
+      "object_pair": "052_extra_large_clamp | 057_racquetball",
+      "discordant_pairs": 33
+    },
+    {
+      "object_pair": "051_large_clamp | 056_tennis_ball",
+      "discordant_pairs": 32
+    },
+    {
+      "object_pair": "052_extra_large_clamp | 056_tennis_ball",
+      "discordant_pairs": 30
+    }
+  ],
+  "diagnostic_flags": {
+    "joint_below_chance": true,
+    "joint_reverse_above_chance": true,
+    "dino_below_chance": true,
+    "xfeat_below_chance": true
+  },
+  "forbidden_interpretation": "Reverse-orientation and component diagnostics are exploratory only; they do not authorize score flipping, alternate fusion, threshold selection, or same-cohort candidate rescue.",
+  "candidate_tuning_performed": false,
+  "alternate_fusion_searched": false,
+  "threshold_selection_performed": false,
+  "risk_budget_evaluation_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}

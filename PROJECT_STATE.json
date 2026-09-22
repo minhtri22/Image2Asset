@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_A3_D3B_NOT_SUPPORTED_FAILURE_DECOMPOSITION_AUTHORIZED",
+  "status": "D3_N1_SPECIFICATION_ONLY_NEXT_CANDIDATE_REFRAME",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run one read-only D3-B failure-decomposition macro; do not open D3-C",
-  "next_scientific_gate": "R2.10-D3-A3-D3B-FAILURE-DECOMPOSITION",
+  "next_governance_action": "complete bounded D3-N1 design: exact instance-calibration transform + geometry consistency metric + falsification + fresh non-holdout validation plan",
+  "next_scientific_gate": "R2.10-D3-N1",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -26,9 +26,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "exploratory failure decomposition of frozen D3-A3 score plane/labels only",
+  "authorized_scope": "specification/theory reframe only; no new candidate execution",
   "authorization_token": null,
-  "active_launcher": "ops/windows/r2_10_d3_a3/d3b_failure_decomposition.ps1",
+  "active_launcher": null,
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -37,7 +37,7 @@
     "review": false,
     "d3_b": false
   },
-  "governance_audit_authorized": true,
+  "governance_audit_authorized": false,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -287,11 +287,28 @@
     "d3_c_product_risk_authorized": false
   },
   "d3_b_failure_decomposition": {
-    "status": "AUTHORIZED_EXPLORATORY_ONLY",
-    "launcher": "ops/windows/r2_10_d3_a3/d3b_failure_decomposition.ps1",
-    "rescoring_authorized": false,
-    "tuning_authorized": false,
+    "status": "FORMALLY_CLOSED_COMPLETE",
+    "verdict": "D3_A3_D3B_FAILURE_DECOMPOSITION_COMPLETE",
+    "result_sha256": "ea3336b702033a00572fe769e089f95d776e9784696ee8b7e2bfbf158f6f8604",
+    "mechanism_classification": "CROSS_OBJECT_CALIBRATION_OBJECT_DIFFICULTY_CONFOUND_WITH_SURVIVING_WITHIN_OBJECT_SIGNAL",
+    "joint_all_pairs": 0.36749399519615694,
+    "joint_same_object": 0.7441860465116279,
+    "joint_cross_object": 0.33963886500429924,
+    "dino_same_object": 0.5755813953488372,
+    "dino_cross_object": 0.3030954428202923,
+    "xfeat_same_object": 0.8023255813953488,
+    "xfeat_cross_object": 0.3710232158211522,
+    "reverse_orientation_diagnostic": 0.6325060048038431,
+    "same_cohort_rescue_authorized": false
+  },
+  "d3_n1": {
+    "status": "SPECIFICATION_ONLY",
+    "document": "governance/docs/R2_10_D3_N1_NEXT_CANDIDATE_REFRAME.md",
+    "contract": "governance/contracts/r2_10_d3_n1_reframe.json",
+    "implementation_authorized": false,
+    "fresh_validation_authorized": false,
     "threshold_authorized": false,
+    "product_risk_authorized": false,
     "holdout_authorized": false
   }
 }
