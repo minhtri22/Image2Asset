@@ -1,0 +1,1326 @@
+{
+  "stage": "R2.10-D3-N1-DEVELOPMENT",
+  "status": "COMPLETE",
+  "verdict": "D3_N1_DEVELOPMENT_COMPLETE",
+  "classification": "MECHANISM_FALSIFIED",
+  "design_doc_blob": "7bac67a960fb9f1f090c3bae5f7dd61903f81510",
+  "design_lock_blob": "229f414f4719532a777eda28f2c1732560072e7f",
+  "design_qa_blob": "d7573d93c3864a0dcb5589397d8a7ea6110e8553",
+  "pilot_result_sha256": "da17df5269f5d2b34aee33a1285d132e89f8bfe45327d1e83ea22f6c9f1ae80b",
+  "development_score_plane": "D:\\I2A\\r2_10_d3_n1_dev\\development_score_plane.csv",
+  "development_score_plane_sha256": "509d8ede28a0da2b655ee3c5f49ef8e77160bacac2815a8e54f7f3ba6888255d",
+  "development_score_freeze_sha256": "dfa57ab5c6e87cf2b40d88327032ba19f80b741f1273dc1b6a2ea8be5959bc6b",
+  "cases": 200,
+  "objects": 20,
+  "validity": {
+    "dino": 200,
+    "xfeat": 191,
+    "G": 200
+  },
+  "metrics": {
+    "raw_joint": {
+      "valid_rows": 200,
+      "all": {
+        "value": 0.529143475572047,
+        "eligible_pairs": 6468,
+        "concordant": 3371,
+        "discordant": 2994,
+        "score_ties": 103
+      },
+      "same": {
+        "value": 0.6896551724137931,
+        "eligible_pairs": 232,
+        "concordant": 156,
+        "discordant": 68,
+        "score_ties": 8
+      },
+      "cross": {
+        "value": 0.5231719050673509,
+        "eligible_pairs": 6236,
+        "concordant": 3215,
+        "discordant": 2926,
+        "score_ties": 95
+      },
+      "auc_nonreject": {
+        "value": 0.5240415854450943,
+        "positive": 38,
+        "negative": 162,
+        "ties": 96
+      },
+      "auc_accept": {
+        "value": 0.5906471631205674,
+        "positive": 12,
+        "negative": 188,
+        "ties": 25
+      }
+    },
+    "F": {
+      "valid_rows": 191,
+      "all": {
+        "value": 0.42131896833170096,
+        "eligible_pairs": 6126,
+        "concordant": 789,
+        "discordant": 1753,
+        "score_ties": 3584
+      },
+      "same": {
+        "value": 0.47629310344827586,
+        "eligible_pairs": 232,
+        "concordant": 19,
+        "discordant": 30,
+        "score_ties": 183
+      },
+      "cross": {
+        "value": 0.419155072955548,
+        "eligible_pairs": 5894,
+        "concordant": 770,
+        "discordant": 1723,
+        "score_ties": 3401
+      },
+      "auc_nonreject": {
+        "value": 0.41004471964224287,
+        "positive": 38,
+        "negative": 153,
+        "ties": 3392
+      },
+      "auc_accept": {
+        "value": 0.50512104283054,
+        "positive": 12,
+        "negative": 179,
+        "ties": 1040
+      }
+    },
+    "G": {
+      "valid_rows": 200,
+      "all": {
+        "value": 0.4387755102040816,
+        "eligible_pairs": 6468,
+        "concordant": 2838,
+        "discordant": 3630,
+        "score_ties": 0
+      },
+      "same": {
+        "value": 0.4396551724137931,
+        "eligible_pairs": 232,
+        "concordant": 102,
+        "discordant": 130,
+        "score_ties": 0
+      },
+      "cross": {
+        "value": 0.4387427838357922,
+        "eligible_pairs": 6236,
+        "concordant": 2736,
+        "discordant": 3500,
+        "score_ties": 0
+      },
+      "auc_nonreject": {
+        "value": 0.43128654970760233,
+        "positive": 38,
+        "negative": 162,
+        "ties": 0
+      },
+      "auc_accept": {
+        "value": 0.524822695035461,
+        "positive": 12,
+        "negative": 188,
+        "ties": 0
+      }
+    },
+    "Q_dev": {
+      "valid_rows": 191,
+      "all": {
+        "value": 0.42131896833170096,
+        "eligible_pairs": 6126,
+        "concordant": 789,
+        "discordant": 1753,
+        "score_ties": 3584
+      },
+      "same": {
+        "value": 0.47629310344827586,
+        "eligible_pairs": 232,
+        "concordant": 19,
+        "discordant": 30,
+        "score_ties": 183
+      },
+      "cross": {
+        "value": 0.419155072955548,
+        "eligible_pairs": 5894,
+        "concordant": 770,
+        "discordant": 1723,
+        "score_ties": 3401
+      },
+      "auc_nonreject": {
+        "value": 0.41004471964224287,
+        "positive": 38,
+        "negative": 153,
+        "ties": 3392
+      },
+      "auc_accept": {
+        "value": 0.50512104283054,
+        "positive": 12,
+        "negative": 179,
+        "ties": 1040
+      }
+    }
+  },
+  "cohort_metrics": {
+    "D3-A2": {
+      "raw_joint": {
+        "valid_rows": 100,
+        "all": {
+          "value": 0.7027792074112198,
+          "eligible_pairs": 1943,
+          "concordant": 1341,
+          "discordant": 553,
+          "score_ties": 49
+        },
+        "same": {
+          "value": 0.6575342465753424,
+          "eligible_pairs": 146,
+          "concordant": 93,
+          "discordant": 47,
+          "score_ties": 6
+        },
+        "cross": {
+          "value": 0.7064552031163049,
+          "eligible_pairs": 1797,
+          "concordant": 1248,
+          "discordant": 506,
+          "score_ties": 43
+        }
+      },
+      "F": {
+        "valid_rows": 100,
+        "all": {
+          "value": 0.511322696860525,
+          "eligible_pairs": 1943,
+          "concordant": 75,
+          "discordant": 31,
+          "score_ties": 1837
+        },
+        "same": {
+          "value": 0.5171232876712328,
+          "eligible_pairs": 146,
+          "concordant": 8,
+          "discordant": 3,
+          "score_ties": 135
+        },
+        "cross": {
+          "value": 0.5108514190317195,
+          "eligible_pairs": 1797,
+          "concordant": 67,
+          "discordant": 28,
+          "score_ties": 1702
+        }
+      },
+      "G": {
+        "valid_rows": 100,
+        "all": {
+          "value": 0.485331960885229,
+          "eligible_pairs": 1943,
+          "concordant": 943,
+          "discordant": 1000,
+          "score_ties": 0
+        },
+        "same": {
+          "value": 0.3287671232876712,
+          "eligible_pairs": 146,
+          "concordant": 48,
+          "discordant": 98,
+          "score_ties": 0
+        },
+        "cross": {
+          "value": 0.4980523094045632,
+          "eligible_pairs": 1797,
+          "concordant": 895,
+          "discordant": 902,
+          "score_ties": 0
+        }
+      },
+      "Q_dev": {
+        "valid_rows": 100,
+        "all": {
+          "value": 0.511322696860525,
+          "eligible_pairs": 1943,
+          "concordant": 75,
+          "discordant": 31,
+          "score_ties": 1837
+        },
+        "same": {
+          "value": 0.5171232876712328,
+          "eligible_pairs": 146,
+          "concordant": 8,
+          "discordant": 3,
+          "score_ties": 135
+        },
+        "cross": {
+          "value": 0.5108514190317195,
+          "eligible_pairs": 1797,
+          "concordant": 67,
+          "discordant": 28,
+          "score_ties": 1702
+        }
+      }
+    },
+    "D3-A3": {
+      "raw_joint": {
+        "valid_rows": 100,
+        "all": {
+          "value": 0.36749399519615694,
+          "eligible_pairs": 1249,
+          "concordant": 450,
+          "discordant": 781,
+          "score_ties": 18
+        },
+        "same": {
+          "value": 0.7441860465116279,
+          "eligible_pairs": 86,
+          "concordant": 63,
+          "discordant": 21,
+          "score_ties": 2
+        },
+        "cross": {
+          "value": 0.33963886500429924,
+          "eligible_pairs": 1163,
+          "concordant": 387,
+          "discordant": 760,
+          "score_ties": 16
+        }
+      },
+      "F": {
+        "valid_rows": 91,
+        "all": {
+          "value": 0.3325912733748887,
+          "eligible_pairs": 1123,
+          "concordant": 230,
+          "discordant": 606,
+          "score_ties": 287
+        },
+        "same": {
+          "value": 0.4069767441860465,
+          "eligible_pairs": 86,
+          "concordant": 11,
+          "discordant": 27,
+          "score_ties": 48
+        },
+        "cross": {
+          "value": 0.3264223722275796,
+          "eligible_pairs": 1037,
+          "concordant": 219,
+          "discordant": 579,
+          "score_ties": 239
+        }
+      },
+      "G": {
+        "valid_rows": 100,
+        "all": {
+          "value": 0.4747798238590873,
+          "eligible_pairs": 1249,
+          "concordant": 593,
+          "discordant": 656,
+          "score_ties": 0
+        },
+        "same": {
+          "value": 0.627906976744186,
+          "eligible_pairs": 86,
+          "concordant": 54,
+          "discordant": 32,
+          "score_ties": 0
+        },
+        "cross": {
+          "value": 0.46345657781599314,
+          "eligible_pairs": 1163,
+          "concordant": 539,
+          "discordant": 624,
+          "score_ties": 0
+        }
+      },
+      "Q_dev": {
+        "valid_rows": 91,
+        "all": {
+          "value": 0.3325912733748887,
+          "eligible_pairs": 1123,
+          "concordant": 230,
+          "discordant": 606,
+          "score_ties": 287
+        },
+        "same": {
+          "value": 0.4069767441860465,
+          "eligible_pairs": 86,
+          "concordant": 11,
+          "discordant": 27,
+          "score_ties": 48
+        },
+        "cross": {
+          "value": 0.3264223722275796,
+          "eligible_pairs": 1037,
+          "concordant": 219,
+          "discordant": 579,
+          "score_ties": 239
+        }
+      }
+    }
+  },
+  "per_object": {
+    "D3-A2::022_windex_bottle": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.004166666666666667,
+          "median": 0.029166666666666667,
+          "q75": 0.03333333333333333,
+          "max": 0.11666666666666667
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.2601315361894474,
+          "q25": 0.3019815450638116,
+          "median": 0.34649579075874254,
+          "q75": 0.3758456334781533,
+          "max": 0.43169754455296083
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A2::030_fork": {
+      "n": 10,
+      "label_counts": {
+        "reject": 9,
+        "accept": 1
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.008333333333333333,
+          "q25": 0.07708333333333332,
+          "median": 0.175,
+          "q75": 0.39375,
+          "max": 0.8583333333333333
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.03853667053717673,
+          "q25": 0.12230478305390566,
+          "median": 0.1760582974075152,
+          "q75": 0.2560605856359097,
+          "max": 0.29158807507413864
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A2::031_spoon": {
+      "n": 10,
+      "label_counts": {
+        "borderline": 3,
+        "reject": 7
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.025,
+          "q25": 0.06041666666666667,
+          "median": 0.19166666666666668,
+          "q75": 0.34374999999999994,
+          "max": 0.475
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.07175707142303704
+        },
+        "G": {
+          "n": 10,
+          "min": 0.24305226282766762,
+          "q25": 0.34755757922097896,
+          "median": 0.43120055795604545,
+          "q75": 0.529143596631894,
+          "max": 0.6035428455079581
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.07175707142303704
+        }
+      }
+    },
+    "D3-A2::032_knife": {
+      "n": 10,
+      "label_counts": {
+        "reject": 8,
+        "borderline": 2
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.025,
+          "q25": 0.07500000000000001,
+          "median": 0.29583333333333334,
+          "q75": 0.46249999999999997,
+          "max": 0.7166666666666667
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.04135303730191177
+        },
+        "G": {
+          "n": 10,
+          "min": 0.12727013216576677,
+          "q25": 0.260897888602134,
+          "median": 0.3124375365397115,
+          "q75": 0.33669343313810174,
+          "max": 0.5510597791180052
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.04135303730191177
+        }
+      }
+    },
+    "D3-A2::033_spatula": {
+      "n": 10,
+      "label_counts": {
+        "reject": 2,
+        "borderline": 4,
+        "accept": 4
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.008333333333333333,
+          "q25": 0.2645833333333334,
+          "median": 0.38749999999999996,
+          "q75": 0.45,
+          "max": 0.575
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.15626093020510642,
+          "q25": 0.2665551220651882,
+          "median": 0.3056708707377881,
+          "q75": 0.39491005302910853,
+          "max": 0.4427928013688617
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A2::038_padlock": {
+      "n": 10,
+      "label_counts": {
+        "reject": 7,
+        "borderline": 3
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.12708333333333333,
+          "median": 0.22916666666666669,
+          "q75": 0.45625,
+          "max": 0.9333333333333333
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.1906878962133234,
+          "q25": 0.28153294956982017,
+          "median": 0.34353770290363883,
+          "q75": 0.4224964603526152,
+          "max": 0.5630328717657547
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A2::040_large_marker": {
+      "n": 10,
+      "label_counts": {
+        "reject": 7,
+        "borderline": 1,
+        "accept": 2
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.125,
+          "median": 0.1875,
+          "q75": 0.36250000000000004,
+          "max": 0.7833333333333333
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.08891316401036235,
+          "q25": 0.12963229323367645,
+          "median": 0.20901077545678948,
+          "q75": 0.2570263633808272,
+          "max": 0.3717587331326612
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A2::042_adjustable_wrench": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.052083333333333336,
+          "median": 0.15,
+          "q75": 0.15833333333333333,
+          "max": 0.24166666666666667
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.10734483881847558,
+          "q25": 0.32620310993707596,
+          "median": 0.3366579999256923,
+          "q75": 0.3514736849727105,
+          "max": 0.36736428812717564
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A2::043_phillips_screwdriver": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.06041666666666667,
+          "median": 0.25,
+          "q75": 0.3791666666666667,
+          "max": 0.7583333333333333
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0017733900194558904,
+          "median": 0.06707258437667477,
+          "q75": 0.1259159106399876,
+          "max": 0.22868734188591672
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A2::044_flat_screwdriver": {
+      "n": 10,
+      "label_counts": {
+        "reject": 6,
+        "borderline": 4
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.03333333333333333,
+          "q75": 0.22291666666666665,
+          "max": 0.3333333333333333
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.01067000571535675,
+          "q25": 0.044366982756078664,
+          "median": 0.07437965839658574,
+          "q75": 0.07776150503400059,
+          "max": 0.2481524772012114
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A3::051_large_clamp": {
+      "n": 10,
+      "label_counts": {
+        "borderline": 4,
+        "reject": 6
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.016666666666666666,
+          "q25": 0.14583333333333331,
+          "median": 0.2,
+          "q75": 0.37083333333333335,
+          "max": 0.5083333333333333
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.2255925066292522,
+          "q25": 0.29237406343345385,
+          "median": 0.32516037102818085,
+          "q75": 0.3587045279742328,
+          "max": 0.4283741908851725
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A3::052_extra_large_clamp": {
+      "n": 10,
+      "label_counts": {
+        "borderline": 4,
+        "reject": 6
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.016666666666666666,
+          "q25": 0.12708333333333333,
+          "median": 0.25416666666666665,
+          "q75": 0.4416666666666667,
+          "max": 0.7916666666666666
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.1578866314191875,
+          "q25": 0.20918014597003037,
+          "median": 0.27590047821566255,
+          "q75": 0.28875047601815107,
+          "max": 0.4241223023739481
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A3::054_softball": {
+      "n": 10,
+      "label_counts": {
+        "accept": 4,
+        "reject": 5,
+        "borderline": 1
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.008333333333333333,
+          "q25": 0.16666666666666666,
+          "median": 0.225,
+          "q75": 0.25833333333333336,
+          "max": 0.325
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.005289688256569404,
+          "median": 0.03102678868163627,
+          "q75": 0.044398714869236244,
+          "max": 0.07874700064100675
+        },
+        "G": {
+          "n": 10,
+          "min": 0.4750012330291736,
+          "q25": 0.5944492726973045,
+          "median": 0.61453038502627,
+          "q75": 0.7129908852980558,
+          "max": 0.8132610396066173
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.005289688256569404,
+          "median": 0.03102678868163627,
+          "q75": 0.044398714869236244,
+          "max": 0.07874700064100675
+        }
+      }
+    },
+    "D3-A3::055_baseball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.25833333333333336,
+          "q25": 0.3208333333333333,
+          "median": 0.4041666666666667,
+          "q75": 0.48124999999999996,
+          "max": 0.7166666666666667
+        },
+        "F": {
+          "n": 10,
+          "min": 0.01582332145541083,
+          "q25": 0.06691937635581817,
+          "median": 0.07069399377437191,
+          "q75": 0.07491000349467396,
+          "max": 0.09663132238925737
+        },
+        "G": {
+          "n": 10,
+          "min": 0.5175849791315804,
+          "q25": 0.544552587399124,
+          "median": 0.6109017847041325,
+          "q75": 0.7152105939055862,
+          "max": 0.8934641508051042
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.01582332145541083,
+          "q25": 0.06691937635581817,
+          "median": 0.07069399377437191,
+          "q75": 0.07491000349467396,
+          "max": 0.09663132238925737
+        }
+      }
+    },
+    "D3-A3::056_tennis_ball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 9,
+        "accept": 1
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.375,
+          "q25": 0.8291666666666666,
+          "median": 0.8666666666666667,
+          "q75": 0.925,
+          "max": 0.9416666666666667
+        },
+        "F": {
+          "n": 10,
+          "min": 0.00867920823043132,
+          "q25": 0.04666243729689447,
+          "median": 0.07352015564859744,
+          "q75": 0.09159985749938591,
+          "max": 0.12971059306378374
+        },
+        "G": {
+          "n": 10,
+          "min": 0.5731129586571796,
+          "q25": 0.6396498624623017,
+          "median": 0.6951853277277994,
+          "q75": 0.7389367527808031,
+          "max": 0.7865617080682192
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.00867920823043132,
+          "q25": 0.04666243729689447,
+          "median": 0.07352015564859744,
+          "q75": 0.09159985749938591,
+          "max": 0.12971059306378374
+        }
+      }
+    },
+    "D3-A3::057_racquetball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.4083333333333333,
+          "q25": 0.7854166666666667,
+          "median": 0.8875,
+          "q75": 0.9416666666666667,
+          "max": 0.975
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0428751072420583,
+          "median": 0.08224829203839899,
+          "q75": 0.10761423283982045,
+          "max": 0.13141373378880677
+        },
+        "G": {
+          "n": 10,
+          "min": 0.46224145861461524,
+          "q25": 0.5970988473810691,
+          "median": 0.7224201729083788,
+          "q75": 0.8086307568269704,
+          "max": 0.884384717351048
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0428751072420583,
+          "median": 0.08224829203839899,
+          "q75": 0.10761423283982045,
+          "max": 0.13141373378880677
+        }
+      }
+    },
+    "D3-A3::058_golf_ball": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.3333333333333333,
+          "q25": 0.5250000000000001,
+          "median": 0.7749999999999999,
+          "q75": 0.7916666666666666,
+          "max": 0.8166666666666667
+        },
+        "F": {
+          "n": 10,
+          "min": 0.03430160335804032,
+          "q25": 0.04306756792684102,
+          "median": 0.09049492014534007,
+          "q75": 0.11951182499586635,
+          "max": 0.1298083563440713
+        },
+        "G": {
+          "n": 10,
+          "min": 0.5818538043165639,
+          "q25": 0.6548069165969701,
+          "median": 0.7346163136150061,
+          "q75": 0.8098741643404527,
+          "max": 0.8789056888174486
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.03430160335804032,
+          "q25": 0.04306756792684102,
+          "median": 0.09049492014534007,
+          "q75": 0.11951182499586635,
+          "max": 0.1298083563440713
+        }
+      }
+    },
+    "D3-A3::059_chain": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.008333333333333333,
+          "q25": 0.014583333333333334,
+          "median": 0.06666666666666667,
+          "q75": 0.16041666666666668,
+          "max": 0.2833333333333333
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.20618014507234741,
+          "q25": 0.3136332092281285,
+          "median": 0.41158008042826283,
+          "q75": 0.4663106509226581,
+          "max": 0.48285363553279104
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "D3-A3::061_foam_brick": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 0.6916666666666667,
+          "q25": 0.9291666666666667,
+          "median": 0.9416666666666667,
+          "q75": 0.9541666666666666,
+          "max": 0.975
+        },
+        "F": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.005271179877805688,
+          "max": 0.0807398649765055
+        },
+        "G": {
+          "n": 10,
+          "min": 0.204208812998614,
+          "q25": 0.4760211609703695,
+          "median": 0.5736665781631423,
+          "q75": 0.6195781173773217,
+          "max": 0.6495677199714577
+        },
+        "Q_dev": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.005271179877805688,
+          "max": 0.0807398649765055
+        }
+      }
+    },
+    "D3-A3::062_dice": {
+      "n": 10,
+      "label_counts": {
+        "reject": 10
+      },
+      "scores": {
+        "raw_joint": {
+          "n": 10,
+          "min": 1.0,
+          "q25": 1.0,
+          "median": 1.0,
+          "q75": 1.0,
+          "max": 1.0
+        },
+        "F": {
+          "n": 1,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        },
+        "G": {
+          "n": 10,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.263300873830693,
+          "max": 0.5108460525847305
+        },
+        "Q_dev": {
+          "n": 1,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0
+        }
+      }
+    }
+  },
+  "F_G_spearman": 0.7334792288418788,
+  "survival": {
+    "CAL": {
+      "pass": false,
+      "checks": {
+        "dino_valid_ge_95pct": true,
+        "xfeat_valid_ge_95pct": true,
+        "F_cross_ge_0_50": false,
+        "F_cross_improvement_ge_0_10": false,
+        "F_same_preserved": false
+      }
+    },
+    "GEO": {
+      "pass": false,
+      "checks": {
+        "G_valid_ge_99pct": true,
+        "G_all_gt_0_50": false,
+        "G_auc_nonreject_gt_0_55": false,
+        "F_G_abs_spearman_lt_0_90": true
+      }
+    },
+    "ARCH": {
+      "pass": false,
+      "checks": {
+        "Q_all_gt_0_50": false,
+        "Q_all_improvement_ge_0_10": false,
+        "Q_cross_gt_0_50": false,
+        "Q_same_preserved": false,
+        "LOO_pass_fraction_ge_0_80": false
+      },
+      "leave_one_object_out": [
+        {
+          "left_out": "D3-A2::022_windex_bottle",
+          "concordance": 0.41089453532892445,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::030_fork",
+          "concordance": 0.4136978981118632,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::031_spoon",
+          "concordance": 0.422205718529521,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::032_knife",
+          "concordance": 0.4061365286855483,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::033_spatula",
+          "concordance": 0.435401614959626,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::038_padlock",
+          "concordance": 0.41858522094318606,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::040_large_marker",
+          "concordance": 0.4193097014925373,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::042_adjustable_wrench",
+          "concordance": 0.41089453532892445,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::043_phillips_screwdriver",
+          "concordance": 0.41089453532892445,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A2::044_flat_screwdriver",
+          "concordance": 0.42132269099201825,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::051_large_clamp",
+          "concordance": 0.42132269099201825,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::052_extra_large_clamp",
+          "concordance": 0.42132269099201825,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::054_softball",
+          "concordance": 0.3880802517702596,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::055_baseball",
+          "concordance": 0.4472676644622346,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::056_tennis_ball",
+          "concordance": 0.43498396864980404,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::057_racquetball",
+          "concordance": 0.44396101635920643,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::058_golf_ball",
+          "concordance": 0.44778976679429167,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::059_chain",
+          "concordance": 0.41089453532892445,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::061_foam_brick",
+          "concordance": 0.4213365819700661,
+          "pass": false
+        },
+        {
+          "left_out": "D3-A3::062_dice",
+          "concordance": 0.42033508541392905,
+          "pass": false
+        }
+      ],
+      "pass_fraction": 0.0
+    }
+  },
+  "candidate_freeze_eligible": false,
+  "candidate_name_if_frozen": null,
+  "candidate_freeze_performed": false,
+  "alternate_controls_searched": false,
+  "alternate_geometry_metric_searched": false,
+  "fusion_weights_searched": false,
+  "threshold_selection_performed": false,
+  "product_risk_performed": false,
+  "fresh_validation_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}

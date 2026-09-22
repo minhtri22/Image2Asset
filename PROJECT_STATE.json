@@ -366,8 +366,8 @@
     "execution_verdict": "D3_N1_DEVELOPMENT_COMPLETE",
     "classification": "MECHANISM_FALSIFIED",
     "workstation_result_sha256": "39524c39a8c3335cbe992d68b2aa34989dae111d5b3bc8fa877f92630a110129",
-    "exact_result_json_tracked": false,
-    "result_archival_pending_housekeeping_only": true,
+    "exact_result_json_tracked": true,
+    "result_archival_pending_housekeeping_only": false,
     "raw_joint_all": 0.529143475572047,
     "F_all": 0.42131896833170096,
     "G_all": 0.4387755102040816,
@@ -382,7 +382,21 @@
     "candidate_frozen": false,
     "fresh_confirmation_authorized": false,
     "same_plane_search_authorized": false,
-    "formal_adjudication": "governance/docs/R2_10_D3_N1_FORMAL_ADJUDICATION_AND_D3_N2_THEORY_GATE.md"
+    "formal_adjudication": "governance/docs/R2_10_D3_N1_FORMAL_ADJUDICATION_AND_D3_N2_THEORY_GATE.md",
+    "repo_result_path": "evidence/r2_10/d3/n1/d3_n1_development_result.json",
+    "repo_result_git_blob_sha": "24f418d6a99856344a6f43c6889791a2b0ab574a",
+    "exact_result_verified": {
+      "bytes": 33716,
+      "line_ending": "CRLF",
+      "sha256": "39524c39a8c3335cbe992d68b2aa34989dae111d5b3bc8fa877f92630a110129",
+      "content_matches_workstation_report": true,
+      "cases": 200,
+      "objects": 20,
+      "dino_valid": 200,
+      "xfeat_valid": 191,
+      "geometry_valid": 200,
+      "loo_pass_fraction": 0
+    }
   },
   "d3_n2": {
     "status": "THEORY_SPECIFICATION_ONLY",

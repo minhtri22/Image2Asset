@@ -213,3 +213,28 @@ If none survives theory review, quality-gate research should pause and the proje
 - D3-C threshold/product-risk: **CLOSED**
 - holdout100: **SEALED**
 - D3-N2: **THEORY/SPECIFICATION ONLY**
+
+
+## Exact result artifact acceptance
+
+The exact workstation JSON was subsequently returned and independently reconstructed from the uploaded file using its original Windows CRLF serialization.
+
+Verified exact byte evidence:
+
+- byte length: `33716`
+- SHA-256: `39524c39a8c3335cbe992d68b2aa34989dae111d5b3bc8fa877f92630a110129`
+- repository evidence path: `evidence/r2_10/d3/n1/d3_n1_development_result.json`
+
+The exact artifact strengthens the negative adjudication:
+
+- DINO calibration valid: `200/200`
+- XFeat calibration valid: `191/200`
+- SCPC valid: `200/200`
+- IRCA `F` creates `3584` score ties across `6126` eligible pooled pairs and `3401` ties across `5894` eligible cross-object pairs, demonstrating severe dynamic-range collapse.
+- D3-A2 alone has `F_all=0.5113`, but `1837/1943` eligible pairs are score ties.
+- D3-A3 has `F_all=0.3326` and `F_cross=0.3264`.
+- all 20 leave-one-object-out ARCH folds fail; pass fraction = `0.0`.
+
+These details do not change the classification; they make the falsification stronger.
+
+D3-N1 remains closed and D3-N2 remains theory-only.
