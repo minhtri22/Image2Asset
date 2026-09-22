@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_N2_P1_SPEC_QA_PASS_IMPLEMENTATION_NEXT",
+  "status": "D3_N2_P1_IMPLEMENTED_EXACT_RUNTIME_QA_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "implement the exact D3-N2-P1 MSP lock and run zero-science static implementation QA; do not measure spent GLBs yet",
+  "next_governance_action": "run D3-N2-P1 zero-science implementation QA on the pinned Windows Python 3.12.10 / trimesh 4.0.5 runtime using ops/windows/r2_10_d3_a3/d3_n2_p1_implementation_qa.ps1; do not measure spent GLBs",
   "next_scientific_gate": "R2.10-D3-N2-P1-IMPLEMENTATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -19,14 +19,16 @@
   "active_document_target_path": "governance/docs/",
   "active_windows_ops_target_path": "ops/windows/r2_10_d3_a3/",
   "ci": {
-    "active_workflow": "r2_10_d3_a3_zero_review_qa.yml",
+    "active_workflow": "r2_10_d3_n2_p1_implementation_qa.yml",
     "archived_workflow_count": 18,
-    "historical_workflows_active": false
+    "historical_workflows_active": false,
+    "github_hosted_runner_currently_qualified": false,
+    "current_failure_classification": "CI_STARTUP_FAILURE_NO_RUNNER_NO_STEPS"
   },
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "bounded MSP implementation + static tests only; no spent mesh execution/labels/fresh/threshold/risk/holdout",
+  "authorized_scope": "zero-science MSP implementation QA only; no spent mesh execution/labels/fresh/threshold/risk/holdout",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -433,5 +435,38 @@
       "threshold_product_risk_authorized": false,
       "holdout_authorized": false
     }
+  },
+  "d3_n2_p1": {
+    "stage": "R2.10-D3-N2-P1-IMPLEMENTATION-QA",
+    "family": "F1_MESH_STRUCTURAL_PATHOLOGY",
+    "reserved_name": "MSP-HARD-RISK-v0",
+    "implementation_status": "IMPLEMENTED_EXACT_RUNTIME_QA_PENDING",
+    "implementation_commit": "936ad36ba7d96f043e668b2e02107d2c39a381e1",
+    "core_blob": "3c8c2819281ef43c74319812bc3fd8e2eb230fdc",
+    "test_blob": "ea3101709b2c0d8cbaf03581b09384381f34c199",
+    "qa_blob": "4b87103ef6536bff69993bc8daa0002ffef1f00f",
+    "static_runner_blob": "7bdbf870bf7a824721d7f3c3b066a9c61846fed0",
+    "windows_launcher_blob": "c0f2daa4c8a08dc86a237ca06cd41892c281521d",
+    "github_actions_attempt": {
+      "run_id": 35795629761,
+      "job_id": 106974144595,
+      "conclusion": "failure",
+      "classification": "CI_STARTUP_FAILURE_NO_RUNNER_NO_STEPS",
+      "runner_id": 0,
+      "steps_executed": 0,
+      "cause": "UNKNOWN_FROM_AVAILABLE_GITHUB_EVIDENCE",
+      "scientific_failure": false,
+      "implementation_test_failure_observed": false
+    },
+    "exact_runtime_required": {
+      "python": "3.12.10",
+      "trimesh": "4.0.5",
+      "launcher": "ops/windows/r2_10_d3_a3/d3_n2_p1_implementation_qa.ps1"
+    },
+    "scientific_mesh_execution_authorized": false,
+    "spent_labels_authorized": false,
+    "fresh_validation_authorized": false,
+    "threshold_product_risk_authorized": false,
+    "holdout100": "SEALED"
   }
 }

@@ -1,13 +1,6 @@
 name: R2.10 D3-N2-P1 MSP implementation QA
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'research/current/r2_10_d3_a3/src/d3_n2_p1_msp.py'
-      - 'research/current/r2_10_d3_a3/src/test_d3_n2_p1_msp.py'
-      - 'research/current/r2_10_d3_a3/src/qa_d3_n2_p1_msp_implementation.py'
-      - '.github/workflows/r2_10_d3_n2_p1_implementation_qa.yml'
   workflow_dispatch:
 
 jobs:
@@ -18,17 +11,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - name: Install exact QA runtime
-        run: python -m pip install --disable-pip-version-check 'numpy==1.26.4' 'trimesh==4.0.5' 'pytest==8.3.5'
+          python-version: '3.12.10'
+      - name: Install exact mesh runtime
+        run: python -m pip install --disable-pip-version-check 'trimesh==4.0.5'
       - name: Compile
-        run: python -m compileall -q research/current/r2_10_d3_a3/src/d3_n2_p1_msp.py research/current/r2_10_d3_a3/src/qa_d3_n2_p1_msp_implementation.py
-      - name: Unit and synthetic tests
-        run: python -m pytest -q research/current/r2_10_d3_a3/src/test_d3_n2_p1_msp.py
+        run: python -m compileall -q research/current/r2_10_d3_a3/src/d3_n2_p1_msp.py research/current/r2_10_d3_a3/src/qa_d3_n2_p1_msp_implementation.py research/current/r2_10_d3_a3/src/run_d3_n2_p1_static_tests.py
+      - name: Dependency-light static and synthetic tests
+        run: python research/current/r2_10_d3_a3/src/run_d3_n2_p1_static_tests.py --output d3_n2_p1_static_tests.json
       - name: Zero-science implementation QA
         run: python research/current/r2_10_d3_a3/src/qa_d3_n2_p1_msp_implementation.py --output d3_n2_p1_implementation_qa.json
-      - name: Upload QA report
+      - name: Upload QA reports
         uses: actions/upload-artifact@v4
         with:
           name: d3-n2-p1-implementation-qa
-          path: d3_n2_p1_implementation_qa.json
+          path: |
+            d3_n2_p1_static_tests.json
+            d3_n2_p1_implementation_qa.json

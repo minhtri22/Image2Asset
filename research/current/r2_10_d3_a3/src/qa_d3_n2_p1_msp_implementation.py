@@ -24,7 +24,7 @@ def main() -> None:
         checks.append({"check": name, "result": "PASS" if ok else "FAIL"})
 
     source = TARGET.read_text(encoding="utf-8")
-    check("python_3_12_family", sys.version_info[:2] == (3, 12))
+    check("python_exact_3_12_10", sys.version_info[:3] == (3, 12, 10))
     check("trimesh_exact_4_0_5", m.trimesh.__version__ == m.REQUIRED_TRIMESH_VERSION == "4.0.5")
     check("spec_doc_blob_bound", m.SPEC_DOC_BLOB == "da4f1131df91d99195390ae71a69a6f72bee0182")
     check("spec_lock_blob_bound", m.SPEC_LOCK_BLOB == "d9141be23d850a705b1fdfbbbcbd3987ec85aa37")
