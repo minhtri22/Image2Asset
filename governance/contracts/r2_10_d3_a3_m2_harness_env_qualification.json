@@ -1,0 +1,49 @@
+{
+  "stage": "R2.10-D3-A3-M2-E0",
+  "status": "AUTHORIZED_HARNESS_ENV_QUALIFICATION_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M2-E0-e4a75476",
+  "parent_execution": {
+    "token": "R2.10-D3-A3-M2-E-5c89c79e",
+    "state": "SUSPENDED_PRE_MODEL_HARNESS_ENV_FAILURE",
+    "same_logical_attempt": true,
+    "attempt_marker_exists": true,
+    "case_attempts_started": 0,
+    "explicit_case_failures": 0
+  },
+  "failure_classification": "HARNESS_ENV_IMPORT_FAILURE_NO_CASE_ATTEMPT",
+  "qualification_question": "Can the preserved worker Python import the exact frozen historical staging module and its import-time dependencies without any model execution?",
+  "allowed": [
+    "hash historical package files",
+    "probe ambient Python for the observed trimesh gap",
+    "probe preserved worker Python package availability",
+    "import exact frozen run_real_staging.py under preserved worker Python",
+    "verify ProcessReconstructionAdapter and registry symbols",
+    "probe preserved Python/Torch/XPU identity",
+    "write qualification JSON"
+  ],
+  "forbidden": [
+    "construct reconstruction adapter",
+    "construct model registry for execution",
+    "load checkpoint for inference",
+    "call reconstruct",
+    "create M2 case output",
+    "install or upgrade packages",
+    "change model/runtime/checkpoint/parameters",
+    "render",
+    "score",
+    "review",
+    "holdout access"
+  ],
+  "runner": "research/current/r2_10_d3_a3/src/qualify_d3_a3_m2_harness_env.py",
+  "runner_git_blob_sha": "0a0792c844f809e1c3b657ee7eae09871f31d319",
+  "tests": "research/current/r2_10_d3_a3/src/test_d3_a3_m2_harness_env_qualification.py",
+  "tests_git_blob_sha": "0faa9fa35a3ee0f7198c27f76277751b8b8aab83",
+  "success_verdict": "D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS",
+  "next_if_pass": "bounded launcher/interpreter repair only; then separate same-logical-attempt resume authorization",
+  "reconstruction_authorized": false,
+  "holdout100": "SEALED",
+  "launcher": "ops/windows/r2_10_d3_a3/m2_harness_env_qualification.ps1",
+  "launcher_git_blob_sha": "b00487854283203ca360209302ceb35d1a687ece"
+}

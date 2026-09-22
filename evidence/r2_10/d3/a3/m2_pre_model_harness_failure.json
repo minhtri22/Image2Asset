@@ -1,0 +1,37 @@
+{
+  "stage": "R2.10-D3-A3-M2-EXECUTION",
+  "status": "STOPPED_BEFORE_FIRST_MODEL_INVOCATION",
+  "classification": "HARNESS_ENV_IMPORT_FAILURE_NO_CASE_ATTEMPT",
+  "date": "2026-09-22",
+  "repo_head": "e4a754760d0bdc8789fc39a809913f79d81da09c",
+  "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
+  "attempt_marker_written": true,
+  "first_case_started": false,
+  "per_case_failed_evidence_written": false,
+  "aggregate_result_written": false,
+  "failure_site": "load_historical_execution -> exec_module(run_real_staging.py)",
+  "exception": {
+    "type": "ModuleNotFoundError",
+    "message": "No module named 'trimesh'",
+    "missing_module": "trimesh"
+  },
+  "structural_reasoning": {
+    "before_reconstruction_adapter_construction": true,
+    "before_registry_construction": true,
+    "before_case_loop": true,
+    "before_any_recon_reconstruct_call": true,
+    "scientific_outcome_observed": false
+  },
+  "adjudication": {
+    "scientific_failure": false,
+    "case_failure": false,
+    "infrastructure_or_harness_failure": true,
+    "model_runtime_changed": false,
+    "model_checkpoint_changed": false,
+    "reconstruction_parameters_changed": false,
+    "input_cohort_changed": false,
+    "retry_of_explicit_failed_case": false
+  },
+  "next_gate": "M2-E0 harness interpreter/import qualification only",
+  "holdout100": "SEALED"
+}

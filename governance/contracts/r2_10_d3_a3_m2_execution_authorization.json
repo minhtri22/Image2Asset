@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M2-EXECUTION",
-  "status": "AUTHORIZED_RECONSTRUCTION_ONLY",
-  "authorized": true,
+  "status": "SUSPENDED_PRE_MODEL_HARNESS_ENV_FAILURE",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
   "authorization_basis": {
@@ -38,7 +38,7 @@
     "retry_after_explicit_failure_requires_separate_adjudication": true,
     "one_logical_attempt": true
   },
-  "reconstruction_authorized": true,
+  "reconstruction_authorized": false,
   "rendering_authorized": false,
   "scoring_authorized": false,
   "review_authorized": false,
@@ -47,5 +47,21 @@
   "holdout100": "SEALED",
   "success_verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
   "next_if_pass": "freeze reconstruction result/artifact hashes and run independent reconstruction evidence audit before any rendering authorization",
-  "next_if_fail": "preserve partial evidence, stop, adjudicate the exact failure; no parameter/model/runtime rescue and no automatic retry"
+  "next_if_fail": "preserve partial evidence, stop, adjudicate the exact failure; no parameter/model/runtime rescue and no automatic retry",
+  "execution_stop": {
+    "classification": "HARNESS_ENV_IMPORT_FAILURE_NO_CASE_ATTEMPT",
+    "repo_head": "e4a754760d0bdc8789fc39a809913f79d81da09c",
+    "attempt_marker_written": true,
+    "first_case_started": false,
+    "per_case_failed_evidence_written": false,
+    "aggregate_result_written": false,
+    "exception_type": "ModuleNotFoundError",
+    "exception_message": "No module named 'trimesh'",
+    "failure_site": "load_historical_execution before adapter construction and before case loop",
+    "scientific_failure": false,
+    "case_failure": false
+  },
+  "resume_status": "NOT_AUTHORIZED_PENDING_M2_E0",
+  "same_logical_attempt_preserved": true,
+  "next_action": "run M2-E0 harness interpreter/import qualification only"
 }

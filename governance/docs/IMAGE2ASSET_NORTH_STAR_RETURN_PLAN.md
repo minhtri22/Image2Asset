@@ -234,13 +234,17 @@ Phase-R execution checklist:
   - Exact100 input hashes, historical package/runtime hashes, TripoSR commit, checkpoint, Python/Torch/XPU identity and disk floor all matched.
   - No reconstruction occurred during preflight.
 - [ ] **A3.12 — Separate M2 exact historical TripoSR reconstruction execution**
-  - AUTHORIZED now: exact100 reconstruction only, sequential concurrency=1.
-  - Token: `R2.10-D3-A3-M2-E-5c89c79e`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m2_reconstruct.ps1`.
-  - Stop on first explicit failure; no automatic retry or parameter/model/runtime rescue.
-  - Hash-valid completed cases may resume within the same logical attempt.
-  - Rendering/Blender/scoring/review/D3-B/threshold/holdout remain CLOSED.
-  - After 100/100 PASS: freeze reconstruction evidence and run an independent evidence audit before any rendering authorization.
+  - First execution start stopped **before the first model invocation** with `ModuleNotFoundError: No module named 'trimesh'` while the ambient orchestration Python imported frozen `run_real_staging.py`.
+  - Classification: `HARNESS_ENV_IMPORT_FAILURE_NO_CASE_ATTEMPT`; not a scientific failure and not a case failure.
+  - Attempt marker exists; no `[001/100] RUN`, no per-case FAILED evidence, no aggregate reconstruction result.
+  - Original reconstruction authorization is SUSPENDED; reconstruction is currently CLOSED.
+- [ ] **A3.12-E0 — Harness interpreter/import qualification**
+  - AUTHORIZED now: import/dependency qualification only.
+  - Token: `R2.10-D3-A3-M2-E0-e4a75476`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m2_harness_env_qualification.ps1`.
+  - May verify the ambient `trimesh` gap and import the exact frozen historical staging module under the preserved worker Python.
+  - No adapter construction, registry execution, checkpoint inference, reconstruction, package install, runtime mutation, rendering/scoring/review/holdout.
+  - PASS may open only a bounded orchestration-interpreter repair + same-logical-attempt resume authorization; it does not itself authorize reconstruction.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -289,28 +293,25 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M2-EXECUTION` **exact historical TripoSR reconstruction only**.
+`R2.10-D3-A3-M2-E0` **harness interpreter/import qualification only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M2-E-5c89c79e`
+`R2.10-D3-A3-M2-E0-e4a75476`
 
-Execution is exact100, sequential (`concurrency=1`), timeout `1200 s/case`, using the frozen historical package/runtime/checkpoint and the exact verified M1 PNG set.
+The prior M2 reconstruction authorization is suspended because the orchestration runner stopped before adapter construction and before the first case attempt while importing the frozen historical staging module with an ambient Python lacking `trimesh`.
 
-Failure policy: stop on the first explicit FAILED case. Do not auto-retry an explicit failure; preserve evidence and adjudicate it first. Hash-valid prior SUCCESS cases may be resumed only under the same authorization/token and unchanged frozen bindings.
+Allowed: hash frozen historical files; verify the observed ambient dependency gap; probe the preserved worker Python; import the frozen historical staging module under that preserved worker Python; verify expected symbols and Python/Torch/XPU identity; write a qualification report.
 
 Not authorized:
 
-- model/checkpoint/runtime/parameter changes;
-- source/input substitution;
-- Blender processing;
-- neutral rendering;
-- DINO/XFeat/candidate scoring;
-- review/label access;
-- D3-B discrimination;
-- threshold/product-risk evaluation;
+- install/upgrade any Python package;
+- modify preserved runtime, checkpoint, model, parameters, input set, or M2 contract;
+- construct/run reconstruction adapter or invoke TripoSR;
+- create M2 case outputs;
+- Blender/rendering/scoring/review/D3-B/threshold work;
 - holdout access.
 
-After `D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100`, STOP. Reconstruction evidence must be independently audited before rendering can open.
+Only `D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS` may permit a later bounded launcher/interpreter repair and separate same-logical-attempt resume authorization.
 
 `holdout100 = SEALED`.
