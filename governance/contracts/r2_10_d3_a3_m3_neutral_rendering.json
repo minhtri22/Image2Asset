@@ -1,0 +1,61 @@
+{
+  "stage": "R2.10-D3-A3-M3",
+  "name": "Fresh100 exact historical neutral-render materialization",
+  "status": "FROZEN_PREFLIGHT_ONLY_RENDERING_CLOSED",
+  "date": "2026-09-22",
+  "purpose": "Materialize the exact canonical 26-view neutral render evidence for the exact100 independently audited M2 reconstruction artifacts, reusing the exact historical renderer semantics.",
+  "m2_input": {
+    "formal_close_path": "governance/docs/R2_10_D3_A3_M2_FORMAL_CLOSE.md",
+    "aggregate_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+    "integrity_audit_sha256": "9f4c0b28394645015b1c22c43a86bafa75d447b3d1153d8223d1238ae97ace67",
+    "artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
+    "artifact_inventory_local_path": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_artifact_inventory.json",
+    "artifact_root": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction",
+    "case_count": 100,
+    "substitutions_allowed": false
+  },
+  "renderer": {
+    "implementation": "research/archive/r2_4_b/blender/render_neutral_multiview.py",
+    "git_blob_sha": "0fb056cd1982769720e7a8f085e19f424858d2f5",
+    "blender_family": "5.2",
+    "blender_default_path": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+    "engine": "BLENDER_EEVEE",
+    "resolution": [
+      224,
+      224
+    ],
+    "image_format": "PNG",
+    "color_mode": "RGBA",
+    "color_depth": 8,
+    "background": "transparent RGBA",
+    "camera": "orthographic",
+    "ortho_scale": 1.35,
+    "material": "neutral white diffuse; Base Color 0.82/0.82/0.82/1; Roughness 0.9; Metallic 0",
+    "view_set": "all 26 non-zero directions in {-1,0,+1}^3",
+    "view_order": "nested x,y,z loops over (-1,0,1), excluding (0,0,0)",
+    "expected_views_per_case": 26,
+    "expected_png_count": 2600,
+    "geometry_normalization": "join mesh objects; apply rotation+scale; center bbox; scale max bbox span to 1.0",
+    "source_texture_material_ignored": true
+  },
+  "output": {
+    "root": "D:\\I2A\\r2_10_d3_a3_m3_neutral_renders",
+    "case_directories": 100,
+    "views_per_case": 26,
+    "png_count": 2600,
+    "output_root_must_be_empty_at_execution": true,
+    "run_start_marker_required": true,
+    "one_shot_execution": true,
+    "automatic_retry": false
+  },
+  "scientific_boundary": {
+    "preflight_authorized_only": true,
+    "rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "d3_b_authorized": false,
+    "threshold_selection_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "next_if_preflight_pass": "separate M3 rendering-only execution authorization under unchanged exact renderer/input bindings"
+}

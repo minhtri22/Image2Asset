@@ -1,0 +1,138 @@
+{
+  "stage": "R2.10-D3-A3-M2-INTEGRITY",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS",
+  "checks_passed": 11,
+  "checks_failed": 0,
+  "check_count": 11,
+  "checks": [
+    {
+      "name": "aggregate_result_sha256_exact",
+      "pass": true,
+      "detail": {
+        "expected": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+        "actual": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef"
+      }
+    },
+    {
+      "name": "aggregate_header_counts_and_bindings_exact",
+      "pass": true,
+      "detail": {
+        "stage": "R2.10-D3-A3-M2-EXECUTION",
+        "status": "COMPLETE",
+        "verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
+        "case_count_expected": 100,
+        "success_count": 100,
+        "failed_count": 0,
+        "preflight_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
+        "m2_contract_git_blob": "1a3c49749e6339629df3d892bbae1009f73ad19e",
+        "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e"
+      }
+    },
+    {
+      "name": "aggregate_downstream_boundaries_closed",
+      "pass": true,
+      "detail": {
+        "blender_processing_performed": false,
+        "rendering_performed": false,
+        "dino_scoring_performed": false,
+        "xfeat_scoring_performed": false,
+        "review_labels_accessed": false,
+        "gt_utility_metrics_accessed": false,
+        "threshold_selection_performed": false,
+        "holdout_accessed": false
+      }
+    },
+    {
+      "name": "same_logical_attempt_marker_exact",
+      "pass": true,
+      "detail": {
+        "marker_sha256": "298d2e974b90c3eff4284cf0386dc40665d91138e2906c7a6913f20dd9ed81b6",
+        "stage": "R2.10-D3-A3-M2-EXECUTION",
+        "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
+        "preflight_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
+        "m2_contract_git_blob": "1a3c49749e6339629df3d892bbae1009f73ad19e",
+        "input_case_count": 100,
+        "repo_head_at_first_start": "e4a754760d0bdc8789fc39a809913f79d81da09c",
+        "logical_attempt": 1
+      }
+    },
+    {
+      "name": "exact100_ordered_case_identity",
+      "pass": true,
+      "detail": {
+        "contract_count": 100,
+        "result_count": 100,
+        "same_order": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "aggregate_exact100_success_rows",
+      "pass": true,
+      "detail": {
+        "rows": 100,
+        "success_rows": 100,
+        "unique_case_ids": 100,
+        "valid_artifact_hash_rows": 100
+      }
+    },
+    {
+      "name": "exact100_case_directory_set",
+      "pass": true,
+      "detail": {
+        "expected_count": 100,
+        "actual_count": 100,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "exact100_case_evidence_success",
+      "pass": true,
+      "detail": {
+        "verified": 100,
+        "failure_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "name": "exact100_artifacts_rehashed",
+      "pass": true,
+      "detail": {
+        "verified": 100,
+        "inventory_count": 100
+      }
+    },
+    {
+      "name": "all_case_attempt_counts_equal_one",
+      "pass": true,
+      "detail": {
+        "count": 100,
+        "expected": 100
+      }
+    },
+    {
+      "name": "all_case_downstream_boundaries_closed",
+      "pass": true,
+      "detail": {
+        "count": 100,
+        "expected": 100
+      }
+    }
+  ],
+  "verified_cases": 100,
+  "aggregate_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+  "attempt_marker_sha256": "298d2e974b90c3eff4284cf0386dc40665d91138e2906c7a6913f20dd9ed81b6",
+  "artifact_inventory": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_artifact_inventory.json",
+  "artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
+  "visual_inspection_performed": false,
+  "model_inference_performed": false,
+  "reconstruction_performed": false,
+  "rendering_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}

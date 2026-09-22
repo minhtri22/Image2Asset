@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M2-INTEGRITY",
-  "status": "AUTHORIZED_RECONSTRUCTION_EVIDENCE_AUDIT_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_PASS",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M2I-e6c1905c",
   "purpose": "Independently verify exact100 reconstruction case evidence and artifact bytes against the frozen aggregate result before any rendering stage opens.",
@@ -50,11 +50,23 @@
     "holdout access"
   ],
   "success_verdict": "D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS",
-  "next_if_pass": "commit audit + exact100 reconstruction artifact inventory, formal-close M2, then open a separate rendering specification/zero-render preflight gate",
+  "next_if_pass": "M2 formal close; M3 neutral-render specification + zero-render preflight only",
   "reconstruction_authorized": false,
   "rendering_authorized": false,
   "scoring_authorized": false,
   "review_authorized": false,
   "d3_b_authorized": false,
-  "holdout100": "SEALED"
+  "holdout100": "SEALED",
+  "audit_result": {
+    "verdict": "D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS",
+    "workstation_audit_sha256": "9f4c0b28394645015b1c22c43a86bafa75d447b3d1153d8223d1238ae97ace67",
+    "repo_audit_path": "evidence/r2_10/d3/a3/m2_reconstruction_integrity_audit.json",
+    "repo_audit_git_blob_sha": "4a02932d6157b82de02873762aa2781d7599022c",
+    "checks_passed": 11,
+    "checks_failed": 0,
+    "verified_cases": 100,
+    "attempt_marker_sha256": "298d2e974b90c3eff4284cf0386dc40665d91138e2906c7a6913f20dd9ed81b6",
+    "artifact_inventory_local_path": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_artifact_inventory.json",
+    "artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684"
+  }
 }

@@ -1,0 +1,44 @@
+{
+  "stage": "R2.10-D3-A3-M3-P0",
+  "status": "AUTHORIZED_ZERO_RENDER_PREFLIGHT_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M3-P0-9f4c0b28",
+  "purpose": "Verify the exact100 M2 reconstruction corpus, exact historical neutral renderer and Blender 5.2 environment before any rendering.",
+  "scope": "Zero-render workstation preflight only.",
+  "bindings": {
+    "evidence/r2_10/d3/a3/m2_reconstruction_integrity_audit.json": "4a02932d6157b82de02873762aa2781d7599022c",
+    "governance/docs/R2_10_D3_A3_M2_FORMAL_CLOSE.md": "36723a360635a54340de496f5160bd508780388f",
+    "governance/contracts/r2_10_d3_a3_m2_output_freeze.json": "238188fd910cc50a9b9933ae72ec774f8886ec6d",
+    "governance/contracts/r2_10_d3_a3_m3_neutral_rendering.json": "8266efd3494dd71390d7402e4ff206e3e2186726",
+    "governance/docs/R2_10_D3_A3_M3_NEUTRAL_RENDER_SPEC.md": "62dba0837f25e324cd18151ce41f44e4e1c052a8",
+    "governance/contracts/r2_10_d3_a3_presentation.json": "3f5d11a81a88011f8de370360586a9f702e37f52",
+    "governance/contracts/r2_10_d3_a1_reviewer_evidence_bundle.json": "1a7b01808be8a33f026453145118404b70163a20",
+    "research/archive/r2_4_b/blender/render_neutral_multiview.py": "0fb056cd1982769720e7a8f085e19f424858d2f5",
+    "research/current/r2_10_d3_a3/src/preflight_d3_a3_m3_neutral_render.py": "54c5674712bfc2691afe1bbd785d5ae29e35460a",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m3_neutral_render_preflight.py": "8debe6a88dfa45c54a0ab63a0f20e809c9ddb12e"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m3_zero_render_preflight.ps1",
+  "launcher_git_blob_sha": "cf769a0d6ab2280329e59372001057e3f9ae16d8",
+  "expected_workstation": {
+    "m2_root": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction",
+    "m2_audit": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_integrity_audit.json",
+    "m2_inventory": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_artifact_inventory.json",
+    "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+    "planned_render_output_root": "D:\\I2A\\r2_10_d3_a3_m3_neutral_renders",
+    "preflight_out": "D:\\I2A\\r2_10_d3_a3_m3\\preflight_result.json"
+  },
+  "required_local_hashes": {
+    "m2_integrity_audit_sha256": "9f4c0b28394645015b1c22c43a86bafa75d447b3d1153d8223d1238ae97ace67",
+    "m2_artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
+    "m2_aggregate_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef"
+  },
+  "rendering_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "threshold_selection_authorized": false,
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_M3_ZERO_RENDER_PREFLIGHT_PASS",
+  "next_if_pass": "independent preflight adjudication and separate M3 one-shot rendering-only authorization; preflight PASS does not itself authorize rendering"
+}

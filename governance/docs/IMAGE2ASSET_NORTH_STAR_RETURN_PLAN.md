@@ -244,13 +244,22 @@ Phase-R execution checklist:
   - PASS: `D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS`, 4/4 checks.
   - Workstation evidence SHA-256: `0517ea19f6d01a4dfa62ebf9e39e7c5fee970648cd137732506d211de494b476`.
   - Bounded repair token: `R2.10-D3-A3-M2-E1-0517ea19`; repair scope remained orchestration-interpreter only.
-- [ ] **A3.13 — Independent M2 reconstruction evidence audit**
-  - AUTHORIZED now: byte/provenance audit only.
-  - Token: `R2.10-D3-A3-M2I-e6c1905c`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m2_reconstruction_evidence_audit.ps1`.
-  - Must independently verify the frozen aggregate result, same-logical-attempt marker, exact100 `M2_CASE.json` files, exact100 artifact hashes/bytes, attempt_count=1, frozen input/provenance bindings and closed downstream governance.
-  - No reconstruction rerun, geometry-quality inspection, rendering, scoring, review, D3-B, threshold work or holdout.
-  - Only PASS may formal-close M2 and open a separate rendering specification / zero-render preflight stage.
+- [x] **A3.13 — Independent M2 reconstruction evidence audit**
+  - PASS: `D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS`, 11/11 checks.
+  - Exact100 ordered identities, case directories, case evidence files and reconstruction artifacts independently verified.
+  - All 100 artifact bytes/hashes reverified; all case attempt counts = 1.
+  - Audit SHA-256: `9f4c0b28394645015b1c22c43a86bafa75d447b3d1153d8223d1238ae97ace67`.
+  - Attempt marker SHA-256: `298d2e974b90c3eff4284cf0386dc40665d91138e2906c7a6913f20dd9ed81b6`.
+  - Artifact inventory SHA-256: `e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684`.
+  - M2 formally closed PASS; reconstruction is CLOSED.
+- [ ] **A3.14 — M3 exact neutral-render specification + zero-render preflight**
+  - Exact historical renderer blob `0fb056cd1982769720e7a8f085e19f424858d2f5` is frozen.
+  - Exact renderer semantics: Blender 5.2 / EEVEE / 224×224 RGBA / orthographic / neutral material / 26 frozen non-zero directions.
+  - Expected materialization: 100 cases × 26 views = 2,600 PNGs.
+  - AUTHORIZED now: zero-render workstation preflight only.
+  - Token: `R2.10-D3-A3-M3-P0-9f4c0b28`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m3_zero_render_preflight.ps1`.
+  - Rendering remains CLOSED. A preflight PASS requires separate adjudication and separate one-shot rendering authorization.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -299,20 +308,25 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M2-INTEGRITY` **independent reconstruction byte/provenance evidence audit only**.
+`R2.10-D3-A3-M3-P0` **zero-render workstation preflight only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M2I-e6c1905c`
+`R2.10-D3-A3-M3-P0-9f4c0b28`
 
-Frozen aggregate result SHA-256:
+M2 is formally closed PASS. The preflight must verify the exact local M2 audit SHA, exact reconstruction artifact-inventory SHA, all 100 artifact bytes/hashes, exact historical renderer blob, Blender 5.2 identity, frozen 26-view set, disk floor and an empty planned render output root.
 
-`e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef`
+Not authorized:
 
-Allowed: read the exact aggregate result and attempt marker; read exact100 `M2_CASE.json` files; independently rehash exact100 reconstruction artifacts; verify case identity/order, input/provenance bindings, artifact containment, attempt counts and downstream governance; emit audit + artifact inventory JSON.
+- Blender rendering or any image materialization;
+- geometry-quality inspection or case-specific adaptation;
+- reconstruction rerun or artifact mutation;
+- DINO/XFeat/candidate scoring;
+- review or label access;
+- D3-B discrimination;
+- threshold/product-risk work;
+- holdout access.
 
-Not authorized: rerun reconstruction, mutate artifacts, inspect geometry for scientific quality, render, score, review, run D3-B, select thresholds, or access holdout.
-
-Only `D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS` may formal-close M2.
+A preflight PASS is necessary but not sufficient for rendering. A separate one-shot rendering authorization must be committed afterward.
 
 `holdout100 = SEALED`.

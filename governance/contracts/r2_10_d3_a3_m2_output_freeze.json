@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D3-A3-M2-OUTPUT-FREEZE",
-  "status": "FROZEN_PENDING_INDEPENDENT_RECONSTRUCTION_EVIDENCE_AUDIT",
+  "status": "FROZEN_VERIFIED_INDEPENDENT_RECONSTRUCTION_EVIDENCE_PASS",
   "date": "2026-09-22",
   "reconstruction_verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
   "reconstruction_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
@@ -16,7 +16,7 @@
   "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
   "same_logical_attempt": true,
   "bounded_interpreter_repair_token": "R2.10-D3-A3-M2-E1-0517ea19",
-  "independent_evidence_audit_required": true,
+  "independent_evidence_audit_required": false,
   "downstream": {
     "reconstruction_authorized": false,
     "rendering_authorized": false,
@@ -26,5 +26,15 @@
     "threshold_selection_authorized": false
   },
   "audit_authorization_token": "R2.10-D3-A3-M2I-e6c1905c",
-  "holdout100": "SEALED"
+  "holdout100": "SEALED",
+  "independent_evidence_audit": {
+    "verdict": "D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS",
+    "audit_sha256": "9f4c0b28394645015b1c22c43a86bafa75d447b3d1153d8223d1238ae97ace67",
+    "audit_repo_git_blob_sha": "4a02932d6157b82de02873762aa2781d7599022c",
+    "checks_passed": 11,
+    "checks_failed": 0,
+    "verified_cases": 100,
+    "attempt_marker_sha256": "298d2e974b90c3eff4284cf0386dc40665d91138e2906c7a6913f20dd9ed81b6",
+    "artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684"
+  }
 }
