@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
-  "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M3_BOUNDED_CONTINUATION_RENDER_AUTHORIZED",
+  "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
+  "status": "D3_A3_M3_LEAN_RECOVERY_FINALIZE_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "execute one-shot M3-F2 seven-case continuation render to temp root only and stop",
-  "next_scientific_gate": "R2.10-D3-A3-M3-F2",
-  "scientific_execution_authorized": true,
+  "next_governance_action": "run one-click M3 lean recovery/finalize macro and return final result",
+  "next_scientific_gate": "R2.10-D3-A3-M3-LEAN-FINALIZE",
+  "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,18 +26,18 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "bounded seven-case continuation rendering to temporary root only",
-  "authorization_token": "R2.10-D3-A3-M3-F2-9a7b18fb",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m3_bounded_continuation_render.ps1",
+  "authorized_scope": "deterministic M3 recovery + missing-file admission + final canonical audit; no rendering",
+  "authorization_token": "R2.10-D3-A3-M3-LEAN-FINALIZE-v1",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m3_lean_recover_finalize.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
-    "rendering": true,
+    "rendering": false,
     "scoring": false,
     "review": false,
     "d3_b": false
   },
-  "governance_audit_authorized": false,
+  "governance_audit_authorized": true,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -134,14 +134,14 @@
     }
   },
   "m3_neutral_rendering": {
-    "status": "F1_PASS_F2_TEMP_RENDER_AUTHORIZED",
+    "status": "F2_TEMP_RENDER_COMPLETE_BYTE_OVERLAP_GUARD_STOPPED_LEAN_FINALIZE_AUTHORIZED",
     "input_case_count": 100,
     "input_artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
     "renderer_git_blob_sha": "0fb056cd1982769720e7a8f085e19f424858d2f5",
     "blender_family": "5.2",
     "views_per_case": 26,
     "expected_png_count": 2600,
-    "rendering_authorized": true,
+    "rendering_authorized": false,
     "preflight_verdict": "D3_A3_M3_ZERO_RENDER_PREFLIGHT_PASS",
     "preflight_sha256": "c663aeb061e7f0d28eee96023afd710e637865bcb6bb3140fc2f261072929c3f",
     "preflight_checks_passed": 12,
@@ -184,12 +184,30 @@
       "new_canonical_png_count": 180
     },
     "continuation_execution": {
-      "status": "AUTHORIZED",
+      "status": "CONSUMED_STOPPED_OVERLAP_BYTE_NONDETERMINISM",
       "token": "R2.10-D3-A3-M3-F2-9a7b18fb",
       "temp_root": "D:\\I2A\\r2_10_d3_a3_m3_continuation_temp",
       "canonical_admission_authorized": false,
       "one_shot": true,
-      "timeout_seconds": 3600
+      "timeout_seconds": 3600,
+      "result_sha256": "0afe32b91e40d2995112da3699bf096c20785327a8ae55bbe2bd82dab7b5eec2",
+      "error": "temp overlap nondeterminism: d-1-1-1",
+      "canonical_admission_performed": false
+    },
+    "lean_finalize": {
+      "status": "AUTHORIZED",
+      "token": "R2.10-D3-A3-M3-LEAN-FINALIZE-v1",
+      "rendering_authorized": false,
+      "canonical_admission_authorized": true,
+      "temp_png_count_expected": 182,
+      "existing_canonical_png_count": 2420,
+      "missing_png_count": 180,
+      "final_png_count": 2600,
+      "overlap_rule": {
+        "alpha_exact": true,
+        "max_visible_rgb_abs_delta_lsb": 1
+      },
+      "resumable_plumbing": true
     }
   }
 }

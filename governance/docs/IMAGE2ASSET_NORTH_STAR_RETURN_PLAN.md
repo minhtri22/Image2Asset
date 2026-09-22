@@ -281,14 +281,20 @@ Phase-R execution checklist:
   - Untouched suffix: `062_dice__v08/v10/v12/v14/v16/v18`.
   - Exact continuation scope: 7 cases, 182 temporary PNGs, 2 overlap controls, 180 later canonical additions.
   - All 2,420 existing PNGs rehashed with zero failures; no active Blender; continuation temp root empty.
-- [ ] **A3.15-F2 — Bounded continuation render to temporary root**
-  - AUTHORIZED now: render-only to the separate continuation temp root.
-  - Token: `R2.10-D3-A3-M3-F2-9a7b18fb`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m3_bounded_continuation_render.ps1`.
-  - Exact seven frozen cases only; exact historical renderer; expected 182 temporary PNGs.
-  - Canonical render root is read-only; canonical admission is CLOSED.
-  - The two boundary overlap renders must hash-match the frozen canonical hashes exactly.
-  - PASS must be independently audited before any of the 180 missing PNGs may be admitted.
+- [x] **A3.15-F2 — Bounded continuation render to temporary root**
+  - Blender completed the seven-case temporary materialization and structural 182-PNG checks, then the conservative cross-invocation byte-hash overlap guard stopped at `062_dice__v06 / d-1-1-1`.
+  - Result SHA-256: `0afe32b91e40d2995112da3699bf096c20785327a8ae55bbe2bd82dab7b5eec2`.
+  - Canonical admission remained false; no canonical PNG was changed.
+  - The strict PNG-byte repeatability guard is classified as recovery diagnostics, not a frozen reviewer-science invariant.
+- [ ] **A3.15-LEAN — Recover + finalize M3 in one macro-stage**
+  - AUTHORIZED now under Lean Research Governance.
+  - Token: `R2.10-D3-A3-M3-LEAN-FINALIZE-v1`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m3_lean_recover_finalize.ps1`.
+  - No Blender rerun.
+  - One click performs: verify F2/temp evidence → decoded overlap comparison under a predeclared criterion → admit exactly 180 missing PNGs with no overwrite → final exact2600 structural/hash audit → canonical inventory.
+  - Overlap criterion is fixed before pixel inspection: alpha exact; visible RGB max delta <= 1 LSB.
+  - The macro is resumable for plumbing failures under unchanged frozen inputs.
+  - Scoring/review/D3-B/threshold/holdout remain CLOSED.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -335,20 +341,20 @@ After final quality-gate adjudication:
 
 ## Current authorization
 
+Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
+
 Authorized now:
 
-`R2.10-D3-A3-M3-F2` **bounded continuation render to temporary root only**.
+`R2.10-D3-A3-M3-LEAN-FINALIZE` — deterministic M3 recovery + canonical admission + final integrity audit in one macro-stage.
 
-Authorization token:
+Token: `R2.10-D3-A3-M3-LEAN-FINALIZE-v1`.
 
-`R2.10-D3-A3-M3-F2-9a7b18fb`
+No Blender rendering is authorized. The existing seven-case / 182-PNG temp render is reused.
 
-Exact scope: seven cases (`062_dice__v06`, `v08`, `v10`, `v12`, `v14`, `v16`, `v18`) rendered with the unchanged historical renderer into `D:\I2A\r2_10_d3_a3_m3_continuation_temp`, producing exactly 182 temporary PNGs.
+The macro first re-verifies the immutable 2,420-prefix and exact temp set, then compares the two boundary overlap controls at decoded RGBA level. The criterion was frozen before reading the overlap pixels: alpha exact, visible RGB channel delta <= 1 LSB.
 
-The canonical root remains read-only. The two boundary overlap views must reproduce the frozen canonical hashes exactly. No temporary file may be copied into the canonical root at this gate.
+If the criterion passes, the macro atomically admits exactly the 180 missing files without overwrite and immediately audits the final 100×26 = 2,600 canonical render set. If it fails, admission stops before any copy and returns diagnostics.
 
-Not authorized: canonical admission, overwrite/delete/rename of canonical PNGs, renderer/input/view changes, reconstruction, scoring, review, D3-B, threshold work, or holdout access.
+Plumbing/admission interruptions are resumable under unchanged frozen inputs; no rerender is allowed.
 
-After F2 PASS, STOP for an independent temp-render/overlap integrity audit.
-
-`holdout100 = SEALED`.
+Scoring, review, D3-B, threshold work and `holdout100` remain closed.

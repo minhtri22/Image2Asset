@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M3-F2",
-  "status": "AUTHORIZED_BOUNDED_CONTINUATION_RENDER_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_STOPPED_OVERLAP_BYTE_NONDETERMINISM",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M3-F2-9a7b18fb",
   "purpose": "Render the exact seven continuation cases into a separate temporary root using the unchanged historical neutral renderer, while keeping the canonical render root read-only.",
@@ -63,7 +63,7 @@
     "threshold selection",
     "holdout access"
   ],
-  "rendering_authorized": true,
+  "rendering_authorized": false,
   "canonical_admission_authorized": false,
   "scoring_authorized": false,
   "review_authorized": false,
@@ -72,5 +72,15 @@
   "holdout100": "SEALED",
   "success_verdict": "D3_A3_M3_BOUNDED_CONTINUATION_RENDER_PASS",
   "failure_rule": "Any started F2 execution consumes this one-shot authorization; preserve temp/canonical/meta roots and adjudicate before retry.",
-  "next_if_pass": "freeze F2 temp-render result and run an independent temp-render + overlap integrity audit before any canonical admission"
+  "next_if_pass": "freeze F2 temp-render result and run an independent temp-render + overlap integrity audit before any canonical admission",
+  "execution_result": {
+    "verdict": "D3_A3_M3_BOUNDED_CONTINUATION_RENDER_STOPPED",
+    "workstation_result_sha256": "0afe32b91e40d2995112da3699bf096c20785327a8ae55bbe2bd82dab7b5eec2",
+    "error_type": "RuntimeError",
+    "error": "temp overlap nondeterminism: d-1-1-1",
+    "elapsed_s": 632.2740240097046,
+    "canonical_admission_performed": false,
+    "temp_render_completed_before_overlap_guard": true
+  },
+  "next_action": "lean M3 recovery/finalize macro; no Blender rerun"
 }

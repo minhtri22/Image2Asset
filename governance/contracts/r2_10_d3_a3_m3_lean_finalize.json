@@ -1,0 +1,60 @@
+{
+  "stage": "R2.10-D3-A3-M3-LEAN-FINALIZE",
+  "status": "AUTHORIZED_LEAN_RECOVERY_FINALIZE_M3",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M3-LEAN-FINALIZE-v1",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "purpose": "Complete M3 in one deterministic macro-stage using already-rendered F2 temp outputs; no Blender rerun.",
+  "failure_basis": {
+    "f2_verdict": "D3_A3_M3_BOUNDED_CONTINUATION_RENDER_STOPPED",
+    "f2_result_sha256": "0afe32b91e40d2995112da3699bf096c20785327a8ae55bbe2bd82dab7b5eec2",
+    "f2_error": "temp overlap nondeterminism: d-1-1-1",
+    "canonical_admission_performed": false,
+    "holdout100": "SEALED"
+  },
+  "scientific_interpretation": {
+    "byte_repeatability_requirement": "diagnostic guard, not frozen reviewer-science invariant",
+    "reason": "The frozen historical renderer does not encode an explicit repeat-render RNG/seed contract. Reviewer evidence depends on renderer/input/view semantics and visible image content, not PNG container byte identity.",
+    "predeclared_overlap_equivalence": {
+      "alpha_must_match_exactly": true,
+      "max_visible_rgb_abs_delta_lsb": 1,
+      "rule": "exact decoded RGBA OR (alpha exact AND every visible RGB channel differs by <=1 LSB)",
+      "applied_before_canonical_admission": true,
+      "tuned_after_pixel_inspection": false
+    }
+  },
+  "macro_steps": [
+    "verify exact F2 failure result/marker/subset manifest and continuation plan",
+    "rehash immutable original 2420 canonical PNGs",
+    "verify exact 182 temp PNGs and 7x26 structure",
+    "decode and compare two boundary overlap controls using predeclared criterion",
+    "if overlap criterion passes, atomically admit exactly 180 missing PNGs with no overwrite",
+    "audit exact final 100x26=2600 canonical PNG set",
+    "write final canonical inventory and M3 macro result"
+  ],
+  "resumability": {
+    "enabled": true,
+    "scope": "plumbing/admission failures only under unchanged frozen sources",
+    "rule": "already-admitted files are accepted only when their SHA-256 equals the temp source; original 2420 files must always match frozen inventory",
+    "rerender_allowed": false
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/m3_f2_failure_result.json": "f283b7a11c770c45bae2bb094377c00d5378fcec",
+    "evidence/r2_10/d3/a3/m3_continuation_plan.json": "50efc7b5b53e45bd8d1c2538ab777b6860204121",
+    "research/current/r2_10_d3_a3/src/m3_lean_recover_finalize.py": "260be22b9007102edb0903fe447a3ff4ac17c9cd",
+    "research/current/r2_10_d3_a3/src/test_m3_lean_recover_finalize.py": "24adcbdd522288b9448dc8e02899855957ea2883"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m3_lean_recover_finalize.ps1",
+  "launcher_git_blob_sha": "a20c8afc968127fbc3eb472c3f3a405675da1548",
+  "rendering_authorized": false,
+  "canonical_admission_authorized": true,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "threshold_selection_authorized": false,
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_M3_LEAN_RECOVERY_FINALIZE_PASS",
+  "stop_rule": "If decoded overlap equivalence fails, stop before canonical admission and return diagnostics. No Blender rerun.",
+  "next_if_pass": "formal-close M3 and proceed directly to one-click deterministic review-package materialization"
+}

@@ -1,0 +1,19 @@
+{
+  "stage": "R2.10-D3-A3-M3-F2",
+  "status": "FAILED",
+  "verdict": "D3_A3_M3_BOUNDED_CONTINUATION_RENDER_STOPPED",
+  "authorization_token": "R2.10-D3-A3-M3-F2-9a7b18fb",
+  "continuation_plan_sha256": "9a7b18fb15edd0a271876c14146d4beeff202d647781f7cc2a02767fd1049d66",
+  "error_type": "RuntimeError",
+  "error": "temp overlap nondeterminism: d-1-1-1",
+  "traceback": "Traceback (most recent call last):\n  File \"D:\\WORK\\RESEARCH\\7.Image2Asset\\Image2Asset\\research\\current\\r2_10_d3_a3\\src\\run_d3_a3_m3_bounded_continuation.py\", line 200, in main\n    require(temp_row[\"png_sha256\"]==meta[\"sha256\"],f\"temp overlap nondeterminism: {vid}\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\WORK\\RESEARCH\\7.Image2Asset\\Image2Asset\\research\\current\\r2_10_d3_a3\\src\\run_d3_a3_m3_bounded_continuation.py\", line 31, in require\n    raise RuntimeError(msg)\nRuntimeError: temp overlap nondeterminism: d-1-1-1\n",
+  "elapsed_s": 632.2740240097046,
+  "retry_authorized": false,
+  "canonical_admission_performed": false,
+  "governance": {
+    "scoring_performed": false,
+    "review_performed": false,
+    "holdout_accessed": false
+  },
+  "holdout100": "SEALED"
+}
