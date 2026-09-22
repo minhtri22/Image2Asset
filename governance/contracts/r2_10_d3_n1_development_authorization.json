@@ -1,0 +1,89 @@
+{
+  "stage": "R2.10-D3-N1-DEVELOPMENT",
+  "status": "AUTHORIZED_DEVELOPMENT_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "purpose": "Implement exactly the QA-passed D3-N1 design on spent D3-A2/D3-A3 evidence, with an unlabeled feasibility pilot, frozen development materialization, then spent-label mechanism-survival evaluation.",
+  "scientific_basis": {
+    "d3b_failure_decomposition_sha256": "ea3336b702033a00572fe769e089f95d776e9784696ee8b7e2bfbf158f6f8604",
+    "mechanism": "cross-object calibration/object-difficulty confound with surviving within-object ordering"
+  },
+  "development_scope": {
+    "cohorts": [
+      "D3-A2 spent exact100",
+      "D3-A3 spent exact100"
+    ],
+    "expected_cases": 200,
+    "confirmatory": false,
+    "same_cohort_rescue": false
+  },
+  "implementation": {
+    "irca": "exact six positive + six deterministic source-derived negative controls; source-relative H/L calibration",
+    "scpc": "source-conditioned alpha-mask IoU x tolerant-boundary-F1 geometric mean, max over exact26 views",
+    "prototype": "Q_dev=min(F,G)",
+    "alternate_search": false
+  },
+  "pilot": {
+    "case_count": 20,
+    "object_ids": [
+      "022_windex_bottle",
+      "030_fork"
+    ],
+    "labels_accessed": false,
+    "full_runtime_estimate_hours_max": 3,
+    "host_rss_gib_max": 24,
+    "xpu_allocated_gib_max_if_available": 12,
+    "repeat_abs_tolerance": 0.000001
+  },
+  "ordering": [
+    "run static implementation tests",
+    "verify all frozen raw/source/render/model inputs",
+    "run unlabeled 20-case feasibility pilot",
+    "materialize/checkpoint all 200 spent cases without labels/mappings",
+    "freeze development score plane",
+    "only then read spent labels/private mappings",
+    "evaluate CAL-SURVIVE then GEO-SURVIVE then ARCH-SURVIVE",
+    "return MECHANISM_SURVIVED or MECHANISM_FALSIFIED"
+  ],
+  "bindings": {
+    "governance/docs/R2_10_D3_N1_BOUNDED_DESIGN.md": "7bac67a960fb9f1f090c3bae5f7dd61903f81510",
+    "governance/contracts/r2_10_d3_n1_design_lock.json": "229f414f4719532a777eda28f2c1732560072e7f",
+    "governance/docs/R2_10_D3_N1_BOUNDED_DESIGN_QA.md": "d7573d93c3864a0dcb5589397d8a7ea6110e8553",
+    "research/current/r2_10_d3_a3/src/run_d3_n1_development.py": "3fc1659d7966552b77a8a7318d7c9f35cf492016",
+    "research/current/r2_10_d3_a3/src/test_d3_n1_development.py": "48d54e452499e353a757c3244aee7fc3cc188697",
+    "research/archive/r2_4_b/scripts/po_dino_lib.py": "f33e781faae20c51a1735ae1d7a116caac626b5c",
+    "research/archive/r2_10_d2/xfeat_fresh_adapter.py": "7b7468f2ca03aa1cd333907d73887c76533cfc5e",
+    "evidence/r2_10_d3_a2_assistant_review_diagnostic.csv": "627e1547530e254c6519c3e553ab9c77a1a5347c",
+    "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv": "1a6d7fa06c5e48e4ae3301a27b696feae6d6a833",
+    "research/archive/r2_4_b/scripts/dino_source.py": "81dcaeb26e00168ee4b8eb483672b81b221fdb95",
+    "governance/docs/R2_10_D3_N1_DEVELOPMENT_IMPLEMENTATION_QA.md": "4799d354f44ed95f04ddef45828a8eb1151f5858"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/d3_n1_development.ps1",
+  "launcher_git_blob_sha": "4644c25d2bb77c4ada7d68f8d717078f489abbfa",
+  "development_implementation_authorized": true,
+  "development_label_analysis_authorized": true,
+  "candidate_freeze_authorized": false,
+  "fresh_validation_authorized": false,
+  "fresh_acquisition_authorized": false,
+  "threshold_selection_authorized": false,
+  "product_risk_authorized": false,
+  "holdout_access_authorized": false,
+  "holdout100": "SEALED",
+  "success_outputs": [
+    "D3_N1_DEVELOPMENT_COMPLETE",
+    "MECHANISM_SURVIVED or MECHANISM_FALSIFIED"
+  ],
+  "next_if_survived": "freeze exactly one candidate IRCA-DINO-XFEAT-SCPC-v1, then audit/acquire a genuinely fresh non-holdout cohort",
+  "next_if_falsified": "return to a new theory/specification phase; do not search alternate controls/geometry/fusion on this spent development plane",
+  "frozen_render_evidence": {
+    "d3a2_render_result_sha256": "02392f655c562197374805b8a14d49a283b5ecfdc118bda78e332b19430d1d62",
+    "d3a3_render_inventory_sha256": "8c1b446956a25f84ef6025136915b0ca9189024c29b0af9becb257daeae1f33f",
+    "policy": "all 5200 render PNG hashes are reverified before model load/checkpoint reuse"
+  },
+  "pre_execution_qa": {
+    "verdict": "D3_N1_DEVELOPMENT_IMPLEMENTATION_QA_PASS",
+    "open_findings": 0,
+    "git_blob_sha": "4799d354f44ed95f04ddef45828a8eb1151f5858"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_N1_SPECIFICATION_ONLY_NEXT_CANDIDATE_REFRAME",
+  "status": "D3_N1_DEVELOPMENT_AUTHORIZED_AFTER_DESIGN_AND_IMPLEMENTATION_QA",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "complete bounded D3-N1 design: exact instance-calibration transform + geometry consistency metric + falsification + fresh non-holdout validation plan",
-  "next_scientific_gate": "R2.10-D3-N1",
-  "scientific_execution_authorized": false,
+  "next_governance_action": "run the one-click D3-N1 development-only macro on spent D3-A2/D3-A3 and return d3_n1_development_result.json",
+  "next_scientific_gate": "R2.10-D3-N1-DEVELOPMENT",
+  "scientific_execution_authorized": true,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,14 +26,14 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "specification/theory reframe only; no new candidate execution",
+  "authorized_scope": "D3-N1 development-only IRCA+SCPC on spent D3-A2/D3-A3; no candidate freeze/fresh/threshold/risk/holdout",
   "authorization_token": null,
-  "active_launcher": null,
+  "active_launcher": "ops/windows/r2_10_d3_a3/d3_n1_development.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
     "rendering": false,
-    "scoring": false,
+    "scoring": true,
     "review": false,
     "d3_b": false
   },
@@ -302,11 +302,30 @@
     "same_cohort_rescue_authorized": false
   },
   "d3_n1": {
-    "status": "SPECIFICATION_ONLY",
-    "document": "governance/docs/R2_10_D3_N1_NEXT_CANDIDATE_REFRAME.md",
-    "contract": "governance/contracts/r2_10_d3_n1_reframe.json",
-    "implementation_authorized": false,
+    "status": "DEVELOPMENT_AUTHORIZED",
+    "design_document": "governance/docs/R2_10_D3_N1_BOUNDED_DESIGN.md",
+    "design_document_git_blob_sha": "7bac67a960fb9f1f090c3bae5f7dd61903f81510",
+    "design_lock_git_blob_sha": "229f414f4719532a777eda28f2c1732560072e7f",
+    "design_qa": {
+      "verdict": "D3_N1_BOUNDED_DESIGN_QA_PASS",
+      "checks_passed": 30,
+      "checks_failed": 0,
+      "open_findings": 0
+    },
+    "implementation_qa": {
+      "verdict": "D3_N1_DEVELOPMENT_IMPLEMENTATION_QA_PASS",
+      "checks_passed": 35,
+      "checks_failed": 0,
+      "open_findings": 0,
+      "git_blob_sha": "4799d354f44ed95f04ddef45828a8eb1151f5858"
+    },
+    "development_authorization_git_blob_sha": "12ca66f8d07896f4101f519dd0c2763207c94ea5",
+    "launcher": "ops/windows/r2_10_d3_a3/d3_n1_development.ps1",
+    "spent_case_count": 200,
+    "implementation_authorized": true,
+    "candidate_freeze_authorized": false,
     "fresh_validation_authorized": false,
+    "fresh_acquisition_authorized": false,
     "threshold_authorized": false,
     "product_risk_authorized": false,
     "holdout_authorized": false

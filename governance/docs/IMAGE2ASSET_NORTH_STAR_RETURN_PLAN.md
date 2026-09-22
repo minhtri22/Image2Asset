@@ -339,13 +339,26 @@ Fresh labels are frozen and integrity-checked. The historical D2-E joint-score p
   - Mechanism reframe: useful local ordering survives, but absolute score level is strongly object/difficulty dependent and not globally calibrated.
   - Reverse-orientation diagnostic is not a rescue because within-object orientation is already positive.
   - Failure decomposition formally closed.
-- [ ] **D3-N1 — Next-candidate theory reframe**
-  - SPECIFICATION ONLY; no candidate execution yet.
-  - Working design: label-free instance-conditioned calibration + a separate geometry/multi-view self-consistency axis.
-  - Do not use object ID/class-specific historical means.
-  - Development may use only spent/non-holdout evidence.
-  - Freeze exactly one new candidate before any fresh validation.
-  - Fresh validation must use a new non-holdout cohort; `holdout100` cannot be used to solve cohort scarcity.
+- [x] **D3-N1.1 — Bounded next-candidate design + zero-science QA**
+  - Design/lock frozen; design QA `D3_N1_BOUNDED_DESIGN_QA_PASS` (30/30, open findings 0).
+  - IRCA: six fixed positive + six deterministic source-derived negative controls; `C=(S-L)/(H-L)`; `F=min(C_DINO,C_XFEAT)`.
+  - SCPC: source alpha vs exact26 render alpha masks; IoU + tolerant boundary F1; `G=max sqrt(IoU*BF1)`.
+  - Single prototype only: `Q_dev=min(F,G)`; CAL/GEO/ARCH falsification gates frozen.
+  - Cost model and exact20 unlabeled feasibility pilot frozen.
+- [x] **D3-N1.2 — Development implementation + pre-execution QA**
+  - Implementation QA `D3_N1_DEVELOPMENT_IMPLEMENTATION_QA_PASS` (35/35, open findings 0).
+  - Rehash all 5,200 spent render PNGs before model load/checkpoint reuse.
+  - Pilot exact objects `022_windex_bottle` + `030_fork`; development plane freezes before spent labels/mappings are read.
+- [ ] **D3-N1.3 — Development-only execution**
+  - AUTHORIZED: `governance/contracts/r2_10_d3_n1_development_authorization.json`.
+  - Launcher: `ops/windows/r2_10_d3_a3/d3_n1_development.ps1`.
+  - static tests → unlabeled pilot → 200-case IRCA+SCPC → score freeze → CAL/GEO/ARCH.
+  - If any gate fails: mechanism falsified; no alternate search on this spent plane.
+  - If all pass: only `candidate_freeze_eligible=true`; macro does not freeze candidate.
+- [ ] **D3-N1.4 — Candidate freeze + fresh non-holdout confirmation**
+  - CLOSED until all survival gates PASS.
+  - Then freeze exactly one `IRCA-DINO-XFEAT-SCPC-v1` and acquire/audit a genuinely fresh non-holdout cohort.
+  - D3-A3 cannot confirm it; `holdout100` cannot solve cohort scarcity.
 
 ### R2.10-D3-C — Operating point / product-risk qualification
 
@@ -380,14 +393,14 @@ After final quality-gate adjudication:
 
 Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
 
-D3-B confirmatory candidate remains formally closed `DISCRIMINATION_NOT_SUPPORTED`. The exploratory failure decomposition is also complete.
+D3-B remains formally closed `DISCRIMINATION_NOT_SUPPORTED`; D3-C remains blocked.
 
-Current scientific state: **D3-N1 specification/theory reframe only**.
+D3-N1 bounded design and implementation QA are complete. Authorized now: `R2.10-D3-N1-DEVELOPMENT` — one development-only macro on spent D3-A2 + D3-A3.
 
-The decomposition shows a Simpson-like calibration pattern: substantial same-object utility ordering survives, but cross-object score levels are strongly object/difficulty dependent and dominate the global failure.
+It runs exact IRCA + SCPC, starts with the unlabeled 20-case feasibility pilot, materializes/checkpoints 200 spent cases, freezes the development score plane, and only then reads spent labels/mappings for CAL/GEO/ARCH survival gates.
 
-No new candidate implementation is authorized yet. The next design must define exactly one label-free instance-calibration mechanism and one geometry/multi-view consistency signal, plus falsification and fresh-validation rules.
+No candidate freeze, fresh acquisition/validation, threshold selection, product-risk work or holdout access is authorized.
 
-D3-C remains blocked. No threshold/product-risk work is open.
+If all gates survive, the next boundary freezes exactly one `IRCA-DINO-XFEAT-SCPC-v1` candidate before a genuinely fresh non-holdout confirmation cohort. If falsified, return to theory without alternate search on the spent plane.
 
 `holdout100 = SEALED`.

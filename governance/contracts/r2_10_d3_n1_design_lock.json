@@ -1,0 +1,211 @@
+{
+  "stage": "R2.10-D3-N1-DESIGN",
+  "status": "DESIGN_LOCKED_QA_REQUIRED_IMPLEMENTATION_CLOSED",
+  "date": "2026-09-22",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "scientific_question": "Can label-free source-conditioned calibration remove object/difficulty-dependent score baselines and can a separate geometry-sensitive projection signal add non-redundant utility evidence?",
+  "basis": {
+    "d3b_failure_decomposition_sha256": "ea3336b702033a00572fe769e089f95d776e9784696ee8b7e2bfbf158f6f8604",
+    "mechanism": "cross-object calibration/object-difficulty confound with surviving within-object ordering",
+    "d3a3_joint_all": 0.36749399519615694,
+    "d3a3_joint_same_object": 0.7441860465116279,
+    "d3a3_joint_cross_object": 0.33963886500429924
+  },
+  "development_evidence": {
+    "allowed": [
+      "spent D3-A2 exact100",
+      "spent D3-A3 exact100"
+    ],
+    "expected_case_count": 200,
+    "confirmatory_claims_allowed": false,
+    "object_id_as_candidate_input": false,
+    "holdout100": "SEALED"
+  },
+  "irca": {
+    "name": "Instance-Relative Control Anchoring",
+    "raw_case_score": "existing frozen max-over-26 raw specialist score",
+    "models": [
+      "frozen DINO",
+      "frozen XFeat"
+    ],
+    "control_domain": "after each specialist historical canonical crop",
+    "positive_controls": [
+      {
+        "id": "ROT_M5",
+        "kind": "rotation_deg",
+        "value": -5
+      },
+      {
+        "id": "ROT_P5",
+        "kind": "rotation_deg",
+        "value": 5
+      },
+      {
+        "id": "SHEARX_M005",
+        "kind": "horizontal_shear",
+        "value": -0.05
+      },
+      {
+        "id": "SHEARX_P005",
+        "kind": "horizontal_shear",
+        "value": 0.05
+      },
+      {
+        "id": "SCALE_095",
+        "kind": "isotropic_scale",
+        "value": 0.95
+      },
+      {
+        "id": "SCALE_105",
+        "kind": "isotropic_scale",
+        "value": 1.05
+      }
+    ],
+    "positive_rendering": {
+      "center": "image center",
+      "fixed_canvas": true,
+      "rgb_interpolation": "bicubic",
+      "mask_interpolation": "nearest",
+      "rgb_fill": 128,
+      "mask_fill": 0
+    },
+    "negative_controls": {
+      "count": 6,
+      "foreground_mask_preserved": true,
+      "foreground_rgb_histogram_preserved": true,
+      "local_structure_destroyed_by": "deterministic affine permutation over row-major foreground pixel list",
+      "digest": "SHA256(lowercase ASCII source_png_sha256 + '|IRCA_NEG|' + decimal(j))",
+      "a_rule": "a0=1+uint64_be(digest[0:8]) mod max(1,N-1); choose first a in cyclic 1..N-1 with gcd(a,N)=1",
+      "b_rule": "b=uint64_be(digest[8:16]) mod N",
+      "permutation": "destination foreground index i receives source index (a*i+b) mod N",
+      "invalid_if": "N<2",
+      "foreground_pixel_rule": "canonical specialist mask >= 0.5"
+    },
+    "anchors": {
+      "H": "median of six positive-control pair scores",
+      "L": "maximum of six negative-control pair scores",
+      "valid_if": "H-L > 1e-6"
+    },
+    "transform": "C_k=clip((S_k-L_k)/(H_k-L_k),0,1)",
+    "fidelity": "F=min(C_DINO,C_XFEAT)",
+    "invalid_rule": "F invalid if either specialist calibration is invalid",
+    "ecdf_used": false,
+    "labels_used": false,
+    "object_identity_used": false
+  },
+  "scpc": {
+    "name": "Source-Conditioned Projection Consistency",
+    "learned_model": false,
+    "inputs": [
+      "source M1 alpha mask",
+      "26 frozen neutral-render alpha masks"
+    ],
+    "canonicalization": [
+      "alpha>0 foreground",
+      "tight foreground bbox",
+      "expand 10% of max bbox dimension each side clipped to image",
+      "crop",
+      "center on square zero background",
+      "resize 224x224 nearest-neighbor",
+      "binarize"
+    ],
+    "boundary_definition": "foreground pixel with any 8-neighbor background/outside",
+    "tolerance": "Chebyshev radius 2 pixels at 224x224 (5x5 neighborhood)",
+    "region_metric": "IoU",
+    "boundary_metric": "BF1 from tolerant boundary precision/recall",
+    "per_view": "G_v=sqrt(IoU_v*BF1_v)",
+    "case_score": "G=max over frozen 26 views of G_v",
+    "empty_mask": "invalid",
+    "labels_used": false,
+    "gt_used": false,
+    "rgb_used": false
+  },
+  "development_prototype": {
+    "id": "D3-N1-P0",
+    "formula": "Q_dev=min(F,G)",
+    "invalid_rule": "invalid if F or G invalid",
+    "alternate_fusion_search": false,
+    "fitted_weights": false,
+    "orientation_flip": false
+  },
+  "metric_definitions": {
+    "utility_order": [
+      "reject",
+      "borderline",
+      "accept"
+    ],
+    "ordinal_concordance": "utility-different pairs only; score tie contributes 0.5",
+    "spearman": "average ranks for ties followed by Pearson correlation of ranks; rows invalid on either axis excluded"
+  },
+  "survival_gates": {
+    "calibration": [
+      "DINO valid anchors >=95% pooled spent cases",
+      "XFeat valid anchors >=95% pooled spent cases",
+      "cross_object_concordance(F)>=0.50",
+      "cross_object_concordance(F)-cross_object_concordance(raw_joint)>=0.10",
+      "same_object_concordance(F)>=same_object_concordance(raw_joint)-0.05"
+    ],
+    "geometry": [
+      "G valid >=99% pooled spent cases",
+      "all_pair_concordance(G)>0.50",
+      "AUC(nonreject vs reject,G)>0.55",
+      "|Spearman(F,G)|<0.90"
+    ],
+    "architecture": [
+      "all_pair_concordance(Q_dev)>0.50",
+      "all_pair_concordance(Q_dev)-all_pair_concordance(raw_joint)>=0.10",
+      "cross_object_concordance(Q_dev)>0.50",
+      "same_object_concordance(Q_dev)>=same_object_concordance(raw_joint)-0.05",
+      "leave-one-object-out concordance>0.50 in >=80% valid folds"
+    ],
+    "stop_if_any_gate_fails": true,
+    "no_same_program_search_after_fail": [
+      "alternate controls",
+      "alternate geometry metric",
+      "fusion weights",
+      "orientation flip",
+      "object-specific threshold"
+    ]
+  },
+  "cost_model": {
+    "pooled_spent_cases": 200,
+    "controls_per_case_per_specialist": 12,
+    "additional_control_encodes_per_specialist": 2400,
+    "relative_render_side_inference_count": "12/26 ~= 46.2% of one 26-view pass before source-feature reuse",
+    "scpc_mask_comparisons": 5200,
+    "control_images_persisted": false,
+    "network_required": false,
+    "new_model_weights": false
+  },
+  "feasibility_pilot": {
+    "cases": 20,
+    "identities": [
+      "022_windex_bottle",
+      "030_fork"
+    ],
+    "selection_basis": "lowest two spent D3-A2 object IDs",
+    "labels_read": false,
+    "repeated_determinism_cases": 2,
+    "score_abs_tolerance": 0.000001,
+    "full_200_runtime_estimate_hours_max": 3,
+    "host_rss_gib_max": 24,
+    "xpu_allocated_gib_max_if_available": 12,
+    "telemetry_unavailable_is_failure": false
+  },
+  "promotion": {
+    "candidate_name_if_all_survive": "IRCA-DINO-XFEAT-SCPC-v1",
+    "freeze_count": 1,
+    "fresh_confirmation_required": true,
+    "d3a3_confirmation_allowed": false,
+    "fresh_target": "new non-holdout cohort, target >=10 identities x 10 views if source permits",
+    "holdout_can_solve_cohort_scarcity": false
+  },
+  "implementation_authorized": false,
+  "development_label_analysis_authorized": false,
+  "candidate_freeze_authorized": false,
+  "fresh_acquisition_authorized": false,
+  "threshold_selection_authorized": false,
+  "product_risk_authorized": false,
+  "holdout_access_authorized": false,
+  "holdout100": "SEALED"
+}
