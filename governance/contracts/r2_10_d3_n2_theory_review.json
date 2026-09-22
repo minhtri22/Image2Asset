@@ -1,0 +1,54 @@
+{
+  "stage": "R2.10-D3-N2",
+  "status": "THEORY_REVIEW_COMPLETE_ONE_FAMILY_PROMOTED_TO_SPECIFICATION",
+  "date": "2026-09-22",
+  "basis": {
+    "d3n1_result_path": "evidence/r2_10/d3/n1/d3_n1_development_result.json",
+    "d3n1_sha256": "39524c39a8c3335cbe992d68b2aa34989dae111d5b3bc8fa877f92630a110129",
+    "d3n1_classification": "MECHANISM_FALSIFIED"
+  },
+  "observability_conclusion": "single-source plus deterministic self-renders cannot identify hidden-side semantic correctness in general",
+  "reviewed_families": [
+    {
+      "id": "F1_MESH_STRUCTURAL_PATHOLOGY",
+      "theory_verdict": "PROMOTED_TO_SPECIFICATION",
+      "role": "hard structural-risk / abstention signal only",
+      "external_model_required": false,
+      "gpu_required": false,
+      "pilot_target_minutes_max": 5,
+      "full_200_target_minutes_max": 30
+    },
+    {
+      "id": "F2_RECONSTRUCTION_STABILITY",
+      "theory_verdict": "REJECTED_CURRENT_COST",
+      "historical_seconds_per_reconstruction": 28.86404462337494,
+      "estimated_200_case_single_pass_minutes": 96.21348207791647,
+      "reason": "one additional full hypothesis already exceeds <=90 minute development cost target"
+    },
+    {
+      "id": "F3_EXTERNAL_3D_PRIOR",
+      "theory_verdict": "NOT_PROMOTED_RELIABILITY_AND_MODEL_SELECTION_UNQUALIFIED",
+      "reason": "external information is potentially useful but learned-prior hallucination, model-selection and Intel Arc qualification remain unresolved"
+    }
+  ],
+  "promotion": {
+    "count": 1,
+    "family": "F1_MESH_STRUCTURAL_PATHOLOGY",
+    "reserved_name": "MSP-HARD-RISK-v0",
+    "candidate_frozen": false,
+    "implementation_authorized": false,
+    "next_stage": "R2.10-D3-N2-P1-SPECIFICATION"
+  },
+  "forbidden_now": [
+    "mesh-pathology implementation before exact P1 spec",
+    "reconstruction ensemble execution",
+    "external prior model search",
+    "alternate D3-N1 calibration/silhouette search",
+    "candidate freeze",
+    "fresh confirmation",
+    "threshold/product-risk",
+    "holdout access"
+  ],
+  "d3_c_authorized": false,
+  "holdout100": "SEALED"
+}
