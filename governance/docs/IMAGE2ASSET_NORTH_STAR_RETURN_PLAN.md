@@ -273,13 +273,22 @@ Phase-R execution checklist:
   - Partial-render inventory SHA-256: `af348857a1faa19d3e03d2c2e7df3628329b0325a0403265b9a9fb6d6b913b4c`.
   - The partial state is a clean sequential prefix with zero malformed/unexpected files and no active Blender process.
   - No rendering or file mutation occurred during F0.
-- [ ] **A3.15-F1 — Exact continuation-plan derivation**
-  - AUTHORIZED now: read-only plan derivation only.
-  - Token: `R2.10-D3-A3-M3-F1-af348857`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m3_continuation_plan.ps1`.
-  - Must rehash all 2,420 existing PNGs, derive the exact boundary case and its 2 existing/24 missing views, derive the exact six untouched cases, and freeze a deterministic continuation plan.
-  - Planned conservative strategy, if later separately authorized: render the exact 7 remaining cases to a separate temporary root with the unchanged historical renderer, validate the 2 boundary overlaps, then admit only the 180 previously missing PNGs without overwriting any existing canonical file.
-  - Rendering remains CLOSED.
+- [x] **A3.15-F1 — Exact continuation-plan derivation**
+  - PASS: `D3_A3_M3_CONTINUATION_PLAN_DERIVATION_PASS`, 11/11 checks.
+  - Plan SHA-256: `9a7b18fb15edd0a271876c14146d4beeff202d647781f7cc2a02767fd1049d66`.
+  - Canonical plan digest: `55a3fcee089799731fc0c68be88949480ba810e51947457e24efdc4955f1e71b`.
+  - Boundary: `062_dice__v06`; exact existing overlap views: `d-1-1-1`, `d-1-1+0`; 24 boundary views missing.
+  - Untouched suffix: `062_dice__v08/v10/v12/v14/v16/v18`.
+  - Exact continuation scope: 7 cases, 182 temporary PNGs, 2 overlap controls, 180 later canonical additions.
+  - All 2,420 existing PNGs rehashed with zero failures; no active Blender; continuation temp root empty.
+- [ ] **A3.15-F2 — Bounded continuation render to temporary root**
+  - AUTHORIZED now: render-only to the separate continuation temp root.
+  - Token: `R2.10-D3-A3-M3-F2-9a7b18fb`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m3_bounded_continuation_render.ps1`.
+  - Exact seven frozen cases only; exact historical renderer; expected 182 temporary PNGs.
+  - Canonical render root is read-only; canonical admission is CLOSED.
+  - The two boundary overlap renders must hash-match the frozen canonical hashes exactly.
+  - PASS must be independently audited before any of the 180 missing PNGs may be admitted.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -328,24 +337,18 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M3-F1` **read-only exact continuation-plan derivation only**.
+`R2.10-D3-A3-M3-F2` **bounded continuation render to temporary root only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M3-F1-af348857`
+`R2.10-D3-A3-M3-F2-9a7b18fb`
 
-F0 established a clean `PREFIX_PARTIAL` state: 93 complete cases, one partial boundary case, six untouched cases, and 2,420 valid PNGs. Because 93×26=2,418, the boundary case contains exactly two existing valid views; exactly 180 canonical PNGs remain missing.
+Exact scope: seven cases (`062_dice__v06`, `v08`, `v10`, `v12`, `v14`, `v16`, `v18`) rendered with the unchanged historical renderer into `D:\I2A\r2_10_d3_a3_m3_continuation_temp`, producing exactly 182 temporary PNGs.
 
-Allowed: rehash the exact F0 audit/inventory/render manifest and all 2,420 existing PNGs; derive the exact boundary case, two existing boundary view IDs/hashes, 24 missing boundary views and six untouched case IDs; verify no active Blender process and an empty continuation temp root; write deterministic `continuation_plan.json`.
+The canonical root remains read-only. The two boundary overlap views must reproduce the frozen canonical hashes exactly. No temporary file may be copied into the canonical root at this gate.
 
-Not authorized:
+Not authorized: canonical admission, overwrite/delete/rename of canonical PNGs, renderer/input/view changes, reconstruction, scoring, review, D3-B, threshold work, or holdout access.
 
-- invoke Blender or render any image;
-- copy/delete/overwrite/rename any canonical render file;
-- change renderer, inputs, camera, lighting, material or view semantics;
-- scoring, review, D3-B or threshold work;
-- holdout access.
-
-Only an F1 PASS may be adjudicated for a later separate bounded continuation execution authorization.
+After F2 PASS, STOP for an independent temp-render/overlap integrity audit.
 
 `holdout100 = SEALED`.

@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M3_CONTINUATION_PLAN_DERIVATION_AUTHORIZED",
+  "status": "D3_A3_M3_BOUNDED_CONTINUATION_RENDER_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run read-only M3-F1 continuation-plan derivation and stop",
-  "next_scientific_gate": "R2.10-D3-A3-M3-F1",
-  "scientific_execution_authorized": false,
+  "next_governance_action": "execute one-shot M3-F2 seven-case continuation render to temp root only and stop",
+  "next_scientific_gate": "R2.10-D3-A3-M3-F2",
+  "scientific_execution_authorized": true,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,18 +26,18 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "read-only exact continuation-plan derivation only",
-  "authorization_token": "R2.10-D3-A3-M3-F1-af348857",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m3_continuation_plan.ps1",
+  "authorized_scope": "bounded seven-case continuation rendering to temporary root only",
+  "authorization_token": "R2.10-D3-A3-M3-F2-9a7b18fb",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m3_bounded_continuation_render.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
-    "rendering": false,
+    "rendering": true,
     "scoring": false,
     "review": false,
     "d3_b": false
   },
-  "governance_audit_authorized": true,
+  "governance_audit_authorized": false,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -134,14 +134,14 @@
     }
   },
   "m3_neutral_rendering": {
-    "status": "PREFIX_PARTIAL_FORENSIC_PASS_PLAN_DERIVATION_AUTHORIZED",
+    "status": "F1_PASS_F2_TEMP_RENDER_AUTHORIZED",
     "input_case_count": 100,
     "input_artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
     "renderer_git_blob_sha": "0fb056cd1982769720e7a8f085e19f424858d2f5",
     "blender_family": "5.2",
     "views_per_case": 26,
     "expected_png_count": 2600,
-    "rendering_authorized": false,
+    "rendering_authorized": true,
     "preflight_verdict": "D3_A3_M3_ZERO_RENDER_PREFLIGHT_PASS",
     "preflight_sha256": "c663aeb061e7f0d28eee96023afd710e637865bcb6bb3140fc2f261072929c3f",
     "preflight_checks_passed": 12,
@@ -174,12 +174,22 @@
       "partial_render_inventory_sha256": "af348857a1faa19d3e03d2c2e7df3628329b0325a0403265b9a9fb6d6b913b4c"
     },
     "continuation_plan": {
-      "status": "AUTHORIZED_READ_ONLY_DERIVATION",
-      "token": "R2.10-D3-A3-M3-F1-af348857",
-      "rendering_authorized": false,
-      "preserve_existing_png_count": 2420,
-      "implied_boundary_existing_views": 2,
-      "implied_remaining_canonical_pngs": 180
+      "status": "COMPLETE_PASS",
+      "verdict": "D3_A3_M3_CONTINUATION_PLAN_DERIVATION_PASS",
+      "workstation_plan_sha256": "9a7b18fb15edd0a271876c14146d4beeff202d647781f7cc2a02767fd1049d66",
+      "canonical_plan_sha256": "55a3fcee089799731fc0c68be88949480ba810e51947457e24efdc4955f1e71b",
+      "boundary_case_id": "062_dice__v06",
+      "continuation_case_count": 7,
+      "temporary_render_png_count": 182,
+      "new_canonical_png_count": 180
+    },
+    "continuation_execution": {
+      "status": "AUTHORIZED",
+      "token": "R2.10-D3-A3-M3-F2-9a7b18fb",
+      "temp_root": "D:\\I2A\\r2_10_d3_a3_m3_continuation_temp",
+      "canonical_admission_authorized": false,
+      "one_shot": true,
+      "timeout_seconds": 3600
     }
   }
 }

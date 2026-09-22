@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M3-F1",
-  "status": "AUTHORIZED_CONTINUATION_PLAN_DERIVATION_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_PASS",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M3-F1-af348857",
   "purpose": "Derive the exact bounded continuation plan from the frozen PREFIX_PARTIAL forensic inventory without rendering or mutating outputs.",
@@ -58,5 +58,32 @@
   "threshold_selection_authorized": false,
   "holdout100": "SEALED",
   "success_verdict": "D3_A3_M3_CONTINUATION_PLAN_DERIVATION_PASS",
-  "next_if_pass": "independent plan adjudication; only then may a separate bounded continuation execution authorization be considered"
+  "next_if_pass": "independent plan adjudication; only then may a separate bounded continuation execution authorization be considered",
+  "plan_result": {
+    "verdict": "D3_A3_M3_CONTINUATION_PLAN_DERIVATION_PASS",
+    "workstation_plan_sha256": "9a7b18fb15edd0a271876c14146d4beeff202d647781f7cc2a02767fd1049d66",
+    "canonical_plan_sha256": "55a3fcee089799731fc0c68be88949480ba810e51947457e24efdc4955f1e71b",
+    "repo_plan_path": "evidence/r2_10/d3/a3/m3_continuation_plan.json",
+    "repo_plan_git_blob_sha": "50efc7b5b53e45bd8d1c2538ab777b6860204121",
+    "checks_passed": 11,
+    "checks_failed": 0,
+    "boundary_case_id": "062_dice__v06",
+    "boundary_existing_views": [
+      "d-1-1-1",
+      "d-1-1+0"
+    ],
+    "boundary_missing_view_count": 24,
+    "untouched_case_ids": [
+      "062_dice__v08",
+      "062_dice__v10",
+      "062_dice__v12",
+      "062_dice__v14",
+      "062_dice__v16",
+      "062_dice__v18"
+    ],
+    "continuation_case_count": 7,
+    "temporary_render_png_count": 182,
+    "new_canonical_png_count": 180
+  },
+  "next_action": "separate M3-F2 bounded continuation render to temp root only"
 }

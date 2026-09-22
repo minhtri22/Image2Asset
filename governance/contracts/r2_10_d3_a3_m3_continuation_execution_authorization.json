@@ -1,0 +1,76 @@
+{
+  "stage": "R2.10-D3-A3-M3-F2",
+  "status": "AUTHORIZED_BOUNDED_CONTINUATION_RENDER_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M3-F2-9a7b18fb",
+  "purpose": "Render the exact seven continuation cases into a separate temporary root using the unchanged historical neutral renderer, while keeping the canonical render root read-only.",
+  "plan_binding": {
+    "workstation_plan_sha256": "9a7b18fb15edd0a271876c14146d4beeff202d647781f7cc2a02767fd1049d66",
+    "canonical_plan_sha256": "55a3fcee089799731fc0c68be88949480ba810e51947457e24efdc4955f1e71b",
+    "repo_plan_path": "evidence/r2_10/d3/a3/m3_continuation_plan.json",
+    "repo_plan_git_blob_sha": "50efc7b5b53e45bd8d1c2538ab777b6860204121"
+  },
+  "execution": {
+    "one_shot": true,
+    "automatic_retry": false,
+    "timeout_seconds": 3600,
+    "continuation_case_ids": [
+      "062_dice__v06",
+      "062_dice__v08",
+      "062_dice__v10",
+      "062_dice__v12",
+      "062_dice__v14",
+      "062_dice__v16",
+      "062_dice__v18"
+    ],
+    "temp_root": "D:\\I2A\\r2_10_d3_a3_m3_continuation_temp",
+    "continuation_meta_root": "D:\\I2A\\r2_10_d3_a3_m3_continuation",
+    "canonical_root": "D:\\I2A\\r2_10_d3_a3_m3_neutral_renders",
+    "expected_temp_case_count": 7,
+    "expected_temp_png_count": 182,
+    "required_boundary_overlap_count": 2,
+    "expected_new_canonical_png_count_later": 180,
+    "canonical_root_read_only": true
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/m3_continuation_plan.json": "50efc7b5b53e45bd8d1c2538ab777b6860204121",
+    "governance/docs/R2_10_D3_A3_M3_F1_CONTINUATION_PLAN_ADJUDICATION.md": "127fb80d7706063d8b31ee1657700c2266590402",
+    "governance/contracts/r2_10_d3_a3_m3_continuation_plan_authorization.json": "a9996dc0dc7266a73414a5737d48ef0ffbe1d200",
+    "research/current/r2_10_d3_a3/src/run_d3_a3_m3_bounded_continuation.py": "40a1d4bc53fd2247acfc4b82996945904a062375",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m3_bounded_continuation.py": "9b4e50b5df7f47405e77a9701bda3948ee64beff",
+    "research/archive/r2_4_b/blender/render_neutral_multiview.py": "0fb056cd1982769720e7a8f085e19f424858d2f5"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m3_bounded_continuation_render.ps1",
+  "launcher_git_blob_sha": "f2460cbb78749ba6472e2c34cb00e87c4f8ca848",
+  "permitted": [
+    "rehash and verify all 2420 canonical PNGs against the frozen F0 inventory",
+    "derive exact seven-row continuation manifest from the original frozen render manifest",
+    "invoke the exact historical Blender neutral renderer on only those seven cases",
+    "write exactly 182 temporary PNGs to the separate continuation temp root",
+    "structurally validate and hash all 182 temporary PNGs",
+    "verify the two boundary overlap PNG hashes exactly match frozen canonical hashes",
+    "write continuation marker/result evidence"
+  ],
+  "forbidden": [
+    "copy or admit any temporary PNG into the canonical root",
+    "overwrite/delete/rename any canonical PNG",
+    "change renderer, input GLBs, camera, light, material, view set or view order",
+    "reconstruct",
+    "score",
+    "review or label access",
+    "D3-B",
+    "threshold selection",
+    "holdout access"
+  ],
+  "rendering_authorized": true,
+  "canonical_admission_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "threshold_selection_authorized": false,
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_M3_BOUNDED_CONTINUATION_RENDER_PASS",
+  "failure_rule": "Any started F2 execution consumes this one-shot authorization; preserve temp/canonical/meta roots and adjudicate before retry.",
+  "next_if_pass": "freeze F2 temp-render result and run an independent temp-render + overlap integrity audit before any canonical admission"
+}
