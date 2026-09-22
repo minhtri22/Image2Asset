@@ -72,3 +72,14 @@ def test_no_fresh_or_holdout_execution_path():
     assert "fresh_validation_performed" in src
     assert '"holdout_accessed":False' in src
     assert "candidate_freeze_eligible" in src
+
+def test_historical_runtime_artifact_paths_preserved():
+    src=TARGET.read_text(encoding="utf-8")
+    # The original D2 workstation wrappers wrote runtime evidence beside the repo-root wrappers.
+    assert 'default=r"r2_10_d2_a_render_result.json"' in src
+    assert 'default=r"r2_10_d2_b_dino_raw_scores.csv"' in src
+    assert 'default=r"r2_10_d2_c_xfeat_raw_scores.csv"' in src
+    assert 'default=r"r2_10_d2_e_joint_scores.csv"' in src
+    # These argparse bindings are required by the pre-model render-corpus integrity checks.
+    assert '"--d3a2-render-result"' in src
+    assert '"--d3a3-render-inventory"' in src

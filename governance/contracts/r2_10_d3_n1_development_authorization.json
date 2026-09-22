@@ -50,8 +50,8 @@
     "governance/docs/R2_10_D3_N1_BOUNDED_DESIGN.md": "7bac67a960fb9f1f090c3bae5f7dd61903f81510",
     "governance/contracts/r2_10_d3_n1_design_lock.json": "229f414f4719532a777eda28f2c1732560072e7f",
     "governance/docs/R2_10_D3_N1_BOUNDED_DESIGN_QA.md": "d7573d93c3864a0dcb5589397d8a7ea6110e8553",
-    "research/current/r2_10_d3_a3/src/run_d3_n1_development.py": "3fc1659d7966552b77a8a7318d7c9f35cf492016",
-    "research/current/r2_10_d3_a3/src/test_d3_n1_development.py": "48d54e452499e353a757c3244aee7fc3cc188697",
+    "research/current/r2_10_d3_a3/src/run_d3_n1_development.py": "355d0588f6ea141b216fad40690cd00b35aa4154",
+    "research/current/r2_10_d3_a3/src/test_d3_n1_development.py": "59d4aca58173dc2ef32538d16645089fcd894ebb",
     "research/archive/r2_4_b/scripts/po_dino_lib.py": "f33e781faae20c51a1735ae1d7a116caac626b5c",
     "research/archive/r2_10_d2/xfeat_fresh_adapter.py": "7b7468f2ca03aa1cd333907d73887c76533cfc5e",
     "evidence/r2_10_d3_a2_assistant_review_diagnostic.csv": "627e1547530e254c6519c3e553ab9c77a1a5347c",
@@ -85,5 +85,30 @@
     "verdict": "D3_N1_DEVELOPMENT_IMPLEMENTATION_QA_PASS",
     "open_findings": 0,
     "git_blob_sha": "4799d354f44ed95f04ddef45828a8eb1151f5858"
+  },
+  "plumbing_repair": {
+    "classification": "PRE_MODEL_HISTORICAL_RUNTIME_ARTIFACT_PATH_BINDING_FAILURE",
+    "observed_failure": "FileNotFoundError for research\\\\archive\\\\r2_10_d2_b_dino_raw_scores.csv",
+    "scientific_execution_started": false,
+    "model_loaded": false,
+    "control_inference_started": false,
+    "scpc_materialization_started": false,
+    "spent_labels_read": false,
+    "private_mapping_read": false,
+    "candidate_freeze_performed": false,
+    "holdout_accessed": false,
+    "cause": "D3-N1 runner pointed historical D2 runtime evidence at the archived source-code tree. Original D2 Windows wrappers wrote D2-A/B/C/E runtime artifacts at repository root.",
+    "repair": [
+      "restore D3-A2 D2-A/B/C/E runtime artifact defaults to repository-root filenames",
+      "add the missing argparse bindings for --d3a2-render-result and --d3a3-render-inventory",
+      "preserve all scientific formulas, controls, survival gates, model identities and evidence hashes unchanged"
+    ],
+    "historical_path_evidence": [
+      "RUN_R2_10_D2_A_NEUTRAL_RENDER_WINDOWS.ps1 used $root/r2_10_d2_a_render_result.json",
+      "RUN_R2_10_D2_B_RAW_DINO_WINDOWS.ps1 used $root/r2_10_d2_b_dino_raw_scores.csv",
+      "RUN_R2_10_D2_C_RAW_XFEAT_WINDOWS.ps1 used $root/r2_10_d2_c_xfeat_raw_scores.csv",
+      "RUN_R2_10_D2_E_JOINT_COMPOSITION_WINDOWS.ps1 used $root/r2_10_d2_e_joint_scores.csv"
+    ],
+    "same_development_authorization_continues": true
   }
 }

@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_N1_DEVELOPMENT_AUTHORIZED_AFTER_DESIGN_AND_IMPLEMENTATION_QA",
+  "status": "D3_N1_DEVELOPMENT_AUTHORIZED_AFTER_PRE_MODEL_PATH_REPAIR",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run the one-click D3-N1 development-only macro on spent D3-A2/D3-A3 and return d3_n1_development_result.json",
+  "next_governance_action": "rerun the same D3-N1 development-only macro after bounded historical runtime-artifact path repair",
   "next_scientific_gate": "R2.10-D3-N1-DEVELOPMENT",
   "scientific_execution_authorized": true,
   "holdout100": "SEALED",
@@ -319,7 +319,7 @@
       "open_findings": 0,
       "git_blob_sha": "4799d354f44ed95f04ddef45828a8eb1151f5858"
     },
-    "development_authorization_git_blob_sha": "12ca66f8d07896f4101f519dd0c2763207c94ea5",
+    "development_authorization_git_blob_sha": "c08f07c154e46dd95dd1d5abb0e6d12533474f9f",
     "launcher": "ops/windows/r2_10_d3_a3/d3_n1_development.ps1",
     "spent_case_count": 200,
     "implementation_authorized": true,
@@ -328,6 +328,21 @@
     "fresh_acquisition_authorized": false,
     "threshold_authorized": false,
     "product_risk_authorized": false,
-    "holdout_authorized": false
+    "holdout_authorized": false,
+    "runner_git_blob_sha": "355d0588f6ea141b216fad40690cd00b35aa4154",
+    "test_git_blob_sha": "59d4aca58173dc2ef32538d16645089fcd894ebb",
+    "plumbing_repair": {
+      "classification": "PRE_MODEL_HISTORICAL_RUNTIME_ARTIFACT_PATH_BINDING_FAILURE",
+      "failed_head": "c59790be949cdfcfcd061ff6d073b6528bc517d5",
+      "static_tests_passed": 7,
+      "model_loaded": false,
+      "control_inference_started": false,
+      "scpc_materialization_started": false,
+      "spent_labels_read": false,
+      "private_mapping_read": false,
+      "holdout_accessed": false,
+      "repair_document": "governance/docs/R2_10_D3_N1_PREMODEL_ARTIFACT_PATH_REPAIR.md",
+      "same_authorization_continues": true
+    }
   }
 }
