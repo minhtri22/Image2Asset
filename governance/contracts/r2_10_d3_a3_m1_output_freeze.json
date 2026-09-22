@@ -1,6 +1,6 @@
 {
   "stage": "R2.10-D3-A3-M1-OUTPUT-FREEZE",
-  "status": "FROZEN_PENDING_INDEPENDENT_INTEGRITY_AUDIT",
+  "status": "FROZEN_VERIFIED_INDEPENDENT_OUTPUT_INTEGRITY_PASS",
   "date": "2026-09-22",
   "materialization_verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
   "materialization_result": {
@@ -28,7 +28,7 @@
     "holdout_accessed": false
   },
   "exact100_output_hashes_bound_by_manifest_sha256": true,
-  "independent_integrity_audit_required": true,
+  "independent_integrity_audit_required": false,
   "downstream": {
     "reconstruction_authorized": false,
     "rendering_authorized": false,
@@ -36,5 +36,15 @@
     "review_authorized": false,
     "d3_b_authorized": false
   },
-  "holdout100": "SEALED"
+  "holdout100": "SEALED",
+  "independent_integrity_audit": {
+    "verdict": "D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_PASS",
+    "audit_artifact_sha256": "03c2b86e3a9a272535cdc02250c07f679667462086a0a869d4d6b8208225e929",
+    "audit_repo_git_blob_sha": "54421afb1615bf7ac7e1196cdcf0b2d242883c69",
+    "output_hash_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff",
+    "output_hash_inventory_repo_git_blob_sha": "aa43846b54833de5cb6facdabd48a25edc05c853",
+    "checks_passed": 13,
+    "checks_failed": 0,
+    "verified_cases": 100
+  }
 }

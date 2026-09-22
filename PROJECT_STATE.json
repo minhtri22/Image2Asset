@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_AUTHORIZED",
+  "status": "D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run independent exact100 M1 output byte/pixel integrity audit and stop",
-  "next_scientific_gate": "R2.10-D3-A3-M1-INTEGRITY",
+  "next_governance_action": "run exact100 M2 zero-reconstruction workstation preflight and stop",
+  "next_scientific_gate": "R2.10-D3-A3-M2-P0",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -26,9 +26,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "machine-only exact100 M1 output byte/pixel integrity audit",
-  "authorization_token": "R2.10-D3-A3-M1I-03a451c6",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m1_output_integrity_audit.ps1",
+  "authorized_scope": "zero-reconstruction workstation preflight only",
+  "authorization_token": "R2.10-D3-A3-M2-P0-dd196143",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m2_reconstruction_preflight.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -58,12 +58,22 @@
     "repair_contract": "governance/contracts/r2_10_d3_a3_m1_qa_repair.json"
   },
   "m1_materialization": {
-    "status": "COMPLETE_PASS_AUTHORIZATION_CONSUMED",
+    "status": "M1_FORMALLY_CLOSED_PASS",
     "verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
     "result_sha256": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
     "manifest_sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
     "attempt_marker_sha256": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689",
     "case_count": 100,
-    "png_count": 100
+    "png_count": 100,
+    "integrity_audit_sha256": "03c2b86e3a9a272535cdc02250c07f679667462086a0a869d4d6b8208225e929",
+    "output_hash_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff"
+  },
+  "m2_reconstruction": {
+    "status": "SPEC_FROZEN_PREFLIGHT_AUTHORIZED_EXECUTION_CLOSED",
+    "input_case_count": 100,
+    "input_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff",
+    "triposr_commit": "4feebafc0d09fb7006deec09d25a978b03e793de",
+    "checkpoint_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
+    "reconstruction_authorized": false
   }
 }

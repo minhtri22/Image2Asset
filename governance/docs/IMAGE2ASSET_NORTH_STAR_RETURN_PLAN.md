@@ -222,12 +222,19 @@ Phase-R execution checklist:
   - Frozen output-manifest SHA-256: `78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a`.
   - Zero source-hash mismatches, degenerate masks, and reopen mismatch pixels.
   - M1 materialization authorization is consumed and closed.
-- [ ] **A3.10 — Independent M1 output byte/pixel integrity audit**
-  - AUTHORIZED now: machine-only exact100 source/output rehash + pixel recomputation.
-  - Token: `R2.10-D3-A3-M1I-03a451c6`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m1_output_integrity_audit.ps1`.
-  - Human/assistant visual review remains forbidden; reconstruction/rendering/scoring/review remain CLOSED.
-  - After PASS: commit exact100 output-hash inventory and formal-close M1 before any reconstruction specification/authorization.
+- [x] **A3.10 — Independent M1 output byte/pixel integrity audit**
+  - PASS: `D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_PASS`, 13/13 checks.
+  - Exact100 case identity set and exact100 PNG file set verified; 100/100 RGBA cases independently recomputed from frozen RGB/PBM.
+  - Integrity-audit SHA-256: `03c2b86e3a9a272535cdc02250c07f679667462086a0a869d4d6b8208225e929`.
+  - Output-hash inventory SHA-256: `69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff`.
+  - M1 formally closed PASS; no visual review or reconstruction occurred.
+- [ ] **A3.11 — M2 reconstruction specification + zero-reconstruction workstation preflight**
+  - Exact100 M1 RGBA inputs are bound to the exact historical TripoSR reuse path.
+  - Reconstruction execution remains CLOSED.
+  - AUTHORIZED now: zero-reconstruction preflight only.
+  - Token: `R2.10-D3-A3-M2-P0-dd196143`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m2_reconstruction_preflight.ps1`.
+  - Only `D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS` plus independent adjudication may open a later separate reconstruction execution authorization.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -276,27 +283,27 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M1-INTEGRITY` **machine-only output byte/pixel integrity audit**.
+`R2.10-D3-A3-M2-P0` **zero-reconstruction workstation preflight only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M1I-03a451c6`
+`R2.10-D3-A3-M2-P0-dd196143`
 
-Allowed: rehash exact frozen source/output bytes; machine-decode exact RGB/PBM and generated RGBA PNGs; recompute the frozen RGBA transform; emit an audit JSON and exact100 output-hash inventory.
+Allowed: verify exact100 M1 PNG hashes; verify M1 result/manifest/marker hashes; verify exact historical package/runtime/checkpoint/TripoSR Git identity; probe Python/Torch/XPU identity; verify disk floor and closed governance state.
 
 Not authorized:
 
-- network/source reacquisition;
-- source/output mutation or substitution;
-- human or assistant visual inspection;
-- reconstruction;
+- any TripoSR model inference or reconstruction;
+- any model/runtime/checkpoint/parameter change;
+- source/output substitution;
+- Blender processing;
 - neutral rendering;
-- candidate scoring;
-- review/labeling;
+- DINO/XFeat/candidate scoring;
+- review/label access;
 - D3-B discrimination;
 - threshold/product-risk evaluation;
 - holdout access.
 
-Only `D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_PASS` can formal-close M1 and allow a separate reconstruction specification gate.
+A preflight PASS is necessary but not sufficient for reconstruction. A separate reconstruction execution authorization must be committed afterward.
 
 `holdout100 = SEALED`.

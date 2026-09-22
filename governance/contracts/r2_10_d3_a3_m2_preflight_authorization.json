@@ -1,0 +1,36 @@
+{
+  "stage": "R2.10-D3-A3-M2-P0",
+  "status": "AUTHORIZED_ZERO_RECONSTRUCTION_PREFLIGHT_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M2-P0-dd196143",
+  "purpose": "Verify exact100 M1 inputs and exact historical TripoSR runtime/provenance before any model execution.",
+  "scope": "Hash/runtime/disk/governance preflight only; no reconstruction model invocation.",
+  "bindings": {
+    "governance/docs/R2_10_D3_A3_M1_FORMAL_CLOSE.md": "7699aac96bbcfba12545dc15bfadbc8449564794",
+    "evidence/r2_10/d3/a3/m1_integrity_audit.json": "54421afb1615bf7ac7e1196cdcf0b2d242883c69",
+    "evidence/r2_10/d3/a3/m1_output_hash_inventory.json": "aa43846b54833de5cb6facdabd48a25edc05c853",
+    "governance/contracts/r2_10_d3_a3_m2_reconstruction.json": "1a3c49749e6339629df3d892bbae1009f73ad19e",
+    "governance/docs/R2_10_D3_A3_M2_RECONSTRUCTION_SPEC.md": "d7953e4c6ad8c52148e08c8cf9cfe65638d9006f",
+    "research/current/r2_10_d3_a3/src/preflight_d3_a3_m2_reconstruction.py": "674fdde015ed9ab46acaec42cb7339619aa665dc",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m2_reconstruction_preflight.py": "340af645e74b3a70c52e350bdc00e03ab96932e5"
+  },
+  "expected_workstation": {
+    "m1_root": "D:\\I2A\\r2_10_d3_a3_m1",
+    "historical_package_root": "D:\\WORK\\RESEARCH\\7.Image2Asset\\Archive\\runs\\image2asset_implementation_v2.0.4-r2",
+    "runtime_root": "D:\\I2A\\r1-xpu",
+    "models_root": "D:\\I2A\\r1\\models",
+    "planned_output_root": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction",
+    "preflight_out": "D:\\I2A\\r2_10_d3_a3_m2\\preflight_result.json"
+  },
+  "reconstruction_authorized": false,
+  "rendering_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS",
+  "next_if_pass": "independent preflight adjudication and separate M2 reconstruction execution authorization; do not execute reconstruction directly from preflight PASS",
+  "launcher": "ops/windows/r2_10_d3_a3/m2_reconstruction_preflight.ps1",
+  "launcher_git_blob_sha": "0b124da0f9a0757ed9987e3bdfeeebecda7d2444"
+}

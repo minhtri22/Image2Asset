@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M1-INTEGRITY",
-  "status": "AUTHORIZED_M1_OUTPUT_INTEGRITY_AUDIT_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_PASS",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M1I-03a451c6",
   "purpose": "Independently re-verify the exact100 RGBA output against frozen M0 source bytes, frozen transform semantics, frozen M1 manifest hash, and exact output PNG bytes.",
@@ -62,8 +62,20 @@
     "d3_b_authorized": false
   },
   "success_verdict": "D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_PASS",
-  "next_if_pass": "commit exact100 output hash inventory, formal-close M1, then specify reconstruction as a separate frozen stage before any execution",
+  "next_if_pass": "M1 formal close; M2 reconstruction specification + zero-reconstruction preflight only",
   "holdout100": "SEALED",
   "launcher": "ops/windows/r2_10_d3_a3/m1_output_integrity_audit.ps1",
-  "launcher_git_blob_sha": "0ab3dc31c5b7953cbe4d9726e09710312bf0e19b"
+  "launcher_git_blob_sha": "0ab3dc31c5b7953cbe4d9726e09710312bf0e19b",
+  "execution_result": {
+    "verdict": "D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_PASS",
+    "audit_artifact_sha256": "03c2b86e3a9a272535cdc02250c07f679667462086a0a869d4d6b8208225e929",
+    "audit_repo_path": "evidence/r2_10/d3/a3/m1_integrity_audit.json",
+    "audit_repo_git_blob_sha": "54421afb1615bf7ac7e1196cdcf0b2d242883c69",
+    "output_hash_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff",
+    "output_hash_inventory_repo_path": "evidence/r2_10/d3/a3/m1_output_hash_inventory.json",
+    "output_hash_inventory_repo_git_blob_sha": "aa43846b54833de5cb6facdabd48a25edc05c853",
+    "checks_passed": 13,
+    "checks_failed": 0,
+    "verified_cases": 100
+  }
 }

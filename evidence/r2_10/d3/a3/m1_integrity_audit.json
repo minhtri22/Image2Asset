@@ -1,0 +1,154 @@
+{
+  "stage": "R2.10-D3-A3-M1-INTEGRITY",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_M1_OUTPUT_INTEGRITY_AUDIT_PASS",
+  "checks_passed": 13,
+  "checks_failed": 0,
+  "check_count": 13,
+  "checks": [
+    {
+      "name": "result_sha256_exact",
+      "pass": true,
+      "detail": {
+        "expected": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
+        "actual": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399"
+      }
+    },
+    {
+      "name": "manifest_sha256_exact",
+      "pass": true,
+      "detail": {
+        "expected": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+        "actual": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a"
+      }
+    },
+    {
+      "name": "marker_sha256_exact",
+      "pass": true,
+      "detail": {
+        "expected": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689",
+        "actual": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689"
+      }
+    },
+    {
+      "name": "source_manifest_canonical_exact",
+      "pass": true,
+      "detail": {
+        "field": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+        "actual": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a"
+      }
+    },
+    {
+      "name": "materialization_result_exact",
+      "pass": true,
+      "detail": {
+        "verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
+        "case_count": 100,
+        "png_count": 100,
+        "manifest_sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a"
+      }
+    },
+    {
+      "name": "result_downstream_boundary_closed",
+      "pass": true,
+      "detail": {
+        "reconstruction_performed": false,
+        "neutral_rendering_performed": false,
+        "scoring_performed": false,
+        "review_labels_accessed": false,
+        "gt_utility_metrics_accessed": false,
+        "holdout_accessed": false
+      }
+    },
+    {
+      "name": "output_manifest_header_exact",
+      "pass": true,
+      "detail": {
+        "stage": "R2.10-D3-A3-M1",
+        "verdict": "D3_A3_M1_RGBA_MATERIALIZATION_PASS",
+        "case_count": 100,
+        "source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a"
+      }
+    },
+    {
+      "name": "output_manifest_transform_contract_exact",
+      "pass": true,
+      "detail": {
+        "source": "M0 exact200 verified RGB + official YCB PBM",
+        "pbm_background_value": 255,
+        "foreground_rule": "pixel != 255",
+        "alpha_rule": "foreground=255, background=0",
+        "background_rgb_policy": "preserve_source_rgb"
+      }
+    },
+    {
+      "name": "output_manifest_integrity_summary_exact",
+      "pass": true,
+      "detail": {
+        "source_hash_mismatches": 0,
+        "degenerate_masks": [],
+        "reopen_mismatch_pixels": 0,
+        "png_count": 100,
+        "case_ids_unique": true
+      }
+    },
+    {
+      "name": "output_manifest_downstream_boundary_closed",
+      "pass": true,
+      "detail": {
+        "reconstruction_performed": false,
+        "neutral_rendering_performed": false,
+        "scoring_performed": false,
+        "review_labels_accessed": false,
+        "gt_utility_metrics_accessed": false,
+        "holdout_accessed": false
+      }
+    },
+    {
+      "name": "exact100_case_identity_set",
+      "pass": true,
+      "detail": {
+        "manifest_cases": 100,
+        "unique_ids": 100,
+        "expected_cases": 100,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "exact100_png_file_set",
+      "pass": true,
+      "detail": {
+        "disk_count": 100,
+        "expected_count": 100,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "independent_pixel_reconstruction_exact100",
+      "pass": true,
+      "detail": {
+        "verified_cases": 100,
+        "failure_count": 0,
+        "failures": []
+      }
+    }
+  ],
+  "verified_cases": 100,
+  "materialization_result_sha256": "03a451c607e1e3465576cb452351a8aeca7bfe337b213a688ebf506712ec1399",
+  "materialization_manifest_sha256": "78770459fe9c7eb7747896f106095b77022b82c9f2f5d85869eee799cc3c694a",
+  "attempt_marker_sha256": "cee81cb2d529d613942f85f07183701e81366d2d85c6c4640f67fa0485d8e689",
+  "output_hash_inventory": "D:\\I2A\\r2_10_d3_a3_m1\\m1_output_hash_inventory.json",
+  "output_hash_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff",
+  "source_manifest_sha256": "b12f8588d465024349d2443ddd658def1d2b62ad34c02494644c68d5a077368a",
+  "image_decode_performed": true,
+  "visual_review_performed": false,
+  "network_access_performed": false,
+  "reconstruction_performed": false,
+  "neutral_rendering_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}
