@@ -318,23 +318,29 @@ Phase-R execution checklist:
 
 Fresh labels are frozen and integrity-checked. The historical D2-E joint-score plane belongs to the spent D3-A2 cohort and is **not reusable** for D3-A3.
 
-- [ ] **D3-B Lean macro — new-cohort score materialization + discrimination**
-  - AUTHORIZED: `R2.10-D3-A3-D3B-LEAN-v1`.
-  - Launcher: `ops/windows/r2_10_d3_a3/d3b_score_and_discriminate.ps1`.
-  - Reuse the frozen candidate only: exact DINO model/revision, exact XFeat commit/weights/formula, frozen 120-row ECDF references, and `joint_score=min(dino_rank,xfeat_rank)`.
-  - Score the new D3-A3 exact100 label-free first; checkpoint in five two-object blocks.
-  - Freeze the new score plane before opening the private R-ID mapping.
-  - Then evaluate preregistered ordinal pairwise concordance with object-cluster bootstrap/permutation uncertainty.
-  - Secondary AUCs are descriptive only and cannot rescue the primary gate.
-  - No candidate tuning or alternate-fusion search.
-  - No threshold selection.
-  - No product-risk frontier.
-  - No holdout access.
-  - Candidate closes without same-cohort rescue if the preregistered discrimination gate is not supported.
+- [x] **D3-B Lean macro — new-cohort score materialization + discrimination**
+  - COMPLETE: `D3_A3_D3B_SCORE_AND_DISCRIMINATION_COMPLETE`.
+  - Classification: **`DISCRIMINATION_NOT_SUPPORTED`**.
+  - Result SHA-256: `f4a312364302d39313f33555777e5c780e79df219b53cc8bcd73038bcc69003d`.
+  - Candidate score CSV SHA-256: `0dd7921e81b3a93e0e1da622814f5061850a1a696855405c0824f2c07b20f265`.
+  - Primary ordinal concordance: `0.36749399519615694`.
+  - Object-cluster bootstrap 95% CI: `[0.14552810646671965, 0.6554072880257071]`.
+  - Whole-object permutation one-sided p: `0.8095190480951905`.
+  - Secondary AUC accept-vs-rest: `0.28210526315789475`; nonreject-vs-reject: `0.3712624584717608`.
+  - Candidate is formally closed on D3-A3 with **no same-cohort rescue**.
+  - No tuning, alternate-fusion search, ECDF refit, threshold selection, risk-budget evaluation or holdout access occurred.
+- [ ] **D3-B-FD — Exploratory failure decomposition**
+  - AUTHORIZED now: read-only/analytic decomposition of the already-frozen score plane and labels.
+  - Launcher: `ops/windows/r2_10_d3_a3/d3b_failure_decomposition.ps1`.
+  - No rescoring.
+  - Compare DINO, XFeat and conjunctive joint-score concordance.
+  - Decompose same-object vs cross-object behavior, per-object behavior, bottleneck-by-label behavior and top discordant object pairs.
+  - Reverse-orientation metric is diagnostic only and cannot authorize a score flip or rescue.
+  - Purpose: design a genuinely new future candidate/hypothesis; any new candidate must receive fresh validation.
 
 ### R2.10-D3-C — Operating point / product-risk qualification
 
-Blocked until D3-B PASS.
+**BLOCKED. D3-B did not PASS.** No threshold/product-risk qualification is scientifically admissible for `PO-DINO-XFEAT-CONJ-v1` on the current evidence.
 
 - [ ] Bind `PRODUCT-RISK-BUDGET-v1.0`.
 - [ ] Enumerate/select operating point only under frozen selection rule.
@@ -365,18 +371,16 @@ After final quality-gate adjudication:
 
 Governance mode: **LEAN_RESEARCH_GOVERNANCE**.
 
-M5 primary blinded assistant review is formally closed. The opaque label artifact is frozen: accept 5, borderline 9, reject 86. No private mapping or candidate score was accessed before label freeze.
+D3-B is formally closed **DISCRIMINATION_NOT_SUPPORTED** for `PO-DINO-XFEAT-CONJ-v1` on D3-A3 exact100.
 
 Authorized now:
 
-`R2.10-D3-A3-D3B-LEAN` — one macro for frozen-candidate score materialization on the **new D3-A3 cohort** followed by preregistered threshold-free discrimination.
+`R2.10-D3-A3-D3B-FAILURE-DECOMPOSITION` — exploratory read-only decomposition of the already-frozen DINO/XFeat/joint score plane against the already-frozen labels.
 
-Token: `R2.10-D3-A3-D3B-LEAN-v1`.
+This macro performs no DINO/XFeat inference and should run quickly. It may inspect component concordance, same-object vs cross-object structure, per-object behavior, bottleneck behavior and reverse-orientation diagnostics.
 
-The historical D2-E joint-score plane is from the spent D3-A2 identities and must not be joined to the D3-A3 labels. The macro therefore recomputes the already-frozen PO-DINO-XFEAT-CONJ-v1 candidate on D3-A3 evidence with no tuning/refit.
+It may **not** flip orientation for adoption, search alternate fusion, refit ECDF, select threshold, perform product-risk qualification, open holdout, or claim same-cohort confirmatory rescue.
 
-Execution order is fixed: score label-free → freeze/hash score plane → only then read private mapping and join frozen labels → compute ordinal concordance plus object-cluster uncertainty.
-
-Scoring is resumable in five two-object blocks. No candidate tuning, alternate-fusion search, threshold selection, product-risk evaluation or holdout access is authorized.
+R2.10-D3-C remains blocked.
 
 `holdout100 = SEALED`.

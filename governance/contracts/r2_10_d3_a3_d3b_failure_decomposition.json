@@ -1,0 +1,45 @@
+{
+  "stage": "R2.10-D3-A3-D3B-FAILURE-DECOMPOSITION",
+  "status": "AUTHORIZED_EXPLORATORY_FAILURE_DECOMPOSITION_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "purpose": "Explain the failed frozen candidate using the already-materialized D3-A3 score plane and frozen labels without rescoring or same-cohort rescue.",
+  "confirmatory_basis": {
+    "classification": "DISCRIMINATION_NOT_SUPPORTED",
+    "d3b_result_sha256": "f4a312364302d39313f33555777e5c780e79df219b53cc8bcd73038bcc69003d",
+    "candidate_score_csv_sha256": "0dd7921e81b3a93e0e1da622814f5061850a1a696855405c0824f2c07b20f265",
+    "candidate_status": "CLOSED_ON_D3_A3"
+  },
+  "allowed": [
+    "read frozen DINO/XFeat/joint score plane",
+    "join already-opened private mapping and frozen labels",
+    "compute component-wise concordance/AUC summaries",
+    "compute same-object vs cross-object concordance",
+    "summarize per-object and bottleneck behavior",
+    "compute reverse-orientation metric as diagnostic only"
+  ],
+  "forbidden": [
+    "rerun DINO or XFeat scoring",
+    "flip candidate orientation for adoption",
+    "search alternate fusion",
+    "refit ECDF",
+    "select threshold",
+    "product-risk qualification",
+    "holdout access",
+    "same-cohort confirmatory rescue"
+  ],
+  "bindings": {
+    "evidence/r2_10/d3/a3/d3_b_discrimination_result.json": "2555765b3286fdde858c8c4ed8e496f03030c8c1",
+    "governance/docs/R2_10_D3_A3_D3B_FORMAL_ADJUDICATION.md": "bf46726cff818e3d6a4006259d54bb047e4b2126",
+    "research/current/r2_10_d3_a3/src/run_d3_a3_d3b_failure_decomposition.py": "85811edc00c5bcdce27b7c18102bc57771c4a008"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/d3b_failure_decomposition.ps1",
+  "launcher_git_blob_sha": "602657c887b382dd533070caa1d5735404da5830",
+  "candidate_tuning_authorized": false,
+  "threshold_selection_authorized": false,
+  "risk_budget_evaluation_authorized": false,
+  "holdout_access_authorized": false,
+  "holdout100": "SEALED",
+  "next_if_complete": "use decomposition only to design a genuinely new candidate/hypothesis for future fresh validation; D3-C remains blocked"
+}

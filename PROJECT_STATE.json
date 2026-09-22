@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_A3_D3B_AUTHORIZED_AFTER_LABEL_ARTIFACT_REPAIR",
+  "status": "D3_A3_D3B_NOT_SUPPORTED_FAILURE_DECOMPOSITION_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "rerun the same D3-B lean macro after restoring the missing frozen R066 label row",
-  "next_scientific_gate": "R2.10-D3-A3-D3B-LEAN",
-  "scientific_execution_authorized": true,
+  "next_governance_action": "run one read-only D3-B failure-decomposition macro; do not open D3-C",
+  "next_scientific_gate": "R2.10-D3-A3-D3B-FAILURE-DECOMPOSITION",
+  "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,18 +26,18 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "fresh D3-A3 candidate score materialization plus preregistered discrimination only",
-  "authorization_token": "R2.10-D3-A3-D3B-LEAN-v1",
-  "active_launcher": "ops/windows/r2_10_d3_a3/d3b_score_and_discriminate.ps1",
+  "authorized_scope": "exploratory failure decomposition of frozen D3-A3 score plane/labels only",
+  "authorization_token": null,
+  "active_launcher": "ops/windows/r2_10_d3_a3/d3b_failure_decomposition.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
     "rendering": false,
-    "scoring": true,
+    "scoring": false,
     "review": false,
-    "d3_b": true
+    "d3_b": false
   },
-  "governance_audit_authorized": false,
+  "governance_audit_authorized": true,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -272,36 +272,26 @@
     "candidate_scores_accessed_before_freeze": false
   },
   "d3_b": {
-    "status": "AUTHORIZED_AFTER_LABEL_ARTIFACT_REPAIR",
-    "token": "R2.10-D3-A3-D3B-LEAN-v1",
-    "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
-    "cohort": "D3-A3 fresh exact100",
-    "cohort_case_digest": "03cb37fd9319aa68a7406a6ce592d164d5d79d6c3b932481fe8b04eee991f5ac",
-    "historical_d2_e_plane_reuse_forbidden": true,
-    "checkpoint_unit": "two-object scoring block",
-    "discrimination_primary": "ordinal_pairwise_concordance",
-    "threshold_selection_authorized": false,
-    "risk_budget_evaluation_authorized": false,
-    "plumbing_repair": {
-      "classification": "PYTEST_ABSENT_IN_PINNED_XPU_RUNTIME_PRECHECK_FAILURE",
-      "scientific_runner_started": false,
-      "scoring_started": false,
-      "private_mapping_accessed": false,
-      "discrimination_started": false,
-      "pinned_scientific_python": "D:\\I2A\\r1-xpu\\venv\\Scripts\\python.exe",
-      "test_interpreter": "ambient python",
-      "old_launcher_git_blob_sha": "d909a8234dd9fa9a2bdc5685fb53ace7292d78f7",
-      "new_launcher_git_blob_sha": "f4cee48c316d83435b412adc96ac46ee5e60aec1"
-    },
-    "label_artifact_repair": {
-      "classification": "REPO_LABEL_ARTIFACT_TRANSCRIPTION_OMISSION_PRE_SCORING",
-      "restored_row": "R066,reject",
-      "canonical_labels_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
-      "canonical_label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
-      "scientific_review_changed": false,
-      "scoring_started": false,
-      "private_mapping_accessed": false,
-      "discrimination_started": false
-    }
+    "status": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
+    "verdict": "D3_A3_D3B_SCORE_AND_DISCRIMINATION_COMPLETE",
+    "classification": "DISCRIMINATION_NOT_SUPPORTED",
+    "result_sha256": "f4a312364302d39313f33555777e5c780e79df219b53cc8bcd73038bcc69003d",
+    "candidate_score_csv_sha256": "0dd7921e81b3a93e0e1da622814f5061850a1a696855405c0824f2c07b20f265",
+    "primary_concordance": 0.36749399519615694,
+    "cluster_bootstrap_ci95": [
+      0.14552810646671965,
+      0.6554072880257071
+    ],
+    "permutation_p_one_sided": 0.8095190480951905,
+    "candidate_status": "CLOSED_NO_SAME_COHORT_RESCUE",
+    "d3_c_product_risk_authorized": false
+  },
+  "d3_b_failure_decomposition": {
+    "status": "AUTHORIZED_EXPLORATORY_ONLY",
+    "launcher": "ops/windows/r2_10_d3_a3/d3b_failure_decomposition.ps1",
+    "rescoring_authorized": false,
+    "tuning_authorized": false,
+    "threshold_authorized": false,
+    "holdout_authorized": false
   }
 }

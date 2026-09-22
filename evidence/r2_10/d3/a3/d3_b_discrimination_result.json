@@ -1,0 +1,99 @@
+{
+  "stage": "R2.10-D3-A3-D3B-LEAN",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_D3B_SCORE_AND_DISCRIMINATION_COMPLETE",
+  "classification": "DISCRIMINATION_NOT_SUPPORTED",
+  "candidate_id": "PO-DINO-XFEAT-CONJ-v1",
+  "cohort": "D3-A3 fresh exact100",
+  "case_count": 100,
+  "object_cluster_count": 10,
+  "label_counts": {
+    "reject": 86,
+    "borderline": 9,
+    "accept": 5
+  },
+  "labels_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+  "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+  "private_mapping_sha256": "b30c53d62c721e5bc5a8a657409b427a2341c1e28982bac29efc04dcf8dc9e9a",
+  "candidate_score_csv": "D:\\I2A\\r2_10_d3_a3_d3b\\d3_a3_candidate_joint_scores.csv",
+  "candidate_score_csv_sha256": "0dd7921e81b3a93e0e1da622814f5061850a1a696855405c0824f2c07b20f265",
+  "joint_score_set_sha256": "4d5d49d19089c3475d0ae2733350fa4cacb132076de5bd2d7c3688d0d8a6ff25",
+  "joint_plane_sha256": "da70780e95dbbf49d51931464253a77c5aeaea4e0f71aaff305528c9eb462d87",
+  "primary_metric": {
+    "name": "ordinal_pairwise_concordance",
+    "orientation": "higher joint score should correspond to higher utility label",
+    "value": 0.36749399519615694,
+    "eligible_pairs": 1249,
+    "concordant": 450,
+    "discordant": 781,
+    "score_ties": 18,
+    "cluster_bootstrap": {
+      "resamples": 10000,
+      "valid": 9941,
+      "invalid": 59,
+      "seed": 20260922,
+      "unit": "object identity",
+      "ci95": [
+        0.14552810646671965,
+        0.6554072880257071
+      ]
+    },
+    "cluster_permutation": {
+      "resamples": 10000,
+      "valid": 10000,
+      "seed": 20260923,
+      "unit": "whole object label-profile permutation",
+      "alternative": "higher concordance",
+      "p_one_sided": 0.8095190480951905
+    }
+  },
+  "secondary_metrics": {
+    "auc_accept_vs_rest": {
+      "value": 0.28210526315789475,
+      "positive": 5,
+      "negative": 95,
+      "pair_ties": 10
+    },
+    "auc_nonreject_vs_reject": {
+      "value": 0.3712624584717608,
+      "positive": 14,
+      "negative": 86,
+      "pair_ties": 16
+    },
+    "joint_score_by_label": {
+      "reject": {
+        "n": 86,
+        "min": 0.008333333333333333,
+        "q25": 0.23333333333333334,
+        "median": 0.5625,
+        "q75": 0.9375,
+        "max": 1.0
+      },
+      "borderline": {
+        "n": 9,
+        "min": 0.21666666666666667,
+        "q25": 0.4083333333333333,
+        "median": 0.4166666666666667,
+        "q75": 0.5083333333333333,
+        "max": 0.7916666666666666
+      },
+      "accept": {
+        "n": 5,
+        "min": 0.008333333333333333,
+        "q25": 0.19166666666666668,
+        "median": 0.25833333333333336,
+        "q75": 0.25833333333333336,
+        "max": 0.8416666666666667
+      }
+    }
+  },
+  "decision_rule": "SUPPORTED iff primary point > 0.5 AND object-cluster bootstrap 95% lower bound > 0.5 AND whole-object label-profile permutation one-sided p <= 0.05; secondary metrics cannot rescue",
+  "candidate_tuning_performed": false,
+  "alternate_fusion_searched": false,
+  "ecdf_refit": false,
+  "threshold_selection_performed": false,
+  "risk_budget_evaluation_performed": false,
+  "gt_accessed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}

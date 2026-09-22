@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-D3B-LEAN",
-  "status": "AUTHORIZED_LEAN_NEW_COHORT_SCORE_AND_DISCRIMINATION",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_DISCRIMINATION_NOT_SUPPORTED",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-D3B-LEAN-v1",
   "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
@@ -132,16 +132,16 @@
   },
   "launcher": "ops/windows/r2_10_d3_a3/d3b_score_and_discriminate.ps1",
   "launcher_git_blob_sha": "f4cee48c316d83435b412adc96ac46ee5e60aec1",
-  "candidate_scoring_authorized": true,
-  "private_mapping_access_authorized": true,
-  "discrimination_evaluation_authorized": true,
+  "candidate_scoring_authorized": false,
+  "private_mapping_access_authorized": false,
+  "discrimination_evaluation_authorized": false,
   "candidate_tuning_authorized": false,
   "alternate_fusion_search_authorized": false,
   "threshold_selection_authorized": false,
   "risk_budget_evaluation_authorized": false,
   "holdout_access_authorized": false,
   "holdout100": "SEALED",
-  "next_if_complete": "formal adjudication of DISCRIMINATION_SUPPORTED vs DISCRIMINATION_NOT_SUPPORTED; no automatic threshold/risk/holdout opening",
+  "next_if_complete": "completed: D3-B formally adjudicated NOT_SUPPORTED; D3-C blocked; only exploratory failure decomposition/new-hypothesis work may proceed",
   "plumbing_repairs": [
     {
       "date": "2026-09-22",
@@ -180,5 +180,24 @@
       "discrimination_started": false,
       "holdout_accessed": false
     }
-  ]
+  ],
+  "confirmatory_result": {
+    "verdict": "D3_A3_D3B_SCORE_AND_DISCRIMINATION_COMPLETE",
+    "classification": "DISCRIMINATION_NOT_SUPPORTED",
+    "workstation_result_sha256": "f4a312364302d39313f33555777e5c780e79df219b53cc8bcd73038bcc69003d",
+    "repo_result_path": "evidence/r2_10/d3/a3/d3_b_discrimination_result.json",
+    "repo_result_git_blob_sha": "2555765b3286fdde858c8c4ed8e496f03030c8c1",
+    "candidate_score_csv_sha256": "0dd7921e81b3a93e0e1da622814f5061850a1a696855405c0824f2c07b20f265",
+    "joint_score_set_sha256": "4d5d49d19089c3475d0ae2733350fa4cacb132076de5bd2d7c3688d0d8a6ff25",
+    "joint_plane_sha256": "da70780e95dbbf49d51931464253a77c5aeaea4e0f71aaff305528c9eb462d87",
+    "primary_concordance": 0.36749399519615694,
+    "cluster_bootstrap_ci95": [
+      0.14552810646671965,
+      0.6554072880257071
+    ],
+    "permutation_p_one_sided": 0.8095190480951905,
+    "auc_accept_vs_rest": 0.28210526315789475,
+    "auc_nonreject_vs_reject": 0.3712624584717608,
+    "candidate_status": "CLOSED_NO_SAME_COHORT_RESCUE"
+  }
 }
