@@ -1,0 +1,162 @@
+{
+  "stage": "R2.10-D3-A3-M3-P0",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_M3_ZERO_RENDER_PREFLIGHT_PASS",
+  "checks_passed": 12,
+  "checks_failed": 0,
+  "check_count": 12,
+  "checks": [
+    {
+      "name": "m3_contract_execution_closed",
+      "pass": true,
+      "detail": {
+        "stage": "R2.10-D3-A3-M3",
+        "rendering_authorized": false
+      }
+    },
+    {
+      "name": "preflight_authorization_exact",
+      "pass": true,
+      "detail": {
+        "status": "AUTHORIZED_ZERO_RENDER_PREFLIGHT_ONLY",
+        "token": "R2.10-D3-A3-M3-P0-9f4c0b28",
+        "rendering_authorized": false,
+        "holdout100": "SEALED"
+      }
+    },
+    {
+      "name": "m2_audit_and_inventory_sha_exact",
+      "pass": true,
+      "detail": {
+        "audit_expected": "9f4c0b28394645015b1c22c43a86bafa75d447b3d1153d8223d1238ae97ace67",
+        "audit_actual": "9f4c0b28394645015b1c22c43a86bafa75d447b3d1153d8223d1238ae97ace67",
+        "inventory_expected": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
+        "inventory_actual": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684"
+      }
+    },
+    {
+      "name": "m2_integrity_audit_pass_exact",
+      "pass": true,
+      "detail": {
+        "verdict": "D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS",
+        "checks_passed": 11,
+        "checks_failed": 0,
+        "verified_cases": 100,
+        "aggregate_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+        "artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
+        "holdout100": "SEALED"
+      }
+    },
+    {
+      "name": "m2_inventory_exact100_ordered_identity",
+      "pass": true,
+      "detail": {
+        "stage": "R2.10-D3-A3-M2-ARTIFACT-INVENTORY",
+        "case_count": 100,
+        "row_count": 100,
+        "same_order": true
+      }
+    },
+    {
+      "name": "exact100_reconstruction_artifacts_rehashed",
+      "pass": true,
+      "detail": {
+        "verified": 100,
+        "failure_count": 0,
+        "failures": [],
+        "total_artifact_bytes": 165000292
+      }
+    },
+    {
+      "name": "historical_renderer_blob_exact",
+      "pass": true,
+      "detail": {
+        "renderer": "D:\\WORK\\RESEARCH\\7.Image2Asset\\Image2Asset\\research\\archive\\r2_4_b\\blender\\render_neutral_multiview.py",
+        "expected": "0fb056cd1982769720e7a8f085e19f424858d2f5",
+        "actual": "0fb056cd1982769720e7a8f085e19f424858d2f5"
+      }
+    },
+    {
+      "name": "blender_family_exact",
+      "pass": true,
+      "detail": {
+        "blender": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+        "version_line": "Blender 5.2.1 LTS",
+        "required_prefix": "Blender 5.2"
+      }
+    },
+    {
+      "name": "frozen_view_set_exact",
+      "pass": true,
+      "detail": {
+        "views": [
+          "d-1-1-1",
+          "d-1-1+0",
+          "d-1-1+1",
+          "d-1+0-1",
+          "d-1+0+0",
+          "d-1+0+1",
+          "d-1+1-1",
+          "d-1+1+0",
+          "d-1+1+1",
+          "d+0-1-1",
+          "d+0-1+0",
+          "d+0-1+1",
+          "d+0+0-1",
+          "d+0+0+1",
+          "d+0+1-1",
+          "d+0+1+0",
+          "d+0+1+1",
+          "d+1-1-1",
+          "d+1-1+0",
+          "d+1-1+1",
+          "d+1+0-1",
+          "d+1+0+0",
+          "d+1+0+1",
+          "d+1+1-1",
+          "d+1+1+0",
+          "d+1+1+1"
+        ],
+        "count": 26,
+        "expected_pngs": 2600
+      }
+    },
+    {
+      "name": "planned_render_output_root_empty",
+      "pass": true,
+      "detail": {
+        "path": "D:\\I2A\\r2_10_d3_a3_m3_neutral_renders",
+        "existing": []
+      }
+    },
+    {
+      "name": "free_disk_floor",
+      "pass": true,
+      "detail": {
+        "path": "D:\\I2A",
+        "free_bytes": 44365692928,
+        "floor_bytes": 5368709120
+      }
+    },
+    {
+      "name": "governance_boundaries_closed",
+      "pass": true,
+      "detail": {
+        "rendering_authorized": false,
+        "scoring_authorized": false,
+        "review_authorized": false,
+        "d3_b_authorized": false,
+        "holdout100": "SEALED"
+      }
+    }
+  ],
+  "case_count": 100,
+  "views_per_case": 26,
+  "expected_png_count": 2600,
+  "rendering_performed": false,
+  "geometry_inspection_performed": false,
+  "scoring_performed": false,
+  "review_performed": false,
+  "holdout_accessed": false,
+  "holdout100": "SEALED"
+}

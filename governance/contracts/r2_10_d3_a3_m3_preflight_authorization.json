@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M3-P0",
-  "status": "AUTHORIZED_ZERO_RENDER_PREFLIGHT_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_PASS",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M3-P0-9f4c0b28",
   "purpose": "Verify the exact100 M2 reconstruction corpus, exact historical neutral renderer and Blender 5.2 environment before any rendering.",
@@ -40,5 +40,17 @@
   "threshold_selection_authorized": false,
   "holdout100": "SEALED",
   "success_verdict": "D3_A3_M3_ZERO_RENDER_PREFLIGHT_PASS",
-  "next_if_pass": "independent preflight adjudication and separate M3 one-shot rendering-only authorization; preflight PASS does not itself authorize rendering"
+  "next_if_pass": "separate one-shot M3 rendering-only execution authorization",
+  "preflight_result": {
+    "verdict": "D3_A3_M3_ZERO_RENDER_PREFLIGHT_PASS",
+    "workstation_sha256": "c663aeb061e7f0d28eee96023afd710e637865bcb6bb3140fc2f261072929c3f",
+    "repo_evidence_path": "evidence/r2_10/d3/a3/m3_zero_render_preflight.json",
+    "repo_evidence_git_blob_sha": "81c656f8154752714286d9063a0008b0a3eb203b",
+    "checks_passed": 12,
+    "checks_failed": 0,
+    "case_count": 100,
+    "views_per_case": 26,
+    "expected_png_count": 2600,
+    "rendering_performed": false
+  }
 }

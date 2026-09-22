@@ -252,14 +252,20 @@ Phase-R execution checklist:
   - Attempt marker SHA-256: `298d2e974b90c3eff4284cf0386dc40665d91138e2906c7a6913f20dd9ed81b6`.
   - Artifact inventory SHA-256: `e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684`.
   - M2 formally closed PASS; reconstruction is CLOSED.
-- [ ] **A3.14 — M3 exact neutral-render specification + zero-render preflight**
-  - Exact historical renderer blob `0fb056cd1982769720e7a8f085e19f424858d2f5` is frozen.
-  - Exact renderer semantics: Blender 5.2 / EEVEE / 224×224 RGBA / orthographic / neutral material / 26 frozen non-zero directions.
-  - Expected materialization: 100 cases × 26 views = 2,600 PNGs.
-  - AUTHORIZED now: zero-render workstation preflight only.
-  - Token: `R2.10-D3-A3-M3-P0-9f4c0b28`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m3_zero_render_preflight.ps1`.
-  - Rendering remains CLOSED. A preflight PASS requires separate adjudication and separate one-shot rendering authorization.
+- [x] **A3.14 — M3 exact neutral-render specification + zero-render preflight**
+  - PASS: `D3_A3_M3_ZERO_RENDER_PREFLIGHT_PASS`, 12/12 checks.
+  - Workstation preflight SHA-256: `c663aeb061e7f0d28eee96023afd710e637865bcb6bb3140fc2f261072929c3f`.
+  - Exact M2 audit/inventory hashes matched; exact100 reconstruction artifacts rehashed with zero failures.
+  - Exact renderer blob `0fb056cd1982769720e7a8f085e19f424858d2f5`, Blender 5.2.1 LTS, frozen 26-view set, empty render root and disk floor all PASS.
+  - No rendering occurred during preflight.
+- [ ] **A3.15 — Separate M3 one-shot neutral-render materialization**
+  - AUTHORIZED now: exact historical neutral rendering only.
+  - Token: `R2.10-D3-A3-M3-E-c663aeb0`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m3_render_neutral.ps1`.
+  - Scope: exact100 frozen M2 artifacts × exact26 frozen directions = exactly 2,600 RGBA PNGs.
+  - One-shot: run-start marker required, output root initially empty, automatic retry forbidden.
+  - Scoring/review/D3-B/threshold/holdout remain CLOSED.
+  - PASS must be frozen and independently integrity-audited before any scoring or review authorization.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -308,25 +314,26 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M3-P0` **zero-render workstation preflight only**.
+`R2.10-D3-A3-M3-EXECUTION` **one-shot neutral-render materialization only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M3-P0-9f4c0b28`
+`R2.10-D3-A3-M3-E-c663aeb0`
 
-M2 is formally closed PASS. The preflight must verify the exact local M2 audit SHA, exact reconstruction artifact-inventory SHA, all 100 artifact bytes/hashes, exact historical renderer blob, Blender 5.2 identity, frozen 26-view set, disk floor and an empty planned render output root.
+Frozen scope: exact100 independently audited M2 reconstruction artifacts × exact26 historical neutral directions = exactly 2,600 PNGs using the exact historical renderer blob `0fb056cd1982769720e7a8f085e19f424858d2f5` and Blender 5.2 family.
+
+Execution is one-shot. The output root must be empty and a start marker is written before Blender invocation. Any explicit started failure consumes the authorization and requires adjudication before a rerun.
 
 Not authorized:
 
-- Blender rendering or any image materialization;
-- geometry-quality inspection or case-specific adaptation;
 - reconstruction rerun or artifact mutation;
+- case-specific camera/crop/light/material adaptation;
 - DINO/XFeat/candidate scoring;
 - review or label access;
 - D3-B discrimination;
 - threshold/product-risk work;
 - holdout access.
 
-A preflight PASS is necessary but not sufficient for rendering. A separate one-shot rendering authorization must be committed afterward.
+After `D3_A3_M3_NEUTRAL_RENDER_MATERIALIZATION_PASS`, STOP. Render evidence must pass a separate independent integrity audit before scoring or review opens.
 
 `holdout100 = SEALED`.
