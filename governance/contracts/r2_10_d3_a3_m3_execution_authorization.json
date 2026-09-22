@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M3-EXECUTION",
-  "status": "AUTHORIZED_RENDERING_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_STOPPED_TIMEOUT_PENDING_FORENSICS",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M3-E-c663aeb0",
   "authorization_basis": {
@@ -65,13 +65,24 @@
     "threshold selection",
     "holdout access"
   ],
-  "rendering_authorized": true,
+  "rendering_authorized": false,
   "scoring_authorized": false,
   "review_authorized": false,
   "d3_b_authorized": false,
   "threshold_selection_authorized": false,
   "holdout100": "SEALED",
   "success_verdict": "D3_A3_M3_NEUTRAL_RENDER_MATERIALIZATION_PASS",
-  "failure_rule": "Any explicit started execution consumes this one-shot authorization. Preserve partial evidence and adjudicate before any rerun.",
-  "next_if_pass": "freeze render result/render-set hash and run separate independent zero-render integrity audit before any scoring or review authorization"
+  "failure_rule": "CONSUMED. No rerun. Preserve render and metadata roots exactly; only M3-F0 forensic inventory may run.",
+  "next_if_pass": "not applicable; execution did not PASS",
+  "execution_result": {
+    "verdict": "D3_A3_M3_RENDER_MATERIALIZATION_STOPPED",
+    "classification": "TIMEOUT_CENSORED_RENDER_MATERIALIZATION_PENDING_FORENSICS",
+    "workstation_result_sha256": "84e8fdfdce66ecde34e4a4377598453db6e6b4b2084647c79f001508166cb7d1",
+    "error_type": "TimeoutExpired",
+    "timeout_seconds": 7200,
+    "elapsed_s": 7200.6465384960175,
+    "retry_authorized": false,
+    "materialization_completeness": "UNKNOWN_PENDING_FORENSIC_INVENTORY"
+  },
+  "next_action": "M3-F0 partial-output forensic inventory only"
 }

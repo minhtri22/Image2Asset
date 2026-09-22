@@ -1,0 +1,56 @@
+{
+  "stage": "R2.10-D3-A3-M3-F0",
+  "status": "AUTHORIZED_PARTIAL_OUTPUT_FORENSIC_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M3-F0-84e8fdfd",
+  "purpose": "Read-only forensic inventory of the timeout-censored M3 render root before any continuation or rerun decision.",
+  "failure_binding": {
+    "classification": "TIMEOUT_CENSORED_RENDER_MATERIALIZATION_PENDING_FORENSICS",
+    "workstation_result_sha256": "84e8fdfdce66ecde34e4a4377598453db6e6b4b2084647c79f001508166cb7d1",
+    "original_execution_token": "R2.10-D3-A3-M3-E-c663aeb0",
+    "timeout_seconds": 7200,
+    "retry_authorized": false
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/m3_render_timeout_return.json": "2be7d2464a546252c22e8f9c6b15c50297099693",
+    "governance/docs/R2_10_D3_A3_M3_RENDER_TIMEOUT_ADJUDICATION.md": "0fe318cfad4a52d2885f0dbcf88fd2807a2cec4e",
+    "governance/contracts/r2_10_d3_a3_m3_execution_authorization.json": "7c487457ac32844c47973a0253f32d1dc40f71d3",
+    "research/current/r2_10_d3_a3/src/audit_d3_a3_m3_timeout_forensics.py": "fbd63fddc34bb067c4a5dc8a3e93712ead2aa48a",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m3_timeout_forensics.py": "ebfd2548ab0c628f4338b0b2174ce34e37b3705d"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m3_timeout_forensic_audit.ps1",
+  "launcher_git_blob_sha": "b761c2ce45faa33d46573b240102b2343417f025",
+  "allowed": [
+    "read and hash render_result.json, attempt_started.json, render_manifest.json",
+    "enumerate existing render-root files/directories",
+    "read PNG signatures/IHDR only",
+    "hash existing PNG bytes",
+    "classify frozen cases complete/partial/untouched",
+    "test sequential-prefix consistency",
+    "record active blender.exe process entries without changing them",
+    "write forensic audit and partial-render inventory JSON"
+  ],
+  "forbidden": [
+    "invoke Blender rendering",
+    "delete/overwrite/rename any render artifact",
+    "rerun M3 materialization",
+    "visual image inspection",
+    "geometry inspection",
+    "scoring",
+    "review or label access",
+    "D3-B",
+    "threshold selection",
+    "holdout access"
+  ],
+  "rendering_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "threshold_selection_authorized": false,
+  "holdout100": "SEALED",
+  "success_verdict": "D3_A3_M3_TIMEOUT_FORENSIC_AUDIT_PASS",
+  "next_if_complete_on_disk": "freeze/audit existing 2600-file render set; no rerender",
+  "next_if_prefix_partial": "separate bounded continuation design and authorization; preserve verified complete prefix",
+  "next_if_inconsistent": "stop for dedicated failure adjudication; no continuation"
+}

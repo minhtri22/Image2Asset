@@ -1,0 +1,33 @@
+{
+  "stage": "R2.10-D3-A3-M3-EXECUTION",
+  "status": "STOPPED_TIMEOUT",
+  "classification": "TIMEOUT_CENSORED_RENDER_MATERIALIZATION_PENDING_FORENSICS",
+  "date": "2026-09-22",
+  "repo_head": "f40ccbf93a5acec63ad80f8de12fb0f21ad06fca",
+  "authorization_token": "R2.10-D3-A3-M3-E-c663aeb0",
+  "preflight_sha256": "c663aeb061e7f0d28eee96023afd710e637865bcb6bb3140fc2f261072929c3f",
+  "m2_artifact_inventory_sha256": "e1d94fd896dabf7cfbd0701d644af955d0bc88a5a2971d559262cbc6c3ecf684",
+  "workstation_result_path": "D:\\I2A\\r2_10_d3_a3_m3\\render_result.json",
+  "workstation_result_sha256": "84e8fdfdce66ecde34e4a4377598453db6e6b4b2084647c79f001508166cb7d1",
+  "observed": {
+    "error_type": "TimeoutExpired",
+    "timeout_seconds": 7200,
+    "elapsed_s": 7200.6465384960175,
+    "blender_invocation_started": true,
+    "retry_authorized": false
+  },
+  "adjudication": {
+    "execution_authorization_consumed": true,
+    "rendering_outcome_complete": false,
+    "scientific_quality_outcome_observed": false,
+    "automatic_retry_forbidden": true,
+    "preserve_partial_render_root": true,
+    "next_required_gate": "M3-F0 partial-output forensic inventory only"
+  },
+  "governance": {
+    "scoring_performed": false,
+    "review_performed": false,
+    "holdout_accessed": false
+  },
+  "holdout100": "SEALED"
+}

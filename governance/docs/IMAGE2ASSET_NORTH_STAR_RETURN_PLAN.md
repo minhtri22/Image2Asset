@@ -259,13 +259,19 @@ Phase-R execution checklist:
   - Exact renderer blob `0fb056cd1982769720e7a8f085e19f424858d2f5`, Blender 5.2.1 LTS, frozen 26-view set, empty render root and disk floor all PASS.
   - No rendering occurred during preflight.
 - [ ] **A3.15 — Separate M3 one-shot neutral-render materialization**
-  - AUTHORIZED now: exact historical neutral rendering only.
-  - Token: `R2.10-D3-A3-M3-E-c663aeb0`.
-  - Launcher: `ops/windows/r2_10_d3_a3/m3_render_neutral.ps1`.
-  - Scope: exact100 frozen M2 artifacts × exact26 frozen directions = exactly 2,600 RGBA PNGs.
-  - One-shot: run-start marker required, output root initially empty, automatic retry forbidden.
-  - Scoring/review/D3-B/threshold/holdout remain CLOSED.
-  - PASS must be frozen and independently integrity-audited before any scoring or review authorization.
+  - The one-shot execution **started and was consumed**, then stopped at the orchestration wall-clock cap:
+    `TimeoutExpired` after 7200 s.
+  - Failure-result SHA-256: `84e8fdfdce66ecde34e4a4377598453db6e6b4b2084647c79f001508166cb7d1`.
+  - Classification: `TIMEOUT_CENSORED_RENDER_MATERIALIZATION_PENDING_FORENSICS`.
+  - This is not M3 PASS and not a geometry-quality verdict.
+  - Automatic rerun is forbidden; the existing render root is preserved as evidence.
+- [ ] **A3.15-F0 — Read-only partial-output forensic inventory**
+  - AUTHORIZED now: forensic inventory only.
+  - Token: `R2.10-D3-A3-M3-F0-84e8fdfd`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m3_timeout_forensic_audit.ps1`.
+  - Must verify result/marker/manifest bindings, hash and structurally validate existing PNGs, classify cases complete/partial/untouched, and test sequential-prefix consistency.
+  - No Blender invocation, file deletion/overwrite/rename, visual inspection, scoring, review, D3-B, threshold work or holdout.
+  - Next action depends on `COMPLETE_ON_DISK`, `PREFIX_PARTIAL`, or `INCONSISTENT`.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -314,26 +320,24 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M3-EXECUTION` **one-shot neutral-render materialization only**.
+`R2.10-D3-A3-M3-F0` **read-only timeout forensic inventory only**.
 
 Authorization token:
 
-`R2.10-D3-A3-M3-E-c663aeb0`
+`R2.10-D3-A3-M3-F0-84e8fdfd`
 
-Frozen scope: exact100 independently audited M2 reconstruction artifacts × exact26 historical neutral directions = exactly 2,600 PNGs using the exact historical renderer blob `0fb056cd1982769720e7a8f085e19f424858d2f5` and Blender 5.2 family.
+The original M3 one-shot rendering authorization has been consumed by a started execution that timed out after 7200 seconds. No rerun is authorized.
 
-Execution is one-shot. The output root must be empty and a start marker is written before Blender invocation. Any explicit started failure consumes the authorization and requires adjudication before a rerun.
+Allowed: verify the exact failure result, start marker and manifest; enumerate the existing render root; inspect PNG signatures/IHDR; hash existing PNG bytes; classify each frozen case as complete/partial/untouched; test sequential-prefix consistency; write forensic JSON artifacts.
 
 Not authorized:
 
-- reconstruction rerun or artifact mutation;
-- case-specific camera/crop/light/material adaptation;
-- DINO/XFeat/candidate scoring;
-- review or label access;
-- D3-B discrimination;
-- threshold/product-risk work;
+- invoke Blender or render any image;
+- delete, overwrite, rename or repair render outputs;
+- visually inspect images or geometry;
+- scoring, review, D3-B or threshold work;
 - holdout access.
 
-After `D3_A3_M3_NEUTRAL_RENDER_MATERIALIZATION_PASS`, STOP. Render evidence must pass a separate independent integrity audit before scoring or review opens.
+Only after the forensic state is known may a separate continuation/audit decision be made.
 
 `holdout100 = SEALED`.
