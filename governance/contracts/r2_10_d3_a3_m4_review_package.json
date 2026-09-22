@@ -64,7 +64,7 @@
     "research/current/r2_10_d3_a3/src/test_d3_a3_review_package.py": "fe240f7cfc75e41a421fd2b70171c38ccc704455"
   },
   "launcher": "ops/windows/r2_10_d3_a3/m4_build_review_package.ps1",
-  "launcher_git_blob_sha": "80bdb6c89a34152aa042c94da0e85d5f1073a797",
+  "launcher_git_blob_sha": "d6c90af5edfd0d8762c6c3cedfde5ec9a79b8e93",
   "review_package_materialization_authorized": true,
   "review_authorized": false,
   "labels_materialization_authorized": false,
@@ -73,5 +73,22 @@
   "threshold_selection_authorized": false,
   "holdout100": "SEALED",
   "success_verdict": "D3_A3_REVIEW_PACKAGE_MATERIALIZATION_PASS",
-  "next_if_pass": "stop at primary-review boundary; upload reviewer_bundle.zip and materialization_result.json only; never upload private mapping/seed"
+  "next_if_pass": "stop at primary-review boundary; upload reviewer_bundle.zip and materialization_result.json only; never upload private mapping/seed",
+  "plumbing_repairs": [
+    {
+      "date": "2026-09-22",
+      "classification": "WINDOWS_POWERSHELL_NATIVE_ARGUMENT_QUOTING_PRECHECK_FAILURE",
+      "observed": "python -c Pillow probe lost inner quotes and raised SyntaxError before pytest/materialization",
+      "scope": "launcher precheck only",
+      "repair": "remove redundant python -c Pillow probe; pytest imports the materializer and therefore validates PIL availability without native argument quoting",
+      "scientific_inputs_changed": false,
+      "blinding_changed": false,
+      "evidence_accessed": false,
+      "review_performed": false,
+      "labels_materialized": false,
+      "holdout_accessed": false,
+      "old_launcher_git_blob_sha": "80bdb6c89a34152aa042c94da0e85d5f1073a797",
+      "new_launcher_git_blob_sha": "d6c90af5edfd0d8762c6c3cedfde5ec9a79b8e93"
+    }
+  ]
 }

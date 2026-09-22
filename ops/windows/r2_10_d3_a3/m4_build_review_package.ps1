@@ -44,9 +44,9 @@ foreach ($binding in $Auth.bindings.PSObject.Properties) {
 $SelfBlob = (& git hash-object -- $MyInvocation.MyCommand.Path).Trim()
 if ($SelfBlob -ne [string]$Auth.launcher_git_blob_sha) { throw "Launcher blob drift." }
 
-python -c 'from PIL import Image; print("Pillow OK")'
-if ($LASTEXITCODE -ne 0) { throw "Pillow is unavailable in ambient Python." }
-
+# Pillow availability is exercised by pytest because the test imports the M4
+# materializer, which imports PIL at module load. Avoid native-shell quoting
+# through python -c on Windows PowerShell.
 python -m pytest $TestPath -q
 if ($LASTEXITCODE -ne 0) { throw "M4 package tests failed." }
 

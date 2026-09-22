@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_A3_M4_REVIEW_PACKAGE_AUTHORIZED",
+  "status": "D3_A3_M4_REVIEW_PACKAGE_AUTHORIZED_AFTER_LAUNCHER_QUOTING_REPAIR",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run one-click blinded review-package materialization/self-audit and return reviewer-only ZIP plus result",
+  "next_governance_action": "rerun same M4 one-click blinded review-package macro after launcher-only PowerShell quoting repair",
   "next_scientific_gate": "R2.10-D3-A3-M4-REVIEW-PACKAGE",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -220,7 +220,7 @@
     }
   },
   "m4_review_package": {
-    "status": "AUTHORIZED",
+    "status": "AUTHORIZED_AFTER_PLUMBING_REPAIR",
     "token": "R2.10-D3-A3-M4-REVIEW-PACKAGE-v1",
     "case_count": 100,
     "views_per_case": 26,
@@ -228,6 +228,15 @@
     "review_package_materialization_authorized": true,
     "review_authorized": false,
     "labels_materialization_authorized": false,
-    "private_mapping_must_remain_hidden": true
+    "private_mapping_must_remain_hidden": true,
+    "plumbing_repair": {
+      "classification": "WINDOWS_POWERSHELL_NATIVE_ARGUMENT_QUOTING_PRECHECK_FAILURE",
+      "scientific_execution_started": false,
+      "package_materialization_started": false,
+      "review_performed": false,
+      "labels_materialized": false,
+      "old_launcher_git_blob_sha": "80bdb6c89a34152aa042c94da0e85d5f1073a797",
+      "new_launcher_git_blob_sha": "d6c90af5edfd0d8762c6c3cedfde5ec9a79b8e93"
+    }
   }
 }
