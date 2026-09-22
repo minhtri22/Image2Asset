@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-A3-M2-EXECUTION",
-  "status": "AUTHORIZED_RECONSTRUCTION_ONLY",
-  "authorized": true,
+  "status": "CONSUMED_COMPLETE_100_OF_100",
+  "authorized": false,
   "date": "2026-09-22",
   "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
   "authorization_basis": {
@@ -41,7 +41,7 @@
     "retry_after_explicit_failure_requires_separate_adjudication": true,
     "one_logical_attempt": true
   },
-  "reconstruction_authorized": true,
+  "reconstruction_authorized": false,
   "rendering_authorized": false,
   "scoring_authorized": false,
   "review_authorized": false,
@@ -65,9 +65,9 @@
     "case_failure": false,
     "resolved_by": "M2-E0 PASS + bounded orchestration-interpreter repair"
   },
-  "resume_status": "AUTHORIZED_SAME_LOGICAL_ATTEMPT_AFTER_E0_PASS",
+  "resume_status": "COMPLETE_AUTHORIZATION_CONSUMED",
   "same_logical_attempt_preserved": true,
-  "next_action": "resume the existing logical M2 attempt with repaired launcher; stop on first explicit case failure or after 100/100",
+  "next_action": "independent reconstruction evidence audit only",
   "resume_reauthorization": {
     "repair_token": "R2.10-D3-A3-M2-E1-0517ea19",
     "qualification_verdict": "D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS",
@@ -82,5 +82,15 @@
     "existing_attempt_marker_must_be_reused": true,
     "original_scientific_token_preserved": true,
     "explicit_case_failures_before_resume": 0
+  },
+  "execution_result": {
+    "verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
+    "workstation_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+    "case_count_expected": 100,
+    "success_count": 100,
+    "failed_count": 0,
+    "elapsed_s": 2886.404462337494,
+    "same_logical_attempt": true,
+    "bounded_interpreter_repair_token": "R2.10-D3-A3-M2-E1-0517ea19"
   }
 }

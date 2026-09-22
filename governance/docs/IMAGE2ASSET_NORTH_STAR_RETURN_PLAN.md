@@ -233,20 +233,24 @@ Phase-R execution checklist:
   - Workstation preflight SHA-256: `5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77`.
   - Exact100 input hashes, historical package/runtime hashes, TripoSR commit, checkpoint, Python/Torch/XPU identity and disk floor all matched.
   - No reconstruction occurred during preflight.
-- [ ] **A3.12 — Separate M2 exact historical TripoSR reconstruction execution**
-  - First execution start stopped **before the first model invocation** with `ModuleNotFoundError: No module named 'trimesh'`; adjudicated `HARNESS_ENV_IMPORT_FAILURE_NO_CASE_ATTEMPT`, not a scientific/case failure.
-  - Existing logical-attempt marker is preserved; zero case attempts and zero explicit case failures occurred before the stop.
-  - M2-E0 qualification PASS proved ambient Python 3.13.12 lacks `trimesh` while preserved worker Python 3.12.10 / Torch 2.13.0+xpu contains NumPy 1.26.4 + trimesh 4.0.5 and imports the frozen historical runner successfully.
-  - Bounded repair changed only the PowerShell orchestration interpreter to `D:\I2A\r1-xpu\venv\Scripts\python.exe`.
-  - Original scientific execution token is reauthorized for the **same logical attempt**; M2 runner/contract/input/model/checkpoint/parameters/timeout/concurrency are unchanged.
-  - AUTHORIZED now: resume exact100 reconstruction only with `ops/windows/r2_10_d3_a3/m2_reconstruct.ps1`.
-  - Stop on first explicit case failure; no automatic retry/rescue.
-  - Rendering/Blender/scoring/review/D3-B/threshold/holdout remain CLOSED.
+- [x] **A3.12 — Separate M2 exact historical TripoSR reconstruction execution**
+  - COMPLETE: `D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100`.
+  - Exact100 SUCCESS, 0 FAILED; elapsed 2886.404462337494 s.
+  - Aggregate result SHA-256: `e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef`.
+  - Same logical attempt was preserved across the pre-model interpreter repair; no new scientific attempt was created.
+  - Aggregate governance reports no Blender/rendering/scoring/review/threshold/holdout activity.
+  - Reconstruction authorization is consumed and CLOSED.
 - [x] **A3.12-E0 — Harness interpreter/import qualification**
   - PASS: `D3_A3_M2_HARNESS_ENV_QUALIFICATION_PASS`, 4/4 checks.
   - Workstation evidence SHA-256: `0517ea19f6d01a4dfa62ebf9e39e7c5fee970648cd137732506d211de494b476`.
-  - No model execution, adapter/registry construction, case output or scientific outcome occurred.
-  - Repair token: `R2.10-D3-A3-M2-E1-0517ea19`; repair scope is orchestration-interpreter only.
+  - Bounded repair token: `R2.10-D3-A3-M2-E1-0517ea19`; repair scope remained orchestration-interpreter only.
+- [ ] **A3.13 — Independent M2 reconstruction evidence audit**
+  - AUTHORIZED now: byte/provenance audit only.
+  - Token: `R2.10-D3-A3-M2I-e6c1905c`.
+  - Launcher: `ops/windows/r2_10_d3_a3/m2_reconstruction_evidence_audit.ps1`.
+  - Must independently verify the frozen aggregate result, same-logical-attempt marker, exact100 `M2_CASE.json` files, exact100 artifact hashes/bytes, attempt_count=1, frozen input/provenance bindings and closed downstream governance.
+  - No reconstruction rerun, geometry-quality inspection, rendering, scoring, review, D3-B, threshold work or holdout.
+  - Only PASS may formal-close M2 and open a separate rendering specification / zero-render preflight stage.
 
 ### R2.10-D3-B — Discrimination-only evaluation
 
@@ -295,22 +299,20 @@ After final quality-gate adjudication:
 
 Authorized now:
 
-`R2.10-D3-A3-M2-EXECUTION` **same-logical-attempt reconstruction resume only**.
+`R2.10-D3-A3-M2-INTEGRITY` **independent reconstruction byte/provenance evidence audit only**.
 
-Original scientific authorization token:
+Authorization token:
 
-`R2.10-D3-A3-M2-E-5c89c79e`
+`R2.10-D3-A3-M2I-e6c1905c`
 
-Bounded repair token:
+Frozen aggregate result SHA-256:
 
-`R2.10-D3-A3-M2-E1-0517ea19`
+`e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef`
 
-The existing attempt marker must be reused. The only repair is that the PowerShell launcher invokes the unchanged M2 orchestration runner with the preserved worker interpreter `D:\I2A\r1-xpu\venv\Scripts\python.exe` instead of the ambient Python 3.13.12 interpreter that lacked `trimesh`.
+Allowed: read the exact aggregate result and attempt marker; read exact100 `M2_CASE.json` files; independently rehash exact100 reconstruction artifacts; verify case identity/order, input/provenance bindings, artifact containment, attempt counts and downstream governance; emit audit + artifact inventory JSON.
 
-Unchanged: exact100 inputs, M2 runner, M2 contract, historical package, TripoSR commit/checkpoint, XPU, MC=256, chunk=4096, foreground ratio=0.85, timeout=1200 s/case, concurrency=1 and stop-on-first-explicit-failure policy.
+Not authorized: rerun reconstruction, mutate artifacts, inspect geometry for scientific quality, render, score, review, run D3-B, select thresholds, or access holdout.
 
-Not authorized: package installation/runtime mutation, model/checkpoint/parameter changes, new scientific attempt, Blender/rendering/scoring/review/D3-B/threshold work, or holdout access.
-
-After `D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100`, STOP for independent reconstruction evidence audit.
+Only `D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS` may formal-close M2.
 
 `holdout100 = SEALED`.

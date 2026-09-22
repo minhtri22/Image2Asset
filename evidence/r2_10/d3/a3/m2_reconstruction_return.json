@@ -1,0 +1,38 @@
+{
+  "stage": "R2.10-D3-A3-M2-EXECUTION",
+  "status": "COMPLETE",
+  "verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
+  "date": "2026-09-22",
+  "workstation_artifact": {
+    "path": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_result.json",
+    "sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef"
+  },
+  "case_count_expected": 100,
+  "success_count": 100,
+  "failed_count": 0,
+  "case_entries": 100,
+  "all_case_statuses_success": true,
+  "ordered_case_identity_bound_by_m2_contract": true,
+  "artifact_hashes_bound_by_result_sha256": true,
+  "elapsed_s": 2886.404462337494,
+  "preflight_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
+  "m2_contract_git_blob": "1a3c49749e6339629df3d892bbae1009f73ad19e",
+  "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
+  "interpreter_repair": {
+    "token": "R2.10-D3-A3-M2-E1-0517ea19",
+    "same_logical_attempt": true,
+    "orchestration_interpreter": "D:\\I2A\\r1-xpu\\venv\\Scripts\\python.exe"
+  },
+  "governance": {
+    "blender_processing_performed": false,
+    "rendering_performed": false,
+    "dino_scoring_performed": false,
+    "xfeat_scoring_performed": false,
+    "review_labels_accessed": false,
+    "gt_utility_metrics_accessed": false,
+    "threshold_selection_performed": false,
+    "holdout_accessed": false
+  },
+  "holdout100": "SEALED",
+  "source": "workstation artifact uploaded by operator"
+}

@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "REPO-GOV-V2",
-  "status": "D3_A3_M2_RECONSTRUCTION_RESUME_AUTHORIZED_AFTER_HARNESS_REPAIR",
+  "status": "D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,9 +10,9 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "resume the existing M2 logical attempt with repaired launcher; stop on first explicit case failure or after exact100 completion",
-  "next_scientific_gate": "R2.10-D3-A3-M2-EXECUTION",
-  "scientific_execution_authorized": true,
+  "next_governance_action": "run independent exact100 M2 reconstruction byte/provenance evidence audit and stop",
+  "next_scientific_gate": "R2.10-D3-A3-M2-INTEGRITY",
+  "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
   "active_contract_target_path": "governance/contracts/",
@@ -26,18 +26,18 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "same-logical-attempt exact100 historical TripoSR reconstruction resume only",
-  "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
-  "active_launcher": "ops/windows/r2_10_d3_a3/m2_reconstruct.ps1",
+  "authorized_scope": "independent exact100 reconstruction byte/provenance evidence audit only",
+  "authorization_token": "R2.10-D3-A3-M2I-e6c1905c",
+  "active_launcher": "ops/windows/r2_10_d3_a3/m2_reconstruction_evidence_audit.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
-    "reconstruction": true,
+    "reconstruction": false,
     "rendering": false,
     "scoring": false,
     "review": false,
     "d3_b": false
   },
-  "governance_audit_authorized": false,
+  "governance_audit_authorized": true,
   "source_acquisition": {
     "status": "M0_FORMALLY_CLOSED_PASS",
     "result_sha256": "b4e2d69157cbb6e37773eeff4f4092b1c8b0305e927162182b575403e20c98e0",
@@ -69,7 +69,7 @@
     "output_hash_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff"
   },
   "m2_reconstruction": {
-    "status": "RESUME_AUTHORIZED_AFTER_E0_PASS_BOUNDED_INTERPRETER_REPAIR",
+    "status": "COMPLETE_100_OF_100_PENDING_INDEPENDENT_EVIDENCE_AUDIT",
     "preflight_verdict": "D3_A3_M2_ZERO_RECONSTRUCTION_PREFLIGHT_PASS",
     "preflight_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
     "preflight_checks_passed": 13,
@@ -78,7 +78,7 @@
     "input_inventory_sha256": "69fccdec1f8d3864c40907d0d61d09730543936df4ffd168e85762270eb154ff",
     "triposr_commit": "4feebafc0d09fb7006deec09d25a978b03e793de",
     "checkpoint_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
-    "reconstruction_authorized": true,
+    "reconstruction_authorized": false,
     "rendering_authorized": false,
     "scoring_authorized": false,
     "review_authorized": false,
@@ -113,6 +113,20 @@
       "new_interpreter": "D:\\I2A\\r1-xpu\\venv\\Scripts\\python.exe",
       "same_logical_attempt": true,
       "original_scientific_token_preserved": true
+    },
+    "execution_result": {
+      "verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
+      "aggregate_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+      "success_count": 100,
+      "failed_count": 0,
+      "elapsed_s": 2886.404462337494,
+      "same_logical_attempt": true
+    },
+    "integrity_audit": {
+      "status": "AUTHORIZED",
+      "token": "R2.10-D3-A3-M2I-e6c1905c",
+      "reconstruction_authorized": false,
+      "rendering_authorized": false
     }
   }
 }

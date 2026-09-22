@@ -1,0 +1,30 @@
+{
+  "stage": "R2.10-D3-A3-M2-OUTPUT-FREEZE",
+  "status": "FROZEN_PENDING_INDEPENDENT_RECONSTRUCTION_EVIDENCE_AUDIT",
+  "date": "2026-09-22",
+  "reconstruction_verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
+  "reconstruction_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+  "reconstruction_result_local_path": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_result.json",
+  "repo_return_path": "evidence/r2_10/d3/a3/m2_reconstruction_return.json",
+  "repo_return_git_blob_sha": "25373b4df19ac2c2b3b68c61a5140128f233d719",
+  "exact_case_count": 100,
+  "success_count": 100,
+  "failed_count": 0,
+  "artifact_hashes_frozen_by_result_sha256": true,
+  "preflight_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
+  "m2_contract_git_blob": "1a3c49749e6339629df3d892bbae1009f73ad19e",
+  "authorization_token": "R2.10-D3-A3-M2-E-5c89c79e",
+  "same_logical_attempt": true,
+  "bounded_interpreter_repair_token": "R2.10-D3-A3-M2-E1-0517ea19",
+  "independent_evidence_audit_required": true,
+  "downstream": {
+    "reconstruction_authorized": false,
+    "rendering_authorized": false,
+    "scoring_authorized": false,
+    "review_authorized": false,
+    "d3_b_authorized": false,
+    "threshold_selection_authorized": false
+  },
+  "audit_authorization_token": "R2.10-D3-A3-M2I-e6c1905c",
+  "holdout100": "SEALED"
+}

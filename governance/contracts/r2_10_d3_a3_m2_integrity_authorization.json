@@ -1,0 +1,60 @@
+{
+  "stage": "R2.10-D3-A3-M2-INTEGRITY",
+  "status": "AUTHORIZED_RECONSTRUCTION_EVIDENCE_AUDIT_ONLY",
+  "authorized": true,
+  "date": "2026-09-22",
+  "authorization_token": "R2.10-D3-A3-M2I-e6c1905c",
+  "purpose": "Independently verify exact100 reconstruction case evidence and artifact bytes against the frozen aggregate result before any rendering stage opens.",
+  "scope": "Byte/provenance/evidence audit only. No model inference, no geometry/visual inspection, no rendering, no scoring, no review.",
+  "frozen_execution": {
+    "verdict": "D3_A3_M2_RECONSTRUCTION_COMPLETE_100_OF_100",
+    "aggregate_result_local_path": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\m2_reconstruction_result.json",
+    "aggregate_result_sha256": "e6c1905cf48e7b4707bfaa6cfa01286409b8b4de89525d7acb3d9d306e92e2ef",
+    "case_count": 100,
+    "success_count": 100,
+    "failed_count": 0,
+    "preflight_sha256": "5c89c79e71e86423019eabfcfc135fba69e79bd791e949e8e780ab893337ab77",
+    "m2_contract_git_blob": "1a3c49749e6339629df3d892bbae1009f73ad19e",
+    "scientific_execution_token": "R2.10-D3-A3-M2-E-5c89c79e",
+    "same_logical_attempt": true,
+    "interpreter_repair_token": "R2.10-D3-A3-M2-E1-0517ea19"
+  },
+  "bindings": {
+    "evidence/r2_10/d3/a3/m2_reconstruction_return.json": "25373b4df19ac2c2b3b68c61a5140128f233d719",
+    "governance/contracts/r2_10_d3_a3_m2_output_freeze.json": "6bfb06c2a7dae9f885b630e4468538fa88392d35",
+    "governance/contracts/r2_10_d3_a3_m2_execution_authorization.json": "3d86bad502d341d79fa117d99ff916ee15fbf512",
+    "governance/contracts/r2_10_d3_a3_m2_reconstruction.json": "1a3c49749e6339629df3d892bbae1009f73ad19e",
+    "research/current/r2_10_d3_a3/src/audit_d3_a3_m2_reconstruction_evidence.py": "70839e9ed99f6ce83e4e7279bfda960d0aea820e",
+    "research/current/r2_10_d3_a3/src/test_d3_a3_m2_reconstruction_evidence_audit.py": "c55e77bcfe22194cec9922a7b1df42cd062b14ec"
+  },
+  "launcher": "ops/windows/r2_10_d3_a3/m2_reconstruction_evidence_audit.ps1",
+  "launcher_git_blob_sha": "eed957089ae9a25a426fa7b7d57c1c45410705b7",
+  "allowed": [
+    "read aggregate reconstruction result and attempt marker",
+    "read exact100 M2_CASE.json evidence files",
+    "rehash exact100 reconstruction artifacts",
+    "verify artifact paths remain inside their case roots",
+    "verify exact100 ordered identities against frozen M2 contract",
+    "verify per-case attempt count and frozen input/provenance bindings",
+    "write audit and reconstruction artifact inventory JSON"
+  ],
+  "forbidden": [
+    "rerun reconstruction",
+    "mutate reconstruction artifacts",
+    "parse or inspect geometry for scientific quality",
+    "render",
+    "score",
+    "review",
+    "D3-B",
+    "threshold selection",
+    "holdout access"
+  ],
+  "success_verdict": "D3_A3_M2_RECONSTRUCTION_EVIDENCE_AUDIT_PASS",
+  "next_if_pass": "commit audit + exact100 reconstruction artifact inventory, formal-close M2, then open a separate rendering specification/zero-render preflight gate",
+  "reconstruction_authorized": false,
+  "rendering_authorized": false,
+  "scoring_authorized": false,
+  "review_authorized": false,
+  "d3_b_authorized": false,
+  "holdout100": "SEALED"
+}
