@@ -1,0 +1,31 @@
+{
+  "stage": "R2.10-D3-B2-PERF-V1-EQUIVALENCE-AUTHORIZATION",
+  "date": "2026-09-23",
+  "status": "BLOCKED_REFERENCE_SCORE_FREEZE_PENDING",
+  "authorized": false,
+  "authorization_token": "R2.10-D3-B2-PERF-V1-EQUIV",
+  "purpose": "Label-free equivalence qualification of the performance-v1 post-extraction trainer against the frozen Phase-S v1 score plane.",
+  "reference": {
+    "main_executor_blob": "7987410db0c746e5dcdcb979907062a71d14b3a7",
+    "main_launcher_blob": "76a7135500fb167abb55578a4bba07ec33e5ed5c",
+    "reference_score_freeze_sha256": null,
+    "reference_score_freeze_required": true
+  },
+  "candidate": {
+    "branch": "research/d3-b2-performance-v1",
+    "backend_blob": "5cf7941c5e76deef03477009a7db48cb5557372d",
+    "trainer_blob": "c58e0b38dd27cd019a650c8c2a441a3815f59b84",
+    "scientific_execution_authorized": false
+  },
+  "preregistration_required_before_activation": [
+    "freeze numeric score-equivalence tolerances before reading candidate/reference differences",
+    "freeze best-view mismatch acceptance rule before reading candidate/reference differences",
+    "freeze fold retained-subspace distance criterion before reading candidate/reference differences"
+  ],
+  "spent_labels_authorized": false,
+  "private_mapping_authorized": false,
+  "utility_evaluation_authorized": false,
+  "threshold_product_risk_authorized": false,
+  "fresh_validation_authorized": false,
+  "holdout100": "SEALED"
+}
