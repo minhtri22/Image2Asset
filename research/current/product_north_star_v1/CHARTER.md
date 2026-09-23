@@ -109,3 +109,83 @@ For stochastic generators, a previous output is reusable only if it is already t
 Review labels are reusable only when the evidence bundle, reviewer contract, blindness state, and target question are the same. Existing D3-A2/D3-A3 labels therefore are not silently promoted into the new cross-generator product benchmark.
 
 The purpose is both efficiency and scientific stability: recomputing identical work can waste time and can introduce accidental environment drift.
+
+## Product-delivery mode (supersedes research-heavy default)
+
+This branch is now operated as a **product branch with lightweight evidence discipline**, not as a research program that requires a full scientific gate for every step.
+
+Default loop:
+
+```text
+pick the highest-impact product gap
+        ↓
+reuse what already exists
+        ↓
+build the smallest real implementation
+        ↓
+run it on representative inputs
+        ↓
+inspect real 3D output / UAT
+        ↓
+fix concrete defects
+        ↓
+regression check
+        ↓
+ship the next usable slice
+```
+
+### What does NOT require a full research gate
+
+Routine product work may proceed directly when it does not change a major scientific claim:
+
+- integrating an existing generator/API;
+- UI/UX;
+- file conversion/export;
+- caching;
+- retries/error handling;
+- adapters;
+- storage;
+- queueing;
+- performance engineering;
+- deterministic rendering;
+- packaging;
+- observability;
+- API endpoints;
+- local/cloud routing;
+- bug fixes;
+- product UAT;
+- regression tests.
+
+These require normal engineering evidence, not T0→T5.
+
+### Lightweight product checks
+
+For ordinary product changes, require only:
+
+1. acceptance criteria stated before implementation;
+2. reuse-first check;
+3. working end-to-end output;
+4. no regression of already-working product paths;
+5. provenance/logging sufficient to reproduce failures;
+6. user-visible artifact/path when a manual UAT is required.
+
+### When full scientific governance is still mandatory
+
+Escalate back to the full governance framework only when at least one applies:
+
+- a new scientific/mechanistic claim is being made;
+- a benchmark outcome will permanently choose or kill an architecture;
+- fresh/holdout evidence is opened;
+- a statistical threshold or model is trained/tuned from outcome data;
+- the experiment is expensive enough that a false decision would materially waste the project;
+- public/research claims will be made from the result.
+
+Otherwise, **build the product**.
+
+### Product priority rule
+
+When scientific purity and product learning compete, prefer the action that produces the most direct evidence about:
+
+> Can a user give us a 2D image and receive a usable 3D asset with acceptable latency/cost?
+
+Research exists to unblock this question, not to become the product.

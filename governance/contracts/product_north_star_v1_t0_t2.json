@@ -132,7 +132,7 @@
     "local_candidate_rule": "external quality-reference success does not imply local product candidacy; target-machine qualification is a separate T3/T4 premise."
   },
   "T2": {
-    "role": "cheap development-spent product baseline calibration",
+    "role": "lightweight product selection benchmark on spent exact20",
     "manifest_path": "research/current/product_north_star_v1/T2_EXACT20_MANIFEST.json",
     "exact_case_count": 20,
     "exact_object_count": 20,
@@ -185,12 +185,61 @@
     "external_api_calls_performed": false,
     "new_generator_execution_performed": false,
     "holdout100": "SEALED",
-    "reuse_inventory_required_before_execution": true
+    "reuse_inventory_required_before_execution": true,
+    "formal_confirmatory_statistics_required": false,
+    "primary_decision_style": "descriptive product comparison + direct blinded review + latency/cost/failure evidence"
   },
   "T3_T5_boundary": {
     "T3": "exactly one architecture direction selected after T2, unless MIXED explicitly justifies one integrated architecture",
     "T4": "real implementation and end-to-end carry-through on product workflow",
     "T5": "genuinely fresh non-holdout confirmation at claim-appropriate freshness; D3-A2/D3-A3 forbidden as confirmatory evidence",
     "holdout100": "SEALED until a single T4-surviving product architecture and operating contract explicitly unlock it"
+  },
+  "operating_mode": {
+    "mode": "PRODUCT_FIRST_LIGHTWEIGHT_GOVERNANCE",
+    "effective_date": "2026-09-23",
+    "default_level": "L0_ENGINEERING_OR_L1_PRODUCT_EXPERIMENT",
+    "full_scientific_governance_level": "L2_ONLY_WHEN_NEEDED",
+    "levels": {
+      "L0": {
+        "name": "ENGINEERING",
+        "required": [
+          "acceptance criteria",
+          "implementation",
+          "test/UAT",
+          "regression check"
+        ]
+      },
+      "L1": {
+        "name": "PRODUCT_EXPERIMENT",
+        "required": [
+          "fixed inputs",
+          "fair comparison",
+          "no cherry-picking",
+          "descriptive outcome table",
+          "latency/cost/failure logging",
+          "decision record"
+        ],
+        "formal_hypothesis_testing_required": false
+      },
+      "L2": {
+        "name": "SCIENTIFIC_HIGH_STAKES",
+        "triggers": [
+          "new mechanism/generalization claim",
+          "training/tuning from outcome labels",
+          "fresh or holdout access",
+          "irreversible architecture kill under uncertain evidence",
+          "public research claim"
+        ]
+      }
+    },
+    "product_truth_hierarchy": [
+      "usable end-to-end asset",
+      "user/UAT outcome",
+      "direct visual/product defect evidence",
+      "latency/cost/reliability",
+      "automated proxy metric",
+      "mechanism explanation"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_FOUNDATION_QA_PASS_T2_EXECUTION_PREP_NEXT",
+  "status": "PRODUCT_NS_V1_PRODUCT_MODE_T2_HARNESS_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "on research/product-north-star-v1, implement/qualify the T2 execution harness with REUSE-FIRST inventory before any expensive work: verify exact20 sources; locate/rehash inherited historical TripoSR GLBs and neutral renders and mark REUSED; only missing/unverifiable incumbent artifacts may be recovered; modern provider/model conditions remain NEW_CONDITION; then zero-measurement QA the adapters/render/review pipeline before external calls",
-  "next_scientific_gate": "IMAGE2ASSET-PRODUCT-NS-V1-T2-EXECUTION-QUALIFICATION",
+  "next_governance_action": "build the smallest T2 product harness: reuse all verified historical TripoSR artifacts, integrate one accessible modern generator first, normalize to a reviewable/exportable asset, run end-to-end on a tiny smoke subset before exact20, then proceed to exact20 side-by-side product comparison; use lightweight L0/L1 governance unless a scientific/high-stakes trigger appears",
+  "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "Product-NS-v1 foundation plus frozen reuse gate. No new generation/training/rendering/scoring is authorized yet. Existing scientifically identical artifacts must be reused; T2 execution remains closed pending reuse inventory + harness QA.",
+  "authorized_scope": "Product-first mode active. Ordinary engineering and product experiments no longer require T0-T5 gates. Exact20 remains the fixed product comparison set; expensive/new generator execution still waits for a working harness/smoke path. Full scientific governance is reserved for explicit L2 triggers.",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "FOUNDATION_QA_PASS_T2_EXECUTION_PREP_NEXT",
+    "status": "PRODUCT_MODE_T2_HARNESS_NEXT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -836,6 +836,9 @@
       "rendering_performed": false,
       "scoring_performed": false,
       "holdout100": "SEALED"
-    }
+    },
+    "operating_mode": "PRODUCT_FIRST_LIGHTWEIGHT_GOVERNANCE",
+    "default_governance_level": "L0_L1",
+    "full_scientific_governance_on_demand": true
   }
 }

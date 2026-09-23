@@ -1,47 +1,111 @@
-# Image2Asset Product North Star v1 — Finite Roadmap
+# Image2Asset Product North Star v1 — Product Roadmap
+
+## Operating mode
+
+**PRODUCT FIRST. RESEARCH ON DEMAND.**
+
+The branch no longer treats T0→T5 as the default workflow for every change.
 
 ```text
-PNS-0  inherit closed evidence + governance framework
-   │
-   └── PASS when inheritance is explicit and holdout remains sealed
-        ↓
-PNS-1 / T0  product outcome contract
-        ↓
-PNS-2 / T1  current prior art + feasibility + execution-lane classification
-        ↓
-PNS-3 / T2  exact20 spent calibration benchmark
-        │
-        ├── historical local TripoSR incumbent
-        ├── Tripo current API baseline
-        ├── Meshy current API baseline
-        ├── Hunyuan3D-2.1 open quality reference if qualified
-        └── TRELLIS.2 quality reference if qualified
-        ↓
-BLINDED PRODUCT REVIEW + LATENCY/COST/FAILURE EVIDENCE
-        ↓
-DOMINANT BLOCKER
-   ┌──────────────┬───────────────┬──────────────┬─────────────┐
-   ▼              ▼               ▼              ▼
-GENERATOR      QUALITY GATE    RUNTIME/COST      MIXED
-   │              │               │              │
-   └──────────────┴───────┬───────┴──────────────┘
-                          ▼
-                     one T3 spike
-                          ↓
-                     T4 carry-through
-                          ↓
-                fresh non-holdout cohort
-                          ↓
-                     T5 confirmation
-                          ↓
-                  integration decision
+REAL USER INPUT
+      ↓
+GENERATE 3D
+      ↓
+CAN WE OPEN / VIEW / EXPORT IT?
+      ↓
+IS IT VISIBLY USEFUL?
+      ↓
+WHAT IS THE BIGGEST DEFECT?
+      ↓
+FIX THAT DEFECT
+      ↓
+REPEAT
 ```
 
-Finite-stop rules:
+## P0 — Working end-to-end baseline
 
-- T2 may have **one** bounded expansion only if result falls in the preregistered ambiguity band.
-- No generator may be repeatedly sampled until a visually good output appears.
-- No quality-gate family is opened merely because a generator produces failures.
-- No local-runtime optimization is opened for a generator that does not first meet the quality bar.
-- No T5 on D3-A2/D3-A3.
-- No `holdout100` until a single product architecture and operating contract survive T4.
+Goal: one command/API path that takes one image and returns one reviewable/exportable 3D asset.
+
+Use reuse-first:
+
+- reuse historical TripoSR outputs for incumbent comparison;
+- integrate at least one modern generator path;
+- standardize output into the same product-facing asset format;
+- expose full paths, timings and failures.
+
+Exit when a real user can run the flow end-to-end.
+
+## P1 — Side-by-side product benchmark
+
+Run the frozen exact20 only as a **product selection benchmark**, not as a publication-style confirmatory study.
+
+Compare:
+
+- output success;
+- visual usefulness;
+- major-form failures;
+- latency;
+- variable cost;
+- export/load behavior.
+
+Use simple descriptive counts/rates first. Do not invent statistical machinery unless the decision genuinely needs it.
+
+Exit when the team can identify the practical best baseline(s) and the dominant product blocker.
+
+## P2 — Build around the best baseline
+
+If generator quality is the blocker:
+- replace/augment the generator.
+
+If quality gate is the blocker:
+- integrate the cheapest useful gate or abstention rule.
+
+If runtime/cost is the blocker:
+- optimize/runtime-route only the generator that already meets the quality bar.
+
+If mixed:
+- choose the smallest integrated architecture that moves the user-visible result.
+
+## P3 — Product hardening
+
+- stable API;
+- retries/timeouts;
+- caching;
+- output normalization;
+- file/export validation;
+- preview;
+- observability;
+- failure messages;
+- local/cloud execution policy;
+- cost guardrails.
+
+## P4 — User UAT
+
+Give the product to a user/operator.
+
+Primary evidence:
+
+- did it generate something usable?
+- how often?
+- how long?
+- what failed?
+- would the user keep/use/export it?
+
+## P5 — Research escalation only where needed
+
+Open a strict scientific sub-program only for unresolved blockers that cannot be settled by direct product tests.
+
+Examples:
+
+- learned quality gate;
+- unseen-object generalization;
+- calibration;
+- causal mechanism;
+- fresh confirmatory benchmark.
+
+## Non-negotiable boundaries
+
+- reuse existing verified artifacts;
+- no same-plane rescue of closed D3-B2;
+- no silent claim inflation;
+- holdout100 remains SEALED until explicitly needed for a high-value final validation.
