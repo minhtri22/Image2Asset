@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_SPENT_DEVELOPMENT_PRE_EXECUTION_LOCKED_EXECUTOR_QA_NEXT",
+  "status": "D3_B2_PHASE_S_EXECUTOR_QA_PASS_ACTIVATION_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "implement and zero-science/static-qualify one exact corpus-bound D3-B2 Phase-S executor/launcher against the frozen spent-development pre-execution lock; do not extract D3-A2/D3-A3 features yet",
+  "next_governance_action": "activate the exact D3-B2 Phase-S authorization by governance-only update: bind unchanged prelock/executor/launcher blobs and set authorized=true; do not change science design, code, label/mapping/evaluation/fresh/threshold/product-risk/holdout fields",
   "next_scientific_gate": "R2.10-D3-B2-SPENT-DEVELOPMENT-PHASE-S-EXECUTION",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-B2 spent-development pre-execution semantics locked; executor implementation/zero-science QA only is next; scientific feature extraction/A-B-C scoring/spent labels/fresh/threshold/product-risk/holdout remain inactive",
+  "authorized_scope": "D3-B2 Phase-S executor/launcher zero-science QA PASS; authorization remains inactive; next is activation-only governance update; no scientific corpus access yet",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -495,7 +495,7 @@
   "d3_b2": {
     "stage": "R2.10-D3-B2-SPECIFICATION",
     "title": "Representation-Level Complementary Fusion",
-    "status": "SPENT_DEVELOPMENT_PRE_EXECUTION_LOCKED_EXECUTOR_QA_NEXT",
+    "status": "PHASE_S_EXECUTOR_QA_PASS_ACTIVATION_NEXT",
     "lineage_anchor": "D3-B",
     "d3_b_rescue": false,
     "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
@@ -640,7 +640,7 @@
     },
     "spent_development": {
       "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-PRE-EXECUTION-LOCK",
-      "status": "PRE_EXECUTION_LOCKED_EXECUTOR_BINDING_REQUIRED",
+      "status": "PHASE_S_EXECUTOR_QA_PASS_INACTIVE",
       "date": "2026-09-23",
       "contract_path": "governance/contracts/r2_10_d3_b2_spent_development_pre_execution_lock.json",
       "contract_blob": "1165fe3c740fed3f802532f4992e326c838d6943",
@@ -660,8 +660,8 @@
       "control_best_view_fake_provenance_forbidden": true,
       "phase_s_label_free": true,
       "phase_s_outputs_root": "D:\\I2A\\r2_10_d3_b2_spent",
-      "executor_bound": false,
-      "executor_qa_status": "NOT_YET_IMPLEMENTED",
+      "executor_bound": true,
+      "executor_qa_status": "PASS",
       "scientific_feature_extraction_authorized": false,
       "abc_execution_authorized": false,
       "spent_labels_authorized": false,
@@ -669,7 +669,35 @@
       "evaluation_authorized": false,
       "fresh_validation_authorized": false,
       "threshold_product_risk_authorized": false,
-      "holdout100": "SEALED"
+      "holdout100": "SEALED",
+      "executor_path": "research/current/r2_10_d3_a3/src/run_d3_b2_phase_s.py",
+      "executor_blob": "7987410db0c746e5dcdcb979907062a71d14b3a7",
+      "launcher_path": "ops/windows/r2_10_d3_a3/d3_b2_phase_s.ps1",
+      "launcher_blob": "76a7135500fb167abb55578a4bba07ec33e5ed5c",
+      "qa_tests_path": "research/current/r2_10_d3_a3/src/test_d3_b2_phase_s_executor.py",
+      "qa_tests_blob": "64d134938263d396dc9c37c98e9adabeb5f73fef",
+      "qa_runner_path": "research/current/r2_10_d3_a3/src/qa_d3_b2_phase_s_executor.py",
+      "qa_runner_blob": "387876699054d45cb1adc7254279fe70f71df8e2",
+      "qa_launcher_path": "ops/windows/r2_10_d3_a3/d3_b2_phase_s_executor_qa.ps1",
+      "qa_launcher_blob": "1c32750ca75932240d05864c97fd9490fa195583",
+      "executor_qa_verdict": "D3_B2_PHASE_S_EXECUTOR_QA_PASS",
+      "executor_qa_evidence_path": "evidence/r2_10/d3/b2/d3_b2_phase_s_executor_qa.json",
+      "executor_qa_evidence_blob": "216098237fe4c0272f20a449363e4cba51bb1f9d",
+      "executor_qa_doc_path": "governance/docs/R2_10_D3_B2_PHASE_S_EXECUTOR_QA.md",
+      "executor_qa_doc_blob": "0d209873d622b660b8a4969040742aa37a4b366b",
+      "authorization_contract_path": "governance/contracts/r2_10_d3_b2_phase_s_execution_authorization.json",
+      "authorization_contract_blob": "87107016a772438bbab3ba47e721751dc5d03a5e",
+      "zero_science_qa": {
+        "test_groups_passed": 10,
+        "test_groups_failed": 0,
+        "repeat_byte_identical": true,
+        "scientific_manifest_opened": false,
+        "scientific_feature_extraction_performed": false,
+        "scientific_case_scoring_performed": false,
+        "spent_labels_read": false,
+        "private_mapping_read": false,
+        "holdout100": "SEALED"
+      }
     }
   }
 }

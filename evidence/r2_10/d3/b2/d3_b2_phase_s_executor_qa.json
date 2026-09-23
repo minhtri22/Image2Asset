@@ -1,0 +1,87 @@
+{
+  "stage": "R2.10-D3-B2-PHASE-S-EXECUTOR-QA",
+  "date": "2026-09-23",
+  "verdict": "D3_B2_PHASE_S_EXECUTOR_QA_PASS",
+  "exact_git_blobs": {
+    "executor": "7987410db0c746e5dcdcb979907062a71d14b3a7",
+    "tests": "64d134938263d396dc9c37c98e9adabeb5f73fef",
+    "qa_runner": "387876699054d45cb1adc7254279fe70f71df8e2",
+    "launcher": "76a7135500fb167abb55578a4bba07ec33e5ed5c",
+    "qa_launcher": "1c32750ca75932240d05864c97fd9490fa195583",
+    "prelock": "1165fe3c740fed3f802532f4992e326c838d6943"
+  },
+  "local_file_sha256": {
+    "executor": "17a2623e8d5669ca74eb7d15d44a3e6480f2e22a49bd633f4c3971b0baded142",
+    "tests": "d667750c9d0ce8a3cc41c15bbe91c096185bca7c1431aac972df96192a0de9ae",
+    "qa_runner": "6fa038cf808b254d71892d54d871151dabcf7eed8402b7b33179dc54c703f903",
+    "launcher": "0af4fe4d478d9bb61a79ab4491b16ae3cfde1ec2d0b567caa5bc8cf1877d96a8",
+    "qa_launcher": "b223fcf89a39079d4e27688167bdb622943064f9e1463c2ceea21a733851de06",
+    "qa_report": "2b30322ca61f990008fbe0f6ab5f53cde27f2d95b9f2d410518e46f437a8ec53"
+  },
+  "tests": [
+    {
+      "test": "test_bulk_resolver_and_20_fold_loocv",
+      "result": "PASS"
+    },
+    {
+      "test": "test_resolver_hash_fail_closed",
+      "result": "PASS"
+    },
+    {
+      "test": "test_runtime_guard_exact_and_mismatch",
+      "result": "PASS"
+    },
+    {
+      "test": "test_inactive_authorization_blocks_before_science",
+      "result": "PASS"
+    },
+    {
+      "test": "test_control_recovery_identity_and_no_fake_best_view",
+      "result": "PASS"
+    },
+    {
+      "test": "test_output_schema_and_score_freeze",
+      "result": "PASS"
+    },
+    {
+      "test": "test_score_freeze_rejects_downstream_fields_and_fake_view",
+      "result": "PASS"
+    },
+    {
+      "test": "test_cluster_cache_identity_binds_inputs_and_provenance",
+      "result": "PASS"
+    },
+    {
+      "test": "test_cli_has_no_label_or_mapping_inputs_and_science_is_not_default_qa",
+      "result": "PASS"
+    },
+    {
+      "test": "test_prelock_and_reserved_token_constants",
+      "result": "PASS"
+    }
+  ],
+  "test_groups_passed": 10,
+  "test_groups_failed": 0,
+  "repeat_byte_identical": true,
+  "verified_capabilities": [
+    "synthetic exact-200 resolver",
+    "exact 20-cluster leave-one-object-out construction",
+    "manifest/inventory hash fail-closed behavior",
+    "Python/NumPy/Torch/XPU runtime guards",
+    "inactive authorization stops before corpus resolution/model load",
+    "actual executor and launcher Git-blob validation",
+    "immutable CONTROL recovery with identity/hash checks and no fabricated best_view",
+    "separate A/B/C and CONTROL output schemas",
+    "exact score-freeze downstream-field guards",
+    "whole-cluster cache identity binds input bytes plus executor/model/runtime provenance"
+  ],
+  "synthetic_only": true,
+  "scientific_manifest_opened": false,
+  "scientific_feature_extraction_performed": false,
+  "scientific_case_scoring_performed": false,
+  "spent_labels_read": false,
+  "private_mapping_read": false,
+  "fresh_validation_performed": false,
+  "holdout100": "SEALED",
+  "authorization_active_after_qa": false
+}

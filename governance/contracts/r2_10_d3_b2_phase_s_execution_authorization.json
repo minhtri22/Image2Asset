@@ -1,0 +1,65 @@
+{
+  "stage": "R2.10-D3-B2-PHASE-S-AUTHORIZATION",
+  "date": "2026-09-23",
+  "status": "EXECUTOR_QA_PASS_INACTIVE_PENDING_EXPLICIT_ACTIVATION",
+  "authorized": false,
+  "authorization_token": "R2.10-D3-B2-S-85246348",
+  "pre_execution_lock_path": "governance/contracts/r2_10_d3_b2_spent_development_pre_execution_lock.json",
+  "pre_execution_lock_blob": "1165fe3c740fed3f802532f4992e326c838d6943",
+  "executor_path": "research/current/r2_10_d3_a3/src/run_d3_b2_phase_s.py",
+  "executor_blob": "7987410db0c746e5dcdcb979907062a71d14b3a7",
+  "launcher_path": "ops/windows/r2_10_d3_a3/d3_b2_phase_s.ps1",
+  "launcher_blob": "76a7135500fb167abb55578a4bba07ec33e5ed5c",
+  "executor_qa": {
+    "status": "PASS",
+    "verdict": "D3_B2_PHASE_S_EXECUTOR_QA_PASS",
+    "tests_blob": "64d134938263d396dc9c37c98e9adabeb5f73fef",
+    "qa_runner_blob": "387876699054d45cb1adc7254279fe70f71df8e2",
+    "qa_launcher_blob": "1c32750ca75932240d05864c97fd9490fa195583",
+    "test_groups_passed": 10,
+    "test_groups_failed": 0,
+    "repeat_byte_identical": true,
+    "synthetic_only": true
+  },
+  "scope_if_activated": {
+    "exact_cases": 200,
+    "exact_object_clusters": 20,
+    "exact_views_per_case": 26,
+    "permitted": [
+      "verify exact frozen D3-A2/D3-A3 source/render evidence",
+      "extract frozen DINO/XFeat pre-scalar representations",
+      "reuse only whole-cluster caches whose input/model/runtime/executor provenance hashes match exactly",
+      "fit exact 20-fold object-held-out PCA-64 and Arm-C ridge under frozen rules",
+      "produce A/B/C OOF score planes",
+      "recover immutable D3-A2/D3-A3 historical CONTROL planes without recomputation",
+      "freeze/hash the four exact 200-row label-free score planes and provenance"
+    ],
+    "forbidden": [
+      "spent label access",
+      "private mapping access",
+      "arm evaluation or selection",
+      "fresh validation",
+      "threshold selection",
+      "product-risk/risk-budget evaluation",
+      "holdout100 access",
+      "model/arm/grid/PCA/ridge tuning",
+      "case substitution or outcome-driven retry"
+    ]
+  },
+  "spent_labels_authorized": false,
+  "private_mapping_authorized": false,
+  "evaluation_authorized": false,
+  "fresh_validation_authorized": false,
+  "threshold_product_risk_authorized": false,
+  "holdout_access_authorized": false,
+  "holdout100": "SEALED",
+  "activation_rule": {
+    "required_change": "governance-only update of this exact contract: authorized=false -> true and status -> ACTIVE_PHASE_S_LABEL_FREE_EXECUTION",
+    "executor_blob_must_remain": "7987410db0c746e5dcdcb979907062a71d14b3a7",
+    "launcher_blob_must_remain": "76a7135500fb167abb55578a4bba07ec33e5ed5c",
+    "pre_execution_lock_blob_must_remain": "1165fe3c740fed3f802532f4992e326c838d6943",
+    "scientific_design_change_allowed": false,
+    "code_change_allowed": false,
+    "label_or_mapping_authorization_change_allowed": false
+  }
+}
