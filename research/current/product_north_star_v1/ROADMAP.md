@@ -136,3 +136,54 @@ Current local candidate priority:
 4. **Paid Tripo API** — optional external quality reference, never a blocking dependency for P0.
 
 No paid API top-up is required to continue P0 local product development.
+
+## Product v0 baseline selection
+
+**Decision:** historical local **TripoSR** is the Product v0 generator baseline.
+
+Reason:
+
+- it is the only generator in the inherited lineage already executed locally end-to-end on the target workstation;
+- exact code/checkpoint/runtime identity is known and reproducible;
+- 100/100 reconstruction execution and artifact integrity have already PASSed on D3-A3;
+- historical output artifacts can be reused for regression/comparison;
+- it has no cloud/API paywall dependency;
+- choosing it unblocks product integration immediately.
+
+This is a **product baseline decision**, not a claim that TripoSR is the best available generator.
+
+### Important role separation
+
+DINO, XFeat, M0/M1b/M2b and D3-B2 A/B/C are **quality/scoring mechanisms**, not 3D generators.
+
+Their historical comparisons can guide future quality-gate selection, but they cannot replace the generator.
+
+For Product v0:
+
+```text
+INPUT IMAGE
+    ↓
+TRIPOSR LOCAL GENERATOR
+    ↓
+GLB
+    ↓
+VALIDATE / PREVIEW / EXPORT
+    ↓
+OPTIONAL QUALITY CHECK
+    ↓
+USER UAT
+```
+
+Modern generator work is moved after the v0 path is operational:
+
+```text
+TripoSR v0 product works
+        ↓
+measure actual product defects
+        ↓
+only if generator quality is dominant blocker
+        ↓
+evaluate SF3D / Hunyuan / cloud alternatives
+```
+
+Do not block v0 delivery on SF3D, Hunyuan, Tripo API credits, or any new generator benchmark.
