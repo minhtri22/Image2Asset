@@ -64,9 +64,7 @@ def build_cluster_training_stats(
     cluster_id: str,
     raw_images: Sequence[core.RawImageRepresentation],
 ) -> ClusterTrainingStats:
-    pca_count = 0
-    pca_sum = np.zeros(core.DINO_WIDTH, dtype=np.float64)
-    pca_gram = np.zeros((core.DINO_WIDTH, core.DINO_WIDTH), dtype=np.float64)
+    pca_rows: list[np.ndarray] = []
     ridge_dino: list[np.ndarray] = []
     ridge_xfeat: list[np.ndarray] = []
 
@@ -79,10 +77,7 @@ def build_cluster_training_stats(
             raise ValueError("non-finite raw DINO token")
 
         if fg.any():
-            rows = tok[fg]
-            pca_count += len(rows)
-            pca_sum += rows.sum(axis=0, dtype=np.float64)
-            pca_gram += rows.T @ rows
+            pca_rows.append(tok[fg])
 
         xfeat, _, xactive = core.xfeat_to_grid(
             raw.xfeat_keypoints, raw.xfeat_scores, raw.xfeat_descriptors
@@ -91,6 +86,17 @@ def build_cluster_training_stats(
         if both.any():
             ridge_dino.append(tok[both])
             ridge_xfeat.append(xfeat[both])
+
+    # One BLAS-3 Gram construction per cluster, not one small GEMM per image.
+    # This keeps the statistics pass efficient while bounding peak memory to
+    # a single cluster's foreground-token matrix.
+    pca_matrix = (
+        np.concatenate(pca_rows, axis=0)
+        if pca_rows else np.zeros((0, core.DINO_WIDTH), dtype=np.float64)
+    )
+    pca_count = len(pca_matrix)
+    pca_sum = pca_matrix.sum(axis=0, dtype=np.float64)
+    pca_gram = pca_matrix.T @ pca_matrix
 
     d = (
         np.concatenate(ridge_dino, axis=0)
