@@ -1,12 +1,12 @@
 {
   "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION-AUTHORIZATION",
   "date": "2026-09-23",
-  "status": "EVALUATOR_QA_PASS_INACTIVE_PENDING_ACTIVATION",
+  "status": "ACTIVE_SPENT_DEVELOPMENT_EVALUATION",
   "authorization_token": "R2.10-D3-B2-EVAL-570d2097",
   "purpose": "Freeze the exact post-score-freeze spent-development evaluation plane for D3-B2 before any label/private-mapping join or metric computation.",
   "governance": {
     "evaluation_scope_authorized": true,
-    "evaluation_execution_authorized": false,
+    "evaluation_execution_authorized": true,
     "reason_execution_inactive": "Exact evaluator/launcher blobs are not yet implemented and zero-science-qualified against this authorization.",
     "label_or_mapping_read_performed_in_this_step": false,
     "metric_computation_performed_in_this_step": false,

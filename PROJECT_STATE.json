@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_EVALUATOR_QA_PASS_ACTIVATION_NEXT",
+  "status": "D3_B2_SPENT_DEVELOPMENT_EVALUATION_ACTIVE",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "governance-only activate the exact D3-B2 spent-development evaluator by retaining scope-lock/evaluator/launcher blobs and setting evaluation_execution_authorized=true; do not change scores, label/mapping identities, metric/bootstrap/gate/selection semantics, fresh/threshold/product-risk or holdout",
-  "next_scientific_gate": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION",
+  "next_governance_action": "run the exact activated D3-B2 spent-development evaluation launcher against the already-frozen A/B/C/CONTROL score planes and exact spent D3-A2/D3-A3 label/private-mapping artifacts; compute only preregistered C_cross/Delta/paired bootstrap CI/B2-G1..G6 and stop after the evaluation result artifact",
+  "next_scientific_gate": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION-RESULT",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,9 +28,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-B2 post-freeze evaluator/launcher zero-science QA PASS; evaluation execution remains inactive. Next is activation-only; no real spent label/private-mapping access or metric computation has occurred.",
-  "authorization_token": null,
-  "active_launcher": null,
+  "authorized_scope": "D3-B2 spent-development evaluation execution is active for the exact frozen score planes and exact frozen spent label/private-mapping artifacts only. Fresh validation, threshold/product-risk work and holdout remain forbidden.",
+  "authorization_token": "R2.10-D3-B2-EVAL-570d2097",
+  "active_launcher": "ops/windows/r2_10_d3_a3/d3_b2_evaluate.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -495,7 +495,7 @@
   "d3_b2": {
     "stage": "R2.10-D3-B2-SPECIFICATION",
     "title": "Representation-Level Complementary Fusion",
-    "status": "EVALUATOR_QA_PASS_ACTIVATION_NEXT",
+    "status": "SPENT_DEVELOPMENT_EVALUATION_ACTIVE",
     "lineage_anchor": "D3-B",
     "d3_b_rescue": false,
     "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
@@ -640,7 +640,7 @@
     },
     "spent_development": {
       "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-PRE-EXECUTION-LOCK",
-      "status": "EVALUATOR_QA_PASS_INACTIVE",
+      "status": "ACTIVE_SPENT_DEVELOPMENT_EVALUATION",
       "date": "2026-09-23",
       "contract_path": "governance/contracts/r2_10_d3_b2_spent_development_pre_execution_lock.json",
       "contract_blob": "1165fe3c740fed3f802532f4992e326c838d6943",
@@ -666,7 +666,7 @@
       "abc_execution_authorized": false,
       "spent_labels_authorized": false,
       "private_mapping_access_authorized": false,
-      "evaluation_authorized": false,
+      "evaluation_authorized": true,
       "fresh_validation_authorized": false,
       "threshold_product_risk_authorized": false,
       "holdout100": "SEALED",
@@ -734,16 +734,16 @@
         "serialization_note": "WINDOWS_TEXT_NEWLINE_SERIALIZATION_HASH_SEMANTICS"
       },
       "evaluation_scope_authorized": true,
-      "evaluation_execution_authorized": false,
+      "evaluation_execution_authorized": true,
       "evaluation_authorization": {
         "date": "2026-09-23",
         "token_reserved": "R2.10-D3-B2-EVAL-570d2097",
         "contract_path": "governance/contracts/r2_10_d3_b2_spent_development_evaluation_authorization.json",
-        "contract_blob": "a8bfc2a77fe81b45644eebbc224316789f43a60d",
+        "contract_blob": "646b724a746dc9e13942d8a326d04e381646cad9",
         "doc_path": "governance/docs/R2_10_D3_B2_SPENT_DEVELOPMENT_EVALUATION_AUTHORIZATION.md",
         "doc_blob": "0636ecffcd6af742b0635e8b434a9c42059d3a99",
         "scope_authorized": true,
-        "execution_authorized": false,
+        "execution_authorized": true,
         "real_labels_read": false,
         "real_private_mapping_read": false,
         "metrics_computed": false,
@@ -760,7 +760,21 @@
         "qa_doc_blob": "41624808d19804b46f08c3a0b0a143102770785d",
         "qa_verdict": "D3_B2_EVALUATOR_ZERO_SCIENCE_QA_PASS",
         "synthetic_test_groups_passed": 9,
-        "launcher_static_checks_passed": 14
+        "launcher_static_checks_passed": 14,
+        "activation": {
+          "date": "2026-09-23",
+          "type": "GOVERNANCE_ONLY",
+          "authorization_token": "R2.10-D3-B2-EVAL-570d2097",
+          "scope_lock_blob": "fd63e3024356e620b1aeb2b791966f01dd4c3c1b",
+          "evaluator_blob": "95bdf31430154a4507a0b7639f8113945537308e",
+          "launcher_blob": "cb560460375389e110a90bdbe3cffbe56db00b55",
+          "metric_or_bootstrap_semantics_changed": false,
+          "score_plane_changed": false,
+          "label_or_mapping_identity_changed": false,
+          "fresh_validation_authorized": false,
+          "threshold_product_risk_authorized": false,
+          "holdout100": "SEALED"
+        }
       }
     }
   }
