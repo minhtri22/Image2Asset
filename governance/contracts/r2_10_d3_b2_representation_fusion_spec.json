@@ -1,0 +1,244 @@
+{
+  "stage": "R2.10-D3-B2-SPECIFICATION",
+  "date": "2026-09-23",
+  "status": "SPECIFICATION_LOCKED_SPEC_QA_NEXT_IMPLEMENTATION_CLOSED",
+  "title": "D3-B2 — Representation-Level Complementary Fusion",
+  "governance_mode": "LEAN_RESEARCH_GOVERNANCE",
+  "lineage": {
+    "anchor": "D3-B",
+    "same_originating_question": true,
+    "rescue_of_d3_b": false,
+    "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
+    "d3_b_candidate_status_required": "CLOSED_NO_SAME_COHORT_RESCUE",
+    "bindings": {
+      "d3_b_formal_adjudication_blob": "bf46726cff818e3d6a4006259d54bb047e4b2126",
+      "d3_b_failure_decomposition_close_blob": "6ae8c1c6a34c4ee8e5542b1a77658b351508d4a5",
+      "d3_b_failure_decomposition_evidence_blob": "750ccb785dd8718eb626f4bfd74d84c506fdc1b5",
+      "d3_b_contract_blob": "4a5b353325971445eb33b3ce5ab0de149e4788f1",
+      "d3_n2_p1_formal_close_blob": "80dd15555d66e148e925fbe7bc744e9b43efd359"
+    }
+  },
+  "question": "Does preserving and complementarily fusing frozen DINO/XFeat pre-scalar representations recover object-transportable reconstruction-utility discrimination lost by D3-B scalarization?",
+  "hypotheses": {
+    "H0": "No predefined representation-level arm materially improves cross-object discrimination over frozen D3-B control.",
+    "A": "Equal shared-block fusion preserves useful complementary representation information.",
+    "B": "Frozen XFeat reliability identifies when local evidence should contribute as a complement to DINO.",
+    "C": "XFeat residual information not linearly predictable from DINO carries the useful complement."
+  },
+  "frozen_experts": {
+    "dino": {
+      "model": "facebook/dino-vitb16",
+      "revision": "f010b0593df30cda23c40c5fb62811f21e53f5ec",
+      "weight_sha256": "a064e36c67289caaa5c949c0b3f7f31a0fcbcba5721f5fa12419933ec1f4fe6e",
+      "scorer_blob": "dbb7a656a114b9a168320a1d2f8ef23dbbfb6c9f",
+      "lib_blob": "f33e781faae20c51a1735ae1d7a116caac626b5c",
+      "source_blob": "81dcaeb26e00168ee4b8eb483672b81b221fdb95",
+      "pre_scalar_tensor": "last_hidden_state[0,1:]",
+      "expected_shape": [
+        196,
+        768
+      ],
+      "native_grid": [
+        14,
+        14
+      ],
+      "foreground_patch_occupancy_threshold": 0.25,
+      "fine_tuning": false
+    },
+    "xfeat": {
+      "repository": "verlab/accelerated_features",
+      "commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+      "weight_git_blob_sha1": "9da942e9c7406b8add3746bf98d4b1840233cd92",
+      "historical_adapter_blob": "7b7468f2ca03aa1cd333907d73887c76533cfc5e",
+      "matching_lib_blob": "ac3ad368957b028e2a70e62ac2b34a840270f368",
+      "top_k": 1024,
+      "detection_threshold": 0.05,
+      "pre_scalar_outputs": {
+        "keypoints": "N x 2",
+        "scores": "N",
+        "descriptors": "N x 64",
+        "max_N": 1024
+      },
+      "fine_tuning": false
+    }
+  },
+  "canonical_bridge": {
+    "id": "CSP-14-v0",
+    "grid": [
+      14,
+      14
+    ],
+    "branch_width": 64,
+    "dino_projection": {
+      "method": "label-free fold-local PCA",
+      "fit_scope": "19 training object clusters only",
+      "components": 64,
+      "svd": "full deterministic",
+      "sign_rule": "lowest-index max-absolute loading is positive",
+      "token_normalization": "L2"
+    },
+    "xfeat_cell_aggregation": {
+      "cell_x": "min(13,floor(14*x/256))",
+      "cell_y": "min(13,floor(14*y/256))",
+      "vector": "L2Normalize(sum(q_j*z_j)/sum(q_j))",
+      "reliability": "max(q_j)",
+      "empty_vector": "zeros(64)",
+      "empty_reliability": 0
+    },
+    "active_cell": "DINO foreground OR XFeat nonempty"
+  },
+  "arms": {
+    "A": {
+      "id": "D3-B2-A-SHARED-BLOCK-v0",
+      "token": "L2Normalize([d;x])",
+      "learned_from_labels": false
+    },
+    "B": {
+      "id": "D3-B2-B-RELIABILITY-GATED-v0",
+      "token": "L2Normalize([d;g*x])",
+      "learned_gate": false,
+      "learned_from_labels": false
+    },
+    "C": {
+      "id": "D3-B2-C-RESIDUAL-COMPLEMENT-v0",
+      "ridge_lambda": 0.001,
+      "ridge_intercept": false,
+      "ridge_fit_scope": "19 training object clusters only; label-free; co-active cells",
+      "residual": "x-dW when co-active; x when X active and D inactive; 0 when X inactive",
+      "token": "L2Normalize([d;L2Normalize(residual_if_nonzero)])",
+      "learned_from_labels": false
+    }
+  },
+  "shared_scoring": {
+    "per_view": "0.5*(mean source-to-render max cosine + mean render-to-source max cosine)",
+    "views_per_case": 26,
+    "case_score": "max(per-view score)",
+    "orientation": "higher = more publishable",
+    "threshold_selection": false
+  },
+  "control": {
+    "id": "PO-DINO-XFEAT-CONJ-v1",
+    "role": "frozen historical D3-B control",
+    "composition": "min(dino_rank,xfeat_rank)",
+    "ecdf_refit": false,
+    "orientation_flip": false,
+    "d3_b_outcome_immutable": true
+  },
+  "development_plane": {
+    "cohorts": [
+      "D3-A2 exact100",
+      "D3-A3 exact100"
+    ],
+    "object_clusters": 20,
+    "cases": 200,
+    "d3_a2_objects": [
+      "022_windex_bottle",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver",
+      "044_flat_screwdriver"
+    ],
+    "d3_a3_objects": [
+      "051_large_clamp",
+      "052_extra_large_clamp",
+      "054_softball",
+      "055_baseball",
+      "056_tennis_ball",
+      "057_racquetball",
+      "058_golf_ball",
+      "059_chain",
+      "061_foam_brick",
+      "062_dice"
+    ],
+    "d3_a2_label_set_sha256": "6f1faed4f9381b05b6a320d5b07622f5e779f8d70c4fbfdf9572e806aafdf72d",
+    "d3_a2_mapping_sha256": "ea85b0c00fc5741bb4d964d48e8f747c9100b5df65141dc214386d65ac49a320",
+    "d3_a3_label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+    "d3_a3_mapping_sha256": "b30c53d62c721e5bc5a8a657409b427a2341c1e28982bac29efc04dcf8dc9e9a",
+    "confirmation_eligible": false
+  },
+  "crossfit": {
+    "method": "leave-one-object-out",
+    "cluster_id": "<cohort>::<object_id>",
+    "folds": 20,
+    "fit_on_held_out_object": false,
+    "labels_accessed_during_feature_fit_or_scoring": false
+  },
+  "score_freeze": {
+    "before_labels": true,
+    "required_planes": [
+      "d3_b2_a_oof_scores.csv",
+      "d3_b2_b_oof_scores.csv",
+      "d3_b2_c_oof_scores.csv",
+      "d3_b2_control_scores.csv"
+    ],
+    "aggregate": "d3_b2_score_freeze.json"
+  },
+  "evaluation": {
+    "utility": {
+      "reject": 0,
+      "borderline": 1,
+      "accept": 2
+    },
+    "primary_metric": "cross_object_ordinal_pairwise_concordance",
+    "delta": "C_cross(arm)-C_cross(control)",
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 2026092301,
+      "unit": "object cluster",
+      "paired": true,
+      "ci": "percentile 95%"
+    },
+    "secondary_rescue": false
+  },
+  "survival_gates": {
+    "G1": "exact 200 OOF scores; finite; score-freeze before labels; no object leakage",
+    "G2": "C_cross(arm) > 0.5",
+    "G3": "Delta_arm >= 0.05",
+    "G4": "paired cluster-bootstrap 95% lower bound(Delta_arm) > 0",
+    "G5": "Delta_cross > 0 separately in D3-A2 and D3-A3",
+    "G6": "C_same(arm) >= C_same(control)-0.05"
+  },
+  "selection": {
+    "none_pass": "D3_B2_REPRESENTATION_COMPLEMENTARITY_NOT_SUPPORTED",
+    "one_pass": "sole development survivor",
+    "multiple_pass": [
+      "highest C_cross",
+      "then highest lower 95% Delta bound",
+      "then complexity A<B<C"
+    ],
+    "fresh_confirmation_required": true
+  },
+  "forbidden_same_plane_rescue": [
+    "reweight A",
+    "alter B gate",
+    "tune reliability scaling",
+    "tune C lambda",
+    "change grid",
+    "change PCA dimension",
+    "change XFeat top_k or detection threshold",
+    "change DINO layer",
+    "add supervised head",
+    "change primary metric",
+    "exclude objects",
+    "orientation flip",
+    "add fourth outcome-driven arm"
+  ],
+  "authorization": {
+    "specification_qa": true,
+    "implementation": false,
+    "scientific_feature_extraction": false,
+    "abc_execution": false,
+    "spent_labels": false,
+    "fresh_validation": false,
+    "threshold_product_risk": false,
+    "d3_c": false,
+    "holdout_access": false
+  },
+  "holdout100": "SEALED",
+  "next": "D3-B2 specification QA / zero-science interface qualification on static source bindings and synthetic tensors only"
+}

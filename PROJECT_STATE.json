@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_N2_P1_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
+  "status": "D3_B2_SPECIFICATION_LOCKED_SPEC_QA_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "open D3-B2 — Representation-Level Complementary Fusion — specification-only, anchored to D3-B lineage; D3-B remains FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED / CLOSED_NO_SAME_COHORT_RESCUE",
-  "next_scientific_gate": "D3-B2-SPECIFICATION",
+  "next_governance_action": "perform D3-B2 specification QA / zero-science interface qualification only; verify frozen DINO/XFeat pre-scalar interfaces and CSP-14-v0 A/B/C math on synthetic tensors; do not extract D3-A2/D3-A3 features or read labels",
+  "next_scientific_gate": "R2.10-D3-B2-SPECIFICATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-N2-P1 implementation QA formally closed PASS; D3-B2 specification-only may open; no D3-B2 implementation/scientific execution and no MSP spent-mesh execution are authorized; holdout100 remains SEALED",
+  "authorized_scope": "D3-B2 specification QA only; no D3-B2 implementation/scientific feature extraction/A-B-C execution/spent-label access/fresh/threshold/product-risk/holdout; MSP spent-mesh execution remains separately unauthorized",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -491,5 +491,35 @@
       "candidate_freeze_performed": false,
       "holdout100": "SEALED"
     }
+  },
+  "d3_b2": {
+    "stage": "R2.10-D3-B2-SPECIFICATION",
+    "title": "Representation-Level Complementary Fusion",
+    "status": "SPECIFICATION_LOCKED_SPEC_QA_NEXT",
+    "lineage_anchor": "D3-B",
+    "d3_b_rescue": false,
+    "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
+    "d3_b_candidate_status_required": "CLOSED_NO_SAME_COHORT_RESCUE",
+    "spec_path": "governance/docs/R2_10_D3_B2_REPRESENTATION_LEVEL_COMPLEMENTARY_FUSION_SPECIFICATION.md",
+    "contract_path": "governance/contracts/r2_10_d3_b2_representation_fusion_spec.json",
+    "mechanism_question": "whether frozen DINO/XFeat complementary information survives before scalarization and improves object-transportable discrimination",
+    "arms": [
+      "D3-B2-A-SHARED-BLOCK-v0",
+      "D3-B2-B-RELIABILITY-GATED-v0",
+      "D3-B2-C-RESIDUAL-COMPLEMENT-v0"
+    ],
+    "historical_control": "PO-DINO-XFEAT-CONJ-v1",
+    "canonical_bridge": "CSP-14-v0",
+    "object_held_out_protocol": "20-fold leave-one-object-out over D3-A2 exact100 + D3-A3 exact100",
+    "label_supervised_training_authorized": false,
+    "implementation_authorized": false,
+    "scientific_feature_extraction_authorized": false,
+    "abc_execution_authorized": false,
+    "spent_labels_authorized": false,
+    "fresh_validation_authorized": false,
+    "threshold_product_risk_authorized": false,
+    "holdout100": "SEALED",
+    "spec_blob": "c7f9947475bd2cfc03bcb280e5668d146590c70a",
+    "contract_blob": "497cb83cff5b5a2f96f2441dc15b13c5ae92bc4d"
   }
 }
