@@ -22,7 +22,7 @@ foreach($p in @($Runner,$Tests,$Config,$Lib,$Renderer)){if(-not(Test-Path -Liter
 if($Lane -in @("tripo","both") -and [string]::IsNullOrWhiteSpace($env:TRIPO_API_KEY)){throw "TRIPO_API_KEY is not set. Keep it in environment only."}
 Write-Host ""
 Write-Host "========================================================================"
-Write-Host "IMAGE2ASSET PRODUCT NORTH STAR — P0 SMOKE"
+Write-Host "IMAGE2ASSET PRODUCT NORTH STAR - P0 SMOKE"
 Write-Host "REPO ROOT         : $RepoRoot"
 Write-Host "LANE              : $Lane"
 Write-Host "CASES             : $Cases"
