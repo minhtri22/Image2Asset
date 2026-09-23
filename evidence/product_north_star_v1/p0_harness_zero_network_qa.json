@@ -1,0 +1,45 @@
+{
+  "stage": "PRODUCT-NS-V1-P0-HARNESS-ZERO-NETWORK-QA",
+  "date": "2026-09-23",
+  "verdict": "PRODUCT_NS_V1_P0_HARNESS_READY",
+  "implementation": {
+    "smoke_config_blob": "1d9cfa6aa0436ddba6e0ed0800a598429e023b48",
+    "core_blob": "c0a1cbccfb1628f0c9928a984e7103cd1db662af",
+    "runner_blob": "52bd7937326a34aa1322f26077658aaa9e565168",
+    "tests_blob": "76ac8ceb09e866c6014d2f73867371598d50d739",
+    "windows_launcher_blob": "6b02764698216f356c8863727f26455726affad5"
+  },
+  "offline_tests": [
+    "GLB v2 header/declared-length validation and failure path",
+    "artifact hardlink/copy idempotence",
+    "exact baseline source/evidence/artifact hash reuse",
+    "historical neutral preview reuse",
+    "source scan confirms no embedded TRIPO_API_KEY"
+  ],
+  "offline_tests_passed": 5,
+  "offline_tests_failed": 0,
+  "product_behaviors": [
+    "three fixed spent smoke cases",
+    "historical TripoSR lane never regenerates and binds D1/M2 case evidence",
+    "Tripo v3 local image upload via multipart /files",
+    "one image-to-model task per case using canonical first output",
+    "task_id persisted and reused after interruption",
+    "CREATE_PENDING fail-closed state prevents blind duplicate task creation after uncertain interruption",
+    "terminal failed/cancelled provider task is not automatically regenerated",
+    "model GLB downloaded immediately and validated",
+    "existing 26-view neutral Blender renderer reused for standardized modern output",
+    "summary and full absolute output path printed"
+  ],
+  "official_api_basis": {
+    "base_url": "https://openapi.tripo3d.ai/v3",
+    "upload": "POST /files",
+    "generation": "POST /generation/image-to-model",
+    "task_query": "GET /tasks/{task_id}",
+    "default_model": "tripo-v3.1",
+    "api_key_storage": "environment variable TRIPO_API_KEY only"
+  },
+  "network_calls_performed": false,
+  "provider_credits_consumed": false,
+  "local_D_drive_access_performed": false,
+  "holdout100": "SEALED"
+}
