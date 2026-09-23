@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_IMPLEMENTED_ZERO_SCIENCE_QA_PENDING",
+  "status": "D3_B2_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS_EXECUTION_AUTHORIZATION_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run exact-current-tree D3-B2 zero-science implementation QA locally via ops/windows/r2_10_d3_a3/d3_b2_implementation_qa.ps1; GitHub-hosted run 35812068432 failed before any step and is not an implementation/scientific failure",
-  "next_scientific_gate": "R2.10-D3-B2-IMPLEMENTATION-QA",
+  "next_governance_action": "open bounded D3-B2 spent-development execution authorization / pre-execution lock for the frozen 200-case D3-A2+D3-A3 plane; do not execute scientific feature extraction or read labels yet",
+  "next_scientific_gate": "R2.10-D3-B2-SPENT-DEVELOPMENT-EXECUTION-AUTHORIZATION",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,9 +28,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-B2 exact-current-tree zero-science implementation QA only; no scientific feature extraction/A-B-C execution/spent labels/fresh/threshold/product-risk/holdout",
+  "authorized_scope": "D3-B2 implementation QA formally closed PASS; next may specify/lock spent-development execution only; scientific feature extraction/A-B-C execution/spent labels/fresh/threshold/product-risk/holdout remain unauthorized",
   "authorization_token": null,
-  "active_launcher": "ops/windows/r2_10_d3_a3/d3_b2_implementation_qa.ps1",
+  "active_launcher": null,
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -495,7 +495,7 @@
   "d3_b2": {
     "stage": "R2.10-D3-B2-SPECIFICATION",
     "title": "Representation-Level Complementary Fusion",
-    "status": "IMPLEMENTED_ZERO_SCIENCE_QA_PENDING",
+    "status": "IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS_EXECUTION_AUTHORIZATION_NEXT",
     "lineage_anchor": "D3-B",
     "d3_b_rescue": false,
     "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
@@ -512,7 +512,7 @@
     "canonical_bridge": "CSP-14-v0",
     "object_held_out_protocol": "20-fold leave-one-object-out over D3-A2 exact100 + D3-A3 exact100",
     "label_supervised_training_authorized": false,
-    "implementation_authorized": false,
+    "implementation_authorized": true,
     "scientific_feature_extraction_authorized": false,
     "abc_execution_authorized": false,
     "spent_labels_authorized": false,
@@ -548,7 +548,7 @@
       "holdout100": "SEALED"
     },
     "implementation": {
-      "status": "IMPLEMENTED_ZERO_SCIENCE_QA_PENDING",
+      "status": "IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
       "date": "2026-09-23",
       "core_path": "research/current/r2_10_d3_a3/src/d3_b2_core.py",
       "core_blob": "82ccac7efeba232d18a91c1d5018f8e2df67ceb8",
@@ -613,7 +613,30 @@
         "incident_blob": "51e46cc667b2bf4fcee9ee9c02e0f7e17b4f3cb7",
         "workflow_blob_manual_only": "66e169f4da13b1bf444c7d357b27270902c9804b"
       },
-      "zero_science_qa_verdict": "PENDING_EXACT_EXECUTION"
+      "zero_science_qa_verdict": "D3_B2_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
+      "formal_close": {
+        "status": "FORMALLY_CLOSED_PASS",
+        "verdict": "D3_B2_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
+        "date": "2026-09-23",
+        "evidence_manifest": "evidence/r2_10/d3/b2/d3_b2_implementation_qa_return_manifest.json",
+        "formal_close_record": "governance/docs/R2_10_D3_B2_IMPLEMENTATION_QA_FORMAL_CLOSE.md",
+        "returned_report_sha256": "3416b8e264010f6a3025ec6a926935de76f7bdf328e0c5ecb87fd42fc4c1d286",
+        "returned_report_bytes": 4098,
+        "static_checks_passed": 29,
+        "static_checks_failed": 0,
+        "synthetic_test_groups_passed": 11,
+        "synthetic_test_groups_failed": 0,
+        "synthetic_repeat_byte_identical": true,
+        "scientific_feature_extraction_performed": false,
+        "scientific_case_scoring_performed": false,
+        "spent_labels_read": false,
+        "private_mapping_read": false,
+        "fresh_validation_performed": false,
+        "threshold_product_risk_performed": false,
+        "holdout100": "SEALED",
+        "evidence_manifest_blob": "f1773c554be878d04c534d37344bb9bc843fb687",
+        "formal_close_blob": "fec02273881418bfbb79571c48e9c7c09c6a66fe"
+      }
     }
   }
 }

@@ -1,0 +1,47 @@
+{
+  "stage": "R2.10-D3-B2-IMPLEMENTATION-QA-FORMAL-CLOSE",
+  "date": "2026-09-23",
+  "source": "user-returned exact-current-tree Windows zero-science QA report",
+  "source_filename": "implementation_qa(1).json",
+  "source_bytes": 4098,
+  "source_sha256": "3416b8e264010f6a3025ec6a926935de76f7bdf328e0c5ecb87fd42fc4c1d286",
+  "source_report": {
+    "stage": "R2.10-D3-B2-IMPLEMENTATION-QA",
+    "verdict": "D3_B2_IMPLEMENTATION_QA_PASS",
+    "static_checks_passed": 29,
+    "static_checks_failed": 0,
+    "synthetic_test_groups_passed": 11,
+    "synthetic_test_groups_failed": 0,
+    "synthetic_repeat_byte_identical": true,
+    "scientific_feature_extraction_performed": false,
+    "scientific_case_scoring_performed": false,
+    "spent_labels_read": false,
+    "private_mapping_read": false,
+    "fresh_validation_performed": false,
+    "threshold_product_risk_performed": false,
+    "holdout100": "SEALED"
+  },
+  "exact_tree": {
+    "qa_required_head": "97c6066d882a4eea394ab7fa94477a65ca0cc883",
+    "core_blob": "82ccac7efeba232d18a91c1d5018f8e2df67ceb8",
+    "adapters_blob": "f50caa51e2c0e3735126f2fd32e724b58d357684",
+    "tests_blob": "6a0c801e47e4d1844452c36754fb9a23096ef446",
+    "qa_runner_blob": "bd9cb6231c2528ebf842d2ca8376f9665e505ed6",
+    "windows_launcher_blob": "4d41c4d95b885ad5b7dbf8caf0912b0e2b5707a9"
+  },
+  "adjudication": {
+    "verdict": "D3_B2_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
+    "implementation_package_qualified": true,
+    "scientific_execution_authorized": false,
+    "spent_development_execution_authorized": false,
+    "spent_labels_authorized": false,
+    "fresh_validation_authorized": false,
+    "threshold_product_risk_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "lineage_boundary": {
+    "d3_b_status_unchanged": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
+    "d3_b_candidate_status_unchanged": "CLOSED_NO_SAME_COHORT_RESCUE",
+    "d3_b2_is_not_d3_b_rescue": true
+  }
+}
