@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_N2_P1_IMPLEMENTED_EXACT_RUNTIME_QA_PENDING",
+  "status": "D3_N2_P1_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run D3-N2-P1 zero-science implementation QA on the pinned Windows Python 3.12.10 / trimesh 4.0.5 runtime using ops/windows/r2_10_d3_a3/d3_n2_p1_implementation_qa.ps1; do not measure spent GLBs",
-  "next_scientific_gate": "R2.10-D3-N2-P1-IMPLEMENTATION-QA",
+  "next_governance_action": "open D3-B2 — Representation-Level Complementary Fusion — specification-only, anchored to D3-B lineage; D3-B remains FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED / CLOSED_NO_SAME_COHORT_RESCUE",
+  "next_scientific_gate": "D3-B2-SPECIFICATION",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "zero-science MSP implementation QA only; no spent mesh execution/labels/fresh/threshold/risk/holdout",
+  "authorized_scope": "D3-N2-P1 implementation QA formally closed PASS; D3-B2 specification-only may open; no D3-B2 implementation/scientific execution and no MSP spent-mesh execution are authorized; holdout100 remains SEALED",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -440,7 +440,7 @@
     "stage": "R2.10-D3-N2-P1-IMPLEMENTATION-QA",
     "family": "F1_MESH_STRUCTURAL_PATHOLOGY",
     "reserved_name": "MSP-HARD-RISK-v0",
-    "implementation_status": "IMPLEMENTED_EXACT_RUNTIME_QA_PENDING",
+    "implementation_status": "IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
     "implementation_commit": "936ad36ba7d96f043e668b2e02107d2c39a381e1",
     "core_blob": "3c8c2819281ef43c74319812bc3fd8e2eb230fdc",
     "test_blob": "ea3101709b2c0d8cbaf03581b09384381f34c199",
@@ -467,6 +467,29 @@
     "spent_labels_authorized": false,
     "fresh_validation_authorized": false,
     "threshold_product_risk_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "formal_close": {
+      "status": "FORMALLY_CLOSED_PASS",
+      "verdict": "D3_N2_P1_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
+      "date": "2026-09-23",
+      "evidence_manifest": "evidence/r2_10/d3/n2/p1/d3_n2_p1_implementation_qa_return_manifest.json",
+      "formal_close_record": "governance/docs/R2_10_D3_N2_P1_IMPLEMENTATION_QA_FORMAL_CLOSE.md",
+      "exact_runtime_observed": {
+        "python": "3.12.10",
+        "trimesh": "4.0.5"
+      },
+      "static_tests_passed": 7,
+      "static_tests_failed": 0,
+      "implementation_checks_passed": 28,
+      "implementation_checks_failed": 0,
+      "synthetic_checks_passed": 18,
+      "synthetic_checks_failed": 0,
+      "synthetic_repeat_byte_identical": true,
+      "scientific_mesh_execution_performed": false,
+      "spent_labels_read": false,
+      "fresh_validation_performed": false,
+      "candidate_freeze_performed": false,
+      "holdout100": "SEALED"
+    }
   }
 }

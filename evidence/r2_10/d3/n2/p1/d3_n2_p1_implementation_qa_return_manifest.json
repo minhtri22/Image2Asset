@@ -1,0 +1,53 @@
+{
+  "stage": "R2.10-D3-N2-P1-IMPLEMENTATION-QA-FORMAL-CLOSE",
+  "date": "2026-09-23",
+  "source": "user-returned exact-runtime local QA artifacts",
+  "runtime": {
+    "python": "3.12.10",
+    "trimesh": "4.0.5"
+  },
+  "evidence": [
+    {
+      "filename": "static_tests.json",
+      "bytes": 1066,
+      "sha256": "4529a8f58890cdc3c6ffc1486d9ea8bb755a099b8430f3a63f2b5a7df9fc9f50",
+      "verdict": "D3_N2_P1_STATIC_TESTS_PASS",
+      "tests_passed": 7,
+      "tests_failed": 0
+    },
+    {
+      "filename": "implementation_qa.json",
+      "bytes": 2829,
+      "sha256": "14f991f08957a89d6104754b9f423ed276ee0bbb8fbf8f2c4c88484ccb526bee",
+      "verdict": "D3_N2_P1_IMPLEMENTATION_QA_PASS",
+      "checks_passed": 28,
+      "checks_failed": 0,
+      "synthetic_checks_passed": 18,
+      "synthetic_checks_failed": 0,
+      "synthetic_repeat_byte_identical": true
+    },
+    {
+      "filename": "synthetic_suite.json",
+      "bytes": 13994,
+      "sha256": "0ed1f0620e346a4c5303ca3e3223f74d977bcbb39712a8fb3a76f4d0ca6bd764",
+      "verdict": "D3_N2_P1_ZERO_SCIENCE_IMPLEMENTATION_QA_PASS",
+      "synthetic_checks_passed": 18,
+      "synthetic_checks_failed": 0,
+      "synthetic_repeat_identical": true
+    }
+  ],
+  "adjudication": {
+    "verdict": "D3_N2_P1_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS",
+    "scientific_mesh_execution_performed": false,
+    "spent_labels_read": false,
+    "fresh_validation_performed": false,
+    "candidate_freeze_performed": false,
+    "holdout100": "SEALED"
+  },
+  "lineage_boundary": {
+    "d3_b_status_unchanged": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
+    "d3_b_candidate_status_unchanged": "CLOSED_NO_SAME_COHORT_RESCUE",
+    "d3_b2_opened_by_this_close": false,
+    "next_allowed_action": "Open D3-B2 Representation-Level Complementary Fusion as specification-only, anchored to D3-B lineage; do not reopen or rescue D3-B."
+  }
+}
