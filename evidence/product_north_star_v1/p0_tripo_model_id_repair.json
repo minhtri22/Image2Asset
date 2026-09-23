@@ -1,0 +1,33 @@
+{
+  "stage": "PRODUCT-NS-V1-P0-TRIPO-MODEL-ID-REPAIR",
+  "date": "2026-09-23",
+  "observed_workstation_result": {
+    "baseline_reuse_success": true,
+    "case_id": "022_windex_bottle__v00",
+    "provider_request_reached": true,
+    "http_status": 400,
+    "tripo_code": 1004,
+    "invalid_model": "tripo-v3.1",
+    "task_id_returned": false,
+    "exact20_opened": false
+  },
+  "provider_reported_allowed_models": [
+    "P1-20260311",
+    "P2-20260801",
+    "v2.5-20250123",
+    "v3.0-20250812",
+    "v3.1-20260211"
+  ],
+  "repair": {
+    "default_model": "v3.1-20260211",
+    "balance_preflight": "GET /v3/account/balance",
+    "deterministic_client_rejection_state": "CREATE_REJECTED",
+    "uncertain_create_state": "CREATE_PENDING_FAIL_CLOSED",
+    "known_local_migration": "legacy tripo-v3.1 CREATE_PENDING without task_id -> retry v3.1-20260211 using existing file_token"
+  },
+  "credit_safety": {
+    "no_task_id_from_rejected_create": true,
+    "no_automatic_duplicate_task_after_uncertain_network_failure": true
+  },
+  "holdout100": "SEALED"
+}
