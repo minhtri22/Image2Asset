@@ -333,14 +333,12 @@ def fit_pca64_from_stat_paths(
     return fit_pca64_from_stats([lightweight])
 
 
-def fit_ridge64_from_stat_paths(
-    paths: Sequence[Path],
+def fit_ridge64_from_stat_items(
+    items: Sequence[tuple[Path, Mapping[str, object]]],
     pca: core.PCA64,
-    *,
-    expected_provenance: Mapping[str, object],
 ) -> core.Ridge64:
-    if not paths:
-        raise ValueError("no training-stat paths")
+    if not items:
+        raise ValueError("no training-stat items")
     mean = np.asarray(pca.mean, dtype=np.float64)
     components = np.asarray(pca.components, dtype=np.float64)
     gram = np.zeros((core.BRANCH_WIDTH, core.BRANCH_WIDTH), dtype=np.float64)
@@ -348,7 +346,7 @@ def fit_ridge64_from_stat_paths(
     rows = 0
     seen: set[str] = set()
 
-    for path in paths:
+    for path, expected_provenance in items:
         with np.load(Path(path), allow_pickle=False) as z:
             if str(z["provenance_sha256"].item()) != _expected_provenance_sha(expected_provenance):
                 raise RuntimeError("training-stats provenance drift")
@@ -364,6 +362,7 @@ def fit_ridge64_from_stat_paths(
         gram += d.T @ d
         rhs += d.T @ x
         rows += len(d)
+        del raw_d, x, d
 
     if rows == 0:
         raise ValueError("no co-active cells for Arm-C ridge")
@@ -372,6 +371,18 @@ def fit_ridge64_from_stat_paths(
         rhs,
     )
     return core.Ridge64(matrix=matrix)
+
+
+def fit_ridge64_from_stat_paths(
+    paths: Sequence[Path],
+    pca: core.PCA64,
+    *,
+    expected_provenance: Mapping[str, object],
+) -> core.Ridge64:
+    return fit_ridge64_from_stat_items(
+        [(Path(p), expected_provenance) for p in paths],
+        pca,
+    )
 
 
 def load_cluster_training_stats(
