@@ -23,9 +23,7 @@ def t_baseline():
         c={"case_id":"c","cohort":"T","source_path":str(src),"source_sha256":sha256_file(src),"baseline_evidence_path":str(e),"baseline_render_roots":[str(d/"renders")]}
         m=resolve_baseline(c,d/"out",vids);assert m["reuse"] and len(m["preview_paths"])==3 and m["asset_sha256"]==sha256_file(g)
 def t_preview():assert pick_previews(["/x/d+1+0+0.png"],["d+1+0+0"])==["/x/d+1+0+0.png"]
-def t_secret():
-    s=(Path(__file__).parent/"product_smoke_lib.py").read_text();assert "TRIPO_API_KEY =" not in s
-TS=[t_glb,t_link,t_baseline,t_preview,t_secret]
+def t_secret():\n    s=(Path(__file__).parent/"product_smoke_lib.py").read_text();assert "TRIPO_API_KEY =" not in s\ndef t_ps1_ascii():\n    repo=Path(__file__).resolve().parents[4]\n    p=repo/"ops/windows/product_north_star_v1/run_product_smoke.ps1"\n    s=p.read_text(encoding="utf-8")\n    assert all(ord(ch)<128 for ch in s)\nTS=[t_glb,t_link,t_baseline,t_preview,t_secret,t_ps1_ascii]
 if __name__=="__main__":
     bad=[]
     for t in TS:
