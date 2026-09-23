@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_P0_HARNESS_READY_SMOKE_EXECUTION_NEXT",
+  "status": "PRODUCT_NS_V1_P0_HARNESS_READY_SMOKE_RETRY_AFTER_TRIPO_MODEL_FIX",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "execute P0 smoke on the workstation using ops/windows/product_north_star_v1/run_product_smoke.ps1: reuse the three historical TripoSR baselines, create exactly one Tripo v3 canonical task per smoke case, validate/download GLB, produce standardized neutral renders, return D:\\I2A\\product_ns_v1\\smoke_p0\\smoke_summary.json; inspect smoke output before opening exact20",
+  "next_governance_action": "pull research/product-north-star-v1 and rerun the same P0 smoke launcher. Default Tripo model is now the exact H3.1 stable snapshot v3.1-20260211; account balance is printed before task creation; the prior rejected CREATE_PENDING state for 022_windex_bottle__v00 is safely migrated using the existing upload token.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "Product P0 harness is implemented and offline-qualified under L0/L1 product mode. Workstation smoke execution is the next product action. No exact20, fresh/holdout, learned gate training, or research claim is opened.",
+  "authorized_scope": "Product P0 smoke retry after provider model-ID repair. Baseline reuse remains valid. No exact20, fresh/holdout, learned gate training, or research claim is opened.",
   "authorization_token": null,
   "active_launcher": "ops/windows/product_north_star_v1/run_product_smoke.ps1",
   "downstream_authorized": {
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "P0_HARNESS_READY_SMOKE_EXECUTION_NEXT",
+    "status": "P0_HARNESS_READY_SMOKE_RETRY_AFTER_TRIPO_MODEL_FIX",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -845,13 +845,31 @@
       "qa_verdict": "PRODUCT_NS_V1_P0_HARNESS_READY",
       "smoke_cases": 3,
       "modern_provider": "Tripo v3",
-      "default_model": "tripo-v3.1",
+      "default_model": "v3.1-20260211",
       "baseline_policy": "REUSE_ONLY",
-      "network_calls_performed": false,
+      "network_calls_performed": true,
       "provider_credits_consumed": false,
       "launcher": "ops/windows/product_north_star_v1/run_product_smoke.ps1",
       "expected_summary": "D:\\I2A\\product_ns_v1\\smoke_p0\\smoke_summary.json",
-      "holdout100": "SEALED"
+      "holdout100": "SEALED",
+      "last_workstation_attempt": {
+        "case_id": "022_windex_bottle__v00",
+        "baseline_reused": true,
+        "provider_create_http_status": 400,
+        "provider_code": 1004,
+        "provider_invalid_model": "tripo-v3.1",
+        "task_id_returned": false,
+        "classification": "HARNESS_MODEL_ID_BUG",
+        "exact20_opened": false
+      },
+      "last_repair": {
+        "date": "2026-09-23",
+        "default_model": "v3.1-20260211",
+        "balance_preflight": true,
+        "deterministic_4xx_persisted_as": "CREATE_REJECTED",
+        "uncertain_create_remains_fail_closed": true,
+        "repair_evidence": "evidence/product_north_star_v1/p0_tripo_model_id_repair.json"
+      }
     }
   }
 }
