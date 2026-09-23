@@ -1,0 +1,89 @@
+{
+  "stage": "R2.10-D3-B2-PHASE-S-RETURN-INTEGRITY-AUDIT",
+  "date": "2026-09-23",
+  "source": {
+    "return_zip_filename": "D3_B2_PHASE_S_RETURN.zip",
+    "return_zip_sha256": "749f2300b851d8c08178cfa060e7bf71c0037777095f310246bfd257ba5d0e47",
+    "standalone_score_freeze_filename": "d3_b2_score_freeze.json",
+    "standalone_score_freeze_raw_sha256": "ee243b9fc06fc45d6ebf9f6d3b90e86d4c59e68de78860dbc837fb06d3f7313f",
+    "zip_integrity_test": "PASS",
+    "zip_exact_file_count": 7,
+    "standalone_freeze_byte_identical_to_zip_member": true
+  },
+  "files": {
+    "d3_b2_a_oof_scores.csv": {
+      "raw_sha256": "c0f8679d10069517c68a359f9a33c33c9cfefc6924630a9ac09a9b71fb02d85c",
+      "rows": 200
+    },
+    "d3_b2_b_oof_scores.csv": {
+      "raw_sha256": "d472d15cf2485bf601af4e775ee83b4e622ec42d2788ec23b2ab70f6a800fae2",
+      "rows": 200
+    },
+    "d3_b2_c_oof_scores.csv": {
+      "raw_sha256": "3249cd3dddc3ac5f084e4aa283ffdbca1a2eb381f2dd7dabd1ac218e05be0bbf",
+      "rows": 200
+    },
+    "d3_b2_control_scores.csv": {
+      "raw_sha256": "1ef3b384e8fdc14feb83b7d88ea93c1afc29a4ebe059f48fbb0ff02c80c84190",
+      "rows": 200
+    },
+    "d3_b2_fold_model_digests.json": {
+      "raw_windows_crlf_sha256": "56e4cbc2b854844947a0216e0acc2d3341a88377241d3610ad0e19d6c9d88962",
+      "canonical_lf_payload_sha256": "26196c5289a456edfd214f319058f4f840d9cf1e07a8232912bc92a9eeb536a8"
+    },
+    "d3_b2_phase_s_provenance.json": {
+      "raw_windows_crlf_sha256": "8b74ee51a36bc6b71db63aa54718daa926b36ba13b61d2f4e111b3d31a4e33f3",
+      "canonical_lf_payload_sha256": "76b514143cccfc0eb2a43269e17b04fff146c4eb7348a07cd4a549383ecef3e0"
+    },
+    "d3_b2_score_freeze.json": {
+      "raw_windows_crlf_sha256": "ee243b9fc06fc45d6ebf9f6d3b90e86d4c59e68de78860dbc837fb06d3f7313f",
+      "canonical_lf_payload_sha256": "a5ae86b77f79981d0a1c30de193a45eb06a722248b48704f73cfb393497d24d0"
+    }
+  },
+  "integrity_checks": {
+    "exact_seven_artifacts": true,
+    "all_four_plane_hashes_match_freeze": true,
+    "all_four_planes_exact_200_rows": true,
+    "all_four_planes_unique_case_ids_200": true,
+    "all_four_planes_same_case_order": true,
+    "exact_two_cohorts_100_each": true,
+    "exact_20_object_clusters": true,
+    "exact_10_cases_per_object": true,
+    "abc_scores_all_finite": true,
+    "abc_best_views_within_frozen_26": true,
+    "control_has_no_fabricated_best_view": true,
+    "control_d3_a2_rows": 100,
+    "control_d3_a3_rows": 100,
+    "control_d3_a2_source_sha256": "4b2b16d5b60396f0b0462f7702b508a3258f06f4f5270052fd90de5f8db91d66",
+    "control_d3_a3_source_sha256": "0dd7921e81b3a93e0e1da622814f5061850a1a696855405c0824f2c07b20f265",
+    "fold_count": 20,
+    "unique_pca_digests": 20,
+    "unique_ridge_digests": 20,
+    "provenance_executor_blob": "7987410db0c746e5dcdcb979907062a71d14b3a7",
+    "provenance_pre_execution_lock_blob": "1165fe3c740fed3f802532f4992e326c838d6943",
+    "provenance_runtime_python": "3.12.10",
+    "provenance_runtime_numpy": "1.26.4",
+    "provenance_runtime_torch_prefix": "2.13.0",
+    "provenance_xpu_device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "scientific_feature_extraction_performed": true,
+    "score_production_performed": true,
+    "evaluation_performed": false,
+    "labels_read_before_freeze": false,
+    "private_mapping_read_before_freeze": false,
+    "holdout100": "SEALED"
+  },
+  "serialization_note": {
+    "classification": "WINDOWS_TEXT_NEWLINE_SERIALIZATION_HASH_SEMANTICS",
+    "scientific_failure": false,
+    "evidence_corruption": false,
+    "explanation": "Python computed canonical LF payload hashes before Path.write_text; on Windows the text writer emitted CRLF bytes. The frozen hash fields match the exact canonical LF serialization of the parsed JSON objects, while raw ZIP members have the corresponding CRLF byte hashes.",
+    "affected_hash_fields": [
+      "fold_model_digests_sha256",
+      "provenance_sha256",
+      "console-only score_freeze_sha256"
+    ],
+    "required_future_repair": "write canonical JSON as bytes, or hash the bytes after file write; do not alter the closed Phase-S evidence"
+  },
+  "verdict": "D3_B2_PHASE_S_RETURN_INTEGRITY_PASS_SCORE_FREEZE_FORMALLY_CLOSABLE",
+  "labels_or_utility_evaluated": false
+}
