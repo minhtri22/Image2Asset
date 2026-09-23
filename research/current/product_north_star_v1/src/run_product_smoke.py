@@ -1,14 +1,14 @@
 from __future__ import annotations
 import argparse,os,time
 from pathlib import Path
-from product_smoke_lib import generate_tripo,pick_previews,read_json,render_standard,resolve_baseline,write_json
+from product_smoke_lib import Tripo,generate_tripo,pick_previews,read_json,render_standard,resolve_baseline,write_json
 DEFAULT_OUT=r"D:\I2A\product_ns_v1\smoke_p0";DEFAULT_BLENDER=r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 def main():
     here=Path(__file__).resolve().parent;program=here.parent;repo=program.parents[2]
     ap=argparse.ArgumentParser();ap.add_argument("--config",default=str(program/"smoke_cases.json"));ap.add_argument("--cases",default="all")
     ap.add_argument("--lane",choices=["baseline","tripo","both"],default="both");ap.add_argument("--output-root",default=DEFAULT_OUT)
     ap.add_argument("--blender",default=DEFAULT_BLENDER);ap.add_argument("--renderer",default=str(repo/"research/archive/r2_4_b/blender/render_neutral_multiview.py"))
-    ap.add_argument("--tripo-model",default=os.environ.get("TRIPO_MODEL","tripo-v3.1"));ap.add_argument("--tripo-base-url",default=os.environ.get("TRIPO_BASE_URL","https://openapi.tripo3d.ai/v3"))
+    ap.add_argument("--tripo-model",default=os.environ.get("TRIPO_MODEL","v3.1-20260211"));ap.add_argument("--tripo-base-url",default=os.environ.get("TRIPO_BASE_URL","https://openapi.tripo3d.ai/v3"))
     ap.add_argument("--poll-seconds",type=float,default=5);ap.add_argument("--timeout-seconds",type=float,default=1800);ap.add_argument("--skip-standardized-render",action="store_true");a=ap.parse_args()
     cfg=read_json(Path(a.config));wanted=None if a.cases=="all" else {x.strip() for x in a.cases.split(",") if x.strip()}
     cases=[c for c in cfg["cases"] if wanted is None or c["case_id"] in wanted]
@@ -16,7 +16,10 @@ def main():
     if wanted is not None and wanted!={c["case_id"] for c in cases}:raise RuntimeError("unknown smoke case(s)")
     out=Path(a.output_root).resolve();out.mkdir(parents=True,exist_ok=True);views=cfg["preview_view_ids"];key=os.environ.get("TRIPO_API_KEY","")
     if a.lane in {"tripo","both"} and not key:raise RuntimeError("TRIPO_API_KEY required for tripo lane; environment only, never written")
-    summary={"stage":"PRODUCT-NS-V1-P0-SMOKE","status":"RUNNING","started_unix":time.time(),"lane":a.lane,"tripo_model":a.tripo_model if a.lane!="baseline" else None,"cases":[],"holdout100":"SEALED"}
+    balance=None
+    if a.lane in {"tripo","both"}:
+        balance=Tripo(key,a.tripo_base_url).balance();print(f"TRIPO BALANCE      : available={balance.get(\'balance\')} frozen={balance.get(\'frozen\')}",flush=True)
+    summary={"stage":"PRODUCT-NS-V1-P0-SMOKE","status":"RUNNING","started_unix":time.time(),"lane":a.lane,"tripo_model":a.tripo_model if a.lane!="baseline" else None,"tripo_balance_preflight":balance,"cases":[],"holdout100":"SEALED"}
     sp=out/"smoke_summary.json";write_json(sp,summary)
     for i,c in enumerate(cases,1):
         cid=c["case_id"];print(f"\n[{i}/{len(cases)}] CASE {cid}",flush=True);row={"case_id":cid,"cohort":c["cohort"],"lanes":{}}
