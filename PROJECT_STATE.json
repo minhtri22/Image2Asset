@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run D3-B2 zero-science implementation QA on the exact hardened current tree; do not extract scientific-corpus features or read labels",
+  "next_governance_action": "run exact-current-tree D3-B2 zero-science implementation QA locally via ops/windows/r2_10_d3_a3/d3_b2_implementation_qa.ps1; GitHub-hosted run 35812068432 failed before any step and is not an implementation/scientific failure",
   "next_scientific_gate": "R2.10-D3-B2-IMPLEMENTATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-B2 implementation materialized; zero-science implementation QA only; no scientific feature extraction/A-B-C execution/spent labels/fresh/threshold/product-risk/holdout",
+  "authorized_scope": "D3-B2 exact-current-tree zero-science implementation QA only; no scientific feature extraction/A-B-C execution/spent labels/fresh/threshold/product-risk/holdout",
   "authorization_token": null,
   "active_launcher": "ops/windows/r2_10_d3_a3/d3_b2_implementation_qa.ps1",
   "downstream_authorized": {
@@ -593,7 +593,27 @@
         "spent_labels_read": false,
         "private_mapping_read": false,
         "holdout100": "SEALED"
-      }
+      },
+      "qa_ci_incident": {
+        "date": "2026-09-23",
+        "workflow_run_id": 35812068432,
+        "job_id": 107025613196,
+        "head": "57e34e1c4b823ab17d16f65489c3c1c77705f18f",
+        "conclusion": "failure",
+        "classification": "CI_STARTUP_FAILURE_NO_RUNNER_NO_STEPS",
+        "steps_executed": 0,
+        "implementation_test_failure_observed": false,
+        "scientific_failure": false,
+        "exact_current_tree_static_audit": {
+          "passed": 29,
+          "failed": 0
+        },
+        "incident_record": "governance/docs/R2_10_D3_B2_IMPLEMENTATION_QA_CI_STARTUP_INCIDENT.md",
+        "github_hosted_runner_qualified": false,
+        "incident_blob": "51e46cc667b2bf4fcee9ee9c02e0f7e17b4f3cb7",
+        "workflow_blob_manual_only": "66e169f4da13b1bf444c7d357b27270902c9804b"
+      },
+      "zero_science_qa_verdict": "PENDING_EXACT_EXECUTION"
     }
   }
 }

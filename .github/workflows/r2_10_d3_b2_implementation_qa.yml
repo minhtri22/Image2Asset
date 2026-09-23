@@ -1,16 +1,6 @@
 name: R2.10 D3-B2 implementation QA
 
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - '.github/workflows/r2_10_d3_b2_implementation_qa.yml'
-      - 'research/current/r2_10_d3_a3/src/d3_b2_core.py'
-      - 'research/current/r2_10_d3_a3/src/d3_b2_adapters.py'
-      - 'research/current/r2_10_d3_a3/src/test_d3_b2_implementation.py'
-      - 'research/current/r2_10_d3_a3/src/qa_d3_b2_implementation.py'
-      - 'governance/docs/R2_10_D3_B2_REPRESENTATION_LEVEL_COMPLEMENTARY_FUSION_SPECIFICATION.md'
-      - 'governance/contracts/r2_10_d3_b2_representation_fusion_spec.json'
   workflow_dispatch:
 
 jobs:
