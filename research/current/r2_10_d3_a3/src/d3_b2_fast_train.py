@@ -251,7 +251,7 @@ def save_cluster_training_stats(
         ensure_ascii=True,
     ).encode("utf-8")
     prov_sha = hashlib.sha256(prov_bytes).hexdigest()
-    np.savez_compressed(
+    np.savez(
         path,
         cluster_id=np.asarray(stats.cluster_id),
         pca_count=np.asarray(stats.pca_count, dtype=np.int64),
@@ -272,6 +272,106 @@ def save_cluster_training_stats(
         "stats_digest": stats.digest(),
         "provenance_sha256": prov_sha,
     }
+
+
+def _expected_provenance_sha(expected_provenance: Mapping[str, object]) -> str:
+    payload = json.dumps(
+        dict(expected_provenance),
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def load_pca_summary(
+    path: Path,
+    *,
+    expected_provenance: Mapping[str, object],
+) -> tuple[str, int, np.ndarray, np.ndarray]:
+    path = Path(path)
+    with np.load(path, allow_pickle=False) as z:
+        if str(z["provenance_sha256"].item()) != _expected_provenance_sha(expected_provenance):
+            raise RuntimeError("training-stats provenance drift")
+        cluster_id = str(z["cluster_id"].item())
+        count = int(z["pca_count"].item())
+        pca_sum = np.asarray(z["pca_sum"], dtype=np.float64)
+        pca_gram = np.asarray(z["pca_gram"], dtype=np.float64)
+    if pca_sum.shape != (core.DINO_WIDTH,) or pca_gram.shape != (core.DINO_WIDTH, core.DINO_WIDTH):
+        raise RuntimeError("PCA summary shape drift")
+    return cluster_id, count, pca_sum, pca_gram
+
+
+def fit_pca64_from_stat_paths(
+    paths: Sequence[Path],
+    *,
+    expected_provenance: Mapping[str, object],
+) -> core.PCA64:
+    if not paths:
+        raise ValueError("no training-stat paths")
+    n = 0
+    s = np.zeros(core.DINO_WIDTH, dtype=np.float64)
+    g = np.zeros((core.DINO_WIDTH, core.DINO_WIDTH), dtype=np.float64)
+    seen: set[str] = set()
+    for path in paths:
+        cluster_id, count, pca_sum, pca_gram = load_pca_summary(
+            path, expected_provenance=expected_provenance
+        )
+        if cluster_id in seen:
+            raise ValueError("duplicate cluster stats")
+        seen.add(cluster_id)
+        n += count; s += pca_sum; g += pca_gram
+
+    lightweight = ClusterTrainingStats(
+        cluster_id="__AGGREGATE__",
+        pca_count=n,
+        pca_sum=s,
+        pca_gram=g,
+        ridge_dino_tokens=np.zeros((0, core.DINO_WIDTH), dtype=np.float64),
+        ridge_xfeat_cells=np.zeros((0, core.XFEAT_WIDTH), dtype=np.float64),
+    )
+    return fit_pca64_from_stats([lightweight])
+
+
+def fit_ridge64_from_stat_paths(
+    paths: Sequence[Path],
+    pca: core.PCA64,
+    *,
+    expected_provenance: Mapping[str, object],
+) -> core.Ridge64:
+    if not paths:
+        raise ValueError("no training-stat paths")
+    mean = np.asarray(pca.mean, dtype=np.float64)
+    components = np.asarray(pca.components, dtype=np.float64)
+    gram = np.zeros((core.BRANCH_WIDTH, core.BRANCH_WIDTH), dtype=np.float64)
+    rhs = np.zeros((core.BRANCH_WIDTH, core.XFEAT_WIDTH), dtype=np.float64)
+    rows = 0
+    seen: set[str] = set()
+
+    for path in paths:
+        with np.load(Path(path), allow_pickle=False) as z:
+            if str(z["provenance_sha256"].item()) != _expected_provenance_sha(expected_provenance):
+                raise RuntimeError("training-stats provenance drift")
+            cluster_id = str(z["cluster_id"].item())
+            if cluster_id in seen:
+                raise ValueError("duplicate cluster stats")
+            seen.add(cluster_id)
+            raw_d = np.asarray(z["ridge_dino_tokens"], dtype=np.float64)
+            x = np.asarray(z["ridge_xfeat_cells"], dtype=np.float64)
+        if len(raw_d) == 0:
+            continue
+        d = core.l2_rows((raw_d - mean) @ components.T)
+        gram += d.T @ d
+        rhs += d.T @ x
+        rows += len(d)
+
+    if rows == 0:
+        raise ValueError("no co-active cells for Arm-C ridge")
+    matrix = np.linalg.solve(
+        gram + core.RIDGE_LAMBDA * np.eye(core.BRANCH_WIDTH, dtype=np.float64),
+        rhs,
+    )
+    return core.Ridge64(matrix=matrix)
 
 
 def load_cluster_training_stats(
