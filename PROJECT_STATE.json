@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_SPECIFICATION_QA_PASS_IMPLEMENTATION_NEXT",
+  "status": "D3_B2_IMPLEMENTED_ZERO_SCIENCE_QA_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "open bounded D3-B2 implementation + zero-science implementation QA only; implement frozen adapters/CSP-14/PCA/A-B-C/ridge/OOF and score-freeze guards on synthetic/static evidence; do not extract scientific-corpus features or read labels",
+  "next_governance_action": "run/adjudicate D3-B2 zero-science implementation QA against committed blobs only; do not extract scientific-corpus features or read labels",
   "next_scientific_gate": "R2.10-D3-B2-IMPLEMENTATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -28,9 +28,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-B2 specification QA PASS; next may be bounded implementation/zero-science QA only; no scientific feature extraction/A-B-C execution/spent labels/fresh/threshold/product-risk/holdout",
+  "authorized_scope": "D3-B2 implementation materialized; zero-science implementation QA only; no scientific feature extraction/A-B-C execution/spent labels/fresh/threshold/product-risk/holdout",
   "authorization_token": null,
-  "active_launcher": null,
+  "active_launcher": "ops/windows/r2_10_d3_a3/d3_b2_implementation_qa.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -495,7 +495,7 @@
   "d3_b2": {
     "stage": "R2.10-D3-B2-SPECIFICATION",
     "title": "Representation-Level Complementary Fusion",
-    "status": "SPECIFICATION_QA_PASS_IMPLEMENTATION_NEXT",
+    "status": "IMPLEMENTED_ZERO_SCIENCE_QA_PENDING",
     "lineage_anchor": "D3-B",
     "d3_b_rescue": false,
     "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
@@ -545,6 +545,38 @@
       "spent_labels_read": false,
       "private_mapping_read": false,
       "fresh_validation_performed": false,
+      "holdout100": "SEALED"
+    },
+    "implementation": {
+      "status": "IMPLEMENTED_ZERO_SCIENCE_QA_PENDING",
+      "date": "2026-09-23",
+      "core_path": "research/current/r2_10_d3_a3/src/d3_b2_core.py",
+      "core_blob": "82ccac7efeba232d18a91c1d5018f8e2df67ceb8",
+      "adapters_path": "research/current/r2_10_d3_a3/src/d3_b2_adapters.py",
+      "adapters_blob": "f50caa51e2c0e3735126f2fd32e724b58d357684",
+      "tests_path": "research/current/r2_10_d3_a3/src/test_d3_b2_implementation.py",
+      "tests_blob": "7262c63c864fe583c62a55a885fd776a52c6e495",
+      "qa_runner_path": "research/current/r2_10_d3_a3/src/qa_d3_b2_implementation.py",
+      "qa_runner_blob": "d2a6a345efc9a3f4cd80d201a20c3c5b44800163",
+      "windows_launcher_path": "ops/windows/r2_10_d3_a3/d3_b2_implementation_qa.ps1",
+      "windows_launcher_blob": "4d41c4d95b885ad5b7dbf8caf0912b0e2b5707a9",
+      "implemented_components": [
+        "frozen DINO pre-scalar adapter",
+        "frozen XFeat pre-scalar adapter",
+        "CSP-14-v0",
+        "fold-local deterministic PCA-64",
+        "A/B/C fusion",
+        "Arm-C fixed-lambda ridge residualization",
+        "symmetric-NN + max-26 scoring",
+        "20-fold LOOCV leakage guards",
+        "exact-200 score-freeze machinery"
+      ],
+      "scientific_corpus_binding": false,
+      "scientific_feature_extraction_performed": false,
+      "scientific_case_scoring_performed": false,
+      "spent_labels_read": false,
+      "fresh_validation_performed": false,
+      "threshold_product_risk_performed": false,
       "holdout100": "SEALED"
     }
   }
