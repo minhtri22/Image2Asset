@@ -30,7 +30,16 @@ def t_ps1_ascii():
     p=repo/"ops/windows/product_north_star_v1/run_product_smoke.ps1"
     s=p.read_text(encoding="utf-8")
     assert all(ord(ch)<128 for ch in s)
-TS=[t_glb,t_link,t_baseline,t_preview,t_secret,t_ps1_ascii]
+def t_tripo_model_snapshot():
+    repo=Path(__file__).resolve().parents[4]
+    runner=(repo/"research/current/product_north_star_v1/src/run_product_smoke.py").read_text(encoding="utf-8")
+    launcher=(repo/"ops/windows/product_north_star_v1/run_product_smoke.ps1").read_text(encoding="utf-8")
+    assert "v3.1-20260211" in runner and "v3.1-20260211" in launcher
+    assert '"tripo-v3.1"' not in runner and '"tripo-v3.1"' not in launcher
+def t_rejected_create_persisted():
+    src=(Path(__file__).parent/"product_smoke_lib.py").read_text(encoding="utf-8")
+    assert '"CREATE_REJECTED"' in src and "create_http_status" in src and "known invalid legacy model alias" in src
+TS=[t_glb,t_link,t_baseline,t_preview,t_secret,t_ps1_ascii,t_tripo_model_snapshot,t_rejected_create_persisted]
 if __name__=="__main__":
     bad=[]
     for t in TS:
