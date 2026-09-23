@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_P0_BLOCKED_TRIPO_CREDIT_ZERO_ALTERNATIVE_OR_TOPUP_DECISION",
+  "status": "PRODUCT_NS_V1_P0_LOCAL_FIRST_SF3D_SMOKE_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "P0 modern-generator lane is blocked by Tripo API balance=0.0, not by code. Harness now stops before task creation when balance is below required credits and defaults to geometry-only 20-credit smoke. Product decision: either top up enough for one 20-credit Tripo H3.1 geometry smoke, or integrate a different executable modern baseline; do not open exact20 yet.",
+  "next_governance_action": "continue P0 without paid Tripo API: integrate Stable Fast 3D as the first modern local generator lane, run one CPU smoke case against the reused historical TripoSR baseline, inspect the GLB/render output, and only if quality is promising invest in Intel Arc XPU adaptation. Tripo API remains optional external reference.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "Product P0 smoke retry after provider model-ID repair. Baseline reuse remains valid. No exact20, fresh/holdout, learned gate training, or research claim is opened.",
+  "authorized_scope": "Product-first local execution. Paid cloud API is optional and must not block P0. Reuse historical TripoSR; add SF3D local CPU smoke; no exact20 or holdout yet.",
   "authorization_token": null,
   "active_launcher": "ops/windows/product_north_star_v1/run_product_smoke.ps1",
   "downstream_authorized": {
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "P0_BLOCKED_TRIPO_CREDIT_ZERO",
+    "status": "P0_LOCAL_FIRST_SF3D_SMOKE_NEXT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -873,7 +873,17 @@
         "repair_evidence": "evidence/product_north_star_v1/p0_tripo_model_id_repair.json"
       },
       "default_generation_mode": "GEOMETRY_ONLY",
-      "minimum_credits_per_smoke_case": 20
+      "minimum_credits_per_smoke_case": 20,
+      "local_first": {
+        "enabled": true,
+        "incumbent": "historical TripoSR (reuse)",
+        "modern_candidate_1": "Stable Fast 3D",
+        "first_execution_device": "CPU",
+        "xpu_port_only_after_quality_smoke": true,
+        "secondary_candidate": "Hunyuan3D-2/2mini",
+        "paid_cloud_reference": "optional",
+        "tripo_api_topup_required": false
+      }
     }
   }
 }

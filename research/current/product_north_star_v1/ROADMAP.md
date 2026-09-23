@@ -29,9 +29,18 @@ Goal: one command/API path that takes one image and returns one reviewable/expor
 Use reuse-first:
 
 - reuse historical TripoSR outputs for incumbent comparison;
-- integrate at least one modern generator path;
+- integrate at least one modern **local-first** generator path before any paid cloud path;
 - standardize output into the same product-facing asset format;
 - expose full paths, timings and failures.
+
+Preferred P0 order:
+
+1. reuse historical TripoSR as incumbent;
+2. run Stable Fast 3D locally on CPU as the first modern quality smoke;
+3. if SF3D quality is materially better, optimize/port that path to Intel Arc XPU;
+4. only then use paid cloud APIs as optional external references.
+
+Cloud APIs must not block P0 when a local executable candidate exists.
 
 Exit when a real user can run the flow end-to-end.
 
@@ -109,3 +118,21 @@ Examples:
 - no same-plane rescue of closed D3-B2;
 - no silent claim inflation;
 - holdout100 remains SEALED until explicitly needed for a high-value final validation.
+
+## Local-first generator policy
+
+The name "Tripo" is overloaded and must not be conflated:
+
+- **TripoSR**: open/local model already used by this repository;
+- **Tripo H3.1 / Tripo API / Tripo Studio**: cloud product/service; not a locally downloadable replacement for TripoSR.
+
+Product-NS-v1 therefore defaults to local execution.
+
+Current local candidate priority:
+
+1. **Stable Fast 3D (SF3D)** — first smoke target because it is architecturally close to TripoSR and supports CPU fallback. Initial goal is quality/functional validation, not performance.
+2. **Intel Arc XPU adaptation of SF3D** — only if CPU smoke demonstrates enough product-value uplift.
+3. **Hunyuan3D-2 / 2mini** — secondary candidate; local API exists but official path is CUDA-oriented.
+4. **Paid Tripo API** — optional external quality reference, never a blocking dependency for P0.
+
+No paid API top-up is required to continue P0 local product development.
