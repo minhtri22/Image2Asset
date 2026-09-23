@@ -3,7 +3,7 @@ param(
   [string]$Cases = "all",
   [string]$OutputRoot = "D:\I2A\product_ns_v1\smoke_p0",
   [string]$Blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe",
-  [string]$TripoModel = "tripo-v3.1",
+  [string]$TripoModel = "v3.1-20260211",
   [switch]$SkipStandardizedRender
 )
 $ErrorActionPreference="Stop";Set-StrictMode -Version Latest
