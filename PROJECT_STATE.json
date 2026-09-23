@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_FORMALLY_CLOSED_REPRESENTATION_COMPLEMENTARITY_NOT_SUPPORTED",
+  "status": "D3_B2_DEVELOPMENT_STOP_ATTRIBUTION_AMBIGUOUS_PRODUCT_BASELINE_REASSESSMENT_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "do not open D3-B2 fresh validation, threshold/product-risk, holdout100, or same-plane rescue; any further work must begin as a separately justified upstream/new research program with a new hypothesis and fresh governance boundary",
-  "next_scientific_gate": null,
+  "next_governance_action": "do not open an audit branch or same-plane D3-B2 rescue; prepare a specification-only North-Star Product Baseline / Substrate Reassessment under the new T0->T5 governance framework, freezing T0 outcome contract and T1 feasibility/prior-art logic before any new research branch or measurement",
+  "next_scientific_gate": "IMAGE2ASSET-NORTH-STAR-PRODUCT-BASELINE-T0-T1",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-B2 formally closed. No arm survived the frozen spent-development gates. No D3-B2 fresh validation or same-plane rescue is authorized.",
+  "authorized_scope": "Read-only post-closure audit complete. Frozen D3-B2 protocol result remains immutable; current CSP-14 family is STOP/DEPRIORITIZE, attribution is AMBIGUOUS, and the next allowed action is specification-only product-baseline/substrate reassessment under the new governance framework.",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -495,7 +495,7 @@
   "d3_b2": {
     "stage": "R2.10-D3-B2-SPECIFICATION",
     "title": "Representation-Level Complementary Fusion",
-    "status": "FORMALLY_CLOSED_REPRESENTATION_COMPLEMENTARITY_NOT_SUPPORTED",
+    "status": "DEVELOPMENT_STOP_ATTRIBUTION_AMBIGUOUS",
     "lineage_anchor": "D3-B",
     "d3_b_rescue": false,
     "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
@@ -791,6 +791,22 @@
           "holdout100": "SEALED"
         }
       }
+    },
+    "post_closure_application_audit": {
+      "date": "2026-09-23",
+      "evidence_path": "evidence/r2_10/d3/b2/d3_b2_post_closure_application_audit.json",
+      "evidence_blob": "c326433f96756e904fb3fa07de3b9d472d186a79",
+      "document_path": "governance/docs/R2_10_D3_B2_POST_CLOSURE_APPLICATION_AUDIT.md",
+      "document_blob": "a32a97d2cbac02e655ae41fd6ebf21888eb33bcb",
+      "frozen_protocol_result_preserved": true,
+      "current_program_decision": "STOP_DEPRIORITIZE_CURRENT_CSP14_FUSION_FAMILY",
+      "attribution_status": "AMBIGUOUS",
+      "hard_close": false,
+      "confirmatory_test_performed": false,
+      "same_plane_rescue_authorized": false,
+      "next": "North-Star Product Baseline / Substrate Reassessment T0/T1 specification only",
+      "new_research_branch_opened": false,
+      "holdout100": "SEALED"
     }
   }
 }

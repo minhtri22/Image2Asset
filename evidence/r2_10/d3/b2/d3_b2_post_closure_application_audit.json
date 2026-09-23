@@ -1,0 +1,233 @@
+{
+  "stage": "R2.10-D3-B2-POST-CLOSURE-APPLICATION-AUDIT",
+  "date": "2026-09-23",
+  "audit_type": "READ_ONLY_GOVERNANCE_ATTRIBUTION_AND_PRODUCT_ALIGNMENT",
+  "governance_framework": {
+    "source": "user-supplied Framework_QTNCKH.md",
+    "sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
+    "applied_rules": [
+      "cheap-first information gain before expensive new science",
+      "HARD CLOSE must not be conflated with STOP/DEPRIORITIZE",
+      "development-spent evidence cannot become T5 confirmation",
+      "verdict and discovery/attribution must remain separate",
+      "gate calibration and evidence-pipeline failures are auditable governance objects",
+      "new confirmatory claims require fresh evidence at the required freshness level"
+    ]
+  },
+  "frozen_d3_b2_result": {
+    "result_path": "evidence/r2_10/d3/b2/d3_b2_evaluation_result.json",
+    "result_sha256": "a3b732287e753962ef58fa5bffda5bb275b5153e054e0de223171f25e3a404ca",
+    "original_protocol_verdict": "D3_B2_REPRESENTATION_COMPLEMENTARITY_NOT_SUPPORTED",
+    "protocol_fact_preserved": "zero A/B/C development survivors under frozen B2-G1..G6",
+    "same_plane_rescue_authorized": false
+  },
+  "evidence_integrity_findings": {
+    "d3_a2": {
+      "role": "DIAGNOSTIC_ONLY_NOT_CANONICAL_PRIMARY",
+      "contamination_type": "CASE_SPECIFIC_CROSS_REVIEW_EXPOSURE / REVIEW-INDEPENDENCE FAILURE",
+      "contamination_proves_label_values_wrong": false,
+      "candidate_scores_accessed_during_diagnostic_review": false,
+      "private_mapping_accessed_during_diagnostic_review": false,
+      "exact100_primary_review_confirmation_eligible": false,
+      "label_counts": {
+        "accept": 7,
+        "borderline": 17,
+        "reject": 76
+      },
+      "source": "evidence/r2_10_d3_a2_review_contamination_adjudication.json"
+    },
+    "d3_a3": {
+      "role": "CLEAN SPENT ASSISTANT-RUBRIC UTILITY LABELS",
+      "review_integrity_pass": true,
+      "human_utility_claim_authorized": false,
+      "confirmation_eligible_for_d3_b2": false,
+      "label_counts": {
+        "accept": 5,
+        "borderline": 9,
+        "reject": 86
+      },
+      "source": "evidence/r2_10/d3/a3/d3_a3_primary_review_result.json"
+    },
+    "asymmetry": "D3-A2 and D3-A3 were both spent for D3-B2, but D3-A2 label integrity is materially weaker; G5 gave both cohorts equal veto power on development survival."
+  },
+  "reconstruction_substrate_parity": {
+    "finding": "NO RECONSTRUCTION VERSION/PARAMETER DRIFT IDENTIFIED BETWEEN D3-A2 AND D3-A3",
+    "triposr_commit": "4feebafc0d09fb7006deec09d25a978b03e793de",
+    "checkpoint_sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
+    "python": "3.12.10",
+    "torch_prefix": "2.13.0",
+    "device": "Intel(R) Arc(TM) 140V GPU (16GB)",
+    "mc_resolution": 256,
+    "chunk_size": 4096,
+    "foreground_ratio": 0.85,
+    "preprocessing": "alpha bbox -> foreground fit 0.85 -> gray RGB(128,128,128) -> pinned TripoSR --no-remove-bg",
+    "implication": "The observed cohort-sign reversal cannot presently be attributed to a changed reconstruction model/checkpoint/runtime/primary preprocessing contract."
+  },
+  "cohort_composition": {
+    "d3_a2_objects": [
+      "022_windex_bottle",
+      "030_fork",
+      "031_spoon",
+      "032_knife",
+      "033_spatula",
+      "038_padlock",
+      "040_large_marker",
+      "042_adjustable_wrench",
+      "043_phillips_screwdriver",
+      "044_flat_screwdriver"
+    ],
+    "d3_a3_objects": [
+      "051_large_clamp",
+      "052_extra_large_clamp",
+      "054_softball",
+      "055_baseball",
+      "056_tennis_ball",
+      "057_racquetball",
+      "058_golf_ball",
+      "059_chain",
+      "061_foam_brick",
+      "062_dice"
+    ],
+    "object_sets_disjoint": true,
+    "interpretation": "Large morphology/object-family composition change remains a plausible distribution-shift axis."
+  },
+  "frozen_score_plane_distribution_diagnostic": {
+    "source_return_zip_sha256": "749f2300b851d8c08178cfa060e7bf71c0037777095f310246bfd257ba5d0e47",
+    "A": {
+      "D3-A2": {
+        "n": 100,
+        "mean": 0.6282833526143569,
+        "std": 0.06474158999660977,
+        "median": 0.6202314544264409,
+        "min": 0.4839133931540331,
+        "max": 0.7926687041924393
+      },
+      "D3-A3": {
+        "n": 100,
+        "mean": 0.6236092205094877,
+        "std": 0.08758371216175546,
+        "median": 0.6006015919577892,
+        "min": 0.5273434946795466,
+        "max": 0.9004845497595922
+      },
+      "mean_shift_a3_minus_a2": -0.004674132104869111
+    },
+    "B": {
+      "D3-A2": {
+        "n": 100,
+        "mean": 0.5458182857047014,
+        "std": 0.09159362982209901,
+        "median": 0.5224162191984791,
+        "min": 0.3688049575623748,
+        "max": 0.7696730099788307
+      },
+      "D3-A3": {
+        "n": 100,
+        "mean": 0.5723639398503998,
+        "std": 0.11083178480534522,
+        "median": 0.548087658070395,
+        "min": 0.4221378315957014,
+        "max": 0.899198627437001
+      },
+      "mean_shift_a3_minus_a2": 0.026545654145698427
+    },
+    "C": {
+      "D3-A2": {
+        "n": 100,
+        "mean": 0.5604793890296492,
+        "std": 0.07322320357569556,
+        "median": 0.5524658973317692,
+        "min": 0.4181890843704656,
+        "max": 0.7505883554783972
+      },
+      "D3-A3": {
+        "n": 100,
+        "mean": 0.5905290312994258,
+        "std": 0.09521627272518722,
+        "median": 0.570655144972585,
+        "min": 0.4797841378081036,
+        "max": 0.8838057307256041
+      },
+      "mean_shift_a3_minus_a2": 0.030049642269776577
+    },
+    "CONTROL": {
+      "D3-A2": {
+        "n": 100,
+        "mean": 0.22766666666666663,
+        "std": 0.22373813758220615,
+        "median": 0.17916666666666664,
+        "min": 0,
+        "max": 0.9333333333333332
+      },
+      "D3-A3": {
+        "n": 100,
+        "mean": 0.5445833333333333,
+        "std": 0.34855275377782563,
+        "median": 0.4958333333333333,
+        "min": 0.0083333333333333,
+        "max": 1
+      },
+      "mean_shift_a3_minus_a2": 0.3169166666666667
+    },
+    "finding": "A/B/C score-location shifts are small relative to CONTROL; CONTROL exhibits a very large cohort score-location shift."
+  },
+  "cohort_metric_diagnostic": {
+    "control_c_cross": {
+      "D3-A2": 0.7064552031163049,
+      "D3-A3": 0.33963886500429924
+    },
+    "arm_delta": {
+      "A": {
+        "D3-A2": -0.10823594880356147,
+        "D3-A3": 0.24247635425623387
+      },
+      "B": {
+        "D3-A2": -0.04424040066777957,
+        "D3-A3": 0.18830610490111782
+      },
+      "C": {
+        "D3-A2": -0.09376739009460211,
+        "D3-A3": 0.1281169389509888
+      }
+    },
+    "finding": "All three independent arms share the same cohort sign reversal while CONTROL performance itself changes sharply across cohorts.",
+    "attribution_consequence": "Mechanism-only failure attribution is not identified by the current evidence."
+  },
+  "audit_adjudication": {
+    "protocol_execution_correct": true,
+    "frozen_gate_adjudication_correct": true,
+    "d3_b2_confirmatory_test_performed": false,
+    "hard_close_justified": false,
+    "current_program_decision": "STOP_DEPRIORITIZE_CURRENT_CSP14_FUSION_FAMILY",
+    "attribution_status": "AMBIGUOUS",
+    "plausible_attribution_classes": [
+      "D3-A2 review-integrity / label-noise effect",
+      "object-family / morphology distribution shift",
+      "CONTROL calibration/reference-regime interaction",
+      "true object-conditioned representation geometry",
+      "interaction among the above"
+    ],
+    "forbidden_inference": "Do not claim any one attribution class is established from current evidence."
+  },
+  "product_alignment": {
+    "north_star": "2D image -> usable 3D asset -> trustworthy publish/abstain/reject -> commodity hardware",
+    "finding": "D3-B/D3-B2 optimize a quality discriminator around a frozen historical TripoSR generator substrate. A gate can reject/abstain but cannot create missing geometry quality.",
+    "external_feasibility_anchor": "Contemporary image-to-3D systems/products demonstrate that strong 2D->3D generation is practically achievable; feasibility of image-to-3D itself is not the primary unknown.",
+    "implication": "Before spending on another fusion mechanism, reassess the generator substrate and end-to-end product baseline against the North Star."
+  },
+  "allowed_next_action": {
+    "audit_branch_required": false,
+    "new_research_branch_opened": false,
+    "action": "Specification-only North-Star Product Baseline / Substrate Reassessment using the new T0->T5 governance framework.",
+    "cheap_first_questions": [
+      "What product-visible quality bar defines usable 3D for the intended user?",
+      "How far is frozen TripoSR from contemporary image-to-3D baselines on the same small representative source set?",
+      "Is the dominant product blocker generator quality, quality-gate reliability, runtime/cost, or a combination?",
+      "Does MSP-style structural abstention remain useful across generator substrates?"
+    ],
+    "no_same_plane_rescue": true,
+    "no_d3_b2_gate_rewrite": true,
+    "holdout100": "SEALED"
+  },
+  "verdict": "D3_B2_PROTOCOL_RESULT_PRESERVED__PROGRAM_STATUS_STOP__ATTRIBUTION_AMBIGUOUS__PRODUCT_BASELINE_REASSESSMENT_NEXT"
+}
