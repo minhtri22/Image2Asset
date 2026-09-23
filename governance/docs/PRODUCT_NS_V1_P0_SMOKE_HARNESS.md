@@ -46,7 +46,7 @@ Default:
 - lane: `both`;
 - cases: all three smoke cases;
 - output: `D:\I2A\product_ns_v1\smoke_p0`;
-- modern model: `tripo-v3.1`;
+- modern model: `v3.1-20260211` (Tripo H3.1 current stable snapshot);
 - standardized renderer: inherited 26-view neutral renderer.
 
 The launcher compiles and runs the offline tests before touching provider execution.
@@ -62,3 +62,8 @@ After a workstation smoke run, the primary return artifact is:
 `D:\I2A\product_ns_v1\smoke_p0\smoke_summary.json`
 
 Do not open exact20 until smoke output is inspected and the P0 path is usable.
+## 2026-09-23 model-ID repair
+
+A workstation smoke reached the Tripo API successfully but the provider rejected the alias `tripo-v3.1` with HTTP 400 / code 1004. The API response listed exact accepted snapshots, including `v3.1-20260211`.
+
+The harness now pins `v3.1-20260211`, queries `/account/balance` before creating tasks, records deterministic HTTP 4xx create rejections as `CREATE_REJECTED`, and preserves fail-closed behavior for uncertain network failures. The prior rejected request returned no task_id; baseline reuse succeeded and is preserved.
