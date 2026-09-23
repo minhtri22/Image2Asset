@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_PRODUCT_MODE_T2_HARNESS_NEXT",
+  "status": "PRODUCT_NS_V1_P0_HARNESS_READY_SMOKE_EXECUTION_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "build the smallest T2 product harness: reuse all verified historical TripoSR artifacts, integrate one accessible modern generator first, normalize to a reviewable/exportable asset, run end-to-end on a tiny smoke subset before exact20, then proceed to exact20 side-by-side product comparison; use lightweight L0/L1 governance unless a scientific/high-stakes trigger appears",
+  "next_governance_action": "execute P0 smoke on the workstation using ops/windows/product_north_star_v1/run_product_smoke.ps1: reuse the three historical TripoSR baselines, create exactly one Tripo v3 canonical task per smoke case, validate/download GLB, produce standardized neutral renders, return D:\\I2A\\product_ns_v1\\smoke_p0\\smoke_summary.json; inspect smoke output before opening exact20",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -28,9 +28,9 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "Product-first mode active. Ordinary engineering and product experiments no longer require T0-T5 gates. Exact20 remains the fixed product comparison set; expensive/new generator execution still waits for a working harness/smoke path. Full scientific governance is reserved for explicit L2 triggers.",
+  "authorized_scope": "Product P0 harness is implemented and offline-qualified under L0/L1 product mode. Workstation smoke execution is the next product action. No exact20, fresh/holdout, learned gate training, or research claim is opened.",
   "authorization_token": null,
-  "active_launcher": null,
+  "active_launcher": "ops/windows/product_north_star_v1/run_product_smoke.ps1",
   "downstream_authorized": {
     "rgba_materialization": false,
     "reconstruction": false,
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "PRODUCT_MODE_T2_HARNESS_NEXT",
+    "status": "P0_HARNESS_READY_SMOKE_EXECUTION_NEXT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -839,6 +839,19 @@
     },
     "operating_mode": "PRODUCT_FIRST_LIGHTWEIGHT_GOVERNANCE",
     "default_governance_level": "L0_L1",
-    "full_scientific_governance_on_demand": true
+    "full_scientific_governance_on_demand": true,
+    "p0_harness": {
+      "status": "READY",
+      "qa_verdict": "PRODUCT_NS_V1_P0_HARNESS_READY",
+      "smoke_cases": 3,
+      "modern_provider": "Tripo v3",
+      "default_model": "tripo-v3.1",
+      "baseline_policy": "REUSE_ONLY",
+      "network_calls_performed": false,
+      "provider_credits_consumed": false,
+      "launcher": "ops/windows/product_north_star_v1/run_product_smoke.ps1",
+      "expected_summary": "D:\\I2A\\product_ns_v1\\smoke_p0\\smoke_summary.json",
+      "holdout100": "SEALED"
+    }
   }
 }
