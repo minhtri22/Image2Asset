@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run/adjudicate D3-B2 zero-science implementation QA against committed blobs only; do not extract scientific-corpus features or read labels",
+  "next_governance_action": "run D3-B2 zero-science implementation QA on the exact hardened current tree; do not extract scientific-corpus features or read labels",
   "next_scientific_gate": "R2.10-D3-B2-IMPLEMENTATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -555,9 +555,9 @@
       "adapters_path": "research/current/r2_10_d3_a3/src/d3_b2_adapters.py",
       "adapters_blob": "f50caa51e2c0e3735126f2fd32e724b58d357684",
       "tests_path": "research/current/r2_10_d3_a3/src/test_d3_b2_implementation.py",
-      "tests_blob": "7262c63c864fe583c62a55a885fd776a52c6e495",
+      "tests_blob": "6a0c801e47e4d1844452c36754fb9a23096ef446",
       "qa_runner_path": "research/current/r2_10_d3_a3/src/qa_d3_b2_implementation.py",
-      "qa_runner_blob": "d2a6a345efc9a3f4cd80d201a20c3c5b44800163",
+      "qa_runner_blob": "bd9cb6231c2528ebf842d2ca8376f9665e505ed6",
       "windows_launcher_path": "ops/windows/r2_10_d3_a3/d3_b2_implementation_qa.ps1",
       "windows_launcher_blob": "4d41c4d95b885ad5b7dbf8caf0912b0e2b5707a9",
       "implemented_components": [
@@ -577,7 +577,23 @@
       "spent_labels_read": false,
       "fresh_validation_performed": false,
       "threshold_product_risk_performed": false,
-      "holdout100": "SEALED"
+      "holdout100": "SEALED",
+      "qa_hardening": {
+        "date": "2026-09-23",
+        "classification": "ZERO_SCIENCE_QA_COVERAGE_HARDENING",
+        "core_changed": false,
+        "adapters_changed": false,
+        "specification_changed": false,
+        "added_checks": [
+          "A/B/C fused mechanisms must be pairwise distinct on deterministic synthetic input",
+          "synthetic A/B/C/CONTROL score-freeze planes must have four distinct SHA-256 digests"
+        ],
+        "scientific_feature_extraction_performed": false,
+        "scientific_case_scoring_performed": false,
+        "spent_labels_read": false,
+        "private_mapping_read": false,
+        "holdout100": "SEALED"
+      }
     }
   }
 }

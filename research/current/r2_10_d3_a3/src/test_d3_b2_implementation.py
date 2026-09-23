@@ -167,6 +167,26 @@ def test_abc_math_and_scoring():
     assert len(view_scores) == 26
 
 
+
+def test_abc_fused_mechanisms_are_distinct_on_synthetic_input():
+    rng = np.random.default_rng(1401)
+    pca = c.fit_pca64(rng.normal(size=(180, 768)))
+    raw = _raw(rng, foreground_count=132, keypoints=210)
+    can = c.canonicalize_image(raw, pca)
+
+    # Fixed non-zero synthetic ridge makes the C residual path observable.
+    ridge = c.Ridge64(np.eye(64, dtype=np.float64) * 0.35)
+    fa, aa = c.fused_tokens(can, "A")
+    fb, ab = c.fused_tokens(can, "B")
+    fc, ac = c.fused_tokens(can, "C", ridge)
+
+    assert np.array_equal(aa, ab)
+    assert np.array_equal(aa, ac)
+    assert not np.allclose(fa[aa], fb[ab])
+    assert not np.allclose(fa[aa], fc[ac])
+    assert not np.allclose(fb[ab], fc[ac])
+
+
 def test_loocv_leakage_guards():
     clusters = [f"C{i:02d}" for i in range(20)]
     folds = c.leave_one_cluster_out(clusters)
@@ -194,7 +214,12 @@ def test_loocv_leakage_guards():
 
 def test_score_freeze_exact200_and_label_guard():
     rows = c.synthetic_score_rows()
-    planes = {k: [dict(r) for r in rows] for k in ("A","B","C","CONTROL")}
+    planes = {}
+    for offset, key in enumerate(("A","B","C","CONTROL")):
+        plane = [dict(r) for r in rows]
+        for i, row in enumerate(plane):
+            row["score"] = float(row["score"]) + offset * 1e-6 * (i + 1)
+        planes[key] = plane
     digests = {
         f"SYNTH::O{i:02d}": {
             "pca_sha256": f"{i:064x}"[-64:],
@@ -211,6 +236,7 @@ def test_score_freeze_exact200_and_label_guard():
         )
         assert out["case_count"] == 200
         assert set(out["planes"]) == {"A","B","C","CONTROL"}
+        assert len({meta["sha256"] for meta in out["planes"].values()}) == 4
         assert (Path(td) / "d3_b2_score_freeze.json").is_file()
         for meta in out["planes"].values():
             assert len(meta["sha256"]) == 64

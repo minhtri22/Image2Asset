@@ -14,7 +14,7 @@ SPEC_CONTRACT_BLOB = "497cb83cff5b5a2f96f2441dc15b13c5ae92bc4d"
 SPEC_QA_RUNNER_BLOB = "3788435601af9be768b3ca6b40ed865b6881aaa7"
 CORE_BLOB = "82ccac7efeba232d18a91c1d5018f8e2df67ceb8"
 ADAPTERS_BLOB = "f50caa51e2c0e3735126f2fd32e724b58d357684"
-TEST_BLOB = "7262c63c864fe583c62a55a885fd776a52c6e495"
+TEST_BLOB = "6a0c801e47e4d1844452c36754fb9a23096ef446"
 
 CORE_REL = "research/current/r2_10_d3_a3/src/d3_b2_core.py"
 ADAPTERS_REL = "research/current/r2_10_d3_a3/src/d3_b2_adapters.py"
@@ -109,6 +109,11 @@ def static_checks(repo_root: Path) -> list[dict[str, str]]:
     check("loocv_exact20_guard", 'raise ValueError("exact 20 unique clusters required")' in core)
     check("score_freeze_exact200_guard", 'raise ValueError("scientific score-freeze row count is frozen at 200")' in core)
     check("score_freeze_label_guard_present", "FORBIDDEN_SCORE_KEYS" in core and "assert_score_plane_label_free" in core)
+    check(
+        "abc_distinctness_test_present",
+        "test_abc_fused_mechanisms_are_distinct_on_synthetic_input" in tests
+        and "len({meta[\"sha256\"] for meta in out[\"planes\"].values()}) == 4" in tests,
+    )
     check(
         "test_suite_is_synthetic_only",
         "SYNTH" in tests
