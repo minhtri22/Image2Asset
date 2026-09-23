@@ -1,0 +1,32 @@
+{
+  "stage": "PRODUCT-NS-V1-P0-SMOKE",
+  "role": "product smoke only; spent inputs; not confirmatory",
+  "cases": [
+    {
+      "case_id": "022_windex_bottle__v00",
+      "cohort": "D3-A2",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\022_windex_bottle__v00.png",
+      "source_sha256": "90648f1bbcdc841487f17eb8f6cfc47b973f1732438072d9e41ef3c641a08dd8",
+      "baseline_evidence_path": "D:\\I2A\\r2_10_d1_reconstruction\\022_windex_bottle__v00\\D1_CASE.json",
+      "baseline_render_roots": ["D:\\I2A\\r2_10_d2_neutral_renders"]
+    },
+    {
+      "case_id": "051_large_clamp__v00",
+      "cohort": "D3-A3",
+      "source_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\051_large_clamp__v00.png",
+      "source_sha256": "86efe021c6dfe1cc37f0081c39ab78f960f82f5db61c8f3c49cdda5375265698",
+      "baseline_evidence_path": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\051_large_clamp__v00\\M2_CASE.json",
+      "baseline_render_roots": ["D:\\I2A\\r2_10_d3_a3_m3_neutral_renders"]
+    },
+    {
+      "case_id": "062_dice__v00",
+      "cohort": "D3-A3",
+      "source_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\062_dice__v00.png",
+      "source_sha256": "16a0b0a780017284d5310b404980b0a266ce7acb2b9c8fef61afe007b0f8836d",
+      "baseline_evidence_path": "D:\\I2A\\r2_10_d3_a3_m2_reconstruction\\062_dice__v00\\M2_CASE.json",
+      "baseline_render_roots": ["D:\\I2A\\r2_10_d3_a3_m3_neutral_renders"]
+    }
+  ],
+  "preview_view_ids": ["d+0+0+1", "d+1+0+0", "d+1-1+1"],
+  "holdout100": "SEALED"
+}
