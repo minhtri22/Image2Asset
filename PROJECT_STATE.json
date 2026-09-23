@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS_EXECUTION_AUTHORIZATION_NEXT",
+  "status": "D3_B2_SPENT_DEVELOPMENT_PRE_EXECUTION_LOCKED_EXECUTOR_QA_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "open bounded D3-B2 spent-development execution authorization / pre-execution lock for the frozen 200-case D3-A2+D3-A3 plane; do not execute scientific feature extraction or read labels yet",
-  "next_scientific_gate": "R2.10-D3-B2-SPENT-DEVELOPMENT-EXECUTION-AUTHORIZATION",
+  "next_governance_action": "implement and zero-science/static-qualify one exact corpus-bound D3-B2 Phase-S executor/launcher against the frozen spent-development pre-execution lock; do not extract D3-A2/D3-A3 features yet",
+  "next_scientific_gate": "R2.10-D3-B2-SPENT-DEVELOPMENT-PHASE-S-EXECUTION",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-B2 implementation QA formally closed PASS; next may specify/lock spent-development execution only; scientific feature extraction/A-B-C execution/spent labels/fresh/threshold/product-risk/holdout remain unauthorized",
+  "authorized_scope": "D3-B2 spent-development pre-execution semantics locked; executor implementation/zero-science QA only is next; scientific feature extraction/A-B-C scoring/spent labels/fresh/threshold/product-risk/holdout remain inactive",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -495,7 +495,7 @@
   "d3_b2": {
     "stage": "R2.10-D3-B2-SPECIFICATION",
     "title": "Representation-Level Complementary Fusion",
-    "status": "IMPLEMENTATION_QA_FORMALLY_CLOSED_PASS_EXECUTION_AUTHORIZATION_NEXT",
+    "status": "SPENT_DEVELOPMENT_PRE_EXECUTION_LOCKED_EXECUTOR_QA_NEXT",
     "lineage_anchor": "D3-B",
     "d3_b_rescue": false,
     "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
@@ -637,6 +637,39 @@
         "evidence_manifest_blob": "f1773c554be878d04c534d37344bb9bc843fb687",
         "formal_close_blob": "fec02273881418bfbb79571c48e9c7c09c6a66fe"
       }
+    },
+    "spent_development": {
+      "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-PRE-EXECUTION-LOCK",
+      "status": "PRE_EXECUTION_LOCKED_EXECUTOR_BINDING_REQUIRED",
+      "date": "2026-09-23",
+      "contract_path": "governance/contracts/r2_10_d3_b2_spent_development_pre_execution_lock.json",
+      "contract_blob": "1165fe3c740fed3f802532f4992e326c838d6943",
+      "doc_path": "governance/docs/R2_10_D3_B2_SPENT_DEVELOPMENT_PRE_EXECUTION_LOCK.md",
+      "doc_blob": "64092e95cd21c949391a5c95c16105d3d7bb0d93",
+      "authorization_token_reserved": "R2.10-D3-B2-S-85246348",
+      "authorization_active": false,
+      "exact_cases": 200,
+      "exact_object_clusters": 20,
+      "exact_views_per_case": 26,
+      "cohort_order": [
+        "D3-A2",
+        "D3-A3"
+      ],
+      "loocv_folds": 20,
+      "control_recomputation": false,
+      "control_best_view_fake_provenance_forbidden": true,
+      "phase_s_label_free": true,
+      "phase_s_outputs_root": "D:\\I2A\\r2_10_d3_b2_spent",
+      "executor_bound": false,
+      "executor_qa_status": "NOT_YET_IMPLEMENTED",
+      "scientific_feature_extraction_authorized": false,
+      "abc_execution_authorized": false,
+      "spent_labels_authorized": false,
+      "private_mapping_access_authorized": false,
+      "evaluation_authorized": false,
+      "fresh_validation_authorized": false,
+      "threshold_product_risk_authorized": false,
+      "holdout100": "SEALED"
     }
   }
 }
