@@ -1,0 +1,218 @@
+{
+  "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION-AUTHORIZATION",
+  "date": "2026-09-23",
+  "status": "SCOPE_AUTHORIZED_EVALUATOR_BINDING_REQUIRED",
+  "authorization_token": "R2.10-D3-B2-EVAL-570d2097",
+  "purpose": "Freeze the exact post-score-freeze spent-development evaluation plane for D3-B2 before any label/private-mapping join or metric computation.",
+  "governance": {
+    "evaluation_scope_authorized": true,
+    "evaluation_execution_authorized": false,
+    "reason_execution_inactive": "Exact evaluator/launcher blobs are not yet implemented and zero-science-qualified against this authorization.",
+    "label_or_mapping_read_performed_in_this_step": false,
+    "metric_computation_performed_in_this_step": false,
+    "arm_adjudication_performed_in_this_step": false,
+    "fresh_validation_authorized": false,
+    "threshold_product_risk_authorized": false,
+    "holdout_access_authorized": false,
+    "holdout100": "SEALED"
+  },
+  "frozen_score_plane": {
+    "formal_close_commit": "570d2097221daf52369ac6e916869ddabde4cf7b",
+    "return_integrity_manifest_path": "evidence/r2_10/d3/b2/d3_b2_phase_s_return_integrity_manifest.json",
+    "return_integrity_manifest_blob": "fd34e27be46445cd3fcd1f739fe46d87c8dbccee",
+    "return_zip_sha256": "749f2300b851d8c08178cfa060e7bf71c0037777095f310246bfd257ba5d0e47",
+    "score_freeze_raw_sha256": "ee243b9fc06fc45d6ebf9f6d3b90e86d4c59e68de78860dbc837fb06d3f7313f",
+    "exact_cases": 200,
+    "exact_object_clusters": 20,
+    "plane_hashes": {
+      "A": "c0f8679d10069517c68a359f9a33c33c9cfefc6924630a9ac09a9b71fb02d85c",
+      "B": "d472d15cf2485bf601af4e775ee83b4e622ec42d2788ec23b2ab70f6a800fae2",
+      "C": "3249cd3dddc3ac5f084e4aa283ffdbca1a2eb381f2dd7dabd1ac218e05be0bbf",
+      "CONTROL": "1ef3b384e8fdc14feb83b7d88ea93c1afc29a4ebe059f48fbb0ff02c80c84190"
+    },
+    "orientation": "higher score = more publishable",
+    "mutation_authorized": false
+  },
+  "spent_outcome_artifacts": {
+    "d3_a2": {
+      "role": "historically contaminated diagnostic/development-only utility labels; explicitly non-confirmatory",
+      "labels": {
+        "repo_path": "evidence/r2_10_d3_a2_assistant_review_diagnostic.csv",
+        "repo_git_blob": "627e1547530e254c6519c3e553ab9c77a1a5347c",
+        "raw_csv_sha256": "27d8f7146d8b99548c786b4cc8b62d01e453d6bfbc6b8f7c54f2ad09dab20e38",
+        "label_set_sha256": "6f1faed4f9381b05b6a320d5b07622f5e779f8d70c4fbfdf9572e806aafdf72d",
+        "review_id_format": "H001..H100",
+        "row_count": 100,
+        "allowed_labels": [
+          "reject",
+          "borderline",
+          "accept"
+        ]
+      },
+      "private_mapping": {
+        "preferred_local_path": "D:\\I2A\\r2_10_d3_a2_private\\private_mapping.json",
+        "sha256": "ea85b0c00fc5741bb4d964d48e8f747c9100b5df65141dc214386d65ac49a320",
+        "materializer": "research/current/r2_10_d3_a3/src/materialize_d3_a2_blinded_bundle.py",
+        "mapping_semantics": "review_id Hxxx -> case_id",
+        "path_resolution_rule": "preferred path may be replaced only by a local file with exact frozen SHA-256; never infer mapping from order"
+      }
+    },
+    "d3_a3": {
+      "role": "spent canonical primary utility labels; development-only for D3-B2",
+      "labels": {
+        "repo_path": "evidence/r2_10/d3/a3/d3_a3_primary_review_labels.csv",
+        "repo_git_blob": "1a6d7fa06c5e48e4ae3301a27b696feae6d6a833",
+        "raw_csv_sha256": "9e8e65271ae3b4e142ad2d1ced4eab5d25ff3b8b03998350fc27b18e2b97bb6d",
+        "label_set_sha256": "0dd827b6390baac90ae298255b605611adc7627c7d988fd9d338d87cc4bb244e",
+        "review_id_format": "R001..R100",
+        "row_count": 100,
+        "allowed_labels": [
+          "reject",
+          "borderline",
+          "accept"
+        ]
+      },
+      "private_mapping": {
+        "preferred_local_path": "D:\\I2A\\r2_10_d3_a3_review_package\\private\\private_mapping.json",
+        "sha256": "b30c53d62c721e5bc5a8a657409b427a2341c1e28982bac29efc04dcf8dc9e9a",
+        "materializer": "research/current/r2_10_d3_a3/src/build_d3_a3_review_package.py",
+        "mapping_semantics": "review_id Rxxx -> case_id",
+        "path_resolution_rule": "preferred path may be replaced only by a local file with exact frozen SHA-256; never infer mapping from order"
+      }
+    }
+  },
+  "utility_encoding": {
+    "reject": 0,
+    "borderline": 1,
+    "accept": 2
+  },
+  "primary_metric": {
+    "id": "cross_object_ordinal_pairwise_concordance",
+    "unit": "unordered case pairs i<j",
+    "eligible_if": [
+      "original cluster identity <cohort>::<object_id> differs",
+      "utility_i != utility_j"
+    ],
+    "concordance_contribution": {
+      "agree": 1,
+      "score_tie": 0.5,
+      "disagree": 0
+    },
+    "exact_formula": "sum(contribution over eligible unordered pairs) / eligible_pair_count",
+    "score_orientation": "higher score should correspond to higher utility",
+    "zero_eligible_pairs": "invalid metric; STOP evaluation"
+  },
+  "comparative_quantity": {
+    "id": "Delta_j",
+    "formula": "C_cross(arm_j) - C_cross(CONTROL)",
+    "arms": [
+      "A",
+      "B",
+      "C"
+    ],
+    "control": "PO-DINO-XFEAT-CONJ-v1"
+  },
+  "bootstrap": {
+    "id": "paired_object_cluster_bootstrap_v1",
+    "resamples": 10000,
+    "seed": 2026092301,
+    "prng": "numpy.random.Generator(numpy.random.PCG64(seed))",
+    "cluster_order": "first occurrence order in the frozen 200-case score plane",
+    "draw_rule": "for each replicate draw 20 integer cluster indices uniformly with replacement from [0,20)",
+    "duplicate_cluster_semantics": {
+      "rule": "convert draws to multiplicity weights w_c on the original 20 cluster identities",
+      "original_cluster_identity_preserved": true,
+      "duplicate_copy_relabeling_forbidden": true,
+      "cross_object_pair_rule": "a pair remains eligible only if its original cluster identities differ",
+      "pair_weight": "w_cluster(i) * w_cluster(j)",
+      "rationale": "bootstrap reweights original object clusters; repeated draws must not create fictitious new object identities"
+    },
+    "paired_rule": "use the exact same replicate cluster multiplicities for arm and CONTROL",
+    "replicate_metric": "weighted cross-object ordinal pairwise concordance using the frozen eligibility/tie semantics",
+    "replicate_delta": "C_cross_bootstrap(arm) - C_cross_bootstrap(CONTROL)",
+    "invalid_replicate_rule": "if weighted eligible-pair denominator is zero for arm/control metric, STOP the entire evaluation; do not drop or redraw the replicate",
+    "ci": {
+      "type": "percentile",
+      "level": 0.95,
+      "lower_quantile": 0.025,
+      "upper_quantile": 0.975,
+      "implementation": "numpy.quantile(delta_vector,[0.025,0.975],method='linear')"
+    },
+    "outcome_adaptive_changes_forbidden": true
+  },
+  "required_gate_metrics": {
+    "c_cross_pooled": "primary metric over both cohorts",
+    "c_cross_d3_a2": "primary metric restricted to D3-A2 cases",
+    "c_cross_d3_a3": "primary metric restricted to D3-A3 cases",
+    "c_same": {
+      "unit": "unordered case pairs i<j",
+      "eligible_if": [
+        "same original cluster identity <cohort>::<object_id>",
+        "utility_i != utility_j"
+      ],
+      "tie_contribution": 0.5,
+      "orientation": "higher score corresponds to higher utility",
+      "zero_eligible_pairs": "invalid metric; STOP evaluation"
+    }
+  },
+  "gates": {
+    "B2-G1": "exact 200 finite frozen OOF scores, no score-plane mutation, no fold leakage per already-closed Phase-S integrity evidence",
+    "B2-G2": "C_cross(arm) > 0.5",
+    "B2-G3": "Delta_arm >= 0.05",
+    "B2-G4": "lower paired cluster-bootstrap percentile 95% CI for Delta_arm > 0",
+    "B2-G5": "Delta_cross_D3_A2 > 0 AND Delta_cross_D3_A3 > 0; zero-eligible-pair cohort fails",
+    "B2-G6": "C_same(arm) >= C_same(CONTROL) - 0.05"
+  },
+  "selection_rule": {
+    "no_survivor": "D3_B2_REPRESENTATION_COMPLEMENTARITY_NOT_SUPPORTED; stop; no same-plane rescue",
+    "one_survivor": "sole development survivor",
+    "multiple_survivors": [
+      "highest C_cross",
+      "if exactly tied numerically: highest lower 95% bootstrap bound for Delta",
+      "if still tied: mechanism complexity A < B < C"
+    ],
+    "development_only": true,
+    "production_or_confirmation_claim_authorized": false
+  },
+  "secondary_metrics_policy": {
+    "authorized_for_gate_decision": false,
+    "note": "Secondary AUC/correlation metrics are not required to adjudicate B2-G1..G6 and remain uncomputed in the gate evaluator unless separately clarified pre-outcome; they cannot rescue a failed primary gate."
+  },
+  "evaluator_transition": {
+    "next_required_step": "bounded implementation + zero-science QA of an exact post-freeze evaluator/launcher against synthetic labels/mappings/score planes only",
+    "evaluator_blob_required_before_label_access": true,
+    "launcher_blob_required_before_label_access": true,
+    "activation_required_after_evaluator_qa": true,
+    "activation_may_change_only": [
+      "evaluation_execution_authorized false -> true",
+      "bind exact evaluator/launcher blobs"
+    ],
+    "activation_may_not_change": [
+      "score hashes",
+      "label hashes",
+      "mapping hashes",
+      "utility encoding",
+      "metric semantics",
+      "bootstrap semantics",
+      "gates",
+      "selection rule",
+      "fresh/threshold/product-risk/holdout boundaries"
+    ]
+  },
+  "forbidden": [
+    "modify any frozen score plane",
+    "recompute A/B/C/CONTROL",
+    "change score orientation",
+    "change utility encoding",
+    "change cross-object or same-object pair eligibility",
+    "change bootstrap seed/resample count/duplicate-cluster semantics/CI method",
+    "drop difficult cases or clusters",
+    "post-label normalization",
+    "arm mutation or fourth arm",
+    "same-plane rescue after failure",
+    "fresh validation",
+    "threshold/product-risk evaluation",
+    "holdout100 access"
+  ],
+  "holdout100": "SEALED"
+}

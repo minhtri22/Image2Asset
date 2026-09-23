@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_PHASE_S_SCORE_FREEZE_FORMALLY_CLOSED_PASS_EVALUATION_AUTHORIZATION_NEXT",
+  "status": "D3_B2_SPENT_DEVELOPMENT_EVALUATION_SCOPE_AUTHORIZED_EVALUATOR_QA_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "open a separate post-freeze D3-B2 spent-development evaluation authorization that binds the frozen A/B/C/CONTROL planes plus exact spent label/private-mapping artifacts; do not alter scores, arms, control, metrics, orientation or holdout",
-  "next_scientific_gate": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION-AUTHORIZATION",
+  "next_governance_action": "implement and zero-science/static-qualify one exact post-freeze D3-B2 evaluator/launcher against synthetic score/label/mapping fixtures; do not read real spent labels/private mappings until evaluator blobs are bound and evaluation execution is separately activated",
+  "next_scientific_gate": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATOR-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "Phase-S score-freeze formally closed PASS. No further feature extraction/scoring is active. Next may authorize only post-freeze spent-development evaluation; fresh/threshold/product-risk/holdout remain closed.",
+  "authorized_scope": "D3-B2 post-freeze spent-development evaluation semantics/artifacts are frozen; evaluator implementation/zero-science QA only is next. Real spent label/private-mapping access and evaluation execution remain inactive; fresh/threshold/product-risk/holdout remain closed.",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -495,7 +495,7 @@
   "d3_b2": {
     "stage": "R2.10-D3-B2-SPECIFICATION",
     "title": "Representation-Level Complementary Fusion",
-    "status": "PHASE_S_SCORE_FREEZE_FORMALLY_CLOSED_PASS_EVALUATION_AUTHORIZATION_NEXT",
+    "status": "SPENT_DEVELOPMENT_EVALUATION_SCOPE_AUTHORIZED_EVALUATOR_QA_NEXT",
     "lineage_anchor": "D3-B",
     "d3_b_rescue": false,
     "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
@@ -640,7 +640,7 @@
     },
     "spent_development": {
       "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-PRE-EXECUTION-LOCK",
-      "status": "PHASE_S_SCORE_FREEZE_FORMALLY_CLOSED_PASS",
+      "status": "EVALUATION_SCOPE_AUTHORIZED_EVALUATOR_QA_NEXT",
       "date": "2026-09-23",
       "contract_path": "governance/contracts/r2_10_d3_b2_spent_development_pre_execution_lock.json",
       "contract_blob": "1165fe3c740fed3f802532f4992e326c838d6943",
@@ -732,6 +732,23 @@
         "evaluation_performed": false,
         "holdout100": "SEALED",
         "serialization_note": "WINDOWS_TEXT_NEWLINE_SERIALIZATION_HASH_SEMANTICS"
+      },
+      "evaluation_scope_authorized": true,
+      "evaluation_execution_authorized": false,
+      "evaluation_authorization": {
+        "date": "2026-09-23",
+        "token_reserved": "R2.10-D3-B2-EVAL-570d2097",
+        "contract_path": "governance/contracts/r2_10_d3_b2_spent_development_evaluation_authorization.json",
+        "contract_blob": "fd63e3024356e620b1aeb2b791966f01dd4c3c1b",
+        "doc_path": "governance/docs/R2_10_D3_B2_SPENT_DEVELOPMENT_EVALUATION_AUTHORIZATION.md",
+        "doc_blob": "0636ecffcd6af742b0635e8b434a9c42059d3a99",
+        "scope_authorized": true,
+        "execution_authorized": false,
+        "real_labels_read": false,
+        "real_private_mapping_read": false,
+        "metrics_computed": false,
+        "bootstrap_duplicate_cluster_semantics": "original-cluster multiplicity weights; duplicate draws do not create new object identities",
+        "holdout100": "SEALED"
       }
     }
   }
