@@ -1,8 +1,8 @@
 {
   "stage": "R2.10-D3-B2-PHASE-S-AUTHORIZATION",
   "date": "2026-09-23",
-  "status": "EXECUTOR_QA_PASS_INACTIVE_PENDING_EXPLICIT_ACTIVATION",
-  "authorized": false,
+  "status": "ACTIVE_PHASE_S_LABEL_FREE_EXECUTION",
+  "authorized": true,
   "authorization_token": "R2.10-D3-B2-S-85246348",
   "pre_execution_lock_path": "governance/contracts/r2_10_d3_b2_spent_development_pre_execution_lock.json",
   "pre_execution_lock_blob": "1165fe3c740fed3f802532f4992e326c838d6943",
