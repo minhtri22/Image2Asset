@@ -1,16 +1,16 @@
 {
   "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION-AUTHORIZATION",
   "date": "2026-09-23",
-  "status": "ACTIVE_SPENT_DEVELOPMENT_EVALUATION",
+  "status": "FORMALLY_CLOSED_RESULT_BOUND",
   "authorization_token": "R2.10-D3-B2-EVAL-570d2097",
   "purpose": "Freeze the exact post-score-freeze spent-development evaluation plane for D3-B2 before any label/private-mapping join or metric computation.",
   "governance": {
     "evaluation_scope_authorized": true,
-    "evaluation_execution_authorized": true,
+    "evaluation_execution_authorized": false,
     "reason_execution_inactive": "Exact evaluator/launcher blobs are not yet implemented and zero-science-qualified against this authorization.",
-    "label_or_mapping_read_performed_in_this_step": false,
-    "metric_computation_performed_in_this_step": false,
-    "arm_adjudication_performed_in_this_step": false,
+    "label_or_mapping_read_performed_in_this_step": true,
+    "metric_computation_performed_in_this_step": true,
+    "arm_adjudication_performed_in_this_step": true,
     "fresh_validation_authorized": false,
     "threshold_product_risk_authorized": false,
     "holdout_access_authorized": false,
@@ -238,5 +238,21 @@
     "real_spent_labels_read": false,
     "real_private_mapping_read": false,
     "real_metrics_computed": false
+  },
+  "formal_close": {
+    "date": "2026-09-23",
+    "result_path": "evidence/r2_10/d3/b2/d3_b2_evaluation_result.json",
+    "result_blob": "e3dd22f9de60155799b4e959fe2beb2599f2a97f",
+    "result_raw_sha256": "a3b732287e753962ef58fa5bffda5bb275b5153e054e0de223171f25e3a404ca",
+    "audit_path": "evidence/r2_10/d3/b2/d3_b2_evaluation_return_audit.json",
+    "audit_blob": "582c15ce8cb89ab19e825478b6878602398bdf6a",
+    "formal_close_doc_path": "governance/docs/R2_10_D3_B2_SPENT_DEVELOPMENT_EVALUATION_FORMAL_CLOSE.md",
+    "formal_close_doc_blob": "1c67f6f0f4a4b1aa3a9c60be75470e39fb5f7a54",
+    "survivor": null,
+    "verdict": "D3_B2_REPRESENTATION_COMPLEMENTARITY_NOT_SUPPORTED",
+    "same_plane_rescue_authorized": false,
+    "fresh_validation_authorized": false,
+    "threshold_product_risk_authorized": false,
+    "holdout100": "SEALED"
   }
 }

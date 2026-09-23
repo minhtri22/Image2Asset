@@ -1,0 +1,128 @@
+{
+  "fresh_validation_performed": false,
+  "holdout100": "SEALED",
+  "results": {
+    "A": {
+      "bootstrap": {
+        "ci95_lower": -0.050928901524695036,
+        "ci95_upper": 0.2271428394690543,
+        "resamples": 10000,
+        "seed": 2026092301
+      },
+      "c_cross_arm": 0.6029506093649776,
+      "c_cross_control": 0.5231719050673509,
+      "c_same_arm": 0.7370689655172413,
+      "c_same_control": 0.6896551724137931,
+      "cohorts": {
+        "D3-A2": {
+          "c_cross_arm": 0.5982192543127435,
+          "c_cross_control": 0.7064552031163049,
+          "delta": -0.10823594880356147,
+          "eligible_pairs": 1797.0
+        },
+        "D3-A3": {
+          "c_cross_arm": 0.5821152192605331,
+          "c_cross_control": 0.33963886500429924,
+          "delta": 0.24247635425623387,
+          "eligible_pairs": 1163.0
+        }
+      },
+      "delta": 0.07977870429762668,
+      "eligible_cross_pairs": 6236.0,
+      "eligible_same_pairs": 232.0,
+      "gates": {
+        "B2-G1": true,
+        "B2-G2": true,
+        "B2-G3": true,
+        "B2-G4": false,
+        "B2-G5": false,
+        "B2-G6": true
+      },
+      "survives": false
+    },
+    "B": {
+      "bootstrap": {
+        "ci95_lower": -0.014163487455229292,
+        "ci95_upper": 0.1870355061184612,
+        "resamples": 10000,
+        "seed": 2026092301
+      },
+      "c_cross_arm": 0.599903784477229,
+      "c_cross_control": 0.5231719050673509,
+      "c_same_arm": 0.7456896551724138,
+      "c_same_control": 0.6896551724137931,
+      "cohorts": {
+        "D3-A2": {
+          "c_cross_arm": 0.6622148024485254,
+          "c_cross_control": 0.7064552031163049,
+          "delta": -0.04424040066777957,
+          "eligible_pairs": 1797.0
+        },
+        "D3-A3": {
+          "c_cross_arm": 0.5279449699054171,
+          "c_cross_control": 0.33963886500429924,
+          "delta": 0.18830610490111782,
+          "eligible_pairs": 1163.0
+        }
+      },
+      "delta": 0.07673187940987813,
+      "eligible_cross_pairs": 6236.0,
+      "eligible_same_pairs": 232.0,
+      "gates": {
+        "B2-G1": true,
+        "B2-G2": true,
+        "B2-G3": true,
+        "B2-G4": false,
+        "B2-G5": false,
+        "B2-G6": true
+      },
+      "survives": false
+    },
+    "C": {
+      "bootstrap": {
+        "ci95_lower": -0.07899654310899924,
+        "ci95_upper": 0.16565099023114294,
+        "resamples": 10000,
+        "seed": 2026092301
+      },
+      "c_cross_arm": 0.5559653624118024,
+      "c_cross_control": 0.5231719050673509,
+      "c_same_arm": 0.75,
+      "c_same_control": 0.6896551724137931,
+      "cohorts": {
+        "D3-A2": {
+          "c_cross_arm": 0.6126878130217028,
+          "c_cross_control": 0.7064552031163049,
+          "delta": -0.09376739009460211,
+          "eligible_pairs": 1797.0
+        },
+        "D3-A3": {
+          "c_cross_arm": 0.46775580395528804,
+          "c_cross_control": 0.33963886500429924,
+          "delta": 0.1281169389509888,
+          "eligible_pairs": 1163.0
+        }
+      },
+      "delta": 0.03279345734445149,
+      "eligible_cross_pairs": 6236.0,
+      "eligible_same_pairs": 232.0,
+      "gates": {
+        "B2-G1": true,
+        "B2-G2": true,
+        "B2-G3": false,
+        "B2-G4": false,
+        "B2-G5": false,
+        "B2-G6": true
+      },
+      "survives": false
+    }
+  },
+  "selection": {
+    "survivor": null,
+    "verdict": "D3_B2_REPRESENTATION_COMPLEMENTARITY_NOT_SUPPORTED"
+  },
+  "spent_development_only": true,
+  "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION",
+  "status": "COMPLETE",
+  "threshold_product_risk_performed": false
+}

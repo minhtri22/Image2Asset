@@ -1,0 +1,100 @@
+{
+  "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION-RETURN-AUDIT",
+  "date": "2026-09-23",
+  "returned_result": {
+    "filename": "d3_b2_evaluation_result.json",
+    "raw_sha256": "a3b732287e753962ef58fa5bffda5bb275b5153e054e0de223171f25e3a404ca",
+    "bytes": 3601,
+    "repo_path": "evidence/r2_10/d3/b2/d3_b2_evaluation_result.json",
+    "repo_git_blob": "e3dd22f9de60155799b4e959fe2beb2599f2a97f"
+  },
+  "execution_binding": {
+    "activation_commit": "0dbceab687755f69f25f1efaec6fad807c819cf9",
+    "active_authorization_blob": "646b724a746dc9e13942d8a326d04e381646cad9",
+    "scope_lock_blob": "fd63e3024356e620b1aeb2b791966f01dd4c3c1b",
+    "evaluator_blob": "95bdf31430154a4507a0b7639f8113945537308e",
+    "launcher_blob": "cb560460375389e110a90bdbe3cffbe56db00b55"
+  },
+  "invariant_checks": {
+    "stage_exact": true,
+    "status_complete": true,
+    "spent_development_only": true,
+    "fresh_validation_performed_false": true,
+    "threshold_product_risk_performed_false": true,
+    "holdout100_sealed": true,
+    "arms_exact": [
+      "A",
+      "B",
+      "C"
+    ],
+    "bootstrap_resamples_all_10000": true,
+    "bootstrap_seed_all_2026092301": true,
+    "eligible_cross_pairs_all_6236": true,
+    "eligible_same_pairs_all_232": true,
+    "cohort_eligible_pairs_d3_a2_all_1797": true,
+    "cohort_eligible_pairs_d3_a3_all_1163": true,
+    "gates_recomputed_from_reported_metrics_match": true,
+    "survives_flags_match_gate_conjunction": true,
+    "survivor_null_matches_no_survivor": true,
+    "verdict_matches_no_survivor": true
+  },
+  "adjudication": {
+    "A": {
+      "c_cross": 0.6029506093649776,
+      "delta": 0.07977870429762668,
+      "ci95_lower": -0.050928901524695036,
+      "ci95_upper": 0.2271428394690543,
+      "d3_a2_delta": -0.10823594880356147,
+      "d3_a3_delta": 0.24247635425623387,
+      "c_same": 0.7370689655172413,
+      "failed_gates": [
+        "B2-G4",
+        "B2-G5"
+      ],
+      "survives": false
+    },
+    "B": {
+      "c_cross": 0.599903784477229,
+      "delta": 0.07673187940987813,
+      "ci95_lower": -0.014163487455229292,
+      "ci95_upper": 0.1870355061184612,
+      "d3_a2_delta": -0.04424040066777957,
+      "d3_a3_delta": 0.18830610490111782,
+      "c_same": 0.7456896551724138,
+      "failed_gates": [
+        "B2-G4",
+        "B2-G5"
+      ],
+      "survives": false
+    },
+    "C": {
+      "c_cross": 0.5559653624118024,
+      "delta": 0.03279345734445149,
+      "ci95_lower": -0.07899654310899924,
+      "ci95_upper": 0.16565099023114294,
+      "d3_a2_delta": -0.09376739009460211,
+      "d3_a3_delta": 0.1281169389509888,
+      "c_same": 0.75,
+      "failed_gates": [
+        "B2-G3",
+        "B2-G4",
+        "B2-G5"
+      ],
+      "survives": false
+    },
+    "survivor": null,
+    "verdict": "D3_B2_REPRESENTATION_COMPLEMENTARITY_NOT_SUPPORTED"
+  },
+  "interpretation_boundary": {
+    "claim": "On the frozen spent-development plane, none of the preregistered representation-level fusion arms A/B/C satisfied all B2-G1..G6 gates.",
+    "not_claimed": [
+      "proof that representation complementarity is impossible in general",
+      "fresh-validation failure",
+      "production failure",
+      "threshold/product-risk result",
+      "holdout result"
+    ],
+    "same_plane_rescue_authorized": false
+  },
+  "verdict": "D3_B2_SPENT_DEVELOPMENT_EVALUATION_RETURN_AUDIT_PASS"
+}
