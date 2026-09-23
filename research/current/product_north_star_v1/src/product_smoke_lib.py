@@ -4,6 +4,11 @@ from pathlib import Path
 TRIPO_BASE="https://openapi.tripo3d.ai/v3"
 TERMINAL={"failed","cancelled","banned"}
 
+class TripoHTTPError(RuntimeError):
+    def __init__(self,status,url,body):
+        self.status=int(status);self.url=str(url);self.body=str(body)
+        super().__init__(f"HTTP {self.status} {self.url}: {self.body[:1200]}")
+
 def sha256_file(p):
     h=hashlib.sha256()
     with Path(p).open("rb") as f:
@@ -63,11 +68,13 @@ class Tripo:
         try:
             with urllib.request.urlopen(q,timeout=self.timeout) as r:return r.read()
         except urllib.error.HTTPError as e:
-            raise RuntimeError(f"HTTP {e.code} {url}: "+e.read().decode("utf-8","replace")[:1200]) from e
+            body=e.read().decode("utf-8","replace")
+            raise TripoHTTPError(e.code,url,body) from e
     def js(self,method,path,payload=None):
         b=None;ct=None
         if payload is not None:b=json.dumps(payload,separators=(",",":")).encode();ct="application/json"
         o=json.loads(self.raw(method,path,b,ct).decode());req(o.get("code")==0,f"Tripo API error: {o}");d=o.get("data");req(isinstance(d,dict),f"Tripo data missing: {o}");return d
+    def balance(self): return self.js("GET","/account/balance")
     def upload(self,p):
         p=Path(p);req(p.is_file(),f"upload missing: {p}");req(p.stat().st_size<=20*1024*1024,"image exceeds 20 MB")
         bd="----I2A"+uuid.uuid4().hex;ct=mimetypes.guess_type(p.name)[0] or "application/octet-stream"
@@ -95,13 +102,25 @@ def generate_tripo(case,lane,key,model,poll=5,timeout=1800,base=TRIPO_BASE):
     if old:return old
     cli=Tripo(key,base);sp=lane/"provider_state.json";s=read_json(sp) if sp.is_file() else {};status=str(s.get("status","")).lower()
     if status in TERMINAL:raise RuntimeError(f"prior provider task terminal {status}; automatic regeneration forbidden")
-    if status=="create_pending" and not s.get("task_id"):raise RuntimeError("uncertain task creation; refusing duplicate generation")
     task=s.get("task_id");started=float(s.get("started_unix",time.time()))
+    if not task and status=="create_pending":
+        legacy_alias=(s.get("model")=="tripo-v3.1" and model=="v3.1-20260211" and bool(s.get("file_token")))
+        if legacy_alias:
+            s["status"]="CREATE_REJECTED";s["recovery_reason"]="known invalid legacy model alias tripo-v3.1 returned HTTP 400 before task creation";s["model"]=model;write_json(sp,s);status="create_rejected"
+        else:
+            raise RuntimeError("uncertain task creation; refusing duplicate generation")
     if not task:
         tok=s.get("file_token")
         if not tok:
             tok=cli.upload(src);s={"status":"UPLOADED","case_id":case["case_id"],"source_sha256":sha,"model":model,"file_token":tok,"started_unix":started};write_json(sp,s)
-        s["status"]="CREATE_PENDING";write_json(sp,s);task=cli.create(tok,model);s["task_id"]=task;s["status"]="TASK_CREATED";write_json(sp,s)
+        s["status"]="CREATE_PENDING";s["model"]=model;write_json(sp,s)
+        try:
+            task=cli.create(tok,model)
+        except TripoHTTPError as e:
+            if 400<=e.status<500:
+                s["status"]="CREATE_REJECTED";s["create_http_status"]=e.status;s["create_error"]=e.body[:2000];write_json(sp,s)
+            raise
+        s["task_id"]=task;s["status"]="TASK_CREATED";write_json(sp,s)
     deadline=time.time()+timeout
     while time.time()<deadline:
         t=cli.task(task);status=str(t.get("status","")).lower();s.update(status=status,task_id=task,progress=t.get("progress"),last_poll_unix=time.time());write_json(sp,s)
