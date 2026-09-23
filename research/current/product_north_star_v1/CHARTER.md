@@ -86,3 +86,26 @@ Before inventing another quality-score family:
 The first empirical program therefore benchmarks the existing historical TripoSR product substrate against contemporary image-to-3D baselines on the same small, spent, representative calibration set.
 
 `holdout100 = SEALED`.
+
+## Reuse-first / no-redundant-compute rule
+
+A completed artifact from an inherited program MUST be reused when the new task can prove scientific identity.
+
+Scientific identity requires all fields relevant to the claim to match:
+
+1. exact input identity / bytes or an explicitly frozen equivalence relation;
+2. exact model/checkpoint/training artifact identity where applicable;
+3. exact code/algorithm/configuration/seed semantics where applicable;
+4. exact preprocessing/postprocessing semantics;
+5. exact output role and interpretation;
+6. provenance strong enough to verify the artifact has not drifted.
+
+If those conditions hold: existing verified artifact -> bind/rehash/reuse -> NO regeneration, NO retraining, NO rescoring, NO rerendering.
+
+A rerun is allowed only when at least one scientifically relevant premise changes or the existing artifact cannot be verified. Performance-only implementation changes do not by themselves justify recomputing a scientifically identical artifact.
+
+For stochastic generators, a previous output is reusable only if it is already the frozen canonical output for that exact scientific attempt. A new provider/model/version is a new scientific condition and must generate its own output.
+
+Review labels are reusable only when the evidence bundle, reviewer contract, blindness state, and target question are the same. Existing D3-A2/D3-A3 labels therefore are not silently promoted into the new cross-generator product benchmark.
+
+The purpose is both efficiency and scientific stability: recomputing identical work can waste time and can introduce accidental environment drift.

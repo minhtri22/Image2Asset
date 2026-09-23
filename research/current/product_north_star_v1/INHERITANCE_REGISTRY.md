@@ -43,3 +43,25 @@ new default:
 ```
 
 Scientific evidence does not reset.
+
+## Reuse registry for Product North Star v1
+
+| Artifact class | Reuse policy in Product-NS-v1 |
+|---|---|
+| D3-A2 / D3-A3 exact source PNGs | REUSE REQUIRED; T2 exact20 already binds their SHA-256 values |
+| D3-A2 historical TripoSR reconstruction outputs | REUSE REQUIRED for HISTORICAL_TRIPOSR baseline if exact case artifact hashes/provenance verify |
+| D3-A3 M2 TripoSR reconstruction outputs | REUSE REQUIRED; M2 closed 100/100 and artifact hashes are bound by the closed result/audit |
+| D3-A2 / D3-A3 historical neutral renders | REUSE REQUIRED if exact selected GLB + renderer/view semantics match T2 review evidence; do not rerender merely for symmetry |
+| Frozen DINO/XFeat raw/features/scores | REUSE WHEN THE SAME DIAGNOSTIC IS NEEDED; they are not primary T2 product-quality evidence |
+| D3-B2 Phase-S feature cache / A/B/C/CONTROL score planes | REUSE ONLY AS READ-ONLY DIAGNOSTIC EVIDENCE; no recomputation and no same-plane rescue |
+| D3-B2 fold PCA/ridge trained artifacts/digests | NO RETRAIN if the exact same model artifact is needed for audit/reproduction; otherwise out of T2 scope |
+| Existing review-package builders / neutral-render machinery | REUSE IMPLEMENTATION after exact semantics/static QA; do not redesign presentation unnecessarily |
+| D3-A2 diagnostic labels | DO NOT reuse as primary product benchmark labels; review independence was contaminated |
+| D3-A3 assistant-rubric labels | READ-ONLY inherited evidence; not reused as the new cross-generator blinded benchmark outcome because generator-comparison evidence/question changes |
+| MSP exact specification + QA | REUSE DESIGN ASSET if structural-abstention becomes the selected product bottleneck; do not rewrite from scratch |
+
+### Historical TripoSR T2 shortcut
+
+For the exact20 incumbent arm: exact20 source hash -> locate inherited reconstruction artifact -> verify closed provenance + artifact hash -> locate inherited neutral 26-view render set -> verify renderer/view/input identity -> REUSE.
+
+Only a missing/unverifiable artifact may be regenerated, and such regeneration must be explicitly classified as evidence recovery rather than a new model attempt.

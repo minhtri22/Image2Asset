@@ -12,7 +12,26 @@
     "verdict_attribution_separated": true,
     "evidence_freshness_claim_scoped": true,
     "product_carry_through_required": true,
-    "ordinary_audit_branch_forbidden": true
+    "ordinary_audit_branch_forbidden": true,
+    "reuse_first_no_redundant_compute": true,
+    "reuse_gate": {
+      "rule": "reuse a previously completed artifact whenever all scientifically relevant identities and semantics can be verified as equivalent to the new task",
+      "required_identity_dimensions": [
+        "input bytes / frozen equivalence",
+        "model/checkpoint/trained artifact identity where applicable",
+        "algorithm/code/config/seed semantics where applicable",
+        "preprocessing/postprocessing semantics",
+        "output role/interpretation",
+        "verifiable provenance"
+      ],
+      "rerun_permitted_only_if": [
+        "scientifically relevant premise changes",
+        "artifact missing",
+        "artifact exists but cannot satisfy required provenance/hash verification"
+      ],
+      "performance_only_change_requires_recompute": false,
+      "stochastic_output_rule": "reuse only a previously frozen canonical output from the same scientific attempt; new generator/model/version is a new condition"
+    }
   },
   "north_star": "2D image -> usable 3D asset -> trustworthy publish/abstain/reject -> commodity-hardware-capable product path",
   "T0": {
@@ -126,7 +145,8 @@
       {
         "id": "HISTORICAL_TRIPOSR",
         "type": "incumbent_local",
-        "execution": "reuse exact inherited historical GLB for the matching exact20 case when hash/provenance verifies; do not rerun merely for symmetry"
+        "execution": "REUSE-FIRST: recover exact inherited reconstruction artifact for each exact20 case and verify closed hash/provenance. Reuse inherited neutral 26-view renders too when renderer/view/input identity matches. Regenerate/rerender only if an exact artifact is missing or unverifiable; classify that as evidence recovery, not a new model attempt.",
+        "retraining_or_regeneration_default": "FORBIDDEN"
       },
       {
         "id": "TRIPO_H_SERIES",
@@ -154,14 +174,18 @@
       "multiple_outputs": "use provider-declared primary/canonical first output; no visual selection",
       "rendering": "all generated 3D assets must be standardized through one frozen neutral renderer/camera/light contract before review",
       "review": "generator identity blinded; source image + standardized multiview evidence; frozen ACCEPT/BORDERLINE/REJECT product rubric",
-      "metrics_before_review": "latency/cost/file validity may be recorded; no use of these fields by the visual reviewer"
+      "metrics_before_review": "latency/cost/file validity may be recorded; no use of these fields by the visual reviewer",
+      "historical_artifact_reuse": "historical TripoSR GLBs and neutral renders must be reused when exact inherited identity/provenance verifies; standardized rendering does not require rerendering an already-identical evidence set",
+      "trained_artifact_reuse": "existing frozen trained/checkpoint artifacts must be bound and reused rather than retrained when the target scientific identity is unchanged",
+      "review_label_reuse": "do not reuse D3-A2/D3-A3 labels as primary cross-generator T2 outcomes because the evidence set and comparison question change; reuse the rubric/package machinery instead"
     },
     "freshness": "development-spent; cannot confirm product claims",
     "execution_authorized": false,
     "provider_credentials_access_authorized": false,
     "external_api_calls_performed": false,
     "new_generator_execution_performed": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "reuse_inventory_required_before_execution": true
   },
   "T3_T5_boundary": {
     "T3": "exactly one architecture direction selected after T2, unless MIXED explicitly justifies one integrated architecture",

@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "on research/product-north-star-v1, implement/qualify the T2 product-baseline execution harness and provider adapters without generating new outputs yet; verify exact20 source hashes, historical TripoSR recovery, standardized renderer/review package, provider model/version/task provenance, no-cherry-pick semantics, and full output paths; only after zero-measurement QA may accessible modern generator calls be authorized",
+  "next_governance_action": "on research/product-north-star-v1, implement/qualify the T2 execution harness with REUSE-FIRST inventory before any expensive work: verify exact20 sources; locate/rehash inherited historical TripoSR GLBs and neutral renders and mark REUSED; only missing/unverifiable incumbent artifacts may be recovered; modern provider/model conditions remain NEW_CONDITION; then zero-measurement QA the adapters/render/review pipeline before external calls",
   "next_scientific_gate": "IMAGE2ASSET-PRODUCT-NS-V1-T2-EXECUTION-QUALIFICATION",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "New product-facing program foundation only. T0/T1 and exact20 T2 benchmark specification are frozen and zero-measurement QA passed. No external generator calls, new generation, product review, threshold tuning, fresh confirmation, or holdout access are authorized.",
+  "authorized_scope": "Product-NS-v1 foundation plus frozen reuse gate. No new generation/training/rendering/scoring is authorized yet. Existing scientifically identical artifacts must be reused; T2 execution remains closed pending reuse inventory + harness QA.",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -826,6 +826,16 @@
     "new_generator_execution_performed": false,
     "product_review_performed": false,
     "scientific_execution_authorized": false,
-    "holdout100": "SEALED"
+    "holdout100": "SEALED",
+    "reuse_gate": {
+      "status": "FROZEN_QA_PASS",
+      "policy": "REUSE_FIRST_NO_REDUNDANT_COMPUTE",
+      "qa_verdict": "PRODUCT_NS_V1_REUSE_GATE_QA_PASS",
+      "new_generation_performed": false,
+      "training_performed": false,
+      "rendering_performed": false,
+      "scoring_performed": false,
+      "holdout100": "SEALED"
+    }
   }
 }
