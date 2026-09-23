@@ -1,7 +1,7 @@
 {
   "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATION-AUTHORIZATION",
   "date": "2026-09-23",
-  "status": "SCOPE_AUTHORIZED_EVALUATOR_BINDING_REQUIRED",
+  "status": "EVALUATOR_QA_PASS_INACTIVE_PENDING_ACTIVATION",
   "authorization_token": "R2.10-D3-B2-EVAL-570d2097",
   "purpose": "Freeze the exact post-score-freeze spent-development evaluation plane for D3-B2 before any label/private-mapping join or metric computation.",
   "governance": {
@@ -214,5 +214,29 @@
     "threshold/product-risk evaluation",
     "holdout100 access"
   ],
-  "holdout100": "SEALED"
+  "holdout100": "SEALED",
+  "scope_lock_blob": "fd63e3024356e620b1aeb2b791966f01dd4c3c1b",
+  "evaluator_path": "research/current/r2_10_d3_a3/src/run_d3_b2_evaluation.py",
+  "evaluator_blob": "95bdf31430154a4507a0b7639f8113945537308e",
+  "launcher_path": "ops/windows/r2_10_d3_a3/d3_b2_evaluate.ps1",
+  "launcher_blob": "cb560460375389e110a90bdbe3cffbe56db00b55",
+  "evaluator_qa": {
+    "verdict": "D3_B2_EVALUATOR_ZERO_SCIENCE_QA_PASS",
+    "tests_path": "research/current/r2_10_d3_a3/src/test_d3_b2_evaluation.py",
+    "tests_blob": "5c95f51f0c822192fb1ab74f1c053a8a874fed1c",
+    "qa_runner_path": "research/current/r2_10_d3_a3/src/qa_d3_b2_evaluation.py",
+    "qa_runner_blob": "384f1dc813e9e74e46446a9ee7fd93f246ebd6da",
+    "qa_launcher_path": "ops/windows/r2_10_d3_a3/d3_b2_evaluator_qa.ps1",
+    "qa_launcher_blob": "250b4d7c8794e43bde71916d44ad048af1476fb8",
+    "evidence_path": "evidence/r2_10/d3/b2/d3_b2_evaluator_zero_science_qa.json",
+    "evidence_blob": "8b765d036c12d96dea6359be303220aa26dbfd76",
+    "synthetic_test_groups_passed": 9,
+    "synthetic_test_groups_failed": 0,
+    "launcher_static_checks_passed": 14,
+    "launcher_static_checks_failed": 0,
+    "repeat_byte_identical": true,
+    "real_spent_labels_read": false,
+    "real_private_mapping_read": false,
+    "real_metrics_computed": false
+  }
 }

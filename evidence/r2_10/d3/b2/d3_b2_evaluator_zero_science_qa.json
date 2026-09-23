@@ -1,0 +1,70 @@
+{
+  "stage": "R2.10-D3-B2-SPENT-DEVELOPMENT-EVALUATOR-ZERO-SCIENCE-QA",
+  "date": "2026-09-23",
+  "verdict": "D3_B2_EVALUATOR_ZERO_SCIENCE_QA_PASS",
+  "exact_git_blobs": {
+    "evaluator": "95bdf31430154a4507a0b7639f8113945537308e",
+    "tests": "5c95f51f0c822192fb1ab74f1c053a8a874fed1c",
+    "qa_runner": "384f1dc813e9e74e46446a9ee7fd93f246ebd6da",
+    "launcher": "cb560460375389e110a90bdbe3cffbe56db00b55",
+    "qa_launcher": "250b4d7c8794e43bde71916d44ad048af1476fb8",
+    "scope_lock": "fd63e3024356e620b1aeb2b791966f01dd4c3c1b"
+  },
+  "local_file_sha256": {
+    "evaluator": "894d6f1b32354ca38b240c7f6da08d0ac75f76f2222ba97f84d63e6212121aa4",
+    "tests": "e2afa4fe52e1d998cee5e69b3377a7c24ff2021e90a3b5ec72b6e5753ad9af19",
+    "qa_runner": "9bdf82b01cad49c90c82587b06adfd5e9d642b17421956336af6ee67fa621fb8",
+    "launcher": "32c921570c0bcc6b19443581f1f80bce5552ba5d59680a4661779ec4d19e730e",
+    "qa_launcher": "2856c242b9210df2b0a72efbf6b3a9b1415e377670ba41caa9f1c46fff912db1",
+    "local_qa_report": "d7efb93b5cbabe0bcc92c783877039044661ad630f6977078a1a0ed54b23d467"
+  },
+  "synthetic_test_groups": [
+    "ordinal concordance direction/tie/same-vs-cross semantics",
+    "duplicate bootstrap draws preserve original cluster identity via multiplicity weights",
+    "paired bootstrap deterministic under PCG64 seed and vectorized cluster-pair matrices",
+    "percentile 95% CI uses numpy quantile linear method",
+    "opaque review-ID mapping join is mapping-driven rather than row-order inferred",
+    "inactive authorization fails before score/label/mapping access",
+    "B2-G2..G6 and no-survivor/multi-survivor selection semantics",
+    "secondary AUC/correlation metrics excluded from gate evaluator",
+    "console output includes absolute primary artifact/upload path"
+  ],
+  "synthetic_test_groups_passed": 9,
+  "synthetic_test_groups_failed": 0,
+  "repeat_byte_identical": true,
+  "launcher_static_checks": {
+    "passed": 14,
+    "failed": 0,
+    "checks": [
+      "science launcher checks evaluation_execution_authorized before evaluator invocation",
+      "science launcher checks holdout100 SEALED",
+      "science launcher binds actual evaluator Git blob",
+      "science launcher binds actual launcher Git blob",
+      "science launcher prints SCORE ROOT",
+      "science launcher prints D3-A2 MAPPING full path",
+      "science launcher prints D3-A3 MAPPING full path",
+      "science launcher prints PRIMARY ARTIFACT",
+      "science launcher prints UPLOAD THIS FILE",
+      "QA launcher states REAL LABELS NOT READ",
+      "QA launcher states REAL MAPPINGS NOT READ",
+      "QA launcher states holdout100 SEALED",
+      "QA launcher prints PRIMARY ARTIFACT",
+      "QA launcher prints UPLOAD THIS FILE"
+    ]
+  },
+  "performance_implementation": {
+    "bootstrap_pairwise_python_loop_per_replicate": false,
+    "precompute_original_cluster_pair_matrices": true,
+    "vectorized_10000_resample_weighting": true,
+    "scientific_semantics_changed": false
+  },
+  "synthetic_only": true,
+  "real_score_planes_opened": false,
+  "real_spent_labels_read": false,
+  "real_private_mapping_read": false,
+  "real_metrics_computed": false,
+  "fresh_validation_performed": false,
+  "threshold_product_risk_performed": false,
+  "holdout100": "SEALED",
+  "activation_after_qa": false
+}
