@@ -18,7 +18,7 @@ def main():
     if a.lane in {"tripo","both"} and not key:raise RuntimeError("TRIPO_API_KEY required for tripo lane; environment only, never written")
     balance=None
     if a.lane in {"tripo","both"}:
-        balance=Tripo(key,a.tripo_base_url).balance();print(f"TRIPO BALANCE      : available={balance.get(\'balance\')} frozen={balance.get(\'frozen\')}",flush=True)
+        balance=Tripo(key,a.tripo_base_url).balance();print("TRIPO BALANCE      : available={} frozen={}".format(balance.get("balance"),balance.get("frozen")),flush=True)
     summary={"stage":"PRODUCT-NS-V1-P0-SMOKE","status":"RUNNING","started_unix":time.time(),"lane":a.lane,"tripo_model":a.tripo_model if a.lane!="baseline" else None,"tripo_balance_preflight":balance,"cases":[],"holdout100":"SEALED"}
     sp=out/"smoke_summary.json";write_json(sp,summary)
     for i,c in enumerate(cases,1):
