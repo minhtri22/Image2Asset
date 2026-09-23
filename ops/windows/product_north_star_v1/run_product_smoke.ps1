@@ -41,8 +41,24 @@ $argsList=@($Runner,"--config",$Config,"--cases",$Cases,"--lane",$Lane,"--output
 if($WithTexture){$argsList+="--with-texture"}
 if($SkipStandardizedRender){$argsList+="--skip-standardized-render"}
 & $Python @argsList
-if($LASTEXITCODE -ne 0){throw "Product smoke failed rc=$LASTEXITCODE"}
-$Summary=Join-Path $OutputRoot "smoke_summary.json";if(-not(Test-Path -LiteralPath $Summary)){throw "Smoke summary missing: $Summary"}
+$RunExit=$LASTEXITCODE
+$Summary=Join-Path $OutputRoot "smoke_summary.json"
+if($RunExit -eq 4){
+  if(-not(Test-Path -LiteralPath $Summary)){throw "Blocked smoke summary missing: $Summary"}
+  $Sha=(Get-FileHash -Algorithm SHA256 -LiteralPath $Summary).Hash.ToLowerInvariant()
+  Write-Host ""
+  Write-Host "========================================================================"
+  Write-Host "RUN/RETURN BLOCKED"
+  Write-Host "REASON            : INSUFFICIENT_PROVIDER_CREDIT"
+  Write-Host "OUTPUT ROOT       : $OutputRoot"
+  Write-Host "PRIMARY ARTIFACT  : $Summary"
+  Write-Host "SHA256            : $Sha"
+  Write-Host "UPLOAD THIS FILE  : $Summary"
+  Write-Host "========================================================================"
+  exit 4
+}
+if($RunExit -ne 0){throw "Product smoke failed rc=$RunExit"}
+if(-not(Test-Path -LiteralPath $Summary)){throw "Smoke summary missing: $Summary"}
 $Sha=(Get-FileHash -Algorithm SHA256 -LiteralPath $Summary).Hash.ToLowerInvariant()
 Write-Host ""
 Write-Host "========================================================================"
