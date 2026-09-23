@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_P0_HARNESS_READY_SMOKE_RETRY_AFTER_TRIPO_MODEL_FIX",
+  "status": "PRODUCT_NS_V1_P0_BLOCKED_TRIPO_CREDIT_ZERO_ALTERNATIVE_OR_TOPUP_DECISION",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "pull research/product-north-star-v1 and rerun the same P0 smoke launcher. Default Tripo model is now the exact H3.1 stable snapshot v3.1-20260211; account balance is printed before task creation; the prior rejected CREATE_PENDING state for 022_windex_bottle__v00 is safely migrated using the existing upload token.",
+  "next_governance_action": "P0 modern-generator lane is blocked by Tripo API balance=0.0, not by code. Harness now stops before task creation when balance is below required credits and defaults to geometry-only 20-credit smoke. Product decision: either top up enough for one 20-credit Tripo H3.1 geometry smoke, or integrate a different executable modern baseline; do not open exact20 yet.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "P0_HARNESS_READY_SMOKE_RETRY_AFTER_TRIPO_MODEL_FIX",
+    "status": "P0_BLOCKED_TRIPO_CREDIT_ZERO",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -855,11 +855,13 @@
       "last_workstation_attempt": {
         "case_id": "022_windex_bottle__v00",
         "baseline_reused": true,
-        "provider_create_http_status": 400,
-        "provider_code": 1004,
-        "provider_invalid_model": "tripo-v3.1",
+        "tripo_balance_available": 0,
+        "tripo_balance_frozen": 0,
+        "provider_create_http_status": 403,
+        "provider_code": 2010,
+        "provider_message": "You don't have enough credit to create this task",
         "task_id_returned": false,
-        "classification": "HARNESS_MODEL_ID_BUG",
+        "classification": "PROVIDER_BILLING_BLOCKER",
         "exact20_opened": false
       },
       "last_repair": {
@@ -869,7 +871,9 @@
         "deterministic_4xx_persisted_as": "CREATE_REJECTED",
         "uncertain_create_remains_fail_closed": true,
         "repair_evidence": "evidence/product_north_star_v1/p0_tripo_model_id_repair.json"
-      }
+      },
+      "default_generation_mode": "GEOMETRY_ONLY",
+      "minimum_credits_per_smoke_case": 20
     }
   }
 }

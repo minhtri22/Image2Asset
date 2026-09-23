@@ -39,7 +39,13 @@ def t_tripo_model_snapshot():
 def t_rejected_create_persisted():
     src=(Path(__file__).parent/"product_smoke_lib.py").read_text(encoding="utf-8")
     assert '"CREATE_REJECTED"' in src and "create_http_status" in src and "known invalid legacy model alias" in src
-TS=[t_glb,t_link,t_baseline,t_preview,t_secret,t_ps1_ascii,t_tripo_model_snapshot,t_rejected_create_persisted]
+def t_credit_gate_and_geometry_default():
+    repo=Path(__file__).resolve().parents[4]
+    runner=(repo/"research/current/product_north_star_v1/src/run_product_smoke.py").read_text(encoding="utf-8")
+    lib=(Path(__file__).parent/"product_smoke_lib.py").read_text(encoding="utf-8")
+    assert "BLOCKED_INSUFFICIENT_CREDIT" in runner and "required_credits=30.0 if a.with_texture else 20.0" in runner
+    assert 'with_texture=False' in lib and '"texture":bool(with_texture)' in lib and '"pbr":bool(with_texture)' in lib
+TS=[t_glb,t_link,t_baseline,t_preview,t_secret,t_ps1_ascii,t_tripo_model_snapshot,t_rejected_create_persisted,t_credit_gate_and_geometry_default]
 if __name__=="__main__":
     bad=[]
     for t in TS:

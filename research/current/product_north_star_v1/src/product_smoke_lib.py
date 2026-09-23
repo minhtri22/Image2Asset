@@ -81,8 +81,9 @@ class Tripo:
         pre=(f"--{bd}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{p.name}\"\r\nContent-Type: {ct}\r\n\r\n").encode()
         body=pre+p.read_bytes()+f"\r\n--{bd}--\r\n".encode();o=json.loads(self.raw("POST","/files",body,f"multipart/form-data; boundary={bd}").decode())
         req(o.get("code")==0,f"Tripo upload error: {o}");t=o.get("data",{}).get("file_token");req(isinstance(t,str) and t.startswith("file_"),"file_token missing");return t
-    def create(self,token,model):
-        d=self.js("POST","/generation/image-to-model",{"input":token,"model":model,"texture":True,"pbr":True});t=d.get("task_id");req(isinstance(t,str) and t.startswith("task_"),"task_id missing");return t
+    def create(self,token,model,with_texture=False):
+        payload={"input":token,"model":model,"texture":bool(with_texture),"pbr":bool(with_texture)}
+        d=self.js("POST","/generation/image-to-model",payload);t=d.get("task_id");req(isinstance(t,str) and t.startswith("task_"),"task_id missing");return t
     def task(self,t): return self.js("GET","/tasks/"+t)
     def download(self,url,out):
         out=Path(out);out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(self.raw("GET",url,auth=False))
@@ -96,7 +97,7 @@ def existing_tripo(lane,model,sha):
         return m if validate_glb(asset)["sha256"]==m.get("asset_sha256") else None
     except Exception:return None
 
-def generate_tripo(case,lane,key,model,poll=5,timeout=1800,base=TRIPO_BASE):
+def generate_tripo(case,lane,key,model,poll=5,timeout=1800,base=TRIPO_BASE,with_texture=False):
     src=Path(case["source_path"]);req(src.is_file(),f"source missing: {src}");sha=sha256_file(src);req(sha==case["source_sha256"],"source SHA mismatch")
     lane=Path(lane);lane.mkdir(parents=True,exist_ok=True);old=existing_tripo(lane,model,sha)
     if old:return old
@@ -115,7 +116,7 @@ def generate_tripo(case,lane,key,model,poll=5,timeout=1800,base=TRIPO_BASE):
             tok=cli.upload(src);s={"status":"UPLOADED","case_id":case["case_id"],"source_sha256":sha,"model":model,"file_token":tok,"started_unix":started};write_json(sp,s)
         s["status"]="CREATE_PENDING";s["model"]=model;write_json(sp,s)
         try:
-            task=cli.create(tok,model)
+            task=cli.create(tok,model,with_texture=with_texture)
         except TripoHTTPError as e:
             if 400<=e.status<500:
                 s["status"]="CREATE_REJECTED";s["create_http_status"]=e.status;s["create_error"]=e.body[:2000];write_json(sp,s)
@@ -134,7 +135,7 @@ def generate_tripo(case,lane,key,model,poll=5,timeout=1800,base=TRIPO_BASE):
     if isinstance(pu,str) and pu.startswith("http"):
         try:preview=lane/"provider_preview.png";cli.download(pu,preview)
         except Exception:preview=None
-    m={"case_id":case["case_id"],"cohort":case["cohort"],"lane":"tripo_v3","provider":"tripo","model":model,"status":"SUCCESS",
+    m={"case_id":case["case_id"],"cohort":case["cohort"],"lane":"tripo_v3","provider":"tripo","model":model,"with_texture":bool(with_texture),"status":"SUCCESS",
        "source_path":str(src.resolve()),"source_sha256":sha,"task_id":task,"credits_consumed":t.get("credits_consumed"),
        "provider_created_at":t.get("created_at"),"provider_completed_at":t.get("completed_at"),"latency_seconds_local":time.time()-started,
        "asset_path":v["path"],"asset_sha256":v["sha256"],"asset_bytes":v["bytes"],"provider_preview_path":str(preview.resolve()) if preview else None,

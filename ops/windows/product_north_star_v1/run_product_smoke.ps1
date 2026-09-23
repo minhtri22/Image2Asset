@@ -4,6 +4,7 @@ param(
   [string]$OutputRoot = "D:\I2A\product_ns_v1\smoke_p0",
   [string]$Blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe",
   [string]$TripoModel = "v3.1-20260211",
+  [switch]$WithTexture,
   [switch]$SkipStandardizedRender
 )
 $ErrorActionPreference="Stop";Set-StrictMode -Version Latest
@@ -28,6 +29,7 @@ Write-Host "LANE              : $Lane"
 Write-Host "CASES             : $Cases"
 Write-Host "OUTPUT ROOT       : $OutputRoot"
 Write-Host "TRIPO MODEL       : $TripoModel"
+Write-Host "TRIPO P0 MODE     : $(if($WithTexture){'TEXTURED_PBR'}else{'GEOMETRY_ONLY'})"
 Write-Host "BASELINE POLICY   : REUSE ONLY"
 Write-Host "HOLDOUT100        : SEALED"
 Write-Host "========================================================================"
@@ -36,6 +38,7 @@ if($LASTEXITCODE -ne 0){throw "Python compile failed rc=$LASTEXITCODE"}
 & $Python $Tests
 if($LASTEXITCODE -ne 0){throw "Smoke harness tests failed rc=$LASTEXITCODE"}
 $argsList=@($Runner,"--config",$Config,"--cases",$Cases,"--lane",$Lane,"--output-root",$OutputRoot,"--blender",$Blender,"--renderer",$Renderer,"--tripo-model",$TripoModel)
+if($WithTexture){$argsList+="--with-texture"}
 if($SkipStandardizedRender){$argsList+="--skip-standardized-render"}
 & $Python @argsList
 if($LASTEXITCODE -ne 0){throw "Product smoke failed rc=$LASTEXITCODE"}
