@@ -1,0 +1,45 @@
+name: R2.10 D3-B2 implementation QA
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/r2_10_d3_b2_implementation_qa.yml'
+      - 'research/current/r2_10_d3_a3/src/d3_b2_core.py'
+      - 'research/current/r2_10_d3_a3/src/d3_b2_adapters.py'
+      - 'research/current/r2_10_d3_a3/src/test_d3_b2_implementation.py'
+      - 'research/current/r2_10_d3_a3/src/qa_d3_b2_implementation.py'
+      - 'governance/docs/R2_10_D3_B2_REPRESENTATION_LEVEL_COMPLEMENTARY_FUSION_SPECIFICATION.md'
+      - 'governance/contracts/r2_10_d3_b2_representation_fusion_spec.json'
+  workflow_dispatch:
+
+jobs:
+  zero-science-implementation-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Install zero-science QA dependencies
+        run: python -m pip install --disable-pip-version-check 'numpy==1.26.4' 'Pillow>=10,<13'
+      - name: Compile implementation package
+        run: |
+          python -m py_compile research/current/r2_10_d3_a3/src/d3_b2_core.py
+          python -m py_compile research/current/r2_10_d3_a3/src/d3_b2_adapters.py
+          python -m py_compile research/current/r2_10_d3_a3/src/test_d3_b2_implementation.py
+          python -m py_compile research/current/r2_10_d3_a3/src/qa_d3_b2_implementation.py
+      - name: Run bounded zero-science implementation QA
+        run: |
+          mkdir -p evidence/local/d3_b2_implementation_qa
+          python research/current/r2_10_d3_a3/src/qa_d3_b2_implementation.py \
+            --repo-root . \
+            --out evidence/local/d3_b2_implementation_qa/implementation_qa.json
+      - name: Upload QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: d3-b2-implementation-qa
+          path: evidence/local/d3_b2_implementation_qa/implementation_qa.json
+          if-no-files-found: warn
