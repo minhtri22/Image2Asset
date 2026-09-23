@@ -1,0 +1,173 @@
+{
+  "stage": "IMAGE2ASSET-PRODUCT-NS-V1-T2-CALIBRATION-MANIFEST",
+  "date": "2026-09-23",
+  "role": "DEVELOPMENT_SPENT_PRODUCT_BASELINE_CALIBRATION_ONLY",
+  "selection_rule": "exactly one canonical v00 source from each of the 20 already-spent D3-A2/D3-A3 object identities",
+  "count": 20,
+  "d3_a2_count": 10,
+  "d3_a3_count": 10,
+  "fresh_or_confirmatory": false,
+  "holdout100": "SEALED",
+  "cases": [
+    {
+      "cohort": "D3-A2",
+      "case_id": "022_windex_bottle__v00",
+      "object_id": "022_windex_bottle",
+      "view_id": "v00",
+      "source_png_sha256": "90648f1bbcdc841487f17eb8f6cfc47b973f1732438072d9e41ef3c641a08dd8",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\022_windex_bottle__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "030_fork__v00",
+      "object_id": "030_fork",
+      "view_id": "v00",
+      "source_png_sha256": "0dfbdd3afabf4a6f1743940acc6b69957a6c516932987fa4ed097cd8f624f08d",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\030_fork__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "031_spoon__v00",
+      "object_id": "031_spoon",
+      "view_id": "v00",
+      "source_png_sha256": "a6a6a09b93bfd67aee5b02fef50d89ef05e0d3912f3d1b6389ca0136ed9c5cc2",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\031_spoon__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "032_knife__v00",
+      "object_id": "032_knife",
+      "view_id": "v00",
+      "source_png_sha256": "b5cef75929eed735dcb8f1a64546ab6dfbfbe9988483af83eb6d7848f780c840",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\032_knife__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "033_spatula__v00",
+      "object_id": "033_spatula",
+      "view_id": "v00",
+      "source_png_sha256": "90a68d527409f7a59c3467a31306517ced35315c06c3668812c56f265eea8d4b",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\033_spatula__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "038_padlock__v00",
+      "object_id": "038_padlock",
+      "view_id": "v00",
+      "source_png_sha256": "f4dfbb7342001d85fc5b72439bcaf06219d1a74fbe87b4ed1362bca7c399a6ed",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\038_padlock__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "040_large_marker__v00",
+      "object_id": "040_large_marker",
+      "view_id": "v00",
+      "source_png_sha256": "29198bde2958d11773bafa55a2827c0e20108f3aeccd4061de95cb606a5a45ad",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\040_large_marker__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "042_adjustable_wrench__v00",
+      "object_id": "042_adjustable_wrench",
+      "view_id": "v00",
+      "source_png_sha256": "f3e20e7ffac57c47ec0d22a8f634e813a65c7c93768840fe9caeaeee6d6c7aa0",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\042_adjustable_wrench__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "043_phillips_screwdriver__v00",
+      "object_id": "043_phillips_screwdriver",
+      "view_id": "v00",
+      "source_png_sha256": "8d74eaf5432e8b344227fd8e20ee4d52143845cd8b5172beb404cdb59805f3ff",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\043_phillips_screwdriver__v00.png"
+    },
+    {
+      "cohort": "D3-A2",
+      "case_id": "044_flat_screwdriver__v00",
+      "object_id": "044_flat_screwdriver",
+      "view_id": "v00",
+      "source_png_sha256": "00431f08ebaad825c52179392e0f6395031059801c36f94628eff22ea6c4e244",
+      "local_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\044_flat_screwdriver__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "051_large_clamp__v00",
+      "object_id": "051_large_clamp",
+      "view_id": "v00",
+      "source_png_sha256": "86efe021c6dfe1cc37f0081c39ab78f960f82f5db61c8f3c49cdda5375265698",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\051_large_clamp__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "052_extra_large_clamp__v00",
+      "object_id": "052_extra_large_clamp",
+      "view_id": "v00",
+      "source_png_sha256": "a383184c0a43dc53adb3d8241b1c3639c07ea46b4964a0948212eec8d31e4291",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\052_extra_large_clamp__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "054_softball__v00",
+      "object_id": "054_softball",
+      "view_id": "v00",
+      "source_png_sha256": "941b4eaaa5e6b7377eae6a7ea6ee4d2e1f276dd8342381a340ac804e8858f21f",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\054_softball__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "055_baseball__v00",
+      "object_id": "055_baseball",
+      "view_id": "v00",
+      "source_png_sha256": "516c9413e019e82583611fbda48896c99ff78017ee742acd6d17970d1dcb4452",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\055_baseball__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "056_tennis_ball__v00",
+      "object_id": "056_tennis_ball",
+      "view_id": "v00",
+      "source_png_sha256": "92f2d03128c9174057ee3208ad91ca400161cb2255b45e9aba46d5a9a1e14050",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\056_tennis_ball__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "057_racquetball__v00",
+      "object_id": "057_racquetball",
+      "view_id": "v00",
+      "source_png_sha256": "0554318a79df27b20dd2d86d847e0012825dabb793c10dd0d1637f5daa24b029",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\057_racquetball__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "058_golf_ball__v00",
+      "object_id": "058_golf_ball",
+      "view_id": "v00",
+      "source_png_sha256": "4da596ddb8c04954bb8eb5e2ff00cb2ce239ee0e64e7539f68c2ba4b7d7cb52d",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\058_golf_ball__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "059_chain__v00",
+      "object_id": "059_chain",
+      "view_id": "v00",
+      "source_png_sha256": "38d37f683de4c66e6a80abe645f997b6f511a772c7a6a8ae9bd76c5ce824ac08",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\059_chain__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "061_foam_brick__v00",
+      "object_id": "061_foam_brick",
+      "view_id": "v00",
+      "source_png_sha256": "bd995b80d99308db3d02aaec9f0ea20d871b7c0363fc00323cd6564ba06e6553",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\061_foam_brick__v00.png"
+    },
+    {
+      "cohort": "D3-A3",
+      "case_id": "062_dice__v00",
+      "object_id": "062_dice",
+      "view_id": "v00",
+      "source_png_sha256": "16a0b0a780017284d5310b404980b0a266ce7acb2b9c8fef61afe007b0f8836d",
+      "local_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\062_dice__v00.png"
+    }
+  ]
+}

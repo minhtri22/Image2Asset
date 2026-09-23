@@ -1,0 +1,172 @@
+{
+  "program": "IMAGE2ASSET-PRODUCT-NORTH-STAR-V1",
+  "branch": "research/product-north-star-v1",
+  "date": "2026-09-23",
+  "status": "T0_T1_FROZEN__T2_SPEC_FROZEN__EXECUTION_CLOSED",
+  "parent_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
+  "governance": {
+    "framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
+    "cheap_first": true,
+    "hard_close_distinct_from_stop": true,
+    "freeze_before_measurement": true,
+    "verdict_attribution_separated": true,
+    "evidence_freshness_claim_scoped": true,
+    "product_carry_through_required": true,
+    "ordinary_audit_branch_forbidden": true
+  },
+  "north_star": "2D image -> usable 3D asset -> trustworthy publish/abstain/reject -> commodity-hardware-capable product path",
+  "T0": {
+    "purpose": "research-prioritization product outcome contract; not final market-release SLA",
+    "outcome_vector": {
+      "primary": [
+        {
+          "name": "usable_publishable_rate",
+          "definition": "fraction judged ACCEPT under frozen product rubric: publishable preview/generative 3D without major geometry repair"
+        },
+        {
+          "name": "major_form_failure_rate",
+          "definition": "fraction with major shape/component/structural mismatch that makes the asset unusable without major repair"
+        },
+        {
+          "name": "end_to_end_generation_success_rate",
+          "definition": "fraction producing a loadable reviewable 3D asset under the frozen one-output policy"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "generation_latency_seconds",
+          "definition": "wall-clock source submission/start to canonical 3D asset available"
+        },
+        {
+          "name": "variable_cost_per_asset_usd",
+          "definition": "provider/API variable cost when measurable; local incumbent records zero API cost separately from electricity/capex"
+        },
+        {
+          "name": "commodity_hardware_feasibility",
+          "definition": "whether the path can ultimately execute on the target 32GB RAM / Intel Arc 140V 16GB machine without unbounded offload"
+        }
+      ],
+      "secondary": [
+        {
+          "name": "structural_hard_risk_rate",
+          "definition": "MSP-compatible hard structural pathology rate if/when exact MSP implementation is available"
+        },
+        {
+          "name": "export_load_success",
+          "definition": "GLB/mesh can be loaded and standardized-rendered without manual repair"
+        }
+      ],
+      "discovery": [
+        "failure taxonomy",
+        "same-object ordering",
+        "quality-gate discrimination behavior",
+        "provider-specific topology/material failure patterns"
+      ]
+    },
+    "minimum_rd_progression_bar": {
+      "usable_publishable_rate": 0.6,
+      "major_form_failure_rate_max": 0.2,
+      "end_to_end_generation_success_rate_min": 0.95,
+      "note": "R&D progression bar only. It may be tightened before T4/T5; it may not be relaxed after T2 outcomes to rescue a substrate."
+    },
+    "T2_bottleneck_decision_geometry": {
+      "generator_materially_better_if": "any measured modern baseline improves usable_publishable_rate by >=0.15 absolute OR reduces major_form_failure_rate by >=30% relative versus historical TripoSR on the exact same T2 cases",
+      "near_tie_if": "best modern baseline usable-rate improvement <0.05 absolute AND relative major-form-failure reduction <10%",
+      "ambiguity_band": "all other quality gaps; permits exactly one bounded T2 expansion under a separately frozen extension before new outcomes",
+      "generator_blocker_rule": "if materially-better condition is true, generator substrate is a primary blocker regardless of quality-gate research status",
+      "gate_candidate_rule": "only if generator quality is near-tie or incumbent already meets the minimum R&D progression bar may quality-gate reliability become the next primary hypothesis",
+      "runtime_cost_rule": "runtime/cost can become primary only for a substrate that first meets the minimum quality progression bar",
+      "mixed_rule": "if more than one blocker satisfies its rule, classify MIXED and choose T3 by highest expected product utility / cost"
+    }
+  },
+  "T1": {
+    "feasibility_question": "Which architecture/substrate can plausibly meet the Image2Asset product bar, and which subsystem has enough leverage to matter?",
+    "explicitly_not_the_question": "Can image-to-3D work at all?",
+    "prior_art_snapshot_date": "2026-09-23",
+    "current_external_anchors": [
+      {
+        "id": "TRIPO_H_SERIES",
+        "role": "commercial current image-to-3D baseline",
+        "official_url": "https://developers.tripo3d.ai/en/docs/generation-image-to-model/standard",
+        "externally_supported_fact": "official API exposes image-to-model generation from PNG/JPEG/WebP input"
+      },
+      {
+        "id": "MESHY_IMAGE_TO_3D",
+        "role": "commercial current image-to-3D baseline",
+        "official_url": "https://www.meshy.ai/features/image-to-3d",
+        "externally_supported_fact": "official product offers image-to-3D and export into common 3D formats"
+      },
+      {
+        "id": "HUNYUAN3D_2_1",
+        "role": "open modern quality/reference candidate",
+        "official_url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+        "externally_supported_fact": "official repository provides image-conditioned mesh generation and GLB export, including Hunyuan3D-2.1 example"
+      },
+      {
+        "id": "TRELLIS_2",
+        "role": "open modern quality/reference candidate",
+        "official_url": "https://github.com/microsoft/TRELLIS.2",
+        "externally_supported_fact": "official repository provides image-to-3D inference and GLB extraction; documented local requirement is NVIDIA GPU with >=24GB, so it is not assumed runnable on the target Intel Arc machine"
+      }
+    ],
+    "inference": "Practical image-to-3D feasibility is externally established. The unknown is competitive product quality, deployability, and bottleneck location for Image2Asset.",
+    "local_candidate_rule": "external quality-reference success does not imply local product candidacy; target-machine qualification is a separate T3/T4 premise."
+  },
+  "T2": {
+    "role": "cheap development-spent product baseline calibration",
+    "manifest_path": "research/current/product_north_star_v1/T2_EXACT20_MANIFEST.json",
+    "exact_case_count": 20,
+    "exact_object_count": 20,
+    "cohort_balance": {
+      "D3-A2": 10,
+      "D3-A3": 10
+    },
+    "selection": "one canonical v00 image from every inherited D3-A2/D3-A3 object identity",
+    "baseline_matrix": [
+      {
+        "id": "HISTORICAL_TRIPOSR",
+        "type": "incumbent_local",
+        "execution": "reuse exact inherited historical GLB for the matching exact20 case when hash/provenance verifies; do not rerun merely for symmetry"
+      },
+      {
+        "id": "TRIPO_H_SERIES",
+        "type": "commercial_quality_baseline",
+        "execution": "one canonical provider output per exact source image; no variant cherry-picking; provider task/model/version and latency must be recorded"
+      },
+      {
+        "id": "MESHY_IMAGE_TO_3D",
+        "type": "commercial_quality_baseline",
+        "execution": "one canonical provider output per exact source image; no variant cherry-picking; provider task/model/version and latency must be recorded"
+      },
+      {
+        "id": "HUNYUAN3D_2_1",
+        "type": "open_quality_reference",
+        "execution": "measure only if an execution environment is independently qualified before source access; otherwise prior-art/reference only"
+      },
+      {
+        "id": "TRELLIS_2",
+        "type": "open_quality_reference",
+        "execution": "measure only if an execution environment satisfying official hardware/software requirements is independently qualified before source access; otherwise prior-art/reference only"
+      }
+    ],
+    "standardization": {
+      "generation_retries": "none for scientific quality. Infrastructure-only retry allowed only if no output was produced and provider task semantics prove same logical attempt.",
+      "multiple_outputs": "use provider-declared primary/canonical first output; no visual selection",
+      "rendering": "all generated 3D assets must be standardized through one frozen neutral renderer/camera/light contract before review",
+      "review": "generator identity blinded; source image + standardized multiview evidence; frozen ACCEPT/BORDERLINE/REJECT product rubric",
+      "metrics_before_review": "latency/cost/file validity may be recorded; no use of these fields by the visual reviewer"
+    },
+    "freshness": "development-spent; cannot confirm product claims",
+    "execution_authorized": false,
+    "provider_credentials_access_authorized": false,
+    "external_api_calls_performed": false,
+    "new_generator_execution_performed": false,
+    "holdout100": "SEALED"
+  },
+  "T3_T5_boundary": {
+    "T3": "exactly one architecture direction selected after T2, unless MIXED explicitly justifies one integrated architecture",
+    "T4": "real implementation and end-to-end carry-through on product workflow",
+    "T5": "genuinely fresh non-holdout confirmation at claim-appropriate freshness; D3-A2/D3-A3 forbidden as confirmatory evidence",
+    "holdout100": "SEALED until a single T4-surviving product architecture and operating contract explicitly unlock it"
+  }
+}

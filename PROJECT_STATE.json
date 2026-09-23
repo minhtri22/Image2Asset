@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_DEVELOPMENT_STOP_ATTRIBUTION_AMBIGUOUS_PRODUCT_BASELINE_REASSESSMENT_NEXT",
+  "status": "PRODUCT_NS_V1_FOUNDATION_QA_PASS_T2_EXECUTION_PREP_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "do not open an audit branch or same-plane D3-B2 rescue; prepare a specification-only North-Star Product Baseline / Substrate Reassessment under the new T0->T5 governance framework, freezing T0 outcome contract and T1 feasibility/prior-art logic before any new research branch or measurement",
-  "next_scientific_gate": "IMAGE2ASSET-NORTH-STAR-PRODUCT-BASELINE-T0-T1",
+  "next_governance_action": "on research/product-north-star-v1, implement/qualify the T2 product-baseline execution harness and provider adapters without generating new outputs yet; verify exact20 source hashes, historical TripoSR recovery, standardized renderer/review package, provider model/version/task provenance, no-cherry-pick semantics, and full output paths; only after zero-measurement QA may accessible modern generator calls be authorized",
+  "next_scientific_gate": "IMAGE2ASSET-PRODUCT-NS-V1-T2-EXECUTION-QUALIFICATION",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "Read-only post-closure audit complete. Frozen D3-B2 protocol result remains immutable; current CSP-14 family is STOP/DEPRIORITIZE, attribution is AMBIGUOUS, and the next allowed action is specification-only product-baseline/substrate reassessment under the new governance framework.",
+  "authorized_scope": "New product-facing program foundation only. T0/T1 and exact20 T2 benchmark specification are frozen and zero-measurement QA passed. No external generator calls, new generation, product review, threshold tuning, fresh confirmation, or holdout access are authorized.",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -808,5 +808,24 @@
       "new_research_branch_opened": false,
       "holdout100": "SEALED"
     }
+  },
+  "product_north_star_v1": {
+    "branch": "research/product-north-star-v1",
+    "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
+    "status": "FOUNDATION_QA_PASS_T2_EXECUTION_PREP_NEXT",
+    "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
+    "charter_path": "research/current/product_north_star_v1/CHARTER.md",
+    "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
+    "roadmap_path": "research/current/product_north_star_v1/ROADMAP.md",
+    "contract_path": "governance/contracts/product_north_star_v1_t0_t2.json",
+    "exact20_manifest_path": "research/current/product_north_star_v1/T2_EXACT20_MANIFEST.json",
+    "qa_path": "evidence/product_north_star_v1/t0_t2_zero_measurement_qa.json",
+    "qa_verdict": "PRODUCT_NS_V1_FOUNDATION_QA_PASS",
+    "exact20_count": 20,
+    "external_api_calls_performed": false,
+    "new_generator_execution_performed": false,
+    "product_review_performed": false,
+    "scientific_execution_authorized": false,
+    "holdout100": "SEALED"
   }
 }
