@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "D3_B2_SPECIFICATION_LOCKED_SPEC_QA_NEXT",
+  "status": "D3_B2_SPECIFICATION_QA_PASS_IMPLEMENTATION_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,8 +10,8 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "perform D3-B2 specification QA / zero-science interface qualification only; verify frozen DINO/XFeat pre-scalar interfaces and CSP-14-v0 A/B/C math on synthetic tensors; do not extract D3-A2/D3-A3 features or read labels",
-  "next_scientific_gate": "R2.10-D3-B2-SPECIFICATION-QA",
+  "next_governance_action": "open bounded D3-B2 implementation + zero-science implementation QA only; implement frozen adapters/CSP-14/PCA/A-B-C/ridge/OOF and score-freeze guards on synthetic/static evidence; do not extract scientific-corpus features or read labels",
+  "next_scientific_gate": "R2.10-D3-B2-IMPLEMENTATION-QA",
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
   "active_stage_target_path": "research/current/r2_10_d3_a3/",
@@ -28,7 +28,7 @@
   "repository_governance_merge_commit": "a30161c88af4b5b877bd9960353a2caa55657ff2",
   "repository_governance_audit": "governance/migrations/repo_gov_v2_independent_audit.json",
   "repository_governance_formal_close": "governance/migrations/REPO_GOV_V2_FORMAL_CLOSE.md",
-  "authorized_scope": "D3-B2 specification QA only; no D3-B2 implementation/scientific feature extraction/A-B-C execution/spent-label access/fresh/threshold/product-risk/holdout; MSP spent-mesh execution remains separately unauthorized",
+  "authorized_scope": "D3-B2 specification QA PASS; next may be bounded implementation/zero-science QA only; no scientific feature extraction/A-B-C execution/spent labels/fresh/threshold/product-risk/holdout",
   "authorization_token": null,
   "active_launcher": null,
   "downstream_authorized": {
@@ -495,7 +495,7 @@
   "d3_b2": {
     "stage": "R2.10-D3-B2-SPECIFICATION",
     "title": "Representation-Level Complementary Fusion",
-    "status": "SPECIFICATION_LOCKED_SPEC_QA_NEXT",
+    "status": "SPECIFICATION_QA_PASS_IMPLEMENTATION_NEXT",
     "lineage_anchor": "D3-B",
     "d3_b_rescue": false,
     "d3_b_status_required": "FORMALLY_CLOSED_DISCRIMINATION_NOT_SUPPORTED",
@@ -520,6 +520,32 @@
     "threshold_product_risk_authorized": false,
     "holdout100": "SEALED",
     "spec_blob": "c7f9947475bd2cfc03bcb280e5668d146590c70a",
-    "contract_blob": "497cb83cff5b5a2f96f2441dc15b13c5ae92bc4d"
+    "contract_blob": "497cb83cff5b5a2f96f2441dc15b13c5ae92bc4d",
+    "specification_qa": {
+      "status": "PASS",
+      "verdict": "D3_B2_SPECIFICATION_QA_PASS",
+      "date": "2026-09-23",
+      "runner_path": "research/current/r2_10_d3_a3/src/qa_d3_b2_specification.py",
+      "runner_blob": "3788435601af9be768b3ca6b40ed865b6881aaa7",
+      "evidence_path": "evidence/r2_10/d3/b2/d3_b2_specification_qa.json",
+      "evidence_blob": "d1db71c839adc6fdc82ed639c094f97a7889ca2b",
+      "qa_contract_path": "governance/contracts/r2_10_d3_b2_specification_qa.json",
+      "qa_contract_blob": "9196eab7f333a6bf8f2a81fc1750b95bfc00f61e",
+      "qa_doc_path": "governance/docs/R2_10_D3_B2_SPECIFICATION_QA.md",
+      "qa_doc_blob": "454be7bf8c592cd02ecced86afb6176413780b10",
+      "static_checks_passed": 18,
+      "static_checks_failed": 0,
+      "synthetic_checks_passed": 30,
+      "synthetic_checks_failed": 0,
+      "repeat_byte_identical": true,
+      "total_checks_passed": 49,
+      "total_checks_failed": 0,
+      "scientific_feature_extraction_performed": false,
+      "scientific_case_scoring_performed": false,
+      "spent_labels_read": false,
+      "private_mapping_read": false,
+      "fresh_validation_performed": false,
+      "holdout100": "SEALED"
+    }
   }
 }

@@ -1,0 +1,237 @@
+{
+  "stage": "R2.10-D3-B2-SPECIFICATION-QA",
+  "date": "2026-09-23",
+  "scope": "zero-science interface qualification only",
+  "specification": {
+    "spec_blob": "c7f9947475bd2cfc03bcb280e5668d146590c70a",
+    "contract_blob": "497cb83cff5b5a2f96f2441dc15b13c5ae92bc4d"
+  },
+  "static_interface_qualification": {
+    "method": "connected GitHub exact-blob/source inspection; no model inference",
+    "checks": [
+      {
+        "check": "dino_scorer_blob",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_lib_blob",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_source_blob",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_pre_scalar_last_hidden_state",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_patch_grid_square_guard",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_hidden_size_768",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_image_224_patch16",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_foreground_mask_threshold_025",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_adapter_blob",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_lib_blob",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_upstream_xfeat_blob",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_upstream_model_blob",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_detect_compute_outputs",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_descriptor_width_64",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_valid_score_filter",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_topk_1024_pinned",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_detection_threshold_005_pinned",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_pair_scalarization_is_downstream",
+        "result": "PASS"
+      }
+    ],
+    "checks_passed": 18,
+    "checks_failed": 0,
+    "upstream_xfeat_bindings": {
+      "commit": "e92685f57f8318b18725c5c8c0bd28c7fe188d9a",
+      "modules_xfeat_blob": "ce6c512d10d1e060e2264ba71725f81a3d31f0d4",
+      "modules_model_blob": "57539fd35f881348b6bf9887738c7b56a6cbea4f"
+    }
+  },
+  "synthetic_qualification": {
+    "seed": 20260923,
+    "checks": [
+      {
+        "check": "pca_exact_768_to_64",
+        "result": "PASS"
+      },
+      {
+        "check": "pca_repeat_identical",
+        "result": "PASS"
+      },
+      {
+        "check": "pca_sign_rule",
+        "result": "PASS"
+      },
+      {
+        "check": "pca_rank_guard",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_projection_shape",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_foreground_l2",
+        "result": "PASS"
+      },
+      {
+        "check": "dino_background_zero",
+        "result": "PASS"
+      },
+      {
+        "check": "csp_lower_boundary",
+        "result": "PASS"
+      },
+      {
+        "check": "csp_center",
+        "result": "PASS"
+      },
+      {
+        "check": "csp_upper_boundary",
+        "result": "PASS"
+      },
+      {
+        "check": "csp_out_of_range_guard",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_grid_shapes",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_gate_is_cell_max",
+        "result": "PASS"
+      },
+      {
+        "check": "xfeat_active_union_basis",
+        "result": "PASS"
+      },
+      {
+        "check": "arm_A_shape",
+        "result": "PASS"
+      },
+      {
+        "check": "arm_A_active_l2",
+        "result": "PASS"
+      },
+      {
+        "check": "arm_B_shape",
+        "result": "PASS"
+      },
+      {
+        "check": "arm_B_active_l2",
+        "result": "PASS"
+      },
+      {
+        "check": "arm_B_is_nontrivial_gate",
+        "result": "PASS"
+      },
+      {
+        "check": "ridge_shape",
+        "result": "PASS"
+      },
+      {
+        "check": "ridge_residual_reduces_predictable_component",
+        "result": "PASS"
+      },
+      {
+        "check": "arm_C_shape",
+        "result": "PASS"
+      },
+      {
+        "check": "arm_C_active_l2",
+        "result": "PASS"
+      },
+      {
+        "check": "arm_C_xonly_preserved",
+        "result": "PASS"
+      },
+      {
+        "check": "symmetric_nn_identity_score",
+        "result": "PASS"
+      },
+      {
+        "check": "case_score_max26",
+        "result": "PASS"
+      },
+      {
+        "check": "loocv_exact_20_folds",
+        "result": "PASS"
+      },
+      {
+        "check": "loocv_heldout_excluded",
+        "result": "PASS"
+      },
+      {
+        "check": "score_freeze_clean_accepts",
+        "result": "PASS"
+      },
+      {
+        "check": "score_freeze_label_guard",
+        "result": "PASS"
+      }
+    ],
+    "checks_passed": 30,
+    "checks_failed": 0,
+    "repeat_byte_identical": true,
+    "verdict": "D3_B2_SYNTHETIC_SPEC_QA_PASS"
+  },
+  "aggregate": {
+    "checks_passed": 49,
+    "checks_failed": 0,
+    "accounting": "18 static + 30 synthetic + 1 deterministic-repeat check"
+  },
+  "scientific_feature_extraction_performed": false,
+  "scientific_case_scoring_performed": false,
+  "spent_labels_read": false,
+  "private_mapping_read": false,
+  "fresh_validation_performed": false,
+  "holdout100": "SEALED",
+  "implementation_authorized_by_this_qa": false,
+  "scientific_execution_authorized": false,
+  "verdict": "D3_B2_SPECIFICATION_QA_PASS",
+  "runner_blob": "3788435601af9be768b3ca6b40ed865b6881aaa7"
+}

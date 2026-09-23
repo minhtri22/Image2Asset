@@ -1,0 +1,46 @@
+{
+  "stage": "R2.10-D3-B2-SPECIFICATION-QA",
+  "date": "2026-09-23",
+  "status": "PASS",
+  "verdict": "D3_B2_SPECIFICATION_QA_PASS",
+  "bindings": {
+    "spec_blob": "c7f9947475bd2cfc03bcb280e5668d146590c70a",
+    "spec_contract_blob": "497cb83cff5b5a2f96f2441dc15b13c5ae92bc4d",
+    "qa_runner_blob": "3788435601af9be768b3ca6b40ed865b6881aaa7",
+    "qa_evidence_blob": "d1db71c839adc6fdc82ed639c094f97a7889ca2b",
+    "dino_scorer_blob": "dbb7a656a114b9a168320a1d2f8ef23dbbfb6c9f",
+    "dino_lib_blob": "f33e781faae20c51a1735ae1d7a116caac626b5c",
+    "dino_source_blob": "81dcaeb26e00168ee4b8eb483672b81b221fdb95",
+    "xfeat_adapter_blob": "7b7468f2ca03aa1cd333907d73887c76533cfc5e",
+    "xfeat_lib_blob": "ac3ad368957b028e2a70e62ac2b34a840270f368",
+    "xfeat_upstream_xfeat_blob": "ce6c512d10d1e060e2264ba71725f81a3d31f0d4",
+    "xfeat_upstream_model_blob": "57539fd35f881348b6bf9887738c7b56a6cbea4f"
+  },
+  "results": {
+    "static_checks_passed": 18,
+    "static_checks_failed": 0,
+    "synthetic_checks_passed": 30,
+    "synthetic_checks_failed": 0,
+    "synthetic_repeat_byte_identical": true,
+    "total_checks_passed": 49,
+    "total_checks_failed": 0
+  },
+  "boundaries": {
+    "scientific_feature_extraction_performed": false,
+    "scientific_case_scoring_performed": false,
+    "spent_labels_read": false,
+    "private_mapping_read": false,
+    "fresh_validation_performed": false,
+    "holdout100": "SEALED"
+  },
+  "authorization": {
+    "implementation": false,
+    "scientific_feature_extraction": false,
+    "abc_execution": false,
+    "spent_labels": false,
+    "fresh_validation": false,
+    "threshold_product_risk": false,
+    "holdout_access": false
+  },
+  "next": "bounded D3-B2 implementation plus zero-science implementation QA; still no scientific corpus execution"
+}
