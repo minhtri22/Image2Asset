@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_USABILITY_ENVELOPE_V0_1_IMPLEMENTED_INCREMENTAL_RUN_NEXT",
+  "status": "PRODUCT_USABILITY_ENVELOPE_V0_1_INPUT_ALPHA_GUARD_FIXED_RERUN_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run PRODUCT_USABILITY_ENVELOPE_V0_1 incrementally using the 7 fixed historical object images plus existing Boxer. Add exactly two additional character-like transparent PNGs under D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\character_inputs when available and rerun; completed slots are reused. Keep Image2Asset isolated from CQG/NEXUS/ArcLLM.",
+  "next_governance_action": "rerun usability envelope. Opaque dynamic character PNGs no longer crash the benchmark; they are marked INPUT_NOT_READY_OPAQUE_BACKGROUND and skipped. Replace/cut out any opaque character image with a transparent RGBA PNG, then rerun; completed slots are reused.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -1009,7 +1009,7 @@
       "next": "LIGHTWEIGHT_VISUAL_PRODUCT_UAT"
     },
     "usability_envelope_v0_1": {
-      "status": "IMPLEMENTED_INCREMENTAL_RUN_NEXT",
+      "status": "INPUT_ALPHA_GUARD_FIXED_RERUN_NEXT",
       "target_cases": 10,
       "core_envelope_cases": 7,
       "non_blocking_character_challenge_cases": 3,

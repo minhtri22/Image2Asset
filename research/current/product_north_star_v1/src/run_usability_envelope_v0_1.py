@@ -9,6 +9,8 @@ import sys
 import time
 from pathlib import Path
 
+from PIL import Image
+
 HERE = Path(__file__).resolve().parent
 PROGRAM = HERE.parent
 REPO = PROGRAM.parents[2]
@@ -41,6 +43,23 @@ def safe_slot(name: str) -> str:
     return out or "character"
 
 
+
+def inspect_alpha(path: Path) -> dict:
+    with Image.open(path) as im:
+        rgba = im.convert("RGBA")
+        alpha = rgba.getchannel("A")
+        lo, hi = alpha.getextrema()
+        return {
+            "alpha_min": int(lo),
+            "alpha_max": int(hi),
+            "has_transparency": bool(lo < 255),
+            "mode": im.mode,
+            "width": int(im.width),
+            "height": int(im.height),
+        }
+
+
+
 def resolved_cases(manifest: dict) -> tuple[list[dict], list[str]]:
     cases = [dict(x) for x in manifest["fixed_cases"]]
     missing = []
@@ -68,6 +87,8 @@ def resolved_cases(manifest: dict) -> tuple[list[dict], list[str]]:
             missing.append(f"E{9+idx:02d}_CHARACTER_{idx+2}: pending user character PNG in {char_dir}")
             continue
         p = chars[idx].resolve()
+        alpha = inspect_alpha(p)
+        ready = bool(alpha["has_transparency"])
         cases.append({
             "slot_id": f"E{9+idx:02d}_CHARACTER_{idx+2}_{safe_slot(p.stem)}",
             "mvp_role": dyn["mvp_role"],
@@ -77,7 +98,14 @@ def resolved_cases(manifest: dict) -> tuple[list[dict], list[str]]:
             "source_path": str(p),
             "source_sha256": sha256_file(p),
             "available": True,
+            "input_ready": ready,
+            "input_alpha": alpha,
         })
+        if not ready:
+            missing.append(
+                f"E{9+idx:02d}_CHARACTER_{idx+2}_{safe_slot(p.stem)}: "
+                f"INPUT_NOT_READY_OPAQUE_BACKGROUND {p}"
+            )
     return cases, missing
 
 
@@ -164,11 +192,14 @@ def main() -> int:
     run_root.mkdir(parents=True, exist_ok=True)
 
     cases, missing = resolved_cases(manifest)
-    available = [x for x in cases if x.get("available")]
+    available = [x for x in cases if x.get("available") and x.get("input_ready", True)]
     print("=== PRODUCT_USABILITY_ENVELOPE_V0_1 ===")
     print("AVAILABLE :", len(available), "/", manifest["target_case_count"])
     print("CORE      :", sum(x["mvp_role"] == "CORE_ENVELOPE" for x in available), "/", manifest["core_envelope_count"])
     print("CHARACTER :", sum(x["mvp_role"] == "NON_BLOCKING_CHARACTER_CHALLENGE" for x in available), "/", manifest["non_blocking_character_challenge_count"])
+    invalid_inputs = [x for x in cases if x.get("available") and not x.get("input_ready", True)]
+    for row in invalid_inputs:
+        print("INPUT BAD :", row["slot_id"], row["source_path"], row.get("input_alpha"))
     for msg in missing:
         print("PENDING   :", msg)
 
@@ -178,6 +209,7 @@ def main() -> int:
         "available_cases": len(available),
         "target_case_count": manifest["target_case_count"],
         "missing": missing,
+        "invalid_inputs": invalid_inputs,
         "cases": available,
         "holdout100": manifest["holdout100"],
         "project_isolation": manifest["project_isolation"],
@@ -230,12 +262,13 @@ def main() -> int:
 
     summary = {
         "stage": manifest["stage"],
-        "status": "COMPLETE_10" if len(aggregate_rows) == manifest["target_case_count"] else "PARTIAL_PENDING_CHARACTER_INPUTS",
+        "status": "COMPLETE_10" if len(aggregate_rows) == manifest["target_case_count"] else "PARTIAL_PENDING_OR_INVALID_CHARACTER_INPUTS",
         "target_case_count": manifest["target_case_count"],
         "executed_or_reused_case_count": len(aggregate_rows),
         "core_case_count": sum(x["mvp_role"] == "CORE_ENVELOPE" for x in aggregate_rows),
         "character_challenge_count": sum(x["mvp_role"] == "NON_BLOCKING_CHARACTER_CHALLENGE" for x in aggregate_rows),
         "pending": missing,
+        "invalid_inputs": invalid_inputs,
         "pipeline_success_count": sum(x["pipeline_status"] == "SUCCESS" for x in aggregate_rows),
         "keep_repaired": sum(x["decision"] == "KEEP_REPAIRED" for x in aggregate_rows),
         "keep_raw_noop": sum(x["decision"] == "KEEP_RAW_NOOP" for x in aggregate_rows),
@@ -276,7 +309,7 @@ def main() -> int:
     print("SUMMARY          :", summary_path)
     print("UAT CSV          :", uat_path)
     if missing:
-        print("NEXT             : add the remaining character PNGs, then rerun; completed slots are reused")
+        print("NEXT             : add/fix remaining transparent character PNGs, then rerun; completed slots are reused")
     else:
         print("NEXT             : visual UAT only; do not change the pipeline before review")
     return 0
