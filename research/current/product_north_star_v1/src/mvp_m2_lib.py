@@ -115,6 +115,114 @@ def _compact_vertices(vertices: np.ndarray, faces: np.ndarray) -> tuple[np.ndarr
     return vertices[used].copy(), remap[faces], removed
 
 
+def _measure_arrays(vertices: np.ndarray, faces: np.ndarray) -> dict[str, Any]:
+    return msp.measure_arrays(np.asarray(vertices, dtype=np.float64), np.asarray(faces, dtype=np.int64))
+
+
+def _metric(measure: dict[str, Any], key: str) -> int:
+    value = measure.get("measurements", {}).get(key)
+    return int(value or 0)
+
+
+def transaction_is_safe(before: dict[str, Any], after: dict[str, Any], target_keys: tuple[str, ...]) -> tuple[bool, dict[str, Any]]:
+    protected_counts = (
+        "boundary_edge_count",
+        "nonmanifold_edge_count",
+        "winding_conflict_edge_count",
+    )
+    worsened = {
+        key: {"before": _metric(before, key), "after": _metric(after, key)}
+        for key in protected_counts
+        if _metric(after, key) > _metric(before, key)
+    }
+    new_reasons = sorted(set(after.get("active_reasons", [])) - set(before.get("active_reasons", [])))
+    improved = {
+        key: {"before": _metric(before, key), "after": _metric(after, key)}
+        for key in target_keys
+        if _metric(after, key) < _metric(before, key)
+    }
+    safe = bool(improved) and not worsened and not new_reasons
+    return safe, {
+        "target_improvements": improved,
+        "new_active_reasons": new_reasons,
+        "worsened_protected_counts": worsened,
+    }
+
+
+def _op_remove_tiny_components(vertices: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    v, f = vertices.copy(), faces.copy()
+    tri = v[f]
+    areas = 0.5 * np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)
+    comps = _face_components(f)
+    total_area = float(np.maximum(areas, 0.0).sum())
+    total_faces = int(f.shape[0])
+    tiny: list[list[int]] = []
+    for group in comps:
+        idx = np.asarray(group, dtype=np.int64)
+        area = float(np.maximum(areas[idx], 0.0).sum())
+        area_fraction = 0.0 if total_area <= 0.0 else area / total_area
+        face_fraction = len(group) / total_faces
+        if area_fraction < TINY_COMPONENT_AREA_FRACTION_LT and face_fraction < TINY_COMPONENT_FACE_FRACTION_LT:
+            tiny.append(group)
+    if not tiny or len(tiny) == len(comps):
+        return v, f, {"removed_tiny_components": 0, "removed_tiny_component_faces": 0, "removed_unreferenced_vertices": 0}
+    drop = {fi for group in tiny for fi in group}
+    keep = np.asarray([i not in drop for i in range(total_faces)], dtype=bool)
+    nf = f[keep]
+    nv, nf, removed_vertices = _compact_vertices(v, nf)
+    return nv, nf, {
+        "removed_tiny_components": len(tiny),
+        "removed_tiny_component_faces": len(drop),
+        "removed_unreferenced_vertices": int(removed_vertices),
+    }
+
+
+def _op_remove_duplicate_faces(vertices: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    v, f = vertices.copy(), faces.copy()
+    seen: set[tuple[int, int, int]] = set()
+    keep = np.ones(f.shape[0], dtype=bool)
+    for i, row in enumerate(f.tolist()):
+        key = tuple(sorted(map(int, row)))
+        if key in seen:
+            keep[i] = False
+        else:
+            seen.add(key)
+    removed = int((~keep).sum())
+    if removed == 0:
+        return v, f, {"removed_duplicate_faces": 0, "removed_unreferenced_vertices": 0}
+    nf = f[keep]
+    nv, nf, removed_vertices = _compact_vertices(v, nf)
+    return nv, nf, {"removed_duplicate_faces": removed, "removed_unreferenced_vertices": int(removed_vertices)}
+
+
+def _op_remove_degenerate_faces(vertices: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    v, f = vertices.copy(), faces.copy()
+    repeated = (f[:, 0] == f[:, 1]) | (f[:, 1] == f[:, 2]) | (f[:, 2] == f[:, 0])
+    bbox_diag = float(np.linalg.norm(np.max(v, axis=0) - np.min(v, axis=0)))
+    eps_area = max(bbox_diag * bbox_diag * 1e-12, 1e-18)
+    tri = v[f]
+    areas = 0.5 * np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)
+    zero = areas <= eps_area
+    drop = repeated | zero
+    removed_repeated = int(repeated.sum())
+    removed_zero = int(zero.sum())
+    if not drop.any():
+        return v, f, {
+            "removed_repeated_index_faces": 0,
+            "removed_zero_area_faces": 0,
+            "removed_unreferenced_vertices": 0,
+        }
+    nf = f[~drop]
+    if nf.shape[0] == 0:
+        raise ValueError("degenerate-face repair would remove all faces")
+    nv, nf, removed_vertices = _compact_vertices(v, nf)
+    return nv, nf, {
+        "removed_repeated_index_faces": removed_repeated,
+        "removed_zero_area_faces": removed_zero,
+        "removed_unreferenced_vertices": int(removed_vertices),
+    }
+
+
 def repair_arrays(vertices: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
     v = np.asarray(vertices, dtype=np.float64).copy()
     f = np.asarray(faces, dtype=np.int64).copy()
@@ -127,9 +235,17 @@ def repair_arrays(vertices: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, 
     if int(f.min()) < 0 or int(f.max()) >= v.shape[0]:
         raise ValueError("face index outside vertex array")
 
-    stats: dict[str, Any] = {
-        "input_vertices": int(v.shape[0]),
-        "input_faces": int(f.shape[0]),
+    original_vertices = int(v.shape[0])
+    original_faces = int(f.shape[0])
+    transactions: list[dict[str, Any]] = []
+
+    operations = (
+        ("REMOVE_TINY_COMPONENTS", _op_remove_tiny_components, ("tiny_component_count",)),
+        ("REMOVE_DUPLICATE_FACES", _op_remove_duplicate_faces, ("duplicate_face_count",)),
+        ("REMOVE_DEGENERATE_FACES", _op_remove_degenerate_faces, ("repeated_index_face_count", "zero_area_face_count")),
+    )
+
+    aggregate = {
         "removed_repeated_index_faces": 0,
         "removed_zero_area_faces": 0,
         "removed_duplicate_faces": 0,
@@ -138,86 +254,57 @@ def repair_arrays(vertices: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, 
         "removed_unreferenced_vertices": 0,
     }
 
-    repeated = (f[:, 0] == f[:, 1]) | (f[:, 1] == f[:, 2]) | (f[:, 2] == f[:, 0])
-    stats["removed_repeated_index_faces"] = int(repeated.sum())
-    f = f[~repeated]
-    if f.shape[0] == 0:
-        raise ValueError("repair would remove all faces")
+    for name, op, target_keys in operations:
+        before = _measure_arrays(v, f)
+        try:
+            cv, cf, op_stats = op(v, f)
+        except Exception as exc:
+            transactions.append({
+                "operation": name,
+                "attempted": True,
+                "accepted": False,
+                "reason": "operator_error",
+                "error_type": type(exc).__name__,
+                "error": str(exc),
+            })
+            continue
 
-    bbox_diag = float(np.linalg.norm(np.max(v, axis=0) - np.min(v, axis=0)))
-    eps_area = max(bbox_diag * bbox_diag * 1e-12, 1e-18)
-    tri = v[f]
-    areas = 0.5 * np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)
-    zero = areas <= eps_area
-    stats["removed_zero_area_faces"] = int(zero.sum())
-    f = f[~zero]
-    if f.shape[0] == 0:
-        raise ValueError("repair would remove all faces")
+        changed = cv.shape != v.shape or cf.shape != f.shape or any(int(x or 0) > 0 for x in op_stats.values())
+        if not changed:
+            transactions.append({
+                "operation": name,
+                "attempted": True,
+                "accepted": False,
+                "reason": "no_target_present",
+                "operator_stats": op_stats,
+            })
+            continue
 
-    seen: set[tuple[int, int, int]] = set()
-    keep = np.ones(f.shape[0], dtype=bool)
-    for i, row in enumerate(f.tolist()):
-        key = tuple(sorted(map(int, row)))
-        if key in seen:
-            keep[i] = False
-        else:
-            seen.add(key)
-    stats["removed_duplicate_faces"] = int((~keep).sum())
-    f = f[keep]
-    if f.shape[0] == 0:
-        raise ValueError("repair would remove all faces")
+        after = _measure_arrays(cv, cf)
+        safe, guard = transaction_is_safe(before, after, target_keys)
+        transactions.append({
+            "operation": name,
+            "attempted": True,
+            "accepted": bool(safe),
+            "reason": "accepted_safe_improvement" if safe else "rejected_topology_guard",
+            "operator_stats": op_stats,
+            "guard": guard,
+            "before_active_reasons": before.get("active_reasons", []),
+            "after_active_reasons": after.get("active_reasons", []),
+        })
+        if safe:
+            v, f = cv, cf
+            for key, value in op_stats.items():
+                if key in aggregate:
+                    aggregate[key] += int(value or 0)
 
-    tri = v[f]
-    areas = 0.5 * np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)
-    comps = _face_components(f)
-    total_area = float(np.maximum(areas, 0.0).sum())
-    total_faces = int(f.shape[0])
-
-    component_rows = []
-    for group in comps:
-        idx = np.asarray(group, dtype=np.int64)
-        area = float(np.maximum(areas[idx], 0.0).sum())
-        area_fraction = 0.0 if total_area <= 0.0 else area / total_area
-        face_fraction = len(group) / total_faces
-        component_rows.append(
-            {
-                "face_ids": group,
-                "surface_area": area,
-                "area_fraction": float(area_fraction),
-                "face_fraction": float(face_fraction),
-            }
-        )
-
-    tiny = [
-        row for row in component_rows
-        if row["area_fraction"] < TINY_COMPONENT_AREA_FRACTION_LT
-        and row["face_fraction"] < TINY_COMPONENT_FACE_FRACTION_LT
-    ]
-    if tiny and len(tiny) < len(component_rows):
-        drop = {fi for row in tiny for fi in row["face_ids"]}
-        keep = np.asarray([i not in drop for i in range(total_faces)], dtype=bool)
-        stats["removed_tiny_components"] = len(tiny)
-        stats["removed_tiny_component_faces"] = len(drop)
-        f = f[keep]
-
-    if f.shape[0] == 0:
-        raise ValueError("repair would remove all faces")
-
-    v, f, removed_vertices = _compact_vertices(v, f)
-    stats["removed_unreferenced_vertices"] = int(removed_vertices)
-    stats["output_vertices"] = int(v.shape[0])
-    stats["output_faces"] = int(f.shape[0])
-    stats["changed"] = any(
-        int(stats[k]) > 0
-        for k in (
-            "removed_repeated_index_faces",
-            "removed_zero_area_faces",
-            "removed_duplicate_faces",
-            "removed_tiny_components",
-            "removed_unreferenced_vertices",
-        )
-    )
-    return v, f, stats
+    aggregate["input_vertices"] = original_vertices
+    aggregate["input_faces"] = original_faces
+    aggregate["output_vertices"] = int(v.shape[0])
+    aggregate["output_faces"] = int(f.shape[0])
+    aggregate["changed"] = any(t.get("accepted") for t in transactions)
+    aggregate["transactions"] = transactions
+    return v, f, aggregate
 
 
 def repair_glb(raw_glb: Path, repaired_glb: Path) -> dict[str, Any]:

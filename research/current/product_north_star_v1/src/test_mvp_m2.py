@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from mvp_m2_lib import msp, relative_decision, repair_arrays
+from mvp_m2_lib import msp, relative_decision, repair_arrays, transaction_is_safe
 
 
 def test_repair_removes_duplicate_degenerate_and_tiny_orphan():
@@ -166,6 +166,7 @@ TESTS = [
     test_relative_reverts_on_visible_shape_drop,
     test_relative_reverts_on_new_structural_problem,
     test_noop_keeps_raw,
+    test_transaction_guard_rejects_new_boundary_even_when_target_improves,
 ]
 
 
@@ -180,3 +181,29 @@ if __name__ == "__main__":
             print("FAIL", test.__name__, exc)
     print("SUMMARY", len(TESTS) - len(failed), "pass", len(failed), "fail")
     raise SystemExit(1 if failed else 0)
+
+def test_transaction_guard_rejects_new_boundary_even_when_target_improves():
+    before = {
+        "active_reasons": ["DEGENERATE_FACE"],
+        "measurements": {
+            "zero_area_face_count": 5,
+            "repeated_index_face_count": 0,
+            "boundary_edge_count": 0,
+            "nonmanifold_edge_count": 0,
+            "winding_conflict_edge_count": 0,
+        },
+    }
+    after = {
+        "active_reasons": ["BOUNDARY_EDGE"],
+        "measurements": {
+            "zero_area_face_count": 0,
+            "repeated_index_face_count": 0,
+            "boundary_edge_count": 13,
+            "nonmanifold_edge_count": 0,
+            "winding_conflict_edge_count": 0,
+        },
+    }
+    safe, detail = transaction_is_safe(before, after, ("zero_area_face_count", "repeated_index_face_count"))
+    assert safe is False
+    assert "BOUNDARY_EDGE" in detail["new_active_reasons"]
+    assert detail["worsened_protected_counts"]["boundary_edge_count"]["after"] == 13
