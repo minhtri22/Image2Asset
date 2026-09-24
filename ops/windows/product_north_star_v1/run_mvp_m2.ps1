@@ -28,6 +28,16 @@ Write-Host "OUTPUT ROOT : $OutputRoot"
 Write-Host "GIT HEAD    : $((& git rev-parse HEAD).Trim())"
 Write-Host ""
 
+& $Python -c "import sys, trimesh; print('python=', sys.version); print('trimesh=', trimesh.__version__); assert trimesh.__version__ == '4.0.5'"
+if ($LASTEXITCODE -ne 0) {
+    throw "MVP M2 runtime qualification failed."
+}
+
+& $Python -m py_compile "research/current/product_north_star_v1/src/mvp_m2_lib.py" "research/current/product_north_star_v1/src/run_mvp_m2.py" "research/current/product_north_star_v1/src/test_mvp_m2.py"
+if ($LASTEXITCODE -ne 0) {
+    throw "MVP M2 Python syntax check failed."
+}
+
 & $Python "research/current/product_north_star_v1/src/test_mvp_m2.py"
 if ($LASTEXITCODE -ne 0) {
     throw "MVP M2 local tests failed."

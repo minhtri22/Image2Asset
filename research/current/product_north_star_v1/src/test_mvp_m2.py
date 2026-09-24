@@ -10,7 +10,7 @@ from mvp_m2_lib import msp, relative_decision, repair_arrays
 
 
 def test_repair_removes_duplicate_degenerate_and_tiny_orphan():
-    base = trimesh.creation.icosphere(subdivisions=2, radius=1.0)
+    base = trimesh.creation.icosphere(subdivisions=3, radius=1.0)
     v = np.asarray(base.vertices, dtype=np.float64)
     f = np.asarray(base.faces, dtype=np.int64)
 
