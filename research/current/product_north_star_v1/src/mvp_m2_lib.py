@@ -327,6 +327,8 @@ def repair_glb(raw_glb: Path, repaired_glb: Path) -> dict[str, Any]:
 
     repaired_glb.parent.mkdir(parents=True, exist_ok=True)
     if not stats["changed"]:
+        if repaired_glb.exists() and sha256_file(repaired_glb) != sha256_file(raw_glb):
+            repaired_glb.unlink()
         mode = link_or_copy(raw_glb, repaired_glb)
     else:
         tmp = repaired_glb.with_suffix(".tmp.glb")
