@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_FRESH_ENTRYPOINT_IMPLEMENTED_1_TO_3_INPUT_RUN_PENDING",
+  "status": "PRODUCT_NS_V1_FRESH_ENTRYPOINT_PASS_VISUAL_UAT_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "place 1-3 transparent-background PNG/RGBA product-style images in D:\\I2A\\product_ns_v1\\fresh_inputs and run ops/windows/product_north_star_v1/run_fresh_product_entrypoint.ps1. Three generated smoke images are now accepted. Return product_entrypoint_summary.json.",
+  "next_governance_action": "perform lightweight visual UAT on the three fresh final GLBs/previews: spray bottle, cup, and clamp/tool. Classify each USABLE / USABLE_WITH_MINOR_DEFECTS / NOT_USABLE and record observed geometry defects. Do not deepen Smart Mesh or benchmark new generators before UAT identifies the dominant product blocker.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "FRESH_ENTRYPOINT_IMPLEMENTED_1_TO_3_INPUT_RUN_PENDING",
+    "status": "FRESH_ENTRYPOINT_PASS_VISUAL_UAT_NEXT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -995,6 +995,18 @@
       "default_output_root": "D:\\I2A\\product_ns_v1\\fresh_runs",
       "primary_artifact": "D:\\I2A\\product_ns_v1\\fresh_runs\\product_entrypoint_summary.json",
       "background_removal": "DEFERRED_A_LITE"
+    },
+    "fresh_entrypoint_result": {
+      "status": "PASS_FOR_END_TO_END_PRODUCT_ENTRYPOINT_FEASIBILITY",
+      "fresh_inputs": 3,
+      "success_cases": 3,
+      "fresh_generations": 3,
+      "keep_repaired": 2,
+      "noop_raw": 1,
+      "revert_raw": 0,
+      "elapsed_seconds": 552.9590797424316,
+      "raw_generation_seconds_total": 132.73735690116882,
+      "next": "LIGHTWEIGHT_VISUAL_PRODUCT_UAT"
     }
   }
 }
