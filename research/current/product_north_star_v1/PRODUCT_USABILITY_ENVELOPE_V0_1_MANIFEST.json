@@ -1,0 +1,129 @@
+{
+  "schema": "IMAGE2ASSET-PRODUCT-USABILITY-ENVELOPE-v0.1",
+  "stage": "PRODUCT_USABILITY_ENVELOPE_V0_1",
+  "role": "LIGHTWEIGHT_PRODUCT_CALIBRATION_NOT_CONFIRMATORY_SCIENCE",
+  "project_isolation": {
+    "rule": "IMAGE2ASSET_ONLY",
+    "prohibited_dependencies": [
+      "CQG",
+      "NEXUS",
+      "ArcLLM",
+      "other research-only project outputs"
+    ],
+    "note": "Cross-project ideas may be documented separately but cannot alter this benchmark or product path."
+  },
+  "target_case_count": 10,
+  "core_envelope_count": 7,
+  "non_blocking_character_challenge_count": 3,
+  "holdout100": "SEALED",
+  "no_new_image_search": true,
+  "no_new_image_generation": true,
+  "reuse_first": true,
+  "verdicts": [
+    "USABLE",
+    "USABLE_WITH_MINOR_DEFECTS",
+    "NOT_USABLE"
+  ],
+  "dominant_defects": [
+    "NONE",
+    "GLOBAL_SHAPE",
+    "BACKSIDE",
+    "THIN_STRUCTURE",
+    "HOLE_OR_CAVITY",
+    "ANATOMY_OR_ARTICULATION",
+    "FLOATING_FRAGMENTS",
+    "SURFACE_BLOB_OR_MELT",
+    "OTHER"
+  ],
+  "smart_mesh_visual_effect": [
+    "HELPED",
+    "NEUTRAL",
+    "HARMED",
+    "NOT_APPLICABLE"
+  ],
+  "fixed_cases": [
+    {
+      "slot_id": "E01_WINDEX_BOTTLE",
+      "mvp_role": "CORE_ENVELOPE",
+      "category": "COMPOUND_HARD_SURFACE",
+      "source_kind": "HISTORICAL_SPENT_IMAGE",
+      "case_id": "022_windex_bottle__v00",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\022_windex_bottle__v00.png",
+      "source_sha256": "90648f1bbcdc841487f17eb8f6cfc47b973f1732438072d9e41ef3c641a08dd8"
+    },
+    {
+      "slot_id": "E02_FOAM_BRICK",
+      "mvp_role": "CORE_ENVELOPE",
+      "category": "SIMPLE_HARD_SURFACE",
+      "source_kind": "HISTORICAL_SPENT_IMAGE",
+      "case_id": "061_foam_brick__v00",
+      "source_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\061_foam_brick__v00.png",
+      "source_sha256": "bd995b80d99308db3d02aaec9f0ea20d871b7c0363fc00323cd6564ba06e6553"
+    },
+    {
+      "slot_id": "E03_FORK",
+      "mvp_role": "CORE_ENVELOPE",
+      "category": "THIN_STRUCTURE",
+      "source_kind": "HISTORICAL_SPENT_IMAGE",
+      "case_id": "030_fork__v00",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\030_fork__v00.png",
+      "source_sha256": "0dfbdd3afabf4a6f1743940acc6b69957a6c516932987fa4ed097cd8f624f08d"
+    },
+    {
+      "slot_id": "E04_PADLOCK",
+      "mvp_role": "CORE_ENVELOPE",
+      "category": "HOLE_CAVITY_HARD_SURFACE",
+      "source_kind": "HISTORICAL_SPENT_IMAGE",
+      "case_id": "038_padlock__v00",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\038_padlock__v00.png",
+      "source_sha256": "f4dfbb7342001d85fc5b72439bcaf06219d1a74fbe87b4ed1362bca7c399a6ed"
+    },
+    {
+      "slot_id": "E05_ADJUSTABLE_WRENCH",
+      "mvp_role": "CORE_ENVELOPE",
+      "category": "TOOL_OPEN_GEOMETRY",
+      "source_kind": "HISTORICAL_SPENT_IMAGE",
+      "case_id": "042_adjustable_wrench__v00",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\042_adjustable_wrench__v00.png",
+      "source_sha256": "f3e20e7ffac57c47ec0d22a8f634e813a65c7c93768840fe9caeaeee6d6c7aa0"
+    },
+    {
+      "slot_id": "E06_LARGE_CLAMP",
+      "mvp_role": "CORE_ENVELOPE",
+      "category": "TOOL_THIN_OPEN_GEOMETRY",
+      "source_kind": "HISTORICAL_SPENT_IMAGE",
+      "case_id": "051_large_clamp__v00",
+      "source_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\051_large_clamp__v00.png",
+      "source_sha256": "86efe021c6dfe1cc37f0081c39ab78f960f82f5db61c8f3c49cdda5375265698"
+    },
+    {
+      "slot_id": "E07_CHAIN",
+      "mvp_role": "CORE_ENVELOPE",
+      "category": "LINKED_THIN_STRUCTURE_STRESS",
+      "source_kind": "HISTORICAL_SPENT_IMAGE",
+      "case_id": "059_chain__v00",
+      "source_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\059_chain__v00.png",
+      "source_sha256": "38d37f683de4c66e6a80abe645f997b6f511a772c7a6a8ae9bd76c5ce824ac08"
+    },
+    {
+      "slot_id": "E08_BOXER",
+      "mvp_role": "NON_BLOCKING_CHARACTER_CHALLENGE",
+      "category": "CHARACTER_ARTICULATED_HUMAN",
+      "source_kind": "EXISTING_PRODUCT_CHALLENGE_IMAGE",
+      "case_id": "Boxer__3f9eecb5ba",
+      "source_path": "D:\\I2A\\product_ns_v1\\fresh_inputs\\Boxer.png",
+      "source_sha256": "3f9eecb5ba2946d8847e76a4c0cdc68cb6637b0b43086375f5e349d92e4d7d4d"
+    }
+  ],
+  "dynamic_character_inputs": {
+    "directory": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\character_inputs",
+    "required_total": 2,
+    "mvp_role": "NON_BLOCKING_CHARACTER_CHALLENGE",
+    "category": "CHARACTER_LIKE",
+    "naming": "any two .png filenames; meaningful alpha required"
+  },
+  "output_root": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1",
+  "run_root": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\runs",
+  "aggregate_summary": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\PRODUCT_USABILITY_ENVELOPE_V0_1_SUMMARY.json",
+  "uat_csv": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\PRODUCT_USABILITY_ENVELOPE_V0_1_UAT.csv"
+}

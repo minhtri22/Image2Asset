@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_FRESH_ENTRYPOINT_PASS_VISUAL_UAT_NEXT",
+  "status": "PRODUCT_USABILITY_ENVELOPE_V0_1_IMPLEMENTED_INCREMENTAL_RUN_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "perform lightweight visual UAT on the three fresh final GLBs/previews: spray bottle, cup, and clamp/tool. Classify each USABLE / USABLE_WITH_MINOR_DEFECTS / NOT_USABLE and record observed geometry defects. Do not deepen Smart Mesh or benchmark new generators before UAT identifies the dominant product blocker.",
+  "next_governance_action": "run PRODUCT_USABILITY_ENVELOPE_V0_1 incrementally using the 7 fixed historical object images plus existing Boxer. Add exactly two additional character-like transparent PNGs under D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\character_inputs when available and rerun; completed slots are reused. Keep Image2Asset isolated from CQG/NEXUS/ArcLLM.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "FRESH_ENTRYPOINT_PASS_VISUAL_UAT_NEXT",
+    "status": "PRODUCT_USABILITY_ENVELOPE_V0_1_IMPLEMENTED_INCREMENTAL_RUN_NEXT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -1007,6 +1007,20 @@
       "elapsed_seconds": 552.9590797424316,
       "raw_generation_seconds_total": 132.73735690116882,
       "next": "LIGHTWEIGHT_VISUAL_PRODUCT_UAT"
+    },
+    "usability_envelope_v0_1": {
+      "status": "IMPLEMENTED_INCREMENTAL_RUN_NEXT",
+      "target_cases": 10,
+      "core_envelope_cases": 7,
+      "non_blocking_character_challenge_cases": 3,
+      "currently_expected_available": 8,
+      "pending_user_character_images": 2,
+      "project_isolation": "IMAGE2ASSET_ONLY",
+      "holdout100": "SEALED",
+      "no_new_image_search": true,
+      "no_new_image_generation": true,
+      "primary_summary": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\PRODUCT_USABILITY_ENVELOPE_V0_1_SUMMARY.json",
+      "uat_csv": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\PRODUCT_USABILITY_ENVELOPE_V0_1_UAT.csv"
     }
   }
 }
