@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_M2_V01_SMOKE_PASS_PRODUCT_ENTRYPOINT_NEXT",
+  "status": "PRODUCT_NS_V1_FRESH_ENTRYPOINT_IMPLEMENTED_1_TO_2_INPUT_RUN_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "build a thin local product entrypoint around preserved TripoSR -> transactional Smart Mesh v0.1 -> E-lite -> final GLB/previews, then exercise it on 1-2 fresh product-style images. Keep governance lightweight; no exact20/holdout/model search.",
+  "next_governance_action": "place exactly 1-2 transparent-background PNG/RGBA product-style images in D:\\I2A\\product_ns_v1\\fresh_inputs and run ops/windows/product_north_star_v1/run_fresh_product_entrypoint.ps1. Return product_entrypoint_summary.json. Opaque-background segmentation remains deferred.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "M2_V01_SMOKE_PASS_PRODUCT_ENTRYPOINT_NEXT",
+    "status": "FRESH_ENTRYPOINT_IMPLEMENTED_1_TO_2_INPUT_RUN_PENDING",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -987,6 +987,14 @@
       },
       "next": "thin local product entrypoint plus 1-2 fresh end-to-end generations",
       "scientific_generalization_claim": false
+    },
+    "fresh_product_entrypoint": {
+      "status": "IMPLEMENTED_RUN_PENDING",
+      "input_contract": "1-2 transparent PNG/RGBA images with meaningful alpha",
+      "default_input_dir": "D:\\I2A\\product_ns_v1\\fresh_inputs",
+      "default_output_root": "D:\\I2A\\product_ns_v1\\fresh_runs",
+      "primary_artifact": "D:\\I2A\\product_ns_v1\\fresh_runs\\product_entrypoint_summary.json",
+      "background_removal": "DEFERRED_A_LITE"
     }
   }
 }
