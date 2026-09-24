@@ -347,3 +347,33 @@ Implement only:
 6. final GLB + preview/export + absolute output paths.
 
 No new scientific gate is required before this product implementation.
+
+## MVP execution policy — small-sample product smoke
+
+For MVP implementation, scientific execution controls are intentionally relaxed.
+
+Default validation set:
+
+- **3–5 representative images** are sufficient for each implementation milestone;
+- prefer already-spent/reusable cases first;
+- add one or two arbitrary new user-style inputs only when needed to prove the product entrypoint;
+- do not open exact20 or holdout100 merely to validate engineering progress.
+
+Generation policy:
+
+- **reuse first** when an equivalent TripoSR artifact already exists;
+- generate a fresh asset only when the product path itself must be exercised or the required artifact does not exist;
+- rerunning a failed engineering attempt is allowed after fixing the bug; it does not require scientific retry adjudication;
+- no one-shot attempt rule, preregistration, blinded review, or confirmatory statistics for normal MVP iteration.
+
+MVP questions are practical:
+
+```text
+Does the pipeline run?
+Does repair remove an actual defect?
+Did repair damage visible shape?
+Does keep/revert choose a usable result?
+Can the user preview/export the final GLB?
+```
+
+A larger/frozen benchmark is deferred until the MVP is usable enough that a product decision genuinely depends on it.

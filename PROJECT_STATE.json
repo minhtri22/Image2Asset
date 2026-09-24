@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_MVP_COMPOSITION_M2_SELECTED_IMPLEMENTATION_NEXT",
+  "status": "PRODUCT_NS_V1_M2_MVP_IMPLEMENTATION_SMALL_SAMPLE_SMOKE_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "implement MVP composition M2 = C + D + E-lite: preserved local TripoSR -> one conservative Smart Mesh repair candidate -> RAW/REPAIRED relative critic -> keep/revert -> final GLB/preview/export. Keep DINO/XFeat optional and do not open full consensus/scaffold/model-search work.",
+  "next_governance_action": "implement M2 using 3-5 representative product-smoke images, reuse historical TripoSR artifacts whenever equivalent, generate fresh only to exercise missing end-to-end paths, and iterate freely on engineering failures. Do not open exact20/holdout or scientific confirmatory gates.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "MVP_COMPOSITION_M2_SELECTED_IMPLEMENTATION_NEXT",
+    "status": "M2_MVP_IMPLEMENTATION_SMALL_SAMPLE_SMOKE_AUTHORIZED",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -919,6 +919,16 @@
         "autonomous repair loop",
         "holdout100"
       ]
+    },
+    "mvp_execution_policy": {
+      "mode": "SMALL_SAMPLE_PRODUCT_SMOKE",
+      "default_case_count": "3-5",
+      "reuse_first": true,
+      "fresh_generation": "ONLY_WHEN_PRODUCT_PATH_OR_MISSING_ARTIFACT_REQUIRES_IT",
+      "engineering_reruns_allowed": true,
+      "exact20_required": false,
+      "holdout100": "SEALED",
+      "scientific_confirmatory_controls_required": false
     }
   }
 }
