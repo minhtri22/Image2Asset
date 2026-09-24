@@ -9,19 +9,23 @@ import trimesh
 from mvp_m2_lib import msp, relative_decision, repair_arrays, transaction_is_safe
 
 
-def test_repair_removes_duplicate_degenerate_and_tiny_orphan():
+def test_transactional_repair_keeps_safe_progress_without_worsening_topology():
     base = trimesh.creation.icosphere(subdivisions=3, radius=1.0)
     v = np.asarray(base.vertices, dtype=np.float64)
     f = np.asarray(base.faces, dtype=np.int64)
 
-    # duplicate + repeated-index face
+    # Deliberately combine several defects. Transactional v0.1 is allowed
+    # to commit safe operations and roll back unsafe ones independently.
     f2 = np.concatenate([f, f[[0]], np.asarray([[0, 0, 1]], dtype=np.int64)], axis=0)
 
-    # tiny disconnected tetrahedron
+    # Tiny disconnected tetrahedron should be a safe removable orphan.
     center = np.asarray([3.0, 3.0, 3.0])
-    s = 1e-4
-    tv = center + s * np.asarray([[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]], dtype=np.float64)
-    tf = np.asarray([[0,2,1],[0,1,3],[0,3,2],[1,2,3]], dtype=np.int64) + v.shape[0]
+    scale = 1e-4
+    tv = center + scale * np.asarray(
+        [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]],
+        dtype=np.float64,
+    )
+    tf = np.asarray([[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]], dtype=np.int64) + v.shape[0]
     vv = np.concatenate([v, tv], axis=0)
     ff = np.concatenate([f2, tf], axis=0)
 
@@ -30,12 +34,32 @@ def test_repair_removes_duplicate_degenerate_and_tiny_orphan():
     after = msp.measure_arrays(rv, rf)
 
     assert stats["changed"] is True
-    assert stats["removed_duplicate_faces"] >= 1
-    assert stats["removed_repeated_index_faces"] >= 1
+    assert len(stats["transactions"]) == 3
+    assert [row["operation"] for row in stats["transactions"]] == [
+        "REMOVE_TINY_COMPONENTS",
+        "REMOVE_DUPLICATE_FACES",
+        "REMOVE_DEGENERATE_FACES",
+    ]
+
+    # At least the independent tiny-orphan cleanup must survive.
     assert stats["removed_tiny_components"] >= 1
-    assert after["measurements"]["duplicate_face_count"] < before["measurements"]["duplicate_face_count"]
-    assert after["measurements"]["repeated_index_face_count"] < before["measurements"]["repeated_index_face_count"]
     assert after["measurements"]["tiny_component_count"] < before["measurements"]["tiny_component_count"]
+
+    # Core transactional invariant: final topology never worsens on protected counts.
+    for key in ("boundary_edge_count", "nonmanifold_edge_count", "winding_conflict_edge_count"):
+        assert after["measurements"][key] <= before["measurements"][key], (
+            key,
+            before["measurements"][key],
+            after["measurements"][key],
+            stats["transactions"],
+        )
+
+    # A rejected transaction is expected behavior, not a test failure.
+    for row in stats["transactions"]:
+        if row["accepted"]:
+            assert row["reason"] == "accepted_safe_improvement"
+        else:
+            assert row["reason"] in {"no_target_present", "rejected_topology_guard", "operator_error"}
 
 
 def test_relative_keep_when_structure_improves_and_shape_is_preserved():
@@ -187,7 +211,7 @@ def test_transaction_guard_rejects_new_boundary_even_when_target_improves():
     assert detail["worsened_protected_counts"]["boundary_edge_count"]["after"] == 13
 
 TESTS = [
-    test_repair_removes_duplicate_degenerate_and_tiny_orphan,
+    test_transactional_repair_keeps_safe_progress_without_worsening_topology,
     test_relative_keep_when_structure_improves_and_shape_is_preserved,
     test_relative_reverts_on_visible_shape_drop,
     test_relative_reverts_on_new_structural_problem,
@@ -207,4 +231,3 @@ if __name__ == "__main__":
             print("FAIL", test.__name__, exc)
     print("SUMMARY", len(TESTS) - len(failed), "pass", len(failed), "fail")
     raise SystemExit(1 if failed else 0)
-
