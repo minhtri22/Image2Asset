@@ -160,28 +160,6 @@ def test_noop_keeps_raw():
     assert d["decision"] == "KEEP_RAW_NOOP"
 
 
-TESTS = [
-    test_repair_removes_duplicate_degenerate_and_tiny_orphan,
-    test_relative_keep_when_structure_improves_and_shape_is_preserved,
-    test_relative_reverts_on_visible_shape_drop,
-    test_relative_reverts_on_new_structural_problem,
-    test_noop_keeps_raw,
-    test_transaction_guard_rejects_new_boundary_even_when_target_improves,
-]
-
-
-if __name__ == "__main__":
-    failed = []
-    for test in TESTS:
-        try:
-            test()
-            print("PASS", test.__name__)
-        except Exception as exc:
-            failed.append((test.__name__, repr(exc)))
-            print("FAIL", test.__name__, exc)
-    print("SUMMARY", len(TESTS) - len(failed), "pass", len(failed), "fail")
-    raise SystemExit(1 if failed else 0)
-
 def test_transaction_guard_rejects_new_boundary_even_when_target_improves():
     before = {
         "active_reasons": ["DEGENERATE_FACE"],
@@ -207,3 +185,26 @@ def test_transaction_guard_rejects_new_boundary_even_when_target_improves():
     assert safe is False
     assert "BOUNDARY_EDGE" in detail["new_active_reasons"]
     assert detail["worsened_protected_counts"]["boundary_edge_count"]["after"] == 13
+
+TESTS = [
+    test_repair_removes_duplicate_degenerate_and_tiny_orphan,
+    test_relative_keep_when_structure_improves_and_shape_is_preserved,
+    test_relative_reverts_on_visible_shape_drop,
+    test_relative_reverts_on_new_structural_problem,
+    test_noop_keeps_raw,
+    test_transaction_guard_rejects_new_boundary_even_when_target_improves,
+]
+
+
+if __name__ == "__main__":
+    failed = []
+    for test in TESTS:
+        try:
+            test()
+            print("PASS", test.__name__)
+        except Exception as exc:
+            failed.append((test.__name__, repr(exc)))
+            print("FAIL", test.__name__, exc)
+    print("SUMMARY", len(TESTS) - len(failed), "pass", len(failed), "fail")
+    raise SystemExit(1 if failed else 0)
+
