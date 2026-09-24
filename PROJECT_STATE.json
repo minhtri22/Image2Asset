@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_FRESH_ENTRYPOINT_IMPLEMENTED_1_TO_2_INPUT_RUN_PENDING",
+  "status": "PRODUCT_NS_V1_FRESH_ENTRYPOINT_IMPLEMENTED_1_TO_3_INPUT_RUN_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "place exactly 1-2 transparent-background PNG/RGBA product-style images in D:\\I2A\\product_ns_v1\\fresh_inputs and run ops/windows/product_north_star_v1/run_fresh_product_entrypoint.ps1. Return product_entrypoint_summary.json. Opaque-background segmentation remains deferred.",
+  "next_governance_action": "place 1-3 transparent-background PNG/RGBA product-style images in D:\\I2A\\product_ns_v1\\fresh_inputs and run ops/windows/product_north_star_v1/run_fresh_product_entrypoint.ps1. Three generated smoke images are now accepted. Return product_entrypoint_summary.json.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "FRESH_ENTRYPOINT_IMPLEMENTED_1_TO_2_INPUT_RUN_PENDING",
+    "status": "FRESH_ENTRYPOINT_IMPLEMENTED_1_TO_3_INPUT_RUN_PENDING",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -990,7 +990,7 @@
     },
     "fresh_product_entrypoint": {
       "status": "IMPLEMENTED_RUN_PENDING",
-      "input_contract": "1-2 transparent PNG/RGBA images with meaningful alpha",
+      "input_contract": "1-3 transparent PNG/RGBA images with meaningful alpha",
       "default_input_dir": "D:\\I2A\\product_ns_v1\\fresh_inputs",
       "default_output_root": "D:\\I2A\\product_ns_v1\\fresh_runs",
       "primary_artifact": "D:\\I2A\\product_ns_v1\\fresh_runs\\product_entrypoint_summary.json",

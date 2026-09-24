@@ -28,10 +28,10 @@ def discover_inputs(input_dir: Path, explicit: list[str] | None) -> list[Path]:
         root = Path(input_dir).resolve()
         root.mkdir(parents=True, exist_ok=True)
         paths = sorted(root.glob("*.png"))
-    if not (1 <= len(paths) <= 2):
+    if not (1 <= len(paths) <= 3):
         raise RuntimeError(
-            f"fresh MVP smoke requires 1-2 PNG inputs, found {len(paths)}. "
-            f"Put only 1-2 transparent PNGs in {Path(input_dir).resolve()} or pass --input."
+            f"fresh MVP smoke requires 1-3 PNG inputs, found {len(paths)}. "
+            f"Put only 1-3 transparent PNGs in {Path(input_dir).resolve()} or pass --input."
         )
     for p in paths:
         if not p.is_file():

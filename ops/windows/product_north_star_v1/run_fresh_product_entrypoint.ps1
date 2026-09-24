@@ -13,14 +13,14 @@ $Blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 if (-not (Test-Path -LiteralPath $Blender)) { throw "Blender missing: $Blender" }
 New-Item -ItemType Directory -Force -Path $InputDir | Out-Null
 $Inputs = @(Get-ChildItem -LiteralPath $InputDir -File -Filter "*.png" | Sort-Object Name)
-if ($Inputs.Count -lt 1 -or $Inputs.Count -gt 2) {
+if ($Inputs.Count -lt 1 -or $Inputs.Count -gt 3) {
     Write-Host ""
     Write-Host "FRESH INPUT CONTRACT"
-    Write-Host "Put exactly 1 or 2 transparent-background PNG/RGBA files here:"
+    Write-Host "Put 1 to 3 transparent-background PNG/RGBA files here:"
     Write-Host "  $InputDir"
     Write-Host ""
     Write-Host "Current PNG count: $($Inputs.Count)"
-    throw "Fresh MVP entrypoint requires exactly 1-2 PNG inputs."
+    throw "Fresh MVP entrypoint requires 1-3 PNG inputs."
 }
 Write-Host ""
 Write-Host "=== IMAGE2ASSET PRODUCT NS V1 / FRESH ENTRYPOINT ==="

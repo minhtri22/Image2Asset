@@ -40,10 +40,37 @@ def test_safe_stem():
     assert safe_stem(Path("My object #1.png")) == "My_object_1"
 
 
+
+def test_discover_inputs_accepts_three_pngs():
+    from run_product_entrypoint import discover_inputs
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        for i in range(3):
+            Image.new("RGBA", (8, 8), (255, 0, 0, 0)).save(root / f"case_{i}.png")
+        paths = discover_inputs(root, None)
+        assert len(paths) == 3
+
+
+def test_discover_inputs_rejects_four_pngs():
+    from run_product_entrypoint import discover_inputs
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        for i in range(4):
+            Image.new("RGBA", (8, 8), (255, 0, 0, 0)).save(root / f"case_{i}.png")
+        try:
+            discover_inputs(root, None)
+        except RuntimeError as exc:
+            assert "1-3 PNG inputs" in str(exc)
+        else:
+            raise AssertionError("four PNG inputs must be rejected for bounded MVP smoke")
+
+
 TESTS = [
     test_prepare_rgba_accepts_transparent_foreground,
     test_prepare_rgba_rejects_fully_opaque_input,
     test_safe_stem,
+    test_discover_inputs_accepts_three_pngs,
+    test_discover_inputs_rejects_four_pngs,
 ]
 
 
