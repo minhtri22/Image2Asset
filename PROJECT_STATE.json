@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_A_TO_E_REUSE_ANALYSIS_COMPLETE_COMPOSITION_COMPARE_NEXT",
+  "status": "PRODUCT_NS_V1_MVP_COMPOSITION_M2_SELECTED_IMPLEMENTATION_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "compare a small set of MVP compositions using the A-E reuse analysis: code surface, dependency/model count, local runtime, failure blast radius, reuse amount, and direct product-usability impact. Do not run fresh science or select a new generator yet.",
+  "next_governance_action": "implement MVP composition M2 = C + D + E-lite: preserved local TripoSR -> one conservative Smart Mesh repair candidate -> RAW/REPAIRED relative critic -> keep/revert -> final GLB/preview/export. Keep DINO/XFeat optional and do not open full consensus/scaffold/model-search work.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "A_TO_E_REUSE_ANALYSIS_COMPLETE_COMPOSITION_COMPARE_NEXT",
+    "status": "MVP_COMPOSITION_M2_SELECTED_IMPLEMENTATION_NEXT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -903,6 +903,22 @@
       "artifact": "governance/docs/PRODUCT_NS_V1_A_TO_E_REUSE_ANALYSIS.md",
       "key_finding": "prior work already supplies most of C plus D sensing and E sensing; the smallest missing product pieces are conservative mesh-repair actuators, relative raw-vs-repaired selection, and arbitrary-input foreground preparation",
       "no_architecture_selected": true
+    },
+    "mvp_composition": {
+      "selected": "M2_C_PLUS_D_PLUS_E_LITE",
+      "decision_type": "PRODUCT_MVP_ARCHITECTURE_NOT_SCIENTIFIC_SUPERIORITY_CLAIM",
+      "artifact": "governance/docs/PRODUCT_NS_V1_MVP_COMPOSITION_COMPARISON.md",
+      "generator": "preserved local TripoSR",
+      "geometry_stabilizer": "Smart Mesh Lite using existing MSP vocabulary + conservative repair actuator",
+      "critic": "relative RAW-vs-REPAIRED keep/revert; MSP + SCPC required path, DINO/XFeat optional",
+      "deferred": [
+        "full consensus",
+        "semantic arbiter",
+        "scaffold-conditioned generation",
+        "new generator search",
+        "autonomous repair loop",
+        "holdout100"
+      ]
     }
   }
 }
