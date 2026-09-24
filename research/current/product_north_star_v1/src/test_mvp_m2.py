@@ -6,7 +6,14 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from mvp_m2_lib import msp, relative_decision, repair_arrays, transaction_is_safe
+from mvp_m2_lib import (
+    msp,
+    relative_decision,
+    repair_arrays,
+    replace_link_or_copy,
+    reset_render_case,
+    transaction_is_safe,
+)
 
 
 def test_transactional_repair_keeps_safe_progress_without_worsening_topology():
@@ -210,6 +217,39 @@ def test_transaction_guard_rejects_new_boundary_even_when_target_improves():
     assert "BOUNDARY_EDGE" in detail["new_active_reasons"]
     assert detail["worsened_protected_counts"]["boundary_edge_count"]["after"] == 13
 
+
+def test_replace_link_or_copy_replaces_stale_derived_output():
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        first = root / "first.bin"
+        second = root / "second.bin"
+        dst = root / "final" / "asset.bin"
+        first.write_bytes(b"old")
+        second.write_bytes(b"new")
+        assert replace_link_or_copy(first, dst) in {"HARDLINK", "COPY"}
+        mode = replace_link_or_copy(second, dst)
+        assert mode in {"REPLACED_HARDLINK", "REPLACED_COPY"}
+        assert dst.read_bytes() == b"new"
+        assert replace_link_or_copy(second, dst) == "REUSED_EXISTING"
+
+
+def test_reset_render_case_invalidates_existence_only_cache():
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td) / "neutral_renders"
+        case_id = "case_a"
+        case_dir = root / case_id
+        case_dir.mkdir(parents=True)
+        (case_dir / "d+0+0+1.png").write_bytes(b"stale")
+        manifest = root.parent / f"{case_id}_render_manifest.json"
+        manifest.write_text("[]", encoding="utf-8")
+        result = reset_render_case(root, case_id)
+        assert result == {"case_dir_removed": True, "manifest_removed": True}
+        assert not case_dir.exists()
+        assert not manifest.exists()
+        result2 = reset_render_case(root, case_id)
+        assert result2 == {"case_dir_removed": False, "manifest_removed": False}
+
+
 TESTS = [
     test_transactional_repair_keeps_safe_progress_without_worsening_topology,
     test_relative_keep_when_structure_improves_and_shape_is_preserved,
@@ -217,6 +257,8 @@ TESTS = [
     test_relative_reverts_on_new_structural_problem,
     test_noop_keeps_raw,
     test_transaction_guard_rejects_new_boundary_even_when_target_improves,
+    test_replace_link_or_copy_replaces_stale_derived_output,
+    test_reset_render_case_invalidates_existence_only_cache,
 ]
 
 

@@ -8,6 +8,8 @@ from pathlib import Path
 from mvp_m2_lib import (
     VIEW_IDS,
     link_or_copy,
+    replace_link_or_copy,
+    reset_render_case,
     relative_decision,
     repair_glb,
     resolve_historical_render_dir,
@@ -91,10 +93,13 @@ def main() -> int:
                 decision = relative_decision(repair, raw_scpc, repaired_scpc)
                 repaired_render_dir = raw_render_dir
             else:
+                repaired_render_root = case_root / "repaired" / "neutral_renders"
+                render_cache_reset = reset_render_case(repaired_render_root, cid)
+                print("  RENDER CACHE RESET:", render_cache_reset, flush=True)
                 repaired_render_paths = render_standard(
                     repaired_glb,
                     cid,
-                    case_root / "repaired" / "neutral_renders",
+                    repaired_render_root,
                     Path(args.blender),
                     Path(args.renderer),
                 )
@@ -105,7 +110,7 @@ def main() -> int:
             selected_repaired = decision["decision"] == "KEEP_REPAIRED"
             selected_glb = repaired_glb if selected_repaired else raw_glb
             final_glb = case_root / "final" / "asset.glb"
-            materialization = link_or_copy(selected_glb, final_glb)
+            materialization = replace_link_or_copy(selected_glb, final_glb)
             final_validation = validate_glb(final_glb)
 
             selected_render_dir = repaired_render_dir if selected_repaired else raw_render_dir
@@ -113,7 +118,7 @@ def main() -> int:
             for view_id in preview_views:
                 src = Path(selected_render_dir) / f"{view_id}.png"
                 dst = case_root / "final" / "previews" / f"{view_id}.png"
-                link_or_copy(src, dst)
+                replace_link_or_copy(src, dst)
                 preview_paths.append(str(dst.resolve()))
 
             row = {

@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_M2_V01_TRANSACTIONAL_REPAIR_IMPLEMENTED_RERUN_NEXT",
+  "status": "PRODUCT_NS_V1_M2_V01_IDEMPOTENT_RERUN_FIX_IMPLEMENTED_SMOKE_RERUN_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "rerun the same 3-case MVP smoke. D v0.1 now treats each repair operation as a transaction and rejects any step that introduces a new MSP reason or worsens boundary/nonmanifold/winding counts. Expect bottle tiny-orphan removal to be separable from unsafe degenerate-face deletion; no fresh generation is needed.",
+  "next_governance_action": "rerun the same 3-case M2 smoke after pulling the idempotent-rerun fix. Derived final GLB/previews may replace stale prior-run outputs, and repaired renders are invalidated before rendering so no render can be reused across a changed repaired mesh. No fresh generation required.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "M2_V01_TRANSACTIONAL_REPAIR_IMPLEMENTED_RERUN_NEXT",
+    "status": "M2_V01_IDEMPOTENT_RERUN_FIX_IMPLEMENTED_SMOKE_RERUN_NEXT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -961,7 +961,16 @@
         "XFeat"
       ],
       "primary_artifact": "D:\\I2A\\product_ns_v1\\mvp_m2\\mvp_m2_summary.json",
-      "repair_policy": "each operation is proposed independently; commit only targeted improvement with no new MSP reason and no worsened boundary/nonmanifold/winding count; otherwise rollback that operation only"
+      "repair_policy": "each operation is proposed independently; commit only targeted improvement with no new MSP reason and no worsened boundary/nonmanifold/winding count; otherwise rollback that operation only",
+      "rerun_idempotency": {
+        "strict_immutable_inputs": "raw historical artifacts remain strict/reuse-only",
+        "replaceable_derived_outputs": [
+          "final/asset.glb",
+          "final/previews/*.png"
+        ],
+        "repaired_render_cache": "always invalidated for changed repair candidate before render_standard",
+        "summary_and_case_result": "atomic overwrite"
+      }
     }
   }
 }

@@ -69,6 +69,50 @@ def link_or_copy(src: Path, dst: Path) -> str:
         return "COPY"
 
 
+
+def replace_link_or_copy(src: Path, dst: Path) -> str:
+    """Materialize a derived output idempotently, replacing stale prior-run content."""
+    src, dst = Path(src), Path(dst)
+    if not src.is_file():
+        raise RuntimeError(f"source missing: {src}")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    src_sha = sha256_file(src)
+    replaced = False
+    if dst.exists():
+        if not dst.is_file():
+            raise RuntimeError(f"destination is not a file: {dst}")
+        if sha256_file(dst) == src_sha:
+            return "REUSED_EXISTING"
+        dst.unlink()
+        replaced = True
+    try:
+        os.link(src, dst)
+        return "REPLACED_HARDLINK" if replaced else "HARDLINK"
+    except OSError:
+        shutil.copy2(src, dst)
+        return "REPLACED_COPY" if replaced else "COPY"
+
+
+def reset_render_case(render_root: Path, case_id: str) -> dict[str, bool]:
+    """Invalidate render_standard's existence-only cache for a changed repaired asset."""
+    root = Path(render_root)
+    case_dir = root / case_id
+    manifest = root.parent / f"{case_id}_render_manifest.json"
+    case_removed = False
+    manifest_removed = False
+    if case_dir.exists():
+        if not case_dir.is_dir():
+            raise RuntimeError(f"render case path is not a directory: {case_dir}")
+        shutil.rmtree(case_dir)
+        case_removed = True
+    if manifest.exists():
+        if not manifest.is_file():
+            raise RuntimeError(f"render manifest path is not a file: {manifest}")
+        manifest.unlink()
+        manifest_removed = True
+    return {"case_dir_removed": case_removed, "manifest_removed": manifest_removed}
+
+
 def _face_components(faces: np.ndarray) -> list[list[int]]:
     faces = np.asarray(faces, dtype=np.int64)
     n = int(faces.shape[0])
