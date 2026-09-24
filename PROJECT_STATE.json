@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_M2_V01_IDEMPOTENT_RERUN_FIX_IMPLEMENTED_SMOKE_RERUN_NEXT",
+  "status": "PRODUCT_NS_V1_M2_V01_SMOKE_PASS_PRODUCT_ENTRYPOINT_NEXT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "rerun the same 3-case M2 smoke after pulling the idempotent-rerun fix. Derived final GLB/previews may replace stale prior-run outputs, and repaired renders are invalidated before rendering so no render can be reused across a changed repaired mesh. No fresh generation required.",
+  "next_governance_action": "build a thin local product entrypoint around preserved TripoSR -> transactional Smart Mesh v0.1 -> E-lite -> final GLB/previews, then exercise it on 1-2 fresh product-style images. Keep governance lightweight; no exact20/holdout/model search.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "M2_V01_IDEMPOTENT_RERUN_FIX_IMPLEMENTED_SMOKE_RERUN_NEXT",
+    "status": "M2_V01_SMOKE_PASS_PRODUCT_ENTRYPOINT_NEXT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -971,6 +971,22 @@
         "repaired_render_cache": "always invalidated for changed repair candidate before render_standard",
         "summary_and_case_result": "atomic overwrite"
       }
+    },
+    "mvp_m2_smoke_result": {
+      "status": "PASS_FOR_MVP_ENGINEERING_FEASIBILITY",
+      "case_count": 3,
+      "success_cases": 3,
+      "keep_repaired": 1,
+      "noop_raw": 2,
+      "revert_raw": 0,
+      "elapsed_seconds": 79.26413655281067,
+      "conclusions": {
+        "bottle": "safe tiny-orphan removal committed; unsafe degenerate-face deletion rolled back",
+        "clamp": "unsafe degenerate-face deletion rolled back; RAW retained",
+        "dice": "no repair target; RAW retained"
+      },
+      "next": "thin local product entrypoint plus 1-2 fresh end-to-end generations",
+      "scientific_generalization_claim": false
     }
   }
 }
