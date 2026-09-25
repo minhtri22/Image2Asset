@@ -98,6 +98,25 @@ Therefore a package mirror fallback cannot silently change the CPU runtime contr
 
 The setup script adapts only the rembg dependency from the upstream non-Darwin GPU extra to the same rembg 2.0.57 CPU package. This avoids introducing an NVIDIA-only ONNX runtime into a CPU smoke while preserving the same rembg version and preprocessing code.
 
+### Windows CPU extension build shim
+
+The pinned upstream `texture_baker/setup.py` and `uv_unwrapper/setup.py` import PyTorch at setup time. pip's default isolated build environment therefore cannot see the already-pinned torch installation. The same setup files use GCC/Clang CPU flags while the documented Windows path uses Visual Studio/MSVC.
+
+QH1 applies an infrastructure-only Windows shim after verifying the exact upstream Git blobs:
+
+    texture_baker/setup.py blob = d0fbf096096d2e0838a19491859fbb134e249515
+    uv_unwrapper/setup.py blob   = 7e2dc686d541760b5c16da0d88251e0392026c19
+
+The shim changes only build mechanics:
+
+- local extensions use `--no-build-isolation --no-deps` so pinned torch is visible;
+- CPU build is forced with `USE_CUDA=0`, `USE_METAL=0`, `USE_NATIVE_ARCH=0`;
+- Windows uses MSVC `/O2 /openmp` instead of GCC/Clang `-O3 -fopenmp -march=native`;
+- C++ kernels and runtime Python algorithms are unchanged;
+- patched setup.py SHA256 values and import qualification are recorded in setup evidence.
+
+This is an installation compatibility shim, not a candidate-model or quality intervention.
+
 The native preprocessing dependency is also frozen before generation:
 
     rembg == 2.0.57

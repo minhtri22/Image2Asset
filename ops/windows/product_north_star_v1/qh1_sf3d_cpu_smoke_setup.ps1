@@ -42,6 +42,10 @@ if (-not (Test-Path -LiteralPath $sfRepo)) {
 if ($LASTEXITCODE -ne 0) { throw "git fetch pinned commit failed" }
 & git -C $sfRepo checkout --detach $SourceCommit
 if ($LASTEXITCODE -ne 0) { throw "git checkout pinned commit failed" }
+& git -C $sfRepo reset --hard $SourceCommit
+if ($LASTEXITCODE -ne 0) { throw "git reset pinned source failed" }
+& git -C $sfRepo clean -fdx
+if ($LASTEXITCODE -ne 0) { throw "git clean pinned source failed" }
 $actualCommit = ((& git -C $sfRepo rev-parse HEAD) | Out-String).Trim()
 if ($actualCommit -ne $SourceCommit) { throw "SF3D source commit mismatch: $actualCommit" }
 
@@ -90,17 +94,129 @@ $req = Get-Content -LiteralPath (Join-Path $sfRepo "requirements.txt")
 $req = $req | ForEach-Object {
     if ($_ -match '^rembg\[gpu\]==2\.0\.57;') { 'rembg==2.0.57' } else { $_ }
 }
+$req = @($req | Where-Object { $_ -notmatch '^\./(texture_baker|uv_unwrapper)/?$' })
 $req | Set-Content -LiteralPath $cpuReq -Encoding UTF8
 Push-Location $sfRepo
 try {
-    # Keep the adapted requirements file inside the pinned source root so the
-    # upstream relative entries ./texture_baker/ and ./uv_unwrapper/ resolve
-    # against the exact checked-out source tree.
     & $python -m pip install -r $cpuReq
-    if ($LASTEXITCODE -ne 0) { throw "SF3D requirements install failed" }
+    if ($LASTEXITCODE -ne 0) { throw "SF3D non-local requirements install failed" }
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $cpuReq -Force -ErrorAction SilentlyContinue
+}
+
+$textureSetup = Join-Path $sfRepo "texture_baker\setup.py"
+$uvSetup = Join-Path $sfRepo "uv_unwrapper\setup.py"
+$textureExpectedBlob = "d0fbf096096d2e0838a19491859fbb134e249515"
+$uvExpectedBlob = "7e2dc686d541760b5c16da0d88251e0392026c19"
+$textureBlob = ((& git -C $sfRepo hash-object "texture_baker/setup.py") | Out-String).Trim()
+$uvBlob = ((& git -C $sfRepo hash-object "uv_unwrapper/setup.py") | Out-String).Trim()
+if ($textureBlob -ne $textureExpectedBlob) { throw "texture_baker/setup.py upstream blob drift: $textureBlob" }
+if ($uvBlob -ne $uvExpectedBlob) { throw "uv_unwrapper/setup.py upstream blob drift: $uvBlob" }
+
+$textureText = Get-Content -LiteralPath $textureSetup -Raw
+$textureOld = @'
+    extra_compile_args = {
+        "cxx": [
+            "-O3" if not debug_mode else "-O0",
+            "-fdiagnostics-color=always",
+            "-fopenmp",
+        ]
+        + ["-march=native"]
+        if use_native_arch
+        else [],
+        "nvcc": [
+            "-O3" if not debug_mode else "-O0",
+        ],
+    }
+'@
+$textureNew = @'
+    if platform.system() == "Windows":
+        extra_compile_args = {
+            "cxx": ["/O2" if not debug_mode else "/Od", "/openmp"],
+            "nvcc": ["-O3" if not debug_mode else "-O0"],
+        }
+    else:
+        extra_compile_args = {
+            "cxx": [
+                "-O3" if not debug_mode else "-O0",
+                "-fdiagnostics-color=always",
+                "-fopenmp",
+            ]
+            + ["-march=native"]
+            if use_native_arch
+            else [],
+            "nvcc": [
+                "-O3" if not debug_mode else "-O0",
+            ],
+        }
+'@
+if (-not $textureText.Contains($textureOld)) { throw "texture_baker Windows shim anchor missing" }
+$textureText = $textureText.Replace($textureOld,$textureNew)
+[IO.File]::WriteAllText($textureSetup,$textureText,[Text.UTF8Encoding]::new($false))
+
+$uvText = Get-Content -LiteralPath $uvSetup -Raw
+$uvOld = @'
+    extra_compile_args = {
+        "cxx": [
+            "-O3" if not debug_mode else "-O0",
+            "-fdiagnostics-color=always",
+            ("-Xclang " if is_mac else "") + "-fopenmp",
+        ]
+        + ["-march=native"]
+        if use_native_arch
+        else []
+        + ["-mmacosx-version-min=10.15"] if is_mac else [],
+    }
+'@
+$uvNew = @'
+    if os.name == "nt":
+        extra_compile_args = {"cxx": ["/O2" if not debug_mode else "/Od", "/openmp"]}
+    else:
+        extra_compile_args = {
+            "cxx": [
+                "-O3" if not debug_mode else "-O0",
+                "-fdiagnostics-color=always",
+                ("-Xclang " if is_mac else "") + "-fopenmp",
+            ]
+            + ["-march=native"]
+            if use_native_arch
+            else []
+            + ["-mmacosx-version-min=10.15"] if is_mac else [],
+        }
+'@
+if (-not $uvText.Contains($uvOld)) { throw "uv_unwrapper Windows shim anchor missing" }
+$uvText = $uvText.Replace($uvOld,$uvNew)
+[IO.File]::WriteAllText($uvSetup,$uvText,[Text.UTF8Encoding]::new($false))
+
+$texturePatchedSha = (Get-FileHash -LiteralPath $textureSetup -Algorithm SHA256).Hash.ToLowerInvariant()
+$uvPatchedSha = (Get-FileHash -LiteralPath $uvSetup -Algorithm SHA256).Hash.ToLowerInvariant()
+
+$env:USE_CUDA = "0"
+$env:USE_METAL = "0"
+$env:USE_NATIVE_ARCH = "0"
+Push-Location $sfRepo
+try {
+    & $python -m pip install --no-build-isolation --no-deps ".\texture_baker"
+    if ($LASTEXITCODE -ne 0) { throw "texture_baker CPU extension build failed" }
+    & $python -m pip install --no-build-isolation --no-deps ".\uv_unwrapper"
+    if ($LASTEXITCODE -ne 0) { throw "uv_unwrapper CPU extension build failed" }
+} finally {
+    Pop-Location
+}
+
+$extensionQualCode = @'
+import texture_baker, uv_unwrapper
+print("texture_baker_import=PASS")
+print("uv_unwrapper_import=PASS")
+'@
+$tmpExtQual = Join-Path $env:TEMP ("i2a_sf3d_ext_" + [Guid]::NewGuid().ToString("N") + ".py")
+try {
+    [IO.File]::WriteAllText($tmpExtQual,$extensionQualCode,[Text.UTF8Encoding]::new($false))
+    $extensionQual = ((& $python $tmpExtQual 2>&1) | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { throw "SF3D CPU extension import qualification failed: $extensionQual" }
+} finally {
+    Remove-Item -LiteralPath $tmpExtQual -Force -ErrorAction SilentlyContinue
 }
 
 $rembgHome = Join-Path $Sf3dRoot "models\rembg\u2net"
@@ -207,6 +323,18 @@ $result = [ordered]@{
     torch_install_source = $torchInstallSource
     torch_primary_cpu_index_succeeded = $torchInstallPrimary
     qualification = $qual
+    windows_extension_build_shim = [ordered]@{
+        texture_baker_upstream_blob = $textureExpectedBlob
+        uv_unwrapper_upstream_blob = $uvExpectedBlob
+        texture_baker_patched_sha256 = $texturePatchedSha
+        uv_unwrapper_patched_sha256 = $uvPatchedSha
+        build_isolation = $false
+        use_cuda = $false
+        use_metal = $false
+        use_native_arch = $false
+        msvc_flags = @("/O2", "/openmp")
+        qualification = $extensionQual
+    }
     rembg = [ordered]@{
         package = [string]$lock.candidate.preprocessing.rembg_package
         model = [string]$lock.candidate.preprocessing.rembg_model
