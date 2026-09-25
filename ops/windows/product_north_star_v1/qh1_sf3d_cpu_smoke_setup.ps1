@@ -277,8 +277,17 @@ print(type(session).__name__)
 $tmpRembg = Join-Path $env:TEMP ("i2a_sf3d_rembg_" + [Guid]::NewGuid().ToString("N") + ".py")
 try {
     [IO.File]::WriteAllText($tmpRembg,$rembgCode,[Text.UTF8Encoding]::new($false))
-    $rembgQual = ((& $python $tmpRembg 2>&1) | Out-String).Trim()
-    if ($LASTEXITCODE -ne 0) { throw "rembg u2net materialization/qualification failed: $rembgQual" }
+    $savedErrorActionPreference = $ErrorActionPreference
+    try {
+        # rembg/pooch reports download progress on native stderr. Treat only the
+        # process exit code as failure; stderr progress is diagnostic output.
+        $ErrorActionPreference = "Continue"
+        $rembgQual = ((& $python $tmpRembg 2>&1) | Out-String).Trim()
+        $rembgExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $savedErrorActionPreference
+    }
+    if ($rembgExit -ne 0) { throw "rembg u2net materialization/qualification failed (exit=$rembgExit): $rembgQual" }
 } finally {
     Remove-Item -LiteralPath $tmpRembg -Force -ErrorAction SilentlyContinue
 }
@@ -314,8 +323,17 @@ print(local_dir)
 $tmpPy = Join-Path $env:TEMP ("i2a_sf3d_download_" + [Guid]::NewGuid().ToString("N") + ".py")
 try {
     [IO.File]::WriteAllText($tmpPy,$downloadCode,[Text.UTF8Encoding]::new($false))
-    & $python $tmpPy $lock.candidate.model_repository $lock.candidate.model_revision $modelDir
-    if ($LASTEXITCODE -ne 0) { throw "locked model download failed" }
+    $savedErrorActionPreference = $ErrorActionPreference
+    try {
+        # huggingface_hub/tqdm can also write normal progress to stderr.
+        # Preserve stderr for diagnostics without promoting it to a PowerShell failure.
+        $ErrorActionPreference = "Continue"
+        $hfDownloadOutput = ((& $python $tmpPy $lock.candidate.model_repository $lock.candidate.model_revision $modelDir 2>&1) | Out-String).Trim()
+        $hfDownloadExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $savedErrorActionPreference
+    }
+    if ($hfDownloadExit -ne 0) { throw "locked model download failed (exit=$hfDownloadExit): $hfDownloadOutput" }
 } finally {
     Remove-Item -LiteralPath $tmpPy -Force -ErrorAction SilentlyContinue
 }
@@ -351,8 +369,15 @@ print("sf3d_import=PASS")
 $tmpQual = Join-Path $env:TEMP ("i2a_sf3d_qual_" + [Guid]::NewGuid().ToString("N") + ".py")
 try {
     [IO.File]::WriteAllText($tmpQual,$qualCode,[Text.UTF8Encoding]::new($false))
-    $qual = ((& $python $tmpQual $sfRepo 2>&1) | Out-String).Trim()
-    if ($LASTEXITCODE -ne 0) { throw "SF3D import qualification failed: $qual" }
+    $savedErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $qual = ((& $python $tmpQual $sfRepo 2>&1) | Out-String).Trim()
+        $qualExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $savedErrorActionPreference
+    }
+    if ($qualExit -ne 0) { throw "SF3D import qualification failed (exit=$qualExit): $qual" }
 } finally {
     Remove-Item -LiteralPath $tmpQual -Force -ErrorAction SilentlyContinue
 }
