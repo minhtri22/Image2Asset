@@ -18,6 +18,8 @@ EXPECTED_TRIPOSR_COMMIT = "4feebafc0d09fb7006deec09d25a978b03e793de"
 EXPECTED_CKPT_SHA = "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee"
 EXPECTED_WORKER_SHA = "6f2f6bdaee5bb1d0e0377f361e6c5159ce2ac2f01b0d2ed45d2c28b2cab44810"
 EXPECTED_HIST_RUNNER_SHA = "c95fb2ab87ce24505d4512e3ec9029d1acef6ec9e5a078e65a1b20695e0f2bb4"
+DEFAULT_BACKGROUND_MODEL = "birefnet-general-lite"
+SUPPORTED_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}
 
 
 def sha256_file(path: Path) -> str:
@@ -38,36 +40,143 @@ def safe_stem(path: Path) -> str:
     return stem or "input"
 
 
-def prepare_rgba_input(source: Path, dest: Path) -> dict[str, Any]:
-    source = Path(source).resolve()
-    dest = Path(dest).resolve()
-    require(source.is_file(), f"input missing: {source}")
-    require(source.suffix.lower() == ".png", "MVP fresh entrypoint currently requires PNG/RGBA input")
-    with Image.open(source) as im:
+def _rgba_stats(path: Path) -> dict[str, Any]:
+    with Image.open(path) as im:
         rgba = im.convert("RGBA")
         alpha = rgba.getchannel("A")
         lo, hi = alpha.getextrema()
-        require(hi > 0, f"input alpha is empty: {source}")
-        require(
-            lo < 255,
-            "opaque PNG has no foreground alpha. MVP v0 intentionally defers background removal; "
-            "provide a transparent-background PNG/RGBA image.",
-        )
         bbox = alpha.getbbox()
-        require(bbox is not None, f"cannot resolve foreground bbox: {source}")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        rgba.save(dest, format="PNG")
         width, height = rgba.size
+        nonzero = sum(1 for value in alpha.getdata() if value > 0)
     return {
-        "source_path": str(source),
-        "source_sha256": sha256_file(source),
-        "prepared_path": str(dest),
-        "prepared_sha256": sha256_file(dest),
         "width": int(width),
         "height": int(height),
         "alpha_min": int(lo),
         "alpha_max": int(hi),
-        "foreground_bbox": [int(x) for x in bbox],
+        "foreground_bbox": [int(x) for x in bbox] if bbox else None,
+        "foreground_fraction_nonzero": float(nonzero / max(width * height, 1)),
+    }
+
+
+def _run_background_worker(
+    source: Path,
+    dest: Path,
+    background_python: Path,
+    background_worker: Path,
+    background_model: str,
+    background_model_home: Path | None,
+) -> dict[str, Any]:
+    python = Path(background_python).resolve()
+    worker = Path(background_worker).resolve()
+    require(
+        python.is_file(),
+        "opaque/JPEG input needs the A-lite background-removal runtime. "
+        f"Missing: {python}. Run ops/windows/product_north_star_v1/setup_background_removal.ps1 first.",
+    )
+    require(worker.is_file(), f"background-removal worker missing: {worker}")
+    env = os.environ.copy()
+    if background_model_home is not None:
+        model_home = Path(background_model_home).resolve()
+        model_home.mkdir(parents=True, exist_ok=True)
+        env["U2NET_HOME"] = str(model_home)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.run(
+        [
+            str(python),
+            str(worker),
+            "--input", str(source),
+            "--output", str(dest),
+            "--model", background_model,
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+        timeout=600,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(
+            "background removal failed "
+            f"(rc={proc.returncode}): {(proc.stderr or proc.stdout).strip()}"
+        )
+    require(dest.is_file(), f"background worker did not produce output: {dest}")
+    metadata: dict[str, Any] = {}
+    for line in reversed((proc.stdout or "").splitlines()):
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            metadata = json.loads(line)
+            break
+        except json.JSONDecodeError:
+            continue
+    return metadata
+
+
+def prepare_rgba_input(
+    source: Path,
+    dest: Path,
+    *,
+    background_python: Path | None = None,
+    background_worker: Path | None = None,
+    background_model: str = DEFAULT_BACKGROUND_MODEL,
+    background_model_home: Path | None = None,
+) -> dict[str, Any]:
+    source = Path(source).resolve()
+    dest = Path(dest).resolve()
+    require(source.is_file(), f"input missing: {source}")
+    require(
+        source.suffix.lower() in SUPPORTED_IMAGE_SUFFIXES,
+        "MVP product entrypoint supports PNG/JPG/JPEG input",
+    )
+
+    with Image.open(source) as im:
+        source_mode = im.mode
+        source_format = im.format
+        rgba = im.convert("RGBA")
+        alpha = rgba.getchannel("A")
+        lo, hi = alpha.getextrema()
+        meaningful_alpha = hi > 0 and lo < 255
+        if meaningful_alpha:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            rgba.save(dest, format="PNG")
+
+    removal_meta: dict[str, Any] = {}
+    if not meaningful_alpha:
+        require(
+            background_python is not None and background_worker is not None,
+            "opaque/JPEG input needs A-lite background removal. "
+            "Run ops/windows/product_north_star_v1/setup_background_removal.ps1 "
+            "and pass the configured background runtime.",
+        )
+        removal_meta = _run_background_worker(
+            source,
+            dest,
+            Path(background_python),
+            Path(background_worker),
+            background_model,
+            background_model_home,
+        )
+
+    stats = _rgba_stats(dest)
+    require(stats["alpha_max"] > 0, f"prepared foreground alpha is empty: {dest}")
+    require(stats["alpha_min"] < 255, f"prepared image still has no transparent background: {dest}")
+    require(stats["foreground_bbox"] is not None, f"cannot resolve foreground bbox: {dest}")
+    require(
+        0.005 <= stats["foreground_fraction_nonzero"] <= 0.995,
+        "prepared foreground coverage is implausible; inspect the cutout before 3D generation",
+    )
+
+    return {
+        "source_path": str(source),
+        "source_sha256": sha256_file(source),
+        "source_mode": source_mode,
+        "source_format": source_format,
+        "prepared_path": str(dest),
+        "prepared_sha256": sha256_file(dest),
+        "background_removal_applied": not meaningful_alpha,
+        "background_model": background_model if not meaningful_alpha else None,
+        "background_worker_metadata": removal_meta if not meaningful_alpha else None,
+        **stats,
     }
 
 

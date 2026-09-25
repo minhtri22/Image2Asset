@@ -19,6 +19,9 @@ DEFAULT_HISTORICAL = r"D:\WORK\RESEARCH\7.Image2Asset\Archive\runs\image2asset_i
 DEFAULT_RUNTIME = r"D:\I2A\r1-xpu"
 DEFAULT_MODELS = r"D:\I2A\r1\models"
 DEFAULT_BLENDER = r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+DEFAULT_BACKGROUND_PYTHON = r"D:\I2A\product_ns_v1\bgremove\venv\Scripts\python.exe"
+DEFAULT_BACKGROUND_MODEL_HOME = r"D:\I2A\product_ns_v1\bgremove\models"
+DEFAULT_BACKGROUND_MODEL = "birefnet-general-lite"
 
 
 def discover_inputs(input_dir: Path, explicit: list[str] | None) -> list[Path]:
@@ -27,11 +30,14 @@ def discover_inputs(input_dir: Path, explicit: list[str] | None) -> list[Path]:
     else:
         root = Path(input_dir).resolve()
         root.mkdir(parents=True, exist_ok=True)
-        paths = sorted(root.glob("*.png"))
+        paths = sorted(
+            p for p in root.iterdir()
+            if p.is_file() and p.suffix.lower() in {".png", ".jpg", ".jpeg"}
+        )
     if not (1 <= len(paths) <= 3):
         raise RuntimeError(
-            f"fresh MVP smoke requires 1-3 PNG inputs, found {len(paths)}. "
-            f"Put only 1-3 transparent PNGs in {Path(input_dir).resolve()} or pass --input."
+            f"fresh MVP smoke requires 1-3 image inputs, found {len(paths)}. "
+            f"Put only 1-3 PNG/JPG/JPEG images in {Path(input_dir).resolve()} or pass --input."
         )
     for p in paths:
         if not p.is_file():
@@ -52,6 +58,13 @@ def main() -> int:
     ap.add_argument("--models-root", default=DEFAULT_MODELS)
     ap.add_argument("--blender", default=DEFAULT_BLENDER)
     ap.add_argument("--renderer", default=str(repo / "research/archive/r2_4_b/blender/render_neutral_multiview.py"))
+    ap.add_argument("--background-python", default=DEFAULT_BACKGROUND_PYTHON)
+    ap.add_argument("--background-model-home", default=DEFAULT_BACKGROUND_MODEL_HOME)
+    ap.add_argument("--background-model", default=DEFAULT_BACKGROUND_MODEL)
+    ap.add_argument(
+        "--background-worker",
+        default=str(repo / "research/current/product_north_star_v1/src/background_remove_worker.py"),
+    )
     args = ap.parse_args()
 
     inputs = discover_inputs(Path(args.input_dir), args.input)
@@ -64,7 +77,7 @@ def main() -> int:
     summary = {
         "stage": "PRODUCT-NS-V1-FRESH-ENTRYPOINT",
         "status": "RUNNING",
-        "architecture": "LOCAL_TRIPOSR_TO_TRANSACTIONAL_SMART_MESH_TO_E_LITE",
+        "architecture": "A_LITE_INPUT_PREP_TO_LOCAL_TRIPOSR_TO_TRANSACTIONAL_SMART_MESH_TO_E_LITE",
         "input_count": len(inputs),
         "started_unix": time.time(),
         "qualification": qualification,
@@ -81,8 +94,17 @@ def main() -> int:
         print(f"\n[{index}/{len(inputs)}] FRESH CASE {case_id}", flush=True)
         row = {"case_id": case_id, "source_path": str(source), "status": "RUNNING"}
         try:
-            prepared = prepare_rgba_input(source, case_root / "prepared" / "source_rgba.png")
+            prepared = prepare_rgba_input(
+                source,
+                case_root / "prepared" / "source_rgba.png",
+                background_python=Path(args.background_python),
+                background_worker=Path(args.background_worker),
+                background_model=args.background_model,
+                background_model_home=Path(args.background_model_home),
+            )
+            prep_mode = "BACKGROUND_REMOVED" if prepared["background_removal_applied"] else "ALPHA_REUSED"
             print("  INPUT PREPARED    :", prepared["prepared_path"], flush=True)
+            print("  INPUT PREP MODE   :", prep_mode, flush=True)
             raw_generation = generate_raw_glb(
                 Path(prepared["prepared_path"]), prepared["prepared_sha256"], case_id, case_root,
                 Path(args.historical_root), Path(args.runtime_root), Path(args.models_root),
@@ -178,6 +200,14 @@ def main() -> int:
     summary["keep_repaired"] = sum(x.get("decision", {}).get("decision") == "KEEP_REPAIRED" for x in summary["cases"])
     summary["revert_raw"] = sum(x.get("decision", {}).get("decision") == "REVERT_RAW" for x in summary["cases"])
     summary["noop_raw"] = sum(x.get("decision", {}).get("decision") == "KEEP_RAW_NOOP" for x in summary["cases"])
+    summary["background_removed_cases"] = sum(
+        bool(x.get("source", {}).get("background_removal_applied")) for x in summary["cases"]
+    )
+    summary["alpha_reused_cases"] = sum(
+        x.get("status") == "SUCCESS"
+        and not bool(x.get("source", {}).get("background_removal_applied"))
+        for x in summary["cases"]
+    )
     write_json(summary_path, summary)
 
     print("\n" + "=" * 78)
@@ -190,6 +220,8 @@ def main() -> int:
     print("KEEP REPAIRED     :", summary["keep_repaired"])
     print("REVERT RAW        :", summary["revert_raw"])
     print("RAW NOOP          :", summary["noop_raw"])
+    print("BG REMOVED        :", summary["background_removed_cases"])
+    print("ALPHA REUSED      :", summary["alpha_reused_cases"])
     print("SHA256            :", sha256_file(summary_path))
     print("UPLOAD THIS FILE  :", summary_path)
     print("=" * 78)
