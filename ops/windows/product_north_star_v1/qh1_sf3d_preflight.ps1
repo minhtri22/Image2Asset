@@ -76,6 +76,7 @@ function Get-AuthenticatedWebText {
 
     Enable-Tls12
 
+    $powerShellError = $null
     try {
         $response = Invoke-WebRequest -Uri $Uri -Headers $Headers -UseBasicParsing
         return [string]$response.Content
@@ -83,22 +84,56 @@ function Get-AuthenticatedWebText {
         $powerShellError = $_.Exception.Message
     }
 
+    $curlError = $null
     $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
-    if ($null -eq $curl) {
-        throw "PowerShell HTTPS failed and curl.exe fallback is unavailable. PowerShell error: $powerShellError"
+    if ($null -ne $curl) {
+        $headerPayload = (($Headers.GetEnumerator() | ForEach-Object {
+            "$($_.Key): $($_.Value)"
+        }) -join "`n") + "`n"
+
+        $curlOutput = (($headerPayload | & $curl.Source --silent --show-error --fail --location --http1.1 --tlsv1.2 --ssl-no-revoke --retry 2 --retry-delay 1 --retry-all-errors --header "@-" $Uri 2>&1) | Out-String)
+        $curlExit = $LASTEXITCODE
+        if ($curlExit -eq 0) {
+            return $curlOutput
+        }
+        $curlError = "curl.exe exit=$curlExit detail=$($curlOutput.Trim())"
+    } else {
+        $curlError = "curl.exe unavailable"
     }
 
-    $headerPayload = (($Headers.GetEnumerator() | ForEach-Object {
-        "$($_.Key): $($_.Value)"
-    }) -join "`n") + "`n"
-
-    $curlOutput = (($headerPayload | & $curl.Source --silent --show-error --fail --location --header "@-" $Uri 2>&1) | Out-String)
-    $curlExit = $LASTEXITCODE
-    if ($curlExit -ne 0) {
-        throw "PowerShell HTTPS failed: $powerShellError ; curl.exe fallback failed exit=$curlExit detail=$($curlOutput.Trim())"
+    $pythonError = $null
+    if (-not [string]::IsNullOrWhiteSpace($pythonExe) -and (Test-Path -LiteralPath $pythonExe)) {
+        $pythonCode = @'
+import os, ssl, sys, urllib.request, urllib.error
+uri = sys.argv[1]
+token = os.environ.get("HF_TOKEN", "")
+req = urllib.request.Request(uri)
+if token:
+    req.add_header("Authorization", "Bearer " + token)
+req.add_header("User-Agent", "Image2Asset-QH1-SF3D-Preflight")
+ctx = ssl.create_default_context()
+ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+try:
+    with urllib.request.urlopen(req, context=ctx, timeout=30) as r:
+        sys.stdout.buffer.write(r.read())
+except urllib.error.HTTPError as e:
+    sys.stderr.write("HTTP %s %s" % (e.code, e.reason))
+    sys.exit(22)
+except Exception as e:
+    sys.stderr.write("%s: %s" % (type(e).__name__, e))
+    sys.exit(35)
+'@
+        $pythonOutput = ((& $pythonExe -c $pythonCode $Uri 2>&1) | Out-String)
+        $pythonExit = $LASTEXITCODE
+        if ($pythonExit -eq 0) {
+            return $pythonOutput
+        }
+        $pythonError = "python urllib exit=$pythonExit detail=$($pythonOutput.Trim())"
+    } else {
+        $pythonError = "python fallback unavailable"
     }
 
-    return $curlOutput
+    throw "Authenticated HTTPS exhausted local transports. PowerShell=$powerShellError ; curl=$curlError ; python=$pythonError"
 }
 
 Write-Host "=== Image2Asset QH1 SF3D ZERO-GENERATION PREFLIGHT ==="
@@ -318,6 +353,8 @@ if ($hasToken) {
         Authorization = "Bearer $hfToken"
         "User-Agent" = "Image2Asset-QH1-SF3D-Preflight"
     }
+
+    $metadataOk = $false
     try {
         $infoUri = "https://huggingface.co/api/models/$ModelRepo/revision/main"
         $infoText = Get-AuthenticatedWebText -Uri $infoUri -Headers $headers
@@ -329,32 +366,38 @@ if ($hasToken) {
 
         $hasConfig = ($modelFiles -contains "config.yaml")
         $hasWeights = ($modelFiles -contains "model.safetensors")
-        Add-Check "hf_checkpoint_listing" ($hasConfig -and $hasWeights) $true "config.yaml=$hasConfig model.safetensors=$hasWeights; public listing is ~4.02 GB"
+        $listingOk = ($hasConfig -and $hasWeights)
+        Add-Check "hf_checkpoint_listing" $listingOk $true "config.yaml=$hasConfig model.safetensors=$hasWeights; public listing is ~4.02 GB"
+        $metadataOk = $revisionOk -and $listingOk
+    } catch {
+        Add-Check "hf_immutable_revision" $false $true "Authenticated model metadata transport/access failed. HTTP 401/403 means auth/gating; connection/send errors mean transport. $($_.Exception.Message)"
+        Add-Check "hf_checkpoint_listing" $false $true "Could not inspect checkpoint listing because metadata retrieval failed."
+    }
 
-        if ($revisionOk) {
+    if ($metadataOk) {
+        try {
             $configUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/config.yaml"
             $configText = Get-AuthenticatedWebText -Uri $configUri -Headers $headers
             Add-Check "hf_gated_config_access" (-not [string]::IsNullOrWhiteSpace($configText)) $true "Authenticated read of config.yaml succeeded at immutable revision."
-
-            try {
-                $weightsUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/model.safetensors"
-                $headResp = Invoke-WebRequest -Uri $weightsUri -Headers $headers -Method Head -UseBasicParsing
-                $modelHeadEvidence = [pscustomobject]@{
-                    status_code = [int]$headResp.StatusCode
-                    content_length = [string]$headResp.Headers["Content-Length"]
-                    etag = [string]$headResp.Headers["ETag"]
-                }
-                Add-Check "hf_checkpoint_head_access" ($headResp.StatusCode -ge 200 -and $headResp.StatusCode -lt 400) $false "HEAD access to model.safetensors succeeded without downloading checkpoint." $modelHeadEvidence
-            } catch {
-                Add-Check "hf_checkpoint_head_access" $false $false "Advisory only: HEAD probe failed; gated config access + immutable listing remain the blocking accessibility checks. $($_.Exception.Message)"
-            }
-        } else {
-            Add-Check "hf_gated_config_access" $false $true "No immutable model revision resolved."
+        } catch {
+            Add-Check "hf_gated_config_access" $false $true "Gated access is authenticated and metadata is resolved, but local transport could not read config.yaml at the immutable revision. $($_.Exception.Message)"
         }
-    } catch {
-        Add-Check "hf_immutable_revision" $false $true "Authenticated model metadata transport/access failed. HTTP 401/403 means auth/gating; connection/send errors mean transport. $($_.Exception.Message)"
-        Add-Check "hf_checkpoint_listing" $false $true "Could not inspect checkpoint listing."
-        Add-Check "hf_gated_config_access" $false $true "Could not authenticate a small gated file read."
+
+        try {
+            Enable-Tls12
+            $weightsUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/model.safetensors"
+            $headResp = Invoke-WebRequest -Uri $weightsUri -Headers $headers -Method Head -UseBasicParsing
+            $modelHeadEvidence = [pscustomobject]@{
+                status_code = [int]$headResp.StatusCode
+                content_length = [string]$headResp.Headers["Content-Length"]
+                etag = [string]$headResp.Headers["ETag"]
+            }
+            Add-Check "hf_checkpoint_head_access" ($headResp.StatusCode -ge 200 -and $headResp.StatusCode -lt 400) $false "HEAD access to model.safetensors succeeded without downloading checkpoint." $modelHeadEvidence
+        } catch {
+            Add-Check "hf_checkpoint_head_access" $false $false "Advisory only: HEAD probe failed; no checkpoint was downloaded. $($_.Exception.Message)"
+        }
+    } else {
+        Add-Check "hf_gated_config_access" $false $true "Model metadata did not pass, so gated config read was not attempted."
     }
 } else {
     Add-Check "hf_immutable_revision" $false $true "No HF token/cache authentication available."
