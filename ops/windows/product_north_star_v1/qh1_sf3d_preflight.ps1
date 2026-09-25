@@ -174,7 +174,7 @@ except Exception as e:
         $tmpPy = Join-Path ([IO.Path]::GetTempPath()) ("i2a_qh1_hf_" + [Guid]::NewGuid().ToString("N") + ".py")
         $savedErrorActionPreference = $ErrorActionPreference
         try {
-            [IO.File]::WriteAllText($tmpPy, $pythonCode, (New-Object Text.UTF8Encoding($false)))
+            [IO.File]::WriteAllText($tmpPy, $pythonCode, [Text.UTF8Encoding]::new($false))
             $ErrorActionPreference = "Continue"
             $pythonOutput = ((& $pythonExe $tmpPy $Uri 2>&1) | Out-String)
             $pythonExit = $LASTEXITCODE
