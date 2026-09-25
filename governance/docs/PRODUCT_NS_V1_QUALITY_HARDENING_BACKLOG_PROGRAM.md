@@ -61,6 +61,12 @@ Optimize only endpoints that survive quality selection.
 - UI work is deferred unless a real defect appears;
 - backlog findings remain advisory and do not block MVP continuation.
 
+## Current QH1 transition
+
+The zero-generation SF3D feasibility/preflight formally passed on 2026-09-25 with 24/24 blocking checks passed and zero generation attempted.
+
+The exact-six SF3D CPU smoke package has passed static package review and is execution-authorized.
+
 ## Next single step
 
-Prepare a zero-generation SF3D feasibility/preflight package for the exact six-case QH1 cohort. Verify source/checkpoint accessibility, license/provenance, Windows/CPU feasibility, required resources, exact inputs, and GLB output contract. Do not run generation yet.
+Run the isolated SF3D CPU setup, then execute exactly E01/E03/E04/E07/E05/E02. Materialize matched neutral review views and adjudicate per-case visible improvement versus the reuse-only TripoSR incumbent. Do not open QH2/QH3/QH4 before this QH1 result is reviewed.

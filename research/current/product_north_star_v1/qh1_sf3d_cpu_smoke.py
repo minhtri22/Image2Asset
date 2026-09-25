@@ -1,0 +1,186 @@
+from __future__ import annotations
+import argparse,csv,hashlib,json,os,shutil,sys,time,traceback,zipfile
+from pathlib import Path
+
+VIEWS=["d+0+0+1","d+1+0+0","d+1-1+1"]
+
+def sha256_file(p:Path)->str:
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda:f.read(1024*1024),b""):
+            h.update(b)
+    return h.hexdigest()
+
+def read_json(p:Path)->dict:
+    return json.loads(p.read_text(encoding="utf-8-sig"))
+
+def require(cond:bool,msg:str):
+    if not cond: raise RuntimeError(msg)
+
+def load_lock(p:Path)->dict:
+    d=read_json(p)
+    require(d.get("status")=="STATIC_PACKAGE_REVIEW_PASS_EXECUTION_AUTHORIZED","smoke lock not execution-authorized")
+    a=d.get("authorization",{})
+    require(a.get("generation_authorized") is True,"generation not authorized")
+    require(d.get("boundaries",{}).get("exact_case_count")==6,"exact-six lock drift")
+    require(len(d.get("cases",[]))==6,"case list drift")
+    require(d.get("boundaries",{}).get("holdout100")=="SEALED","holdout state drift")
+    return d
+
+def validate_inputs(lock:dict):
+    seen=set()
+    for c in lock["cases"]:
+        sid=c["slot_id"]; require(sid not in seen,f"duplicate slot {sid}"); seen.add(sid)
+        p=Path(c["source_path"]); require(p.is_file(),f"missing input {sid}: {p}")
+        require(sha256_file(p)==c["source_sha256"],f"source SHA drift {sid}")
+        require(Path(c["incumbent_final_glb"]).is_file(),f"missing incumbent GLB {sid}")
+        for v in VIEWS:
+            require(Path(c["incumbent_previews"][v]).is_file(),f"missing incumbent preview {sid}/{v}")
+
+def generate(args)->int:
+    lock=load_lock(Path(args.lock).resolve())
+    validate_inputs(lock)
+    out=Path(args.output_root).resolve()
+    meta=out/"meta"; runs=out/"runs"; renders=out/"renders"; review=out/"review"
+    require(not (meta/"attempt_started.json").exists(),"smoke attempt marker already exists; no automatic retry")
+    require(not (meta/"generation_result.json").exists(),"generation result already exists")
+    for p in (meta,runs,renders,review): p.mkdir(parents=True,exist_ok=True)
+
+    repo=Path(args.sf3d_repo).resolve()
+    model_dir=Path(args.model_dir).resolve()
+    require((model_dir/"config.yaml").is_file(),"locked config.yaml missing")
+    weights=model_dir/"model.safetensors"
+    require(weights.is_file(),"locked model.safetensors missing")
+    require(weights.stat().st_size==int(lock["candidate"]["model_checkpoint_bytes"]),"checkpoint byte-size drift")
+
+    os.environ["SF3D_USE_CPU"]="1"
+    os.environ["CUDA_VISIBLE_DEVICES"]=""
+    sys.path.insert(0,str(repo))
+
+    import rembg,torch,trimesh
+    from PIL import Image
+    from sf3d.system import SF3D
+    from sf3d.utils import remove_background,resize_foreground
+
+    require(not torch.cuda.is_available(),"CPU smoke unexpectedly sees CUDA-capable torch")
+    marker={
+      "stage":"QH1_SF3D_CPU_SMOKE",
+      "started_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
+      "case_count":6,"device":"cpu","model_revision":lock["candidate"]["model_revision"],
+      "source_commit":lock["candidate"]["source_commit"],"automatic_retry":False,"holdout100":"SEALED"
+    }
+    (meta/"attempt_started.json").write_text(json.dumps(marker,indent=2)+"\n",encoding="utf-8")
+
+    load_t0=time.perf_counter()
+    model=SF3D.from_pretrained(str(model_dir),config_name="config.yaml",weight_name="model.safetensors")
+    model.to("cpu"); model.eval()
+    model_load_s=time.perf_counter()-load_t0
+    rembg_session=rembg.new_session()
+
+    rows=[]; render_manifest=[]
+    for idx,c in enumerate(lock["cases"]):
+        sid=c["slot_id"]; case_dir=runs/sid; case_dir.mkdir(parents=True,exist_ok=True)
+        row={"slot_id":sid,"role":c["role"],"source_path":c["source_path"],"source_sha256":c["source_sha256"],"success":False}
+        t0=time.perf_counter()
+        try:
+            p0=time.perf_counter()
+            image=remove_background(Image.open(c["source_path"]).convert("RGBA"),rembg_session)
+            image=resize_foreground(image,float(lock["candidate"]["foreground_ratio"]))
+            input_png=case_dir/"input.png"; image.save(input_png)
+            row["preprocess_seconds"]=time.perf_counter()-p0
+            row["prepared_input_sha256"]=sha256_file(input_png)
+
+            i0=time.perf_counter()
+            with torch.no_grad():
+                mesh,_=model.run_image(
+                    [image],
+                    bake_resolution=int(lock["candidate"]["texture_resolution"]),
+                    remesh=lock["candidate"]["remesh_option"],
+                    vertex_count=int(lock["candidate"]["target_vertex_count"]),
+                )
+            row["generation_seconds"]=time.perf_counter()-i0
+
+            e0=time.perf_counter()
+            glb=case_dir/"mesh.glb"
+            mesh.export(glb,include_normals=True)
+            row["export_seconds"]=time.perf_counter()-e0
+            row["glb_bytes"]=glb.stat().st_size
+            row["glb_sha256"]=sha256_file(glb)
+
+            scene=trimesh.load(str(glb),force="scene")
+            row["glb_load_success"]=bool(getattr(scene,"geometry",{}))
+            require(row["glb_load_success"],f"{sid}: GLB reload has no geometry")
+            row["success"]=True
+            render_manifest.append({"review_id":sid,"case_id":sid,"glb":str(glb),"artifact_sha256":row["glb_sha256"]})
+        except Exception as e:
+            row["error_type"]=type(e).__name__; row["error"]=str(e); row["traceback"]=traceback.format_exc()
+        row["case_wall_seconds"]=time.perf_counter()-t0
+        rows.append(row)
+        print(f"[{idx+1}/6] {sid} success={row['success']} wall={row['case_wall_seconds']:.1f}s",flush=True)
+
+    result={
+      "schema_version":1,"stage":"QH1_SF3D_CPU_SMOKE_GENERATION","status":"COMPLETE",
+      "device":"cpu","model_load_seconds":model_load_s,"model_revision":lock["candidate"]["model_revision"],
+      "source_commit":lock["candidate"]["source_commit"],"cases":rows,
+      "success_count":sum(1 for r in rows if r["success"]),"failed_count":sum(1 for r in rows if not r["success"]),
+      "all_cases_attempted":len(rows)==6,"automatic_retry":False,"holdout100":"SEALED"
+    }
+    (meta/"generation_result.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+    (meta/"render_manifest.json").write_text(json.dumps(render_manifest,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"generation_result":str(meta/"generation_result.json"),"success_count":result["success_count"],"failed_count":result["failed_count"],"render_manifest":str(meta/"render_manifest.json")},indent=2))
+    return 0
+
+def package(args)->int:
+    lock=load_lock(Path(args.lock).resolve())
+    out=Path(args.output_root).resolve(); meta=out/"meta"; renders=out/"renders"; review=out/"review"
+    gen=read_json(meta/"generation_result.json")
+    review.mkdir(parents=True,exist_ok=True)
+    csv_path=review/"QH1_SF3D_CPU_SMOKE_REVIEW.csv"
+    zip_path=review/"QH1_SF3D_CPU_SMOKE_REVIEW.zip"
+    fields=["slot_id","role","incumbent_uat_verdict","incumbent_dominant_defect","sf3d_generation_success","sf3d_glb_load_success","sf3d_generation_seconds","sf3d_uat_verdict","sf3d_dominant_defect","visual_improvement_vs_incumbent","review_notes"]
+    rows_by={r["slot_id"]:r for r in gen["cases"]}
+    with csv_path.open("w",newline="",encoding="utf-8-sig") as f:
+        w=csv.DictWriter(f,fieldnames=fields); w.writeheader()
+        for c in lock["cases"]:
+            r=rows_by[c["slot_id"]]
+            w.writerow({
+              "slot_id":c["slot_id"],"role":c["role"],"incumbent_uat_verdict":c["incumbent_uat_verdict"],
+              "incumbent_dominant_defect":c["dominant_defect"],"sf3d_generation_success":r["success"],
+              "sf3d_glb_load_success":r.get("glb_load_success",False),"sf3d_generation_seconds":r.get("generation_seconds",""),
+              "sf3d_uat_verdict":"","sf3d_dominant_defect":"","visual_improvement_vs_incumbent":"","review_notes":""
+            })
+    with zipfile.ZipFile(zip_path,"w",compression=zipfile.ZIP_DEFLATED) as z:
+        z.write(csv_path,"QH1_SF3D_CPU_SMOKE_REVIEW.csv")
+        for c in lock["cases"]:
+            sid=c["slot_id"]; base=f"{sid}/"
+            z.write(c["source_path"],base+"source"+Path(c["source_path"]).suffix.lower())
+            z.write(c["incumbent_final_glb"],base+"incumbent/asset.glb")
+            for v in VIEWS:
+                z.write(c["incumbent_previews"][v],base+f"incumbent/{v}.png")
+            r=rows_by[sid]
+            if r["success"]:
+                glb=out/"runs"/sid/"mesh.glb"; z.write(glb,base+"sf3d/mesh.glb")
+                inp=out/"runs"/sid/"input.png"; z.write(inp,base+"sf3d/input.png")
+                for v in VIEWS:
+                    p=renders/sid/f"{v}.png"
+                    require(p.is_file(),f"missing SF3D render {sid}/{v}")
+                    z.write(p,base+f"sf3d/{v}.png")
+            meta_obj={"slot_id":sid,"incumbent_uat_verdict":c["incumbent_uat_verdict"],"incumbent_dominant_defect":c["dominant_defect"],"sf3d_generation":r}
+            z.writestr(base+"metadata.json",json.dumps(meta_obj,indent=2)+"\n")
+    pkg={"schema_version":1,"stage":"QH1_SF3D_CPU_SMOKE_REVIEW_PACKAGE","review_csv":str(csv_path),"review_zip":str(zip_path),"review_zip_sha256":sha256_file(zip_path),"case_count":6,"holdout100":"SEALED"}
+    (meta/"review_package_result.json").write_text(json.dumps(pkg,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(pkg,indent=2))
+    return 0
+
+def main()->int:
+    ap=argparse.ArgumentParser(); sub=ap.add_subparsers(dest="cmd",required=True)
+    for name in ("generate","package"):
+        p=sub.add_parser(name)
+        p.add_argument("--lock",required=True); p.add_argument("--output-root",required=True)
+        if name=="generate":
+            p.add_argument("--sf3d-repo",required=True); p.add_argument("--model-dir",required=True)
+    a=ap.parse_args()
+    return generate(a) if a.cmd=="generate" else package(a)
+
+if __name__=="__main__":
+    raise SystemExit(main())

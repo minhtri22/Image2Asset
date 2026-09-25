@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_CORE_RECONSTRUCTION_UPLIFT",
+  "step": "SF3D_ZERO_GENERATION_PREFLIGHT",
+  "timestamp_utc": "2026-09-25T15:14:11.9521221Z",
+  "verdict": "QH1_SF3D_PREFLIGHT_PASS",
+  "candidate": "Stable Fast 3D",
+  "source_commit": "ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2",
+  "model_repository": "stabilityai/stable-fast-3d",
+  "model_revision": "f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778",
+  "model_checkpoint_head": {
+    "status_code": 200,
+    "content_length": "4024289892",
+    "etag": "\"3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c\"",
+    "authenticated": true
+  },
+  "checks": {
+    "total": 29,
+    "blocking": 24,
+    "blocking_passed": 24,
+    "blocking_failed": 0,
+    "advisory_passed": 4,
+    "advisory_failed": 1
+  },
+  "live_confirmation": {
+    "metadata_revision_matches_lock": true,
+    "config_head_status": 200,
+    "config_content_length": "2405",
+    "checkpoint_head_status": 200,
+    "config_transfer_succeeded": true,
+    "no_follow_curl_probe": "ADVISORY_TRANSPORT_FAILURE_EXIT_35"
+  },
+  "boundaries": {
+    "zero_generation": true,
+    "generation_attempted": false,
+    "model_loaded": false,
+    "full_checkpoint_downloaded_by_preflight": false,
+    "holdout100": "SEALED"
+  },
+  "consequence": "AUTHORIZE_PREPARATION_AND_STATIC_REVIEW_OF_EXACT_SIX_CASE_SF3D_CPU_QUALITY_SMOKE_ONLY"
+}

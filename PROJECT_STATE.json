@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_OPEN",
+  "status": "PRODUCT_NS_V1_UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_SF3D_CPU_SMOKE_AUTHORIZED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "prepare a zero-generation Stable Fast 3D local CPU feasibility/preflight for the exact QH1 six-case cohort E01/E03/E04/E07 plus E05/E02 controls. Reuse incumbent TripoSR artifacts; do not open holdout100 or start character hardening yet.",
+  "next_governance_action": "Run the isolated SF3D CPU smoke setup, then execute exactly E01/E03/E04/E07/E05/E02 and review matched neutral views against reuse-only TripoSR. Do not open QH2/QH3/QH4 before QH1 adjudication.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -1131,8 +1131,29 @@
         "incumbent": "TripoSR_REUSE_ONLY",
         "first_alternate": "Stable Fast 3D",
         "first_device": "CPU",
-        "generation_authorized": false,
-        "next": "ZERO_GENERATION_FEASIBILITY_PREFLIGHT"
+        "generation_authorized": true,
+        "next": "RUN_ISOLATED_SETUP_THEN_EXACT_SIX_CPU_QUALITY_SMOKE",
+        "preflight": {
+          "status": "FORMALLY_CLOSED_PASS",
+          "verdict": "QH1_SF3D_PREFLIGHT_PASS",
+          "result": "evidence/product_north_star_v1/qh1_sf3d_preflight_result.json",
+          "model_revision": "f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778",
+          "blocking_checks_passed": 24,
+          "blocking_checks_failed": 0,
+          "generation_attempted": false
+        },
+        "smoke": {
+          "status": "STATIC_PACKAGE_REVIEW_PASS_EXECUTION_AUTHORIZED",
+          "lock": "research/current/product_north_star_v1/QH1_SF3D_CPU_SMOKE_LOCK.json",
+          "design": "governance/docs/PRODUCT_NS_V1_QH1_SF3D_CPU_SMOKE.md",
+          "setup_launcher": "ops/windows/product_north_star_v1/qh1_sf3d_cpu_smoke_setup.ps1",
+          "run_launcher": "ops/windows/product_north_star_v1/qh1_sf3d_cpu_smoke_run.ps1",
+          "exact_case_count": 6,
+          "device": "CPU",
+          "setup_authorized": true,
+          "generation_authorized": true,
+          "holdout100": "SEALED"
+        }
       },
       "qh2": "CHARACTER_CAPABILITY_DEFERRED_UNTIL_QH1",
       "qh3": "ROUTING_AFTER_MULTIPLE_VIABLE_ENDPOINTS",

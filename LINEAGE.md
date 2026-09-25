@@ -880,3 +880,33 @@ Product consequence:
 - active work returns to reconstruction-quality backlog B2-B5.
 
 MVP progression: CONTINUE.
+
+---
+
+## 2026-09-25 — QH1 Stable Fast 3D zero-generation feasibility preflight
+
+Question / stage:
+
+Can Stable Fast 3D proceed as the first free/local alternate generator into a bounded exact-six CPU quality smoke without touching holdout100 or regenerating the TripoSR incumbent?
+
+Observed result:
+
+- zero-generation preflight verdict: QH1_SF3D_PREFLIGHT_PASS;
+- 24/24 blocking checks passed; 0 blocking failures;
+- exact six source inputs were present and SHA256-locked;
+- official SF3D source was pinned at ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2;
+- model provenance was locked at f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778;
+- authenticated checkpoint HEAD access was established without downloading the checkpoint during preflight;
+- CPU/Windows, GLB export, license, RAM/disk and runtime-isolation prerequisites passed;
+- no model inference or mesh generation occurred;
+- holdout100 remained SEALED.
+
+Result: PASS
+
+Product consequence:
+
+- SF3D is authorized to enter the exact-six local CPU product-quality smoke;
+- TripoSR remains reuse-only incumbent;
+- no XPU adaptation is justified before visible CPU quality uplift;
+- QH2 character capability, QH3 routing and QH4 runtime optimization remain closed until QH1 is adjudicated.
+

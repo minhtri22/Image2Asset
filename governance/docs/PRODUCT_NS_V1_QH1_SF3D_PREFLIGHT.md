@@ -1,7 +1,7 @@
 # Product NS v1 — QH1 Stable Fast 3D Zero-Generation Preflight
 
 Date: 2026-09-25  
-Status: PREPARED / EXECUTION PENDING  
+Status: FORMALLY CLOSED / PASS  
 Scope: QH1 only
 
 ## Purpose
@@ -170,28 +170,28 @@ Preserve and do not modify:
 
 The preflight checks path separation only. It does not create or install a venv.
 
-## PASS rule
+## Final result
 
-QH1_SF3D_PREFLIGHT_PASS requires all blocking checks to pass:
+Local execution on 2026-09-25 produced:
 
-1. current Image2Asset branch is research/product-north-star-v1;
-2. Windows host detected;
-3. Git available;
-4. pinned official source files reachable at the exact commit;
-5. pinned source statically exposes CPU and GLB contracts;
-6. Visual Studio 2022 C++ build tools detected;
-7. a Python >= 3.8 interpreter is discoverable;
-8. target runtime path is isolated from preserved environments;
-9. target drive has >= 12 GB free;
-10. machine has >= 16 GB physical RAM;
-11. all six exact inputs exist and SHA256 successfully;
-12. Hugging Face token/cache authentication exists;
-13. authenticated model metadata resolves an immutable revision;
-14. config.yaml is readable at that revision;
-15. model.safetensors is listed at that revision;
-16. no generation command is executed.
+    QH1_SF3D_PREFLIGHT_PASS
+    blocking checks: 24/24 PASS
+    blockers: 0
+    generation_attempted: false
+    model_loaded: false
+    full_checkpoint_downloaded_by_preflight: false
 
-Any failed blocking check yields QH1_SF3D_PREFLIGHT_BLOCKED with exact blockers.
+Canonical result:
+
+    evidence/product_north_star_v1/qh1_sf3d_preflight_result.json
+
+Canonical model provenance lock:
+
+    research/current/product_north_star_v1/QH1_SF3D_MODEL_LOCK.json
+
+The final preflight contract uses the frozen provenance lock plus prior authenticated checkpoint HEAD=200 as blocking model-access evidence. Live Hugging Face refresh probes remain advisory because transient TLS/CDN resets were observed and must not erase already-established provenance/access evidence.
+
+A PASS authorizes the bounded exact-six CPU quality smoke only.
 
 ## Execution
 

@@ -1,0 +1,168 @@
+# Product NS v1 — QH1 Stable Fast 3D CPU Quality Smoke
+
+Date: 2026-09-25  
+Status: STATIC PACKAGE REVIEW PASS / EXECUTION AUTHORIZED  
+Scope: QH1 exact-six only
+
+## Question
+
+Does Stable Fast 3D (SF3D) on local CPU visibly improve the exact QH1 failing core cases versus the reuse-only TripoSR incumbent while preserving the two controls?
+
+This is a product-quality endpoint comparison, not a new training program and not a reopening of the closed TripoSR research plane.
+
+## Preflight basis
+
+Canonical preflight result:
+
+    evidence/product_north_star_v1/qh1_sf3d_preflight_result.json
+
+Result:
+
+    QH1_SF3D_PREFLIGHT_PASS
+    24/24 blocking checks passed
+    0 blockers
+    zero_generation = true
+
+Locked source:
+
+    Stability-AI/stable-fast-3d
+    ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2
+
+Locked model:
+
+    stabilityai/stable-fast-3d
+    f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778
+
+## Exact cohort
+
+Only these six cases may run:
+
+1. E01 Windex bottle — failing core / GLOBAL_SHAPE
+2. E03 Fork — failing core / THIN_STRUCTURE
+3. E04 Padlock — failing core / HOLE_CAVITY
+4. E07 Chain — failing core / LINKED_THIN_STRUCTURE
+5. E05 Adjustable Wrench — control / USABLE_WITH_MINOR_DEFECTS
+6. E02 Foam Brick — control / USABLE
+
+Incumbent final GLBs and previews are reuse-only. TripoSR must not be regenerated.
+
+## Comparison plane
+
+The comparison is endpoint-level product quality.
+
+SF3D receives each exact source file and uses the preprocessing frozen in the pinned upstream implementation:
+
+    remove_background(...)
+    resize_foreground(..., foreground_ratio=0.85)
+
+The resulting prepared input.png is retained as evidence.
+
+This deliberately evaluates "would switching the generator endpoint improve the product?" rather than trying to isolate one internal neural component.
+
+The candidate arm does NOT run:
+
+- A-lite external preprocessing before SF3D;
+- Smart Mesh;
+- E-lite selection;
+- XPU adaptation;
+- any learned routing.
+
+The incumbent arm is the already-reviewed Product Usability Envelope output.
+
+## Runtime lock
+
+CPU only:
+
+    SF3D_USE_CPU=1
+    device=cpu
+
+Target isolated runtime:
+
+    D:\I2A\product_ns_v1\sf3d\
+
+Target smoke output:
+
+    D:\I2A\product_ns_v1\qh1_sf3d_cpu_smoke\
+
+Python target: 3.12.
+
+PyTorch target: 2.4.0 CPU wheel, selected because it is contemporaneous with the pinned upstream README and supports the Windows CPU path.
+
+The setup script adapts only the rembg dependency from the upstream non-Darwin GPU extra to the same rembg 2.0.57 CPU package. This avoids introducing an NVIDIA-only ONNX runtime into a CPU smoke while preserving the same rembg version and preprocessing code.
+
+## Execution shape
+
+The runner loads the locked SF3D model once on CPU, then processes the six cases sequentially with batch_size=1.
+
+Per case it records:
+
+- exact source SHA256;
+- preprocessing time;
+- inference time;
+- GLB export time;
+- total case wall time;
+- GLB byte size;
+- GLB load validation;
+- failure text if the case does not complete.
+
+No automatic retry is performed.
+
+## Neutral review materialization
+
+Successful candidate GLBs are rendered through the already-established neutral Blender renderer:
+
+    research/archive/r2_4_b/blender/render_neutral_multiview.py
+
+It produces 26 neutral RGBA views per successful case.
+
+The review ZIP contains the source plus three matched views for each endpoint:
+
+    d+0+0+1
+    d+1+0+0
+    d+1-1+1
+
+The TripoSR images come from the existing UAT artifacts; the SF3D images come from the new neutral render set.
+
+## Review fields
+
+For each case:
+
+- generation success;
+- GLB load/export success;
+- SF3D verdict: USABLE / USABLE_WITH_MINOR_DEFECTS / NOT_USABLE;
+- dominant defect;
+- generation time;
+- visual improvement versus incumbent: IMPROVED / NEUTRAL / REGRESSED;
+- short notes.
+
+No statistical gate is required.
+
+## Decision rule
+
+Promote SF3D as an alternate endpoint only if there is visible product-quality uplift on the failing core cases without unacceptable regression of the controls.
+
+Otherwise keep TripoSR as incumbent and move to the next justified free/local candidate.
+
+## Hard boundaries
+
+- exact six cases only;
+- holdout100 remains SEALED;
+- no retraining;
+- no QH2 character cases;
+- no QH3 routing;
+- no QH4 runtime optimization;
+- no XPU adaptation before visible CPU quality uplift;
+- no paid-cloud dependency;
+- no automatic generation retry.
+
+## Authorized commands
+
+Setup is separate from generation:
+
+    & .\ops\windows\product_north_star_v1\qh1_sf3d_cpu_smoke_setup.ps1
+
+After setup PASS:
+
+    & .\ops\windows\product_north_star_v1\qh1_sf3d_cpu_smoke_run.ps1
+
+The second command is the only command authorized to generate SF3D meshes in QH1.
