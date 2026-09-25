@@ -74,7 +74,7 @@ $pip = @($python, "-m", "pip")
 & $python -m pip install "setuptools==69.5.1" wheel
 & $python -m pip install "torch==2.4.0" "torchvision==0.19.0" --index-url "https://download.pytorch.org/whl/cpu"
 
-$cpuReq = Join-Path $metaDir "requirements.cpu.txt"
+$cpuReq = Join-Path $sfRepo ".qh1_requirements_cpu.txt"
 $req = Get-Content -LiteralPath (Join-Path $sfRepo "requirements.txt")
 $req = $req | ForEach-Object {
     if ($_ -match '^rembg\[gpu\]==2\.0\.57;') { 'rembg==2.0.57' } else { $_ }
@@ -82,10 +82,14 @@ $req = $req | ForEach-Object {
 $req | Set-Content -LiteralPath $cpuReq -Encoding UTF8
 Push-Location $sfRepo
 try {
+    # Keep the adapted requirements file inside the pinned source root so the
+    # upstream relative entries ./texture_baker/ and ./uv_unwrapper/ resolve
+    # against the exact checked-out source tree.
     & $python -m pip install -r $cpuReq
     if ($LASTEXITCODE -ne 0) { throw "SF3D requirements install failed" }
 } finally {
     Pop-Location
+    Remove-Item -LiteralPath $cpuReq -Force -ErrorAction SilentlyContinue
 }
 
 $tokenPresent = -not [string]::IsNullOrWhiteSpace($env:HF_TOKEN)
