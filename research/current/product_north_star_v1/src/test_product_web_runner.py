@@ -24,6 +24,9 @@ def test_progress_mapping():
     assert progress_from_line("  RAW GLB           : x")[0] == "SMART_MESH"
     assert progress_from_line("  DECISION          : KEEP_REPAIRED")[0] == "FINALIZING"
     assert progress_from_line("  FINAL GLB         : x")[0] == "FINALIZING"
+    assert progress_from_line(
+        "ARCH        : A-LITE INPUT PREP -> LOCAL TRIPOSR -> SMART MESH V0.1 -> E-LITE -> FINAL GLB"
+    ) == (None, None)
 
 
 def test_is_under():

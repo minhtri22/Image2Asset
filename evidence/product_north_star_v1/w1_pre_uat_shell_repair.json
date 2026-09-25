@@ -1,0 +1,25 @@
+{
+  "stage": "PRODUCT_NS_V1_W1_PRE_UAT_SHELL_REPAIR",
+  "date": "2026-09-25",
+  "classification": "PRODUCT_SHELL_PROGRESS_FALSE_POSITIVE_AND_PER_JOB_SELF_TEST_OVERHEAD",
+  "observed_job_id": "e1fe1d0a77a346ae",
+  "observed_head": "0e1139a74797200586098d36a5d7b27bfe25dd17",
+  "observed": {
+    "ui_stage": "FINALIZING",
+    "actual_log_boundary": "developer self-test before product entrypoint",
+    "summary_exists": false,
+    "generation_started": false,
+    "false_positive_source": "startup architecture banner contains literal FINAL GLB"
+  },
+  "correction": {
+    "progress_parser": "prefix-anchored progress lines only",
+    "web_job_self_test": "skip per-job self-test after package static qualification",
+    "direct_launcher_default": "self-test remains enabled",
+    "pipeline_semantics_changed": false,
+    "generator_changed": false,
+    "smart_mesh_changed": false,
+    "e_lite_changed": false
+  },
+  "scientific_claim": false,
+  "holdout100": "SEALED"
+}

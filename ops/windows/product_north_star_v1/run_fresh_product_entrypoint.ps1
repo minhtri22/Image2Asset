@@ -1,6 +1,7 @@
 param(
     [string]$InputDir = "D:\I2A\product_ns_v1\fresh_inputs",
-    [string]$OutputRoot = "D:\I2A\product_ns_v1\fresh_runs"
+    [string]$OutputRoot = "D:\I2A\product_ns_v1\fresh_runs",
+    [switch]$SkipSelfTest
 )
 
 $ErrorActionPreference = "Stop"
@@ -37,11 +38,15 @@ Write-Host "BG MODEL    : birefnet-general-lite"
 foreach ($Input in $Inputs) { Write-Host "INPUT       : $($Input.FullName)" }
 Write-Host ""
 
-& $Python -m py_compile "research/current/product_north_star_v1/src/product_entrypoint_lib.py" "research/current/product_north_star_v1/src/run_product_entrypoint.py" "research/current/product_north_star_v1/src/background_remove_worker.py" "research/current/product_north_star_v1/src/mvp_m2_lib.py"
-if ($LASTEXITCODE -ne 0) { throw "Fresh product entrypoint syntax check failed." }
+if (-not $SkipSelfTest) {
+    & $Python -m py_compile "research/current/product_north_star_v1/src/product_entrypoint_lib.py" "research/current/product_north_star_v1/src/run_product_entrypoint.py" "research/current/product_north_star_v1/src/background_remove_worker.py" "research/current/product_north_star_v1/src/mvp_m2_lib.py"
+    if ($LASTEXITCODE -ne 0) { throw "Fresh product entrypoint syntax check failed." }
 
-& $Python "research/current/product_north_star_v1/src/test_product_entrypoint.py"
-if ($LASTEXITCODE -ne 0) { throw "Fresh product entrypoint local tests failed." }
+    & $Python "research/current/product_north_star_v1/src/test_product_entrypoint.py"
+    if ($LASTEXITCODE -ne 0) { throw "Fresh product entrypoint local tests failed." }
+} else {
+    Write-Host "SELF TEST   : SKIPPED (web shell pre-qualified package)"
+}
 
 & $Python "research/current/product_north_star_v1/src/run_product_entrypoint.py" "--input-dir" $InputDir "--output-root" $OutputRoot "--blender" $Blender "--background-python" $BgPython "--background-worker" $BgWorker "--background-model-home" $BgModelHome "--background-model" "birefnet-general-lite"
 if ($LASTEXITCODE -ne 0) {

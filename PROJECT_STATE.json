@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_W1_INTERACTIVE_VIEWER_STATIC_QA_PASS_UAT_PENDING",
+  "status": "PRODUCT_NS_V1_W1_SHELL_REPAIRED_RESTART_UAT",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "run setup_product_web_ui.ps1 once, then run_product_web_ui.ps1 and perform one real browser UAT: upload an image, wait for SUCCESS, rotate/zoom the final GLB, inspect prepared foreground/previews, and download the GLB. This is product hardening only; do not reopen generator research.",
+  "next_governance_action": "pull the W1 shell repair, stop/restart the local web server, and submit one fresh browser job. The prior e1fe1d0a77a346ae job never reached product generation and is not a UAT result. Verify real stage progression and complete viewer/download UAT.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "W1_INTERACTIVE_VIEWER_STATIC_QA_PASS_UAT_PENDING",
+    "status": "W1_SHELL_REPAIRED_RESTART_UAT",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -1075,7 +1075,7 @@
       "source_summary_sha256": "357527396f310ce699881b244c8c46a8c3e750f1546a475c86c4bbb712fe5052"
     },
     "w1_interactive_viewer": {
-      "status": "STATIC_QA_PASS_UAT_PENDING",
+      "status": "SHELL_REPAIRED_RESTART_UAT",
       "level": "L0_L1_PRODUCT_HARDENING",
       "backend": "FastAPI 0.141.1",
       "server": "Uvicorn 0.54.0",
@@ -1093,7 +1093,16 @@
       "static_qa_verdict": "STATIC_QA_PASS",
       "a_lite_bootstrap_if_missing": true,
       "runtime_execution_performed": false,
-      "browser_uat_performed": false
+      "browser_uat_performed": false,
+      "pre_uat_repair": {
+        "classification": "PROGRESS_FALSE_POSITIVE_PLUS_PER_JOB_SELF_TEST_OVERHEAD",
+        "affected_job": "e1fe1d0a77a346ae",
+        "generation_started": false,
+        "summary_created": false,
+        "progress_parser": "PREFIX_ANCHORED",
+        "web_job_self_test": "SKIP_PREQUALIFIED_PACKAGE",
+        "direct_launcher_self_test_default": "ENABLED"
+      }
     }
   }
 }

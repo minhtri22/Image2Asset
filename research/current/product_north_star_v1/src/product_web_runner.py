@@ -27,17 +27,17 @@ def progress_from_line(line: str) -> tuple[str | None, str | None]:
     text = line.strip()
     if not text:
         return None, None
-    if "INPUT PREPARED" in text:
+    if text.startswith("INPUT PREPARED"):
         return "GENERATING_3D", "Input prepared; generating 3D asset."
-    if "INPUT PREP MODE" in text:
+    if text.startswith("INPUT PREP MODE"):
         mode = text.split(":", 1)[-1].strip()
         return "GENERATING_3D", f"Input preparation: {mode}."
-    if "RAW GLB" in text:
+    if text.startswith("RAW GLB"):
         return "SMART_MESH", "Raw GLB ready; validating and applying Smart Mesh."
-    if "DECISION" in text:
+    if text.startswith("DECISION"):
         decision = text.split(":", 1)[-1].strip()
         return "FINALIZING", f"Selection complete: {decision}."
-    if "FINAL GLB" in text:
+    if text.startswith("FINAL GLB"):
         return "FINALIZING", "Final GLB ready; packaging result."
     return None, None
 
@@ -170,6 +170,7 @@ class JobManager:
             str(input_dir),
             "-OutputRoot",
             str(output_dir),
+            "-SkipSelfTest",
         ]
         try:
             with log_path.open("w", encoding="utf-8", newline="\n") as log:
