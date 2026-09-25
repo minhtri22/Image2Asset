@@ -125,5 +125,10 @@
   "output_root": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1",
   "run_root": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\runs",
   "aggregate_summary": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\PRODUCT_USABILITY_ENVELOPE_V0_1_SUMMARY.json",
-  "uat_csv": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\PRODUCT_USABILITY_ENVELOPE_V0_1_UAT.csv"
+  "uat_csv": "D:\\I2A\\product_ns_v1\\usability_envelope_v0_1\\PRODUCT_USABILITY_ENVELOPE_V0_1_UAT.csv",
+  "uat_gate_policy": "ADVISORY_NON_BLOCKING",
+  "mvp_progression_requires_complete_uat": false,
+  "not_usable_is_automatic_mvp_blocker": false,
+  "true_blocker_definition": "systemic integrity failure that makes the product path unsafe or nonfunctional",
+  "uat_completion_mode": "incremental_parallel_with_product_hardening"
 }

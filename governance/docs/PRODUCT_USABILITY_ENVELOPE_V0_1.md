@@ -75,3 +75,20 @@ Primary outputs:
 - D:\I2A\product_ns_v1\usability_envelope_v0_1\PRODUCT_USABILITY_ENVELOPE_V0_1_UAT.csv
 
 After visual UAT is filled, run summarize_usability_envelope_v0_1.py to create the final UAT summary.
+
+## UAT progression policy
+
+Visual UAT is **ADVISORY / NON-BLOCKING** for continued MVP productization.
+
+The 10-case envelope exists to map the practical usability boundary and prioritize defects. It is not a hard release gate and does not freeze product iteration.
+
+Rules:
+
+- incomplete UAT rows do not block continued MVP work;
+- a `NOT_USABLE` result records a boundary/defect and does not by itself stop MVP progression;
+- the three character challenge cases remain explicitly non-blocking;
+- core-case visual failures should influence prioritization and may trigger targeted repair/generator work, but do not automatically invalidate the already-proven end-to-end MVP path;
+- only a newly observed systemic integrity failure that makes the product path unsafe or nonfunctional should be treated as a true blocker;
+- UAT may be completed incrementally in parallel with product hardening.
+
+Therefore the next MVP phase may proceed while manual visual review continues.
