@@ -91,8 +91,16 @@ function Get-AuthenticatedWebText {
             "$($_.Key): $($_.Value)"
         }) -join "`n") + "`n"
 
-        $curlOutput = (($headerPayload | & $curl.Source --silent --show-error --fail --location --http1.1 --tlsv1.2 --ssl-no-revoke --retry 2 --retry-delay 1 --retry-all-errors --header "@-" $Uri 2>&1) | Out-String)
-        $curlExit = $LASTEXITCODE
+        $savedErrorActionPreference = $ErrorActionPreference
+        try {
+            # Native stderr must be captured as evidence, not promoted to a terminating
+            # PowerShell error before the Python fallback gets a chance to run.
+            $ErrorActionPreference = "Continue"
+            $curlOutput = (($headerPayload | & $curl.Source --silent --show-error --fail --location --http1.1 --tlsv1.2 --ssl-no-revoke --retry 2 --retry-delay 1 --retry-all-errors --header "@-" $Uri 2>&1) | Out-String)
+            $curlExit = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $savedErrorActionPreference
+        }
         if ($curlExit -eq 0) {
             return $curlOutput
         }
@@ -123,8 +131,14 @@ except Exception as e:
     sys.stderr.write("%s: %s" % (type(e).__name__, e))
     sys.exit(35)
 '@
-        $pythonOutput = ((& $pythonExe -c $pythonCode $Uri 2>&1) | Out-String)
-        $pythonExit = $LASTEXITCODE
+        $savedErrorActionPreference = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = "Continue"
+            $pythonOutput = ((& $pythonExe -c $pythonCode $Uri 2>&1) | Out-String)
+            $pythonExit = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $savedErrorActionPreference
+        }
         if ($pythonExit -eq 0) {
             return $pythonOutput
         }
