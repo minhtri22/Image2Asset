@@ -305,46 +305,152 @@ if (-not $tokenPresent) {
 if (-not $tokenPresent) { throw "HF authentication missing. Use HF_TOKEN or the Hugging Face cache login; never commit the token." }
 
 $downloadCode = @'
-import os, sys
-from huggingface_hub import snapshot_download
-repo_id=sys.argv[1]
-revision=sys.argv[2]
-local_dir=sys.argv[3]
-snapshot_download(
-    repo_id=repo_id,
-    revision=revision,
-    allow_patterns=["config.yaml","model.safetensors"],
-    local_dir=local_dir,
-    local_dir_use_symlinks=False,
-    token=os.environ.get("HF_TOKEN") or True,
-)
-print(local_dir)
+import hashlib, json, os, sys, time
+from pathlib import Path
+from urllib.parse import quote
+
+import requests
+
+repo_id = sys.argv[1]
+revision = sys.argv[2]
+local_dir = Path(sys.argv[3])
+expected_bytes = int(sys.argv[4])
+expected_sha256 = sys.argv[5].lower()
+local_dir.mkdir(parents=True, exist_ok=True)
+
+token = os.environ.get("HF_TOKEN")
+if not token:
+    token_path = Path.home() / ".cache" / "huggingface" / "token"
+    if token_path.is_file():
+        token = token_path.read_text(encoding="utf-8").strip()
+if not token:
+    raise RuntimeError("Hugging Face token unavailable")
+
+session = requests.Session()
+session.headers.update({"User-Agent": "Image2Asset-QH1-SF3D-Setup"})
+
+def file_url(filename: str) -> str:
+    return f"https://huggingface.co/{repo_id}/resolve/{revision}/{quote(filename)}"
+
+def download_file(filename: str, expected_size: int | None, max_attempts: int = 12) -> dict:
+    final = local_dir / filename
+    part = Path(str(final) + ".part")
+
+    if final.is_file():
+        size = final.stat().st_size
+        if expected_size is None:
+            if size > 0:
+                return {"filename": filename, "status": "reuse_final", "bytes": size, "attempts": 0}
+        elif size == expected_size:
+            return {"filename": filename, "status": "reuse_final", "bytes": size, "attempts": 0}
+        else:
+            if part.exists():
+                part.unlink()
+            if size < expected_size:
+                final.replace(part)
+            else:
+                final.unlink()
+
+    if part.exists() and expected_size is not None and part.stat().st_size > expected_size:
+        part.unlink()
+
+    last_error = None
+    for attempt in range(1, max_attempts + 1):
+        offset = part.stat().st_size if part.exists() else 0
+        headers = {"Authorization": f"Bearer {token}"}
+        if offset:
+            headers["Range"] = f"bytes={offset}-"
+        try:
+            with session.get(
+                file_url(filename),
+                headers=headers,
+                stream=True,
+                allow_redirects=True,
+                timeout=(30, 120),
+            ) as resp:
+                if resp.status_code in (401, 403):
+                    raise RuntimeError(f"gated access denied for {filename}: HTTP {resp.status_code}")
+                if offset and resp.status_code == 416 and expected_size is not None and offset == expected_size:
+                    part.replace(final)
+                    return {"filename": filename, "status": "resume_complete_416", "bytes": expected_size, "attempts": attempt}
+                if resp.status_code not in (200, 206):
+                    raise RuntimeError(f"unexpected HTTP {resp.status_code} for {filename}")
+
+                if offset and resp.status_code == 206:
+                    mode = "ab"
+                else:
+                    mode = "wb"
+                    offset = 0
+
+                with part.open(mode) as fh:
+                    for chunk in resp.iter_content(chunk_size=8 * 1024 * 1024):
+                        if chunk:
+                            fh.write(chunk)
+
+            size = part.stat().st_size
+            if expected_size is not None and size != expected_size:
+                raise IOError(f"incomplete {filename}: {size}/{expected_size} bytes")
+            if expected_size is None and size <= 0:
+                raise IOError(f"empty download: {filename}")
+            part.replace(final)
+            return {"filename": filename, "status": "downloaded", "bytes": size, "attempts": attempt}
+        except RuntimeError:
+            raise
+        except (requests.RequestException, OSError) as exc:
+            last_error = repr(exc)
+            current = part.stat().st_size if part.exists() else 0
+            print(f"{filename}: attempt {attempt}/{max_attempts} interrupted at {current} bytes: {exc}", file=sys.stderr, flush=True)
+            if attempt < max_attempts:
+                time.sleep(min(30, 2 ** min(attempt, 5)))
+
+    raise RuntimeError(f"download exhausted retries for {filename}: {last_error}")
+
+config_result = download_file("config.yaml", None)
+weights_result = download_file("model.safetensors", expected_bytes)
+
+weights = local_dir / "model.safetensors"
+h = hashlib.sha256()
+with weights.open("rb") as fh:
+    for chunk in iter(lambda: fh.read(16 * 1024 * 1024), b""):
+        h.update(chunk)
+actual_sha256 = h.hexdigest()
+if actual_sha256 != expected_sha256:
+    weights.unlink(missing_ok=True)
+    raise RuntimeError(f"checkpoint SHA256 mismatch: {actual_sha256} != {expected_sha256}")
+
+print(json.dumps({
+    "strategy": "DIRECT_IMMUTABLE_RESOLVE_RANGE_RESUME",
+    "repo_id": repo_id,
+    "revision": revision,
+    "config": config_result,
+    "weights": weights_result,
+    "checkpoint_sha256": actual_sha256,
+}, sort_keys=True))
 '@
 $tmpPy = Join-Path $env:TEMP ("i2a_sf3d_download_" + [Guid]::NewGuid().ToString("N") + ".py")
 try {
     [IO.File]::WriteAllText($tmpPy,$downloadCode,[Text.UTF8Encoding]::new($false))
     $savedErrorActionPreference = $ErrorActionPreference
     try {
-        # huggingface_hub/tqdm can also write normal progress to stderr.
-        # Preserve stderr for diagnostics without promoting it to a PowerShell failure.
         $ErrorActionPreference = "Continue"
-        $hfDownloadOutput = ((& $python $tmpPy $lock.candidate.model_repository $lock.candidate.model_revision $modelDir 2>&1) | Out-String).Trim()
+        $hfDownloadOutput = ((& $python $tmpPy $lock.candidate.model_repository $lock.candidate.model_revision $modelDir $lock.candidate.model_checkpoint_bytes $lock.candidate.model_checkpoint_sha256 2>&1) | Out-String).Trim()
         $hfDownloadExit = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $savedErrorActionPreference
     }
-    if ($hfDownloadExit -ne 0) { throw "locked model download failed (exit=$hfDownloadExit): $hfDownloadOutput" }
+    if ($hfDownloadExit -ne 0) { throw "locked model exact-file download failed (exit=$hfDownloadExit): $hfDownloadOutput" }
 } finally {
     Remove-Item -LiteralPath $tmpPy -Force -ErrorAction SilentlyContinue
 }
 
 $config = Join-Path $modelDir "config.yaml"
 $weights = Join-Path $modelDir "model.safetensors"
-if (-not (Test-Path -LiteralPath $config -PathType Leaf)) { throw "config.yaml missing after snapshot download" }
-if (-not (Test-Path -LiteralPath $weights -PathType Leaf)) { throw "model.safetensors missing after snapshot download" }
+if (-not (Test-Path -LiteralPath $config -PathType Leaf)) { throw "config.yaml missing after exact-file download" }
+if (-not (Test-Path -LiteralPath $weights -PathType Leaf)) { throw "model.safetensors missing after exact-file download" }
 $weightsBytes = (Get-Item -LiteralPath $weights).Length
 if ([string]$weightsBytes -ne [string]$lock.candidate.model_checkpoint_bytes) { throw "checkpoint byte-size mismatch: $weightsBytes" }
-
+$weightsSha256 = (Get-FileHash -LiteralPath $weights -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($weightsSha256 -ne [string]$lock.candidate.model_checkpoint_sha256) { throw "checkpoint SHA256 mismatch after download: $weightsSha256" }
 $qualCode = @'
 import sys
 from pathlib import Path
@@ -393,6 +499,9 @@ $result = [ordered]@{
     model_revision = [string]$lock.candidate.model_revision
     model_dir = $modelDir
     checkpoint_bytes = $weightsBytes
+    checkpoint_sha256 = $weightsSha256
+    model_download_strategy = [string]$lock.candidate.model_download_strategy
+    model_download_output = $hfDownloadOutput
     python = $python
     torch_install_source = $torchInstallSource
     torch_primary_cpu_index_succeeded = $torchInstallPrimary
