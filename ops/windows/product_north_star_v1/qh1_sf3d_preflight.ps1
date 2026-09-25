@@ -59,6 +59,48 @@ function Get-WebText {
     return [string]$response.Content
 }
 
+function Enable-Tls12 {
+    try {
+        [Net.ServicePointManager]::SecurityProtocol =
+            [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    } catch {
+        # Best-effort only. A curl fallback below is used for authenticated HF GETs.
+    }
+}
+
+function Get-AuthenticatedWebText {
+    param(
+        [string]$Uri,
+        [hashtable]$Headers
+    )
+
+    Enable-Tls12
+
+    try {
+        $response = Invoke-WebRequest -Uri $Uri -Headers $Headers -UseBasicParsing
+        return [string]$response.Content
+    } catch {
+        $powerShellError = $_.Exception.Message
+    }
+
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    if ($null -eq $curl) {
+        throw "PowerShell HTTPS failed and curl.exe fallback is unavailable. PowerShell error: $powerShellError"
+    }
+
+    $headerPayload = (($Headers.GetEnumerator() | ForEach-Object {
+        "$($_.Key): $($_.Value)"
+    }) -join "`n") + "`n"
+
+    $curlOutput = (($headerPayload | & $curl.Source --silent --show-error --fail --location --header "@-" $Uri 2>&1) | Out-String)
+    $curlExit = $LASTEXITCODE
+    if ($curlExit -ne 0) {
+        throw "PowerShell HTTPS failed: $powerShellError ; curl.exe fallback failed exit=$curlExit detail=$($curlOutput.Trim())"
+    }
+
+    return $curlOutput
+}
+
 Write-Host "=== Image2Asset QH1 SF3D ZERO-GENERATION PREFLIGHT ==="
 Write-Host "RepoRoot: $RepoRoot"
 Write-Host "SF3D root: $Sf3dRoot"
@@ -278,7 +320,8 @@ if ($hasToken) {
     }
     try {
         $infoUri = "https://huggingface.co/api/models/$ModelRepo/revision/main"
-        $info = Invoke-RestMethod -Uri $infoUri -Headers $headers
+        $infoText = Get-AuthenticatedWebText -Uri $infoUri -Headers $headers
+        $info = $infoText | ConvertFrom-Json
         $modelRevision = [string]$info.sha
         $modelFiles = @($info.siblings | ForEach-Object { [string]$_.rfilename })
         $revisionOk = -not [string]::IsNullOrWhiteSpace($modelRevision)
@@ -290,7 +333,7 @@ if ($hasToken) {
 
         if ($revisionOk) {
             $configUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/config.yaml"
-            $configText = Get-WebText -Uri $configUri -Headers $headers
+            $configText = Get-AuthenticatedWebText -Uri $configUri -Headers $headers
             Add-Check "hf_gated_config_access" (-not [string]::IsNullOrWhiteSpace($configText)) $true "Authenticated read of config.yaml succeeded at immutable revision."
 
             try {
@@ -309,7 +352,7 @@ if ($hasToken) {
             Add-Check "hf_gated_config_access" $false $true "No immutable model revision resolved."
         }
     } catch {
-        Add-Check "hf_immutable_revision" $false $true "Authenticated model metadata access failed. Accept model terms and ensure token has read access. $($_.Exception.Message)"
+        Add-Check "hf_immutable_revision" $false $true "Authenticated model metadata transport/access failed. HTTP 401/403 means auth/gating; connection/send errors mean transport. $($_.Exception.Message)"
         Add-Check "hf_checkpoint_listing" $false $true "Could not inspect checkpoint listing."
         Add-Check "hf_gated_config_access" $false $true "Could not authenticate a small gated file read."
     }
