@@ -146,6 +146,22 @@ The native preprocessing dependency is also frozen before generation:
 
 Setup materializes and verifies u2net.onnx. The generation launcher rechecks MD5 and the setup-recorded SHA256 before loading SF3D, so background-removal model download cannot occur implicitly during the exact-six attempt.
 
+### Resumable immutable model acquisition
+
+The setup downloader does not use repository-level `snapshot_download()` for QH1. Network resets were observed during Hub metadata resolution before any checkpoint bytes were transferred.
+
+Instead it downloads exactly:
+
+    /resolve/f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778/config.yaml
+    /resolve/f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778/model.safetensors
+
+using authenticated HTTPS with a persistent `.part` file, HTTP Range resume, bounded retry/backoff, and no repository metadata discovery. The checkpoint is accepted only after:
+
+    bytes  = 4024289892
+    SHA256 = 3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c
+
+The SHA256 is locked from the prior authenticated 64-hex checkpoint ETag observation. A partial or corrupt checkpoint cannot pass setup.
+
 ## Execution shape
 
 The runner loads the locked SF3D model once on CPU, then processes the six cases sequentially with batch_size=1.
