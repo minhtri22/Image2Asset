@@ -51,7 +51,9 @@
       ],
       "algorithmic_effect_on_locked_path": "NONE_EXPECTED",
       "rationale": "QH1 locks remesh=none; triangle_remesh is not called. Avoid building the broken PyPI gpytoolbox 0.2.0 sdist on Windows/Python 3.12 while preserving exact behavior if triangle remeshing is selected later."
-    }
+    },
+    "model_checkpoint_sha256": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c",
+    "model_download_strategy": "DIRECT_IMMUTABLE_RESOLVE_RANGE_RESUME"
   },
   "comparison_plane": {
     "kind": "ENDPOINT_LEVEL_PRODUCT_QUALITY",
