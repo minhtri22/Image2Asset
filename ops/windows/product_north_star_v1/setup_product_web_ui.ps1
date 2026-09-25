@@ -11,6 +11,8 @@ $Venv = Join-Path $Root "venv"
 $Python = Join-Path $Venv "Scripts\python.exe"
 $Vendor = Join-Path $Repo "product_ui\static\vendor"
 $ModelViewer = Join-Path $Vendor "model-viewer.min.js"
+$BgPython = "D:\I2A\product_ns_v1\bgremove\venv\Scripts\python.exe"
+$BgSetup = Join-Path $Repo "ops\windows\product_north_star_v1\setup_background_removal.ps1"
 New-Item -ItemType Directory -Force -Path $Root | Out-Null
 New-Item -ItemType Directory -Force -Path $Vendor | Out-Null
 
@@ -18,6 +20,12 @@ if (-not (Test-Path -LiteralPath $Python)) {
     Write-Host "Creating isolated web environment..."
     & $BasePython -m venv $Venv
     if ($LASTEXITCODE -ne 0) { throw "web venv creation failed" }
+}
+
+if (-not (Test-Path -LiteralPath $BgPython)) {
+    Write-Host "A-lite runtime is missing; bootstrapping local background removal..."
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $BgSetup
+    if ($LASTEXITCODE -ne 0) { throw "A-lite setup failed" }
 }
 
 Write-Host "Installing pinned web dependencies..."

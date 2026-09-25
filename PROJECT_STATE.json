@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_W1_INTERACTIVE_VIEWER_IMPLEMENTED_UAT_PENDING",
+  "status": "PRODUCT_NS_V1_W1_INTERACTIVE_VIEWER_STATIC_QA_PASS_UAT_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "W1_INTERACTIVE_VIEWER_IMPLEMENTED_UAT_PENDING",
+    "status": "W1_INTERACTIVE_VIEWER_STATIC_QA_PASS_UAT_PENDING",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -1075,7 +1075,7 @@
       "source_summary_sha256": "357527396f310ce699881b244c8c46a8c3e750f1546a475c86c4bbb712fe5052"
     },
     "w1_interactive_viewer": {
-      "status": "IMPLEMENTED_UAT_PENDING",
+      "status": "STATIC_QA_PASS_UAT_PENDING",
       "level": "L0_L1_PRODUCT_HARDENING",
       "backend": "FastAPI 0.141.1",
       "server": "Uvicorn 0.54.0",
@@ -1089,7 +1089,11 @@
       "setup_launcher": "ops/windows/product_north_star_v1/setup_product_web_ui.ps1",
       "run_launcher": "ops/windows/product_north_star_v1/run_product_web_ui.ps1",
       "scientific_claim": false,
-      "holdout100": "SEALED"
+      "holdout100": "SEALED",
+      "static_qa_verdict": "STATIC_QA_PASS",
+      "a_lite_bootstrap_if_missing": true,
+      "runtime_execution_performed": false,
+      "browser_uat_performed": false
     }
   }
 }
