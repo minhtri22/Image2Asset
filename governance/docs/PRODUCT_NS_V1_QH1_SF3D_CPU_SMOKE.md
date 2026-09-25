@@ -90,6 +90,16 @@ PyTorch target: 2.4.0 CPU wheel, selected because it is contemporaneous with the
 
 The setup script adapts only the rembg dependency from the upstream non-Darwin GPU extra to the same rembg 2.0.57 CPU package. This avoids introducing an NVIDIA-only ONNX runtime into a CPU smoke while preserving the same rembg version and preprocessing code.
 
+The native preprocessing dependency is also frozen before generation:
+
+    rembg == 2.0.57
+    model = u2net
+    expected MD5 = 60024c5c889badc19c04ad937298a77b
+    provider = CPUExecutionProvider
+    U2NET_HOME = D:\I2A\product_ns_v1\sf3d\models\rembg\u2net
+
+Setup materializes and verifies u2net.onnx. The generation launcher rechecks MD5 and the setup-recorded SHA256 before loading SF3D, so background-removal model download cannot occur implicitly during the exact-six attempt.
+
 ## Execution shape
 
 The runner loads the locked SF3D model once on CPU, then processes the six cases sequentially with batch_size=1.

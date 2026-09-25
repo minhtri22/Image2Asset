@@ -28,7 +28,17 @@
     "target_vertex_count": -1,
     "batch_size": 1,
     "model_checkpoint_bytes": 4024289892,
-    "foreground_ratio": 0.85
+    "foreground_ratio": 0.85,
+    "preprocessing": {
+      "rembg_package": "rembg==2.0.57",
+      "rembg_model": "u2net",
+      "rembg_model_md5": "60024c5c889badc19c04ad937298a77b",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "model_root": "D:\\I2A\\product_ns_v1\\sf3d\\models\\rembg\\u2net",
+      "materialize_during_setup": true
+    }
   },
   "comparison_plane": {
     "kind": "ENDPOINT_LEVEL_PRODUCT_QUALITY",
@@ -38,7 +48,13 @@
       "function": "sf3d.utils.remove_background",
       "foreground_ratio": 0.85,
       "resize_function": "sf3d.utils.resize_foreground",
-      "retained_preprocessed_input": "input.png"
+      "retained_preprocessed_input": "input.png",
+      "rembg_package": "rembg==2.0.57",
+      "rembg_model": "u2net",
+      "rembg_model_md5": "60024c5c889badc19c04ad937298a77b",
+      "providers": [
+        "CPUExecutionProvider"
+      ]
     },
     "incumbent": "TRIPOSR_EXISTING_UAT_FINAL_ARTIFACTS_REUSE_ONLY",
     "incumbent_regeneration": false,

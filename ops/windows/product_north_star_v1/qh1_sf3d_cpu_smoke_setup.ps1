@@ -71,8 +71,11 @@ $python = Join-Path $venv "Scripts\python.exe"
 $pip = @($python, "-m", "pip")
 
 & $python -m pip install --upgrade pip
+if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed" }
 & $python -m pip install "setuptools==69.5.1" wheel
+if ($LASTEXITCODE -ne 0) { throw "setuptools/wheel install failed" }
 & $python -m pip install "torch==2.4.0" "torchvision==0.19.0" --index-url "https://download.pytorch.org/whl/cpu"
+if ($LASTEXITCODE -ne 0) { throw "CPU PyTorch install failed" }
 
 $cpuReq = Join-Path $sfRepo ".qh1_requirements_cpu.txt"
 $req = Get-Content -LiteralPath (Join-Path $sfRepo "requirements.txt")
@@ -91,6 +94,29 @@ try {
     Pop-Location
     Remove-Item -LiteralPath $cpuReq -Force -ErrorAction SilentlyContinue
 }
+
+$rembgHome = Join-Path $Sf3dRoot "models\rembg\u2net"
+New-Item -ItemType Directory -Path $rembgHome -Force | Out-Null
+$env:U2NET_HOME = $rembgHome
+$rembgModel = Join-Path $rembgHome "u2net.onnx"
+$rembgCode = @'
+import rembg, sys
+session = rembg.new_session("u2net", providers=["CPUExecutionProvider"])
+print(type(session).__name__)
+'@
+$tmpRembg = Join-Path $env:TEMP ("i2a_sf3d_rembg_" + [Guid]::NewGuid().ToString("N") + ".py")
+try {
+    [IO.File]::WriteAllText($tmpRembg,$rembgCode,[Text.UTF8Encoding]::new($false))
+    $rembgQual = ((& $python $tmpRembg 2>&1) | Out-String).Trim()
+    if ($LASTEXITCODE -ne 0) { throw "rembg u2net materialization/qualification failed: $rembgQual" }
+} finally {
+    Remove-Item -LiteralPath $tmpRembg -Force -ErrorAction SilentlyContinue
+}
+if (-not (Test-Path -LiteralPath $rembgModel -PathType Leaf)) { throw "rembg u2net model missing after qualification" }
+$rembgMd5 = (Get-FileHash -LiteralPath $rembgModel -Algorithm MD5).Hash.ToLowerInvariant()
+if ($rembgMd5 -ne [string]$lock.candidate.preprocessing.rembg_model_md5) { throw "rembg u2net MD5 mismatch: $rembgMd5" }
+$rembgSha256 = (Get-FileHash -LiteralPath $rembgModel -Algorithm SHA256).Hash.ToLowerInvariant()
+$rembgBytes = (Get-Item -LiteralPath $rembgModel).Length
 
 $tokenPresent = -not [string]::IsNullOrWhiteSpace($env:HF_TOKEN)
 if (-not $tokenPresent) {
@@ -139,6 +165,8 @@ sys.path.insert(0,str(repo))
 import torch, rembg, trimesh
 from sf3d.system import SF3D
 print("python="+sys.version.split()[0])
+assert torch.__version__.startswith("2.4.0"), torch.__version__
+assert not torch.cuda.is_available(), "CPU smoke torch unexpectedly exposes CUDA"
 print("torch="+torch.__version__)
 print("cuda_available="+str(torch.cuda.is_available()))
 print("sf3d_import=PASS")
@@ -165,8 +193,19 @@ $result = [ordered]@{
     checkpoint_bytes = $weightsBytes
     python = $python
     qualification = $qual
+    rembg = [ordered]@{
+        package = [string]$lock.candidate.preprocessing.rembg_package
+        model = [string]$lock.candidate.preprocessing.rembg_model
+        providers = @($lock.candidate.preprocessing.providers)
+        model_path = $rembgModel
+        model_bytes = $rembgBytes
+        model_md5 = $rembgMd5
+        model_sha256 = $rembgSha256
+        qualification = $rembgQual
+    }
     generation_attempted = $false
-    model_loaded_for_inference = $false
+    sf3d_model_loaded_for_inference = $false
+    rembg_preprocess_model_loaded_for_qualification = $true
     holdout100 = "SEALED"
 }
 $evidencePath = Join-Path $RepoRoot $SetupEvidenceRelative

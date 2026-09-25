@@ -11,6 +11,13 @@ def sha256_file(p:Path)->str:
             h.update(b)
     return h.hexdigest()
 
+def md5_file(p:Path)->str:
+    h=hashlib.md5()
+    with p.open("rb") as f:
+        for b in iter(lambda:f.read(1024*1024),b""):
+            h.update(b)
+    return h.hexdigest()
+
 def read_json(p:Path)->dict:
     return json.loads(p.read_text(encoding="utf-8-sig"))
 
@@ -55,6 +62,12 @@ def generate(args)->int:
 
     os.environ["SF3D_USE_CPU"]="1"
     os.environ["CUDA_VISIBLE_DEVICES"]=""
+    pre=lock["candidate"]["preprocessing"]
+    u2home=os.environ.get("U2NET_HOME","")
+    require(bool(u2home),"U2NET_HOME missing; setup/run launcher must pin the preprocessing model root")
+    u2model=Path(u2home)/"u2net.onnx"
+    require(u2model.is_file(),f"locked rembg model missing: {u2model}")
+    require(md5_file(u2model)==pre["rembg_model_md5"],"locked rembg u2net MD5 drift")
     sys.path.insert(0,str(repo))
 
     import rembg,torch,trimesh
@@ -75,7 +88,7 @@ def generate(args)->int:
     model=SF3D.from_pretrained(str(model_dir),config_name="config.yaml",weight_name="model.safetensors")
     model.to("cpu"); model.eval()
     model_load_s=time.perf_counter()-load_t0
-    rembg_session=rembg.new_session()
+    rembg_session=rembg.new_session(pre["rembg_model"],providers=list(pre["providers"]))
 
     rows=[]; render_manifest=[]
     for idx,c in enumerate(lock["cases"]):
@@ -121,6 +134,7 @@ def generate(args)->int:
     result={
       "schema_version":1,"stage":"QH1_SF3D_CPU_SMOKE_GENERATION","status":"COMPLETE",
       "device":"cpu","model_load_seconds":model_load_s,"model_revision":lock["candidate"]["model_revision"],
+      "preprocessing":{"rembg_model":pre["rembg_model"],"rembg_model_md5":pre["rembg_model_md5"],"providers":pre["providers"],"u2net_home":u2home},
       "source_commit":lock["candidate"]["source_commit"],"cases":rows,
       "success_count":sum(1 for r in rows if r["success"]),"failed_count":sum(1 for r in rows if not r["success"]),
       "all_cases_attempted":len(rows)==6,"automatic_retry":False,"holdout100":"SEALED"

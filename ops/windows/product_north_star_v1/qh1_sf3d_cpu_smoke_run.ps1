@@ -48,6 +48,13 @@ if (Test-Path -LiteralPath $OutputRoot) {
 
 $env:SF3D_USE_CPU = "1"
 $env:CUDA_VISIBLE_DEVICES = ""
+$env:U2NET_HOME = Join-Path $Sf3dRoot "models\rembg\u2net"
+$rembgModel = Join-Path $env:U2NET_HOME "u2net.onnx"
+if (-not (Test-Path -LiteralPath $rembgModel -PathType Leaf)) { throw "Locked rembg u2net model missing; rerun setup." }
+$rembgMd5 = (Get-FileHash -LiteralPath $rembgModel -Algorithm MD5).Hash.ToLowerInvariant()
+if ($rembgMd5 -ne [string]$lockObj.candidate.preprocessing.rembg_model_md5) { throw "Locked rembg u2net MD5 drift: $rembgMd5" }
+$rembgSha256 = (Get-FileHash -LiteralPath $rembgModel -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($rembgSha256 -ne [string]$setup.rembg.model_sha256) { throw "rembg u2net SHA256 drift since setup." }
 
 Write-Host "=== QH1 SF3D CPU EXACT-SIX QUALITY SMOKE ==="
 Write-Host "Device: CPU"
