@@ -433,34 +433,73 @@ if ($hasToken) {
 
     if ($metadataOk) {
         $configUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/config.yaml"
+        $weightsUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/model.safetensors"
+
+        # Diagnostic only: a no-follow curl probe can fail at the local TLS/Schannel
+        # layer before any HTTP status is observed. It must not by itself decide
+        # gated authorization.
         $resolveProbe = Get-HfResolveStatus -Uri $configUri -Headers $headers
         $gateStatus = $resolveProbe.status
-        $gateAuthorized = ($gateStatus -eq 200 -or $gateStatus -eq 301 -or $gateStatus -eq 302 -or $gateStatus -eq 303 -or $gateStatus -eq 307 -or $gateStatus -eq 308)
-        Add-Check "hf_gate_authorization" $gateAuthorized $true "no-follow config resolve status=$gateStatus; 2xx/3xx means Hub authorized the gated file request, 401/403 means access denied." $resolveProbe
+        $resolveAuthorized = ($gateStatus -eq 200 -or $gateStatus -eq 301 -or $gateStatus -eq 302 -or $gateStatus -eq 303 -or $gateStatus -eq 307 -or $gateStatus -eq 308)
+        $explicitGateDenied = ($gateStatus -eq 401 -or $gateStatus -eq 403)
 
-        if ($gateAuthorized) {
-            try {
-                $configText = Get-AuthenticatedWebText -Uri $configUri -Headers $headers
-                Add-Check "hf_gated_config_access" (-not [string]::IsNullOrWhiteSpace($configText)) $true "Authenticated read of config.yaml succeeded at immutable revision."
-            } catch {
-                Add-Check "hf_gated_config_access" $false $true "Hub authorization passed, but the small gated-file transfer failed after authorization/redirect. This is a transport/CDN blocker, not a gating verdict. $($_.Exception.Message)"
-            }
-        } else {
-            Add-Check "hf_gated_config_access" $false $false "Not attempted because Hub did not authorize the no-follow gated-file request."
-        }
-
+        $configHeadEvidence = $null
+        $configHeadAuthorized = $false
         try {
             Enable-Tls12
-            $weightsUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/model.safetensors"
+            $configHead = Invoke-WebRequest -Uri $configUri -Headers $headers -Method Head -UseBasicParsing
+            $configHeadEvidence = [pscustomobject]@{
+                status_code = [int]$configHead.StatusCode
+                content_length = [string]$configHead.Headers["Content-Length"]
+                etag = [string]$configHead.Headers["ETag"]
+            }
+            $configHeadAuthorized = ($configHead.StatusCode -ge 200 -and $configHead.StatusCode -lt 400)
+            Add-Check "hf_config_head_access" $configHeadAuthorized $false "Authenticated HEAD probe for config.yaml; advisory transport evidence." $configHeadEvidence
+        } catch {
+            Add-Check "hf_config_head_access" $false $false "Advisory only: config.yaml HEAD probe failed. $($_.Exception.Message)"
+        }
+
+        $checkpointHeadAuthorized = $false
+        try {
+            Enable-Tls12
             $headResp = Invoke-WebRequest -Uri $weightsUri -Headers $headers -Method Head -UseBasicParsing
             $modelHeadEvidence = [pscustomobject]@{
                 status_code = [int]$headResp.StatusCode
                 content_length = [string]$headResp.Headers["Content-Length"]
                 etag = [string]$headResp.Headers["ETag"]
             }
-            Add-Check "hf_checkpoint_head_access" ($headResp.StatusCode -ge 200 -and $headResp.StatusCode -lt 400) $false "HEAD access to model.safetensors succeeded without downloading checkpoint." $modelHeadEvidence
+            $checkpointHeadAuthorized = ($headResp.StatusCode -ge 200 -and $headResp.StatusCode -lt 400)
+            Add-Check "hf_checkpoint_head_access" $checkpointHeadAuthorized $false "HEAD access to model.safetensors succeeded without downloading checkpoint." $modelHeadEvidence
         } catch {
-            Add-Check "hf_checkpoint_head_access" $false $false "Advisory only: HEAD probe failed; no checkpoint was downloaded. $($_.Exception.Message)"
+            Add-Check "hf_checkpoint_head_access" $false $false "Advisory only: checkpoint HEAD probe failed; no checkpoint was downloaded. $($_.Exception.Message)"
+        }
+
+        $gateAuthorized = ($resolveAuthorized -or $configHeadAuthorized -or $checkpointHeadAuthorized)
+        if ($gateAuthorized) {
+            Add-Check "hf_gate_authorization" $true $true "Gated artifact authorization established by at least one authenticated artifact probe. no-follow_status=$gateStatus config_head=$configHeadAuthorized checkpoint_head=$checkpointHeadAuthorized" @{
+                no_follow = $resolveProbe
+                config_head = $configHeadEvidence
+                checkpoint_head = $modelHeadEvidence
+            }
+        } elseif ($explicitGateDenied) {
+            Add-Check "hf_gate_authorization" $false $true "Hub explicitly denied the no-follow gated-file request with HTTP $gateStatus and no authenticated artifact HEAD succeeded." $resolveProbe
+        } else {
+            Add-Check "hf_gate_authorization" $false $true "Gated authorization could not be established because all artifact probes were transport-indeterminate. no-follow_status=$gateStatus config_head=$configHeadAuthorized checkpoint_head=$checkpointHeadAuthorized" @{
+                no_follow = $resolveProbe
+                config_head = $configHeadEvidence
+                checkpoint_head = $modelHeadEvidence
+            }
+        }
+
+        if ($gateAuthorized) {
+            try {
+                $configText = Get-AuthenticatedWebText -Uri $configUri -Headers $headers
+                Add-Check "hf_gated_config_transfer" (-not [string]::IsNullOrWhiteSpace($configText)) $false "Small config.yaml transfer succeeded at immutable revision; advisory because official smoke setup will use Hugging Face Hub download APIs."
+            } catch {
+                Add-Check "hf_gated_config_transfer" $false $false "Advisory only: direct small-file transfer failed after gated artifact access was already established. Official smoke setup must use Hugging Face Hub download APIs. $($_.Exception.Message)"
+            }
+        } else {
+            Add-Check "hf_gated_config_transfer" $false $false "Not attempted because gated authorization was not established."
         }
     } else {
         Add-Check "hf_gate_authorization" $false $true "Model metadata did not pass, so gated authorization probe was not attempted."
