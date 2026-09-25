@@ -812,3 +812,49 @@ Do not record here:
 - harness-only incidents.
 
 Those belong in detailed evidence/governance records, not in the result lineage.
+
+---
+
+## 2026-09-25 — A-lite opaque-input preparation
+
+Result: PASS FOR MVP PRODUCT HARDENING
+
+One ordinary opaque PNG was processed through the complete product path.
+
+Observed:
+
+- background removal applied: 1/1;
+- background-removal backend: rembg 2.0.85;
+- model: birefnet-general-lite;
+- prepared foreground alpha was valid;
+- foreground nonzero-alpha fraction: 0.4104;
+- user visual inspection judged the prepared transparent image very good;
+- local TripoSR generation completed;
+- transactional Smart Mesh selected KEEP_REPAIRED;
+- final GLB was produced successfully;
+- full case status: SUCCESS;
+- holdout100 remained SEALED.
+
+Timing observation:
+
+- background removal: ~47.3 s;
+- TripoSR generation: ~100.1 s;
+- complete end-to-end case: ~354.4 s.
+
+Product consequence:
+
+- transparent-background PNG is no longer a mandatory user prerequisite;
+- ordinary opaque PNG/JPG/JPEG input now has a local preparation path into the existing C + D + E-lite MVP;
+- A-lite is accepted as part of the MVP product path;
+- latency remains a later optimization item, not a blocker for continuing MVP development.
+
+Current product flow:
+
+    ordinary image
+      -> A-lite foreground preparation
+      -> local TripoSR
+      -> transactional Smart Mesh
+      -> E-lite selection
+      -> final GLB + previews
+
+MVP progression: CONTINUE.

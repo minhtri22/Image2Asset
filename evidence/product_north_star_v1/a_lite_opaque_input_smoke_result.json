@@ -1,0 +1,46 @@
+{
+  "stage": "PRODUCT_NS_V1_A_LITE_OPAQUE_INPUT_SMOKE",
+  "date": "2026-09-25",
+  "verdict": "PASS_FOR_MVP_PRODUCT_HARDENING",
+  "source_summary_filename": "product_entrypoint_summary(2).json",
+  "source_summary_sha256": "357527396f310ce699881b244c8c46a8c3e750f1546a475c86c4bbb712fe5052",
+  "architecture": "A_LITE_INPUT_PREP_TO_LOCAL_TRIPOSR_TO_TRANSACTIONAL_SMART_MESH_TO_E_LITE",
+  "input_count": 1,
+  "success_cases": 1,
+  "background_removed_cases": 1,
+  "alpha_reused_cases": 0,
+  "case_id": "1__46f591c769",
+  "background_removal": {
+    "status": "PASS",
+    "backend": "rembg",
+    "rembg_version": "2.0.85",
+    "model": "birefnet-general-lite",
+    "elapsed_seconds": 47.332340478897095,
+    "width": 456,
+    "height": 910,
+    "foreground_fraction_nonzero": 0.41042028147291304,
+    "prepared_path": "D:\\I2A\\product_ns_v1\\opaque_input_runs\\1__46f591c769\\prepared\\source_rgba.png",
+    "user_visual_review": "VERY_GOOD"
+  },
+  "generation": {
+    "status": "SUCCESS",
+    "device": "xpu",
+    "elapsed_seconds": 100.09653687477112,
+    "triposr_commit": "4feebafc0d09fb7006deec09d25a978b03e793de"
+  },
+  "smart_mesh": {
+    "decision": "KEEP_REPAIRED",
+    "tiny_component_count_raw": 1,
+    "tiny_component_count_repaired": 0,
+    "scpc_drop": 0
+  },
+  "final_asset": {
+    "path": "D:\\I2A\\product_ns_v1\\opaque_input_runs\\1__46f591c769\\final\\asset.glb",
+    "sha256": "e47eac49653ca5681b36744e25acaaac025797ba0ea591a327deb1bca6dd5c8f",
+    "bytes": 1010408
+  },
+  "end_to_end_elapsed_seconds": 354.44454741477966,
+  "product_consequence": "ordinary opaque PNG/JPG/JPEG input now has a local preparation path into the existing MVP; transparent alpha is no longer a mandatory user prerequisite",
+  "scientific_claim": false,
+  "holdout100": "SEALED"
+}

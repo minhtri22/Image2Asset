@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_A_LITE_OPAQUE_INPUT_PREP_IMPLEMENTED_SMOKE_PENDING",
+  "status": "PRODUCT_NS_V1_A_LITE_OPAQUE_INPUT_PASS_MVP_CONTINUE",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "set up the isolated A-lite background-removal runtime, then run exactly one ordinary opaque JPG/PNG through the existing product entrypoint. Record whether background removal produces a usable RGBA input and whether the full image-to-final-GLB path completes. This is MVP product hardening, not a scientific gate.",
+  "next_governance_action": "continue MVP product hardening. A-lite opaque input preparation has passed one real product smoke and is accepted into the MVP path. Next product step should improve the user-facing review/use loop rather than reopen generator research; interactive 3D viewing/turntable is the preferred next hardening item.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "A_LITE_OPAQUE_INPUT_PREP_IMPLEMENTED_SMOKE_PENDING",
+    "status": "A_LITE_OPAQUE_INPUT_PASS_MVP_CONTINUE",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -1048,7 +1048,7 @@
       "backlog_doc": "governance/docs/PRODUCT_USABILITY_ENVELOPE_V0_1_UAT_BACKLOG.md"
     },
     "a_lite_input_prep": {
-      "status": "IMPLEMENTED_SMOKE_PENDING",
+      "status": "PASS_FOR_MVP_PRODUCT_HARDENING",
       "purpose": "ordinary opaque PNG/JPG/JPEG -> transparent RGBA before preserved C+D+E-lite path",
       "transparent_input_behavior": "BYPASS_REUSE_EXISTING_ALPHA",
       "opaque_input_behavior": "LOCAL_BACKGROUND_REMOVAL",
@@ -1060,7 +1060,19 @@
       "setup_launcher": "ops/windows/product_north_star_v1/setup_background_removal.ps1",
       "product_launcher": "ops/windows/product_north_star_v1/run_fresh_product_entrypoint.ps1",
       "scientific_claim": false,
-      "holdout100": "SEALED"
+      "holdout100": "SEALED",
+      "smoke_case_count": 1,
+      "smoke_success_count": 1,
+      "background_removed_cases": 1,
+      "alpha_reused_cases": 0,
+      "background_remove_elapsed_seconds": 47.332340478897095,
+      "generation_elapsed_seconds": 100.09653687477112,
+      "end_to_end_elapsed_seconds": 354.44454741477966,
+      "foreground_fraction_nonzero": 0.41042028147291304,
+      "user_visual_review": "VERY_GOOD",
+      "final_decision": "KEEP_REPAIRED",
+      "final_asset_sha256": "e47eac49653ca5681b36744e25acaaac025797ba0ea591a327deb1bca6dd5c8f",
+      "source_summary_sha256": "357527396f310ce699881b244c8c46a8c3e750f1546a475c86c4bbb712fe5052"
     }
   }
 }
