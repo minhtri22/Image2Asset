@@ -858,3 +858,25 @@ Current product flow:
       -> final GLB + previews
 
 MVP progression: CONTINUE.
+
+---
+
+## 2026-09-25 — Interactive local MVP shell
+
+Result: PRODUCT UI/UX BASELINE ACCEPTED
+
+Observed:
+
+- real browser flow rendered the final GLB;
+- prepared foreground and neutral previews were visible;
+- final selection was visible to the user;
+- GLB export action was present;
+- project owner judged the current UI/UX sufficient for MVP.
+
+Product consequence:
+
+- UI/UX is no longer the active hardening priority;
+- further interface work is deferred unless a real product defect appears;
+- active work returns to reconstruction-quality backlog B2-B5.
+
+MVP progression: CONTINUE.
