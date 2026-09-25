@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_CORE_RECONSTRUCTION_UPLIFT",
+  "candidate_endpoint": "Stable Fast 3D",
+  "candidate_short_name": "SF3D",
+  "incumbent": "TripoSR",
+  "incumbent_artifacts": "REUSE_ONLY",
+  "cohort_lock": "EXACT_SIX_CASES_NO_EXPANSION_BEFORE_FIRST_ALTERNATE_ADJUDICATION",
+  "cases": [
+    {
+      "slot_id": "E01_WINDEX_BOTTLE",
+      "role": "FAILING_CORE",
+      "uat_verdict": "NOT_USABLE",
+      "dominant_defect": "GLOBAL_SHAPE",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\022_windex_bottle__v00.png"
+    },
+    {
+      "slot_id": "E03_FORK",
+      "role": "FAILING_CORE",
+      "uat_verdict": "NOT_USABLE",
+      "dominant_defect": "THIN_STRUCTURE",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\030_fork__v00.png"
+    },
+    {
+      "slot_id": "E04_PADLOCK",
+      "role": "FAILING_CORE",
+      "uat_verdict": "NOT_USABLE",
+      "dominant_defect": "HOLE_CAVITY",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\038_padlock__v00.png"
+    },
+    {
+      "slot_id": "E07_CHAIN",
+      "role": "FAILING_CORE",
+      "uat_verdict": "NOT_USABLE",
+      "dominant_defect": "LINKED_THIN_STRUCTURE",
+      "source_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\059_chain__v00.png"
+    },
+    {
+      "slot_id": "E05_ADJUSTABLE_WRENCH",
+      "role": "CONTROL",
+      "uat_verdict": "USABLE_WITH_MINOR_DEFECTS",
+      "dominant_defect": "OPEN_GEOMETRY",
+      "source_path": "D:\\I2A\\r2-ycb\\fresh_dev100_r2_10\\images\\042_adjustable_wrench__v00.png"
+    },
+    {
+      "slot_id": "E02_FOAM_BRICK",
+      "role": "CONTROL",
+      "uat_verdict": "USABLE",
+      "dominant_defect": "NONE",
+      "source_path": "D:\\I2A\\r2_10_d3_a3_m1\\images\\061_foam_brick__v00.png"
+    }
+  ]
+}
