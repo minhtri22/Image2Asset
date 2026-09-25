@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_CORE_RECONSTRUCTION_UPLIFT",
+  "candidate": "Stable Fast 3D",
+  "model_repository": "stabilityai/stable-fast-3d",
+  "model_revision": "f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778",
+  "required_files": [
+    "config.yaml",
+    "model.safetensors"
+  ],
+  "checkpoint_head_observation": {
+    "status_code": 200,
+    "content_length": "4024289892",
+    "etag": "\"3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c\"",
+    "authenticated": true
+  },
+  "observed_at_utc": "2026-09-25T14:59:25.7689500Z",
+  "evidence_image2asset_head": "84cdceab85c47580b3c6ec36d9d0e5ea2bad3e35",
+  "evidence_kind": "zero_generation_authenticated_checkpoint_head",
+  "generation_attempted": false,
+  "checkpoint_downloaded": false,
+  "interpretation": "Locks model provenance and records that gated artifact access succeeded at least once. Live Hugging Face network availability remains advisory and may be retried during bounded smoke setup."
+}

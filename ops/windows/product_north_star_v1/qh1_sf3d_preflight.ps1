@@ -12,6 +12,7 @@ $SourceRepo = "https://github.com/Stability-AI/stable-fast-3d"
 $SourceCommit = "ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2"
 $ModelRepo = "stabilityai/stable-fast-3d"
 $CohortRelative = "research\current\product_north_star_v1\QH1_SF3D_COHORT.json"
+$ModelLockRelative = "research\current\product_north_star_v1\QH1_SF3D_MODEL_LOCK.json"
 $EvidenceRelative = "evidence\product_north_star_v1\qh1_sf3d_preflight.json"
 $MinDiskGb = 12.0
 $MinRamGb = 16.0
@@ -390,6 +391,54 @@ if ($upstreamFiles.ContainsKey("LICENSE.md")) {
     Add-Check "license_contract_static" $false $true "Pinned LICENSE.md was not available."
 }
 
+$modelLockPath = Join-Path $RepoRoot $ModelLockRelative
+$modelLock = $null
+$modelLockValid = $false
+$modelRevision = $null
+$modelFiles = @()
+$modelHeadEvidence = $null
+
+try {
+    $modelLock = Get-Content -LiteralPath $modelLockPath -Raw | ConvertFrom-Json
+    $lockedRepo = [string]$modelLock.model_repository
+    $lockedRevision = [string]$modelLock.model_revision
+    $lockedFiles = @($modelLock.required_files | ForEach-Object { [string]$_ })
+    $lockedHead = $modelLock.checkpoint_head_observation
+
+    $revisionShapeOk = ($lockedRevision -match '^[0-9a-f]{40}$')
+    $requiredFilesOk = (($lockedFiles -contains "config.yaml") -and ($lockedFiles -contains "model.safetensors"))
+    $headProofOk = ($null -ne $lockedHead) -and
+        ([int]$lockedHead.status_code -eq 200) -and
+        ([string]$lockedHead.content_length -eq "4024289892") -and
+        (-not [string]::IsNullOrWhiteSpace([string]$lockedHead.etag)) -and
+        ([bool]$lockedHead.authenticated)
+
+    $modelLockValid = ($lockedRepo -eq $ModelRepo) -and $revisionShapeOk -and $requiredFilesOk -and $headProofOk
+    Add-Check "hf_model_provenance_lock" $modelLockValid $true "repo=$lockedRepo revision=$lockedRevision required_files_ok=$requiredFilesOk prior_authenticated_head_200=$headProofOk" @{
+        path = $modelLockPath
+        observed_at_utc = [string]$modelLock.observed_at_utc
+        evidence_image2asset_head = [string]$modelLock.evidence_image2asset_head
+    }
+
+    if ($modelLockValid) {
+        $modelRevision = $lockedRevision
+        $modelFiles = $lockedFiles
+        $modelHeadEvidence = [pscustomobject]@{
+            status_code = [int]$lockedHead.status_code
+            content_length = [string]$lockedHead.content_length
+            etag = [string]$lockedHead.etag
+            authenticated = [bool]$lockedHead.authenticated
+            evidence_kind = "prior_zero_generation_authenticated_head"
+        }
+        Add-Check "hf_prior_gated_access_proof" $true $true "Canonical lock records authenticated checkpoint HEAD=200 without downloading the checkpoint." $modelHeadEvidence
+    } else {
+        Add-Check "hf_prior_gated_access_proof" $false $true "Canonical model lock is invalid, so prior gated-access proof cannot be trusted."
+    }
+} catch {
+    Add-Check "hf_model_provenance_lock" $false $true "Unable to read canonical model lock: $($_.Exception.Message)" @{ path = $modelLockPath }
+    Add-Check "hf_prior_gated_access_proof" $false $true "Canonical model lock was unavailable."
+}
+
 $hfToken = $env:HF_TOKEN
 $tokenSource = "HF_TOKEN"
 if ([string]::IsNullOrWhiteSpace($hfToken)) {
@@ -402,114 +451,79 @@ if ([string]::IsNullOrWhiteSpace($hfToken)) {
 $hasToken = -not [string]::IsNullOrWhiteSpace($hfToken)
 Add-Check "huggingface_auth_present" $hasToken $true "token_source=$tokenSource; token value is never emitted"
 
-$modelRevision = $null
-$modelFiles = @()
-$modelHeadEvidence = $null
-if ($hasToken) {
+if ($hasToken -and $modelLockValid) {
     $headers = @{
         Authorization = "Bearer $hfToken"
         "User-Agent" = "Image2Asset-QH1-SF3D-Preflight"
     }
 
-    $metadataOk = $false
+    # Live Hugging Face checks are advisory only. Provenance and prior gated access
+    # are already frozen in QH1_SF3D_MODEL_LOCK.json. A transient network reset
+    # must not erase previously established zero-generation evidence.
     try {
         $infoUri = "https://huggingface.co/api/models/$ModelRepo/revision/main"
         $infoText = Get-AuthenticatedWebText -Uri $infoUri -Headers $headers
         $info = $infoText | ConvertFrom-Json
-        $modelRevision = [string]$info.sha
-        $modelFiles = @($info.siblings | ForEach-Object { [string]$_.rfilename })
-        $revisionOk = -not [string]::IsNullOrWhiteSpace($modelRevision)
-        Add-Check "hf_immutable_revision" $revisionOk $true "resolved main to immutable revision=$modelRevision" @{ model_repo=$ModelRepo; revision=$modelRevision }
-
-        $hasConfig = ($modelFiles -contains "config.yaml")
-        $hasWeights = ($modelFiles -contains "model.safetensors")
-        $listingOk = ($hasConfig -and $hasWeights)
-        Add-Check "hf_checkpoint_listing" $listingOk $true "config.yaml=$hasConfig model.safetensors=$hasWeights; public listing is ~4.02 GB"
-        $metadataOk = $revisionOk -and $listingOk
+        $liveRevision = [string]$info.sha
+        $liveFiles = @($info.siblings | ForEach-Object { [string]$_.rfilename })
+        $liveListingOk = (($liveFiles -contains "config.yaml") -and ($liveFiles -contains "model.safetensors"))
+        Add-Check "hf_live_metadata_refresh" (-not [string]::IsNullOrWhiteSpace($liveRevision) -and $liveListingOk) $false "advisory live refresh; live_revision=$liveRevision locked_revision=$modelRevision required_files=$liveListingOk" @{
+            live_revision = $liveRevision
+            locked_revision = $modelRevision
+            main_matches_lock = ($liveRevision -eq $modelRevision)
+        }
     } catch {
-        Add-Check "hf_immutable_revision" $false $true "Authenticated model metadata transport/access failed. HTTP 401/403 means auth/gating; connection/send errors mean transport. $($_.Exception.Message)"
-        Add-Check "hf_checkpoint_listing" $false $true "Could not inspect checkpoint listing because metadata retrieval failed."
+        Add-Check "hf_live_metadata_refresh" $false $false "Advisory only: live HF metadata refresh failed; canonical provenance lock remains authoritative. $($_.Exception.Message)"
     }
 
-    if ($metadataOk) {
-        $configUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/config.yaml"
-        $weightsUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/model.safetensors"
+    $configUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/config.yaml"
+    $weightsUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/model.safetensors"
 
-        # Diagnostic only: a no-follow curl probe can fail at the local TLS/Schannel
-        # layer before any HTTP status is observed. It must not by itself decide
-        # gated authorization.
+    try {
         $resolveProbe = Get-HfResolveStatus -Uri $configUri -Headers $headers
         $gateStatus = $resolveProbe.status
-        $resolveAuthorized = ($gateStatus -eq 200 -or $gateStatus -eq 301 -or $gateStatus -eq 302 -or $gateStatus -eq 303 -or $gateStatus -eq 307 -or $gateStatus -eq 308)
-        $explicitGateDenied = ($gateStatus -eq 401 -or $gateStatus -eq 403)
-
-        $configHeadEvidence = $null
-        $configHeadAuthorized = $false
-        try {
-            Enable-Tls12
-            $configHead = Invoke-WebRequest -Uri $configUri -Headers $headers -Method Head -UseBasicParsing
-            $configHeadEvidence = [pscustomobject]@{
-                status_code = [int]$configHead.StatusCode
-                content_length = [string]$configHead.Headers["Content-Length"]
-                etag = [string]$configHead.Headers["ETag"]
-            }
-            $configHeadAuthorized = ($configHead.StatusCode -ge 200 -and $configHead.StatusCode -lt 400)
-            Add-Check "hf_config_head_access" $configHeadAuthorized $false "Authenticated HEAD probe for config.yaml; advisory transport evidence." $configHeadEvidence
-        } catch {
-            Add-Check "hf_config_head_access" $false $false "Advisory only: config.yaml HEAD probe failed. $($_.Exception.Message)"
-        }
-
-        $checkpointHeadAuthorized = $false
-        try {
-            Enable-Tls12
-            $headResp = Invoke-WebRequest -Uri $weightsUri -Headers $headers -Method Head -UseBasicParsing
-            $modelHeadEvidence = [pscustomobject]@{
-                status_code = [int]$headResp.StatusCode
-                content_length = [string]$headResp.Headers["Content-Length"]
-                etag = [string]$headResp.Headers["ETag"]
-            }
-            $checkpointHeadAuthorized = ($headResp.StatusCode -ge 200 -and $headResp.StatusCode -lt 400)
-            Add-Check "hf_checkpoint_head_access" $checkpointHeadAuthorized $false "HEAD access to model.safetensors succeeded without downloading checkpoint." $modelHeadEvidence
-        } catch {
-            Add-Check "hf_checkpoint_head_access" $false $false "Advisory only: checkpoint HEAD probe failed; no checkpoint was downloaded. $($_.Exception.Message)"
-        }
-
-        $gateAuthorized = ($resolveAuthorized -or $configHeadAuthorized -or $checkpointHeadAuthorized)
-        if ($gateAuthorized) {
-            Add-Check "hf_gate_authorization" $true $true "Gated artifact authorization established by at least one authenticated artifact probe. no-follow_status=$gateStatus config_head=$configHeadAuthorized checkpoint_head=$checkpointHeadAuthorized" @{
-                no_follow = $resolveProbe
-                config_head = $configHeadEvidence
-                checkpoint_head = $modelHeadEvidence
-            }
-        } elseif ($explicitGateDenied) {
-            Add-Check "hf_gate_authorization" $false $true "Hub explicitly denied the no-follow gated-file request with HTTP $gateStatus and no authenticated artifact HEAD succeeded." $resolveProbe
-        } else {
-            Add-Check "hf_gate_authorization" $false $true "Gated authorization could not be established because all artifact probes were transport-indeterminate. no-follow_status=$gateStatus config_head=$configHeadAuthorized checkpoint_head=$checkpointHeadAuthorized" @{
-                no_follow = $resolveProbe
-                config_head = $configHeadEvidence
-                checkpoint_head = $modelHeadEvidence
-            }
-        }
-
-        if ($gateAuthorized) {
-            try {
-                $configText = Get-AuthenticatedWebText -Uri $configUri -Headers $headers
-                Add-Check "hf_gated_config_transfer" (-not [string]::IsNullOrWhiteSpace($configText)) $false "Small config.yaml transfer succeeded at immutable revision; advisory because official smoke setup will use Hugging Face Hub download APIs."
-            } catch {
-                Add-Check "hf_gated_config_transfer" $false $false "Advisory only: direct small-file transfer failed after gated artifact access was already established. Official smoke setup must use Hugging Face Hub download APIs. $($_.Exception.Message)"
-            }
-        } else {
-            Add-Check "hf_gated_config_transfer" $false $false "Not attempted because gated authorization was not established."
-        }
-    } else {
-        Add-Check "hf_gate_authorization" $false $true "Model metadata did not pass, so gated authorization probe was not attempted."
-        Add-Check "hf_gated_config_access" $false $false "Not attempted because model metadata did not pass."
+        $resolveOk = ($gateStatus -eq 200 -or $gateStatus -eq 301 -or $gateStatus -eq 302 -or $gateStatus -eq 303 -or $gateStatus -eq 307 -or $gateStatus -eq 308)
+        Add-Check "hf_live_resolve_probe" $resolveOk $false "advisory no-follow resolve status=$gateStatus" $resolveProbe
+    } catch {
+        Add-Check "hf_live_resolve_probe" $false $false "Advisory only: no-follow resolve probe failed. $($_.Exception.Message)"
     }
-} else {
-    Add-Check "hf_immutable_revision" $false $true "No HF token/cache authentication available."
-    Add-Check "hf_checkpoint_listing" $false $true "No authenticated model metadata access."
-    Add-Check "hf_gate_authorization" $false $true "No HF token/cache authentication available for gated authorization probe."
-    Add-Check "hf_gated_config_access" $false $false "Not attempted because no authentication token is available."
+
+    try {
+        Enable-Tls12
+        $configHead = Invoke-WebRequest -Uri $configUri -Headers $headers -Method Head -UseBasicParsing
+        $configHeadEvidence = [pscustomobject]@{
+            status_code = [int]$configHead.StatusCode
+            content_length = [string]$configHead.Headers["Content-Length"]
+            etag = [string]$configHead.Headers["ETag"]
+        }
+        Add-Check "hf_live_config_head" ($configHead.StatusCode -ge 200 -and $configHead.StatusCode -lt 400) $false "advisory authenticated config.yaml HEAD" $configHeadEvidence
+    } catch {
+        Add-Check "hf_live_config_head" $false $false "Advisory only: config.yaml HEAD failed. $($_.Exception.Message)"
+    }
+
+    try {
+        Enable-Tls12
+        $headResp = Invoke-WebRequest -Uri $weightsUri -Headers $headers -Method Head -UseBasicParsing
+        $liveHeadEvidence = [pscustomobject]@{
+            status_code = [int]$headResp.StatusCode
+            content_length = [string]$headResp.Headers["Content-Length"]
+            etag = [string]$headResp.Headers["ETag"]
+        }
+        Add-Check "hf_live_checkpoint_head" ($headResp.StatusCode -ge 200 -and $headResp.StatusCode -lt 400) $false "advisory authenticated checkpoint HEAD; no checkpoint downloaded." $liveHeadEvidence
+    } catch {
+        Add-Check "hf_live_checkpoint_head" $false $false "Advisory only: checkpoint HEAD failed; no checkpoint downloaded. $($_.Exception.Message)"
+    }
+
+    try {
+        $configText = Get-AuthenticatedWebText -Uri $configUri -Headers $headers
+        Add-Check "hf_live_config_transfer" (-not [string]::IsNullOrWhiteSpace($configText)) $false "advisory small config.yaml transfer at locked revision."
+    } catch {
+        Add-Check "hf_live_config_transfer" $false $false "Advisory only: direct config transfer failed. Smoke setup will use Hugging Face Hub APIs and may retry network separately. $($_.Exception.Message)"
+    }
+} elseif (-not $hasToken) {
+    Add-Check "hf_live_metadata_refresh" $false $false "Not attempted: no HF token available."
+} elseif (-not $modelLockValid) {
+    Add-Check "hf_live_metadata_refresh" $false $false "Not attempted: canonical model lock invalid."
 }
 
 $blockingFailures = @($Checks | Where-Object { $_.blocking -and -not $_.passed })
@@ -542,6 +556,7 @@ $result = [ordered]@{
         required_files = @("config.yaml", "model.safetensors")
         approx_checkpoint_size_gb_public_listing = 4.02
         head_probe = $modelHeadEvidence
+        provenance_lock = $ModelLockRelative
     }
     license = [ordered]@{
         name = "Stability AI Community License Agreement"
