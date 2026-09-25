@@ -92,3 +92,17 @@ Rules:
 - UAT may be completed incrementally in parallel with product hardening.
 
 Therefore the next MVP phase may proceed while manual visual review continues.
+
+## Completed advisory UAT
+
+The 10-case manual UAT is complete and recorded as advisory evidence.
+
+Result:
+- 1 USABLE;
+- 2 USABLE_WITH_MINOR_DEFECTS;
+- 7 NOT_USABLE;
+- core usable-or-minor: 3/7;
+- character challenge not usable: 3/3, non-blocking;
+- Smart Mesh visual effect: 7 NEUTRAL, 3 NOT_APPLICABLE, 0 HARMED.
+
+The findings are transferred to the product backlog. MVP progression remains authorized.

@@ -1,0 +1,57 @@
+{
+  "stage": "PRODUCT_USABILITY_ENVELOPE_V0_1_UAT",
+  "status": "COMPLETE_ADVISORY",
+  "source_csv_sha256": "b87caf65ab785d4bf1a3537d02ae0411c765968c16ae549b3af6a0de023fad9f",
+  "case_count": 10,
+  "reviewed_case_count": 10,
+  "pending_visual_review_count": 0,
+  "uat_gate_policy": "ADVISORY_NON_BLOCKING",
+  "mvp_progression_blocked_by_uat": false,
+  "verdicts": {
+    "USABLE": 1,
+    "USABLE_WITH_MINOR_DEFECTS": 2,
+    "NOT_USABLE": 7
+  },
+  "core_envelope": {
+    "USABLE": 1,
+    "USABLE_WITH_MINOR_DEFECTS": 2,
+    "NOT_USABLE": 4
+  },
+  "core_usable_or_minor": 3,
+  "core_count": 7,
+  "non_blocking_character_challenge": {
+    "NOT_USABLE": 3
+  },
+  "character_results_do_not_block_mvp": true,
+  "smart_mesh_visual_effect": {
+    "NEUTRAL": 7,
+    "NOT_APPLICABLE": 3
+  },
+  "raw_dominant_defects": {
+    "ANATOMY_ARTICULATION": 3,
+    "GLOBAL_SHAPE": 1,
+    "THIN_STRUCTURE": 1,
+    "NONE": 1,
+    "HOLE_CAVITY": 1,
+    "OPEN_GEOMETRY": 1,
+    "THIN_OPEN_GEOMETRY": 1,
+    "LINKED_THIN_STRUCTURE": 1
+  },
+  "normalized_backlog_families": {
+    "ANATOMY_OR_ARTICULATION": 3,
+    "THIN_OR_OPEN_GEOMETRY": 3,
+    "GLOBAL_SHAPE": 1,
+    "HOLE_OR_CAVITY": 1,
+    "NONE": 1,
+    "LINKED_THIN_STRUCTURE": 1
+  },
+  "normalization_note": "Raw UAT labels are preserved verbatim in the evidence CSV. normalized_backlog_families are an explicit planning-only grouping, not a rewrite of user observations.",
+  "product_interpretation": {
+    "execution_envelope": "PASS_10_OF_10",
+    "visual_usability": "MIXED",
+    "smart_mesh_visual_harm_observed": false,
+    "note": "No reviewed case was marked HELPED or HARMED by Smart Mesh; 7 were NEUTRAL and 3 NOT_APPLICABLE. This supports backlog prioritization but is not a causal scientific claim."
+  },
+  "scientific_claim": false,
+  "holdout100": "SEALED"
+}

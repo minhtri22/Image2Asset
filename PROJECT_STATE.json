@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_USABILITY_ENVELOPE_V0_1_EXECUTION_PASS_UAT_ADVISORY_MVP_CONTINUE",
+  "status": "PRODUCT_USABILITY_ENVELOPE_V0_1_UAT_COMPLETE_ADVISORY_BACKLOG_RECORDED_MVP_CONTINUE",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "continue MVP product hardening now. Manual visual UAT remains advisory and may be filled incrementally in parallel; it is not a hard progression gate. Use UAT findings to prioritize defects. Only a systemic integrity failure that makes the product path unsafe or nonfunctional is blocking.",
+  "next_governance_action": "continue MVP product hardening. The completed 10-case visual UAT is recorded as advisory backlog evidence, not a hard gate. Prioritize observed defect families when selecting future product improvements or targeted generator comparisons.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "USABILITY_ENVELOPE_EXECUTION_PASS_UAT_ADVISORY_MVP_CONTINUE",
+    "status": "USABILITY_ENVELOPE_UAT_COMPLETE_ADVISORY_BACKLOG_RECORDED_MVP_CONTINUE",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -1009,7 +1009,7 @@
       "next": "LIGHTWEIGHT_VISUAL_PRODUCT_UAT"
     },
     "usability_envelope_v0_1": {
-      "status": "EXECUTION_COMPLETE_10_UAT_ADVISORY",
+      "status": "UAT_COMPLETE_ADVISORY_BACKLOG_RECORDED",
       "target_cases": 10,
       "core_envelope_cases": 7,
       "non_blocking_character_challenge_cases": 3,
@@ -1025,10 +1025,27 @@
       "keep_repaired": 7,
       "keep_raw_noop": 3,
       "revert_raw": 0,
-      "uat_status": "PENDING_MANUAL_VISUAL_REVIEW_ADVISORY",
+      "uat_status": "COMPLETE_ADVISORY",
       "uat_gate_policy": "ADVISORY_NON_BLOCKING",
       "mvp_progression_requires_complete_uat": false,
-      "true_blocker_definition": "systemic integrity failure that makes the product path unsafe or nonfunctional"
+      "true_blocker_definition": "systemic integrity failure that makes the product path unsafe or nonfunctional",
+      "uat_case_count": 10,
+      "uat_verdicts": {
+        "USABLE": 1,
+        "USABLE_WITH_MINOR_DEFECTS": 2,
+        "NOT_USABLE": 7
+      },
+      "core_usable_or_minor": 3,
+      "core_count": 7,
+      "character_not_usable": 3,
+      "smart_mesh_visual_effect": {
+        "NEUTRAL": 7,
+        "NOT_APPLICABLE": 3,
+        "HELPED": 0,
+        "HARMED": 0
+      },
+      "mvp_progression_blocked_by_uat": false,
+      "backlog_doc": "governance/docs/PRODUCT_USABILITY_ENVELOPE_V0_1_UAT_BACKLOG.md"
     }
   }
 }
