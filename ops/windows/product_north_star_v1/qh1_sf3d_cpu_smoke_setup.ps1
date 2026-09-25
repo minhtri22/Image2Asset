@@ -74,8 +74,16 @@ $pip = @($python, "-m", "pip")
 if ($LASTEXITCODE -ne 0) { throw "pip upgrade failed" }
 & $python -m pip install "setuptools==69.5.1" wheel
 if ($LASTEXITCODE -ne 0) { throw "setuptools/wheel install failed" }
-& $python -m pip install "torch==2.4.0" "torchvision==0.19.0" --index-url "https://download.pytorch.org/whl/cpu"
-if ($LASTEXITCODE -ne 0) { throw "CPU PyTorch install failed" }
+$torchInstallSource = "PYTORCH_CPU_INDEX"
+$torchInstallPrimary = $true
+& $python -m pip install --retries 2 --timeout 30 "torch==2.4.0" "torchvision==0.19.0" --index-url "https://download.pytorch.org/whl/cpu"
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "PyTorch CPU index unavailable; trying exact-version PyPI Windows wheel fallback." -ForegroundColor Yellow
+    $torchInstallPrimary = $false
+    $torchInstallSource = "PYPI_WINDOWS_WHEEL_FALLBACK"
+    & $python -m pip install --retries 2 --timeout 30 "torch==2.4.0" "torchvision==0.19.0" --index-url "https://pypi.org/simple"
+    if ($LASTEXITCODE -ne 0) { throw "CPU PyTorch install failed on both official CPU index and PyPI Windows-wheel fallback" }
+}
 
 $cpuReq = Join-Path $sfRepo ".qh1_requirements_cpu.txt"
 $req = Get-Content -LiteralPath (Join-Path $sfRepo "requirements.txt")
@@ -162,12 +170,16 @@ import sys
 from pathlib import Path
 repo=Path(sys.argv[1])
 sys.path.insert(0,str(repo))
-import torch, rembg, trimesh
+import torch, torchvision, rembg, trimesh
 from sf3d.system import SF3D
 print("python="+sys.version.split()[0])
 assert torch.__version__.startswith("2.4.0"), torch.__version__
+assert torchvision.__version__.startswith("0.19.0"), torchvision.__version__
+assert torch.version.cuda is None, "Installed torch build is CUDA-enabled: %r" % (torch.version.cuda,)
 assert not torch.cuda.is_available(), "CPU smoke torch unexpectedly exposes CUDA"
 print("torch="+torch.__version__)
+print("torchvision="+torchvision.__version__)
+print("torch_cuda_build="+str(torch.version.cuda))
 print("cuda_available="+str(torch.cuda.is_available()))
 print("sf3d_import=PASS")
 '@
@@ -192,6 +204,8 @@ $result = [ordered]@{
     model_dir = $modelDir
     checkpoint_bytes = $weightsBytes
     python = $python
+    torch_install_source = $torchInstallSource
+    torch_primary_cpu_index_succeeded = $torchInstallPrimary
     qualification = $qual
     rembg = [ordered]@{
         package = [string]$lock.candidate.preprocessing.rembg_package

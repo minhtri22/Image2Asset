@@ -86,7 +86,15 @@ Target smoke output:
 
 Python target: 3.12.
 
-PyTorch target: 2.4.0 CPU wheel, selected because it is contemporaneous with the pinned upstream README and supports the Windows CPU path.
+PyTorch target: 2.4.0 CPU build with torchvision 0.19.0, selected because it is contemporaneous with the pinned upstream README and supports the Windows CPU path.
+
+Acquisition policy is transport-resilient but runtime-strict:
+
+1. first try the official PyTorch CPU wheel index;
+2. if that host is unreachable/reset, retry the exact versions from PyPI's Windows CPython 3.12 wheels;
+3. accept the fallback only if runtime qualification proves torch 2.4.0, torchvision 0.19.0, `torch.version.cuda is None`, and `torch.cuda.is_available() is False`.
+
+Therefore a package mirror fallback cannot silently change the CPU runtime contract.
 
 The setup script adapts only the rembg dependency from the upstream non-Darwin GPU extra to the same rembg 2.0.57 CPU package. This avoids introducing an NVIDIA-only ONNX runtime into a CPU smoke while preserving the same rembg version and preprocessing code.
 
