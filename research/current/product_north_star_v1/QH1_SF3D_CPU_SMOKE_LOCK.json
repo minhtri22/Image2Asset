@@ -38,6 +38,19 @@
       ],
       "model_root": "D:\\I2A\\product_ns_v1\\sf3d\\models\\rembg\\u2net",
       "materialize_during_setup": true
+    },
+    "runtime_compatibility_shim": {
+      "target": "sf3d/models/mesh.py",
+      "upstream_blob": "6b56cc2f054cbeaa0966c890c31a3839a3f1e206",
+      "kind": "LAZY_IMPORT_UNUSED_TRIANGLE_REMESHER_DEPENDENCY",
+      "dependency": "gpytoolbox==0.2.0",
+      "required_remesh_option": "none",
+      "transformation": [
+        "remove top-level import gpytoolbox",
+        "import gpytoolbox inside Mesh.triangle_remesh only"
+      ],
+      "algorithmic_effect_on_locked_path": "NONE_EXPECTED",
+      "rationale": "QH1 locks remesh=none; triangle_remesh is not called. Avoid building the broken PyPI gpytoolbox 0.2.0 sdist on Windows/Python 3.12 while preserving exact behavior if triangle remeshing is selected later."
     }
   },
   "comparison_plane": {

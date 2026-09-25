@@ -98,6 +98,25 @@ Therefore a package mirror fallback cannot silently change the CPU runtime contr
 
 The setup script adapts only the rembg dependency from the upstream non-Darwin GPU extra to the same rembg 2.0.57 CPU package. This avoids introducing an NVIDIA-only ONNX runtime into a CPU smoke while preserving the same rembg version and preprocessing code.
 
+### remesh=none unused-dependency import shim
+
+The pinned SF3D `sf3d/models/mesh.py` imports `gpytoolbox` at module-import time even though QH1 locks `remesh_option=none`. In the pinned call path, `gpytoolbox` is used only by `Mesh.triangle_remesh()`, and `generate_mesh(..., remesh="none")` does not call that method.
+
+The PyPI `gpytoolbox==0.2.0` source distribution fails on this Windows/Python 3.12 environment because the extracted build root lacks the `CMakeLists.txt` present in the official v0.2.0 Git tag. QH1 therefore applies a narrow compatibility shim after verifying the exact upstream `mesh.py` Git blob:
+
+    sf3d/models/mesh.py blob = 6b56cc2f054cbeaa0966c890c31a3839a3f1e206
+
+The shim:
+
+- removes only the top-level `import gpytoolbox`;
+- imports `gpytoolbox` inside `Mesh.triangle_remesh()` instead;
+- omits `gpytoolbox==0.2.0` from installation for this remesh=none smoke;
+- verifies gpytoolbox is absent while `from sf3d.system import SF3D` still succeeds;
+- records patched `mesh.py` SHA256 in setup evidence;
+- requires the generation launcher to recheck that SHA256 and `remesh_option=none`.
+
+No executed QH1 remesh=none algorithm is changed. If triangle remeshing is selected later, exact gpytoolbox must be installed/built and this exception must be removed.
+
 ### Windows CPU extension build shim
 
 The pinned upstream `texture_baker/setup.py` and `uv_unwrapper/setup.py` import PyTorch at setup time. pip's default isolated build environment therefore cannot see the already-pinned torch installation. The same setup files use GCC/Clang CPU flags while the documented Windows path uses Visual Studio/MSVC.

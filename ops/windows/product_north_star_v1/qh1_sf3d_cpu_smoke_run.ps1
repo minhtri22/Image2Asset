@@ -34,6 +34,13 @@ if (-not (Test-Path -LiteralPath $SetupEvidence -PathType Leaf)) { throw "Setup 
 $setup = Get-Content -LiteralPath $SetupEvidence -Raw | ConvertFrom-Json
 if ($setup.verdict -ne "QH1_SF3D_CPU_SMOKE_SETUP_PASS") { throw "Setup evidence is not PASS." }
 if ($setup.generation_attempted -ne $false) { throw "Setup boundary mismatch." }
+if ([string]$lockObj.candidate.remesh_option -ne "none") { throw "QH1 compatibility shim is valid only for remesh=none." }
+
+$meshPy = Join-Path $Sf3dRoot "repo\sf3d\models\mesh.py"
+if (-not (Test-Path -LiteralPath $meshPy -PathType Leaf)) { throw "Patched SF3D mesh.py missing." }
+$meshSha = (Get-FileHash -LiteralPath $meshPy -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($meshSha -ne [string]$setup.runtime_import_shim.patched_sha256) { throw "SF3D mesh.py compatibility-shim SHA256 drift since setup." }
+if ([bool]$setup.runtime_import_shim.gpytoolbox_installed) { throw "Setup evidence unexpectedly reports gpytoolbox installed." }
 
 $python = Join-Path $Sf3dRoot "venv\Scripts\python.exe"
 $sfRepo = Join-Path $Sf3dRoot "repo"
