@@ -68,6 +68,46 @@ function Enable-Tls12 {
     }
 }
 
+function Get-HfResolveStatus {
+    param(
+        [string]$Uri,
+        [hashtable]$Headers
+    )
+
+    Enable-Tls12
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    if ($null -eq $curl) {
+        return [pscustomobject]@{ status=$null; ok=$false; detail="curl.exe unavailable for no-follow authorization probe" }
+    }
+
+    $headerPayload = (($Headers.GetEnumerator() | ForEach-Object {
+        "$($_.Key): $($_.Value)"
+    }) -join "`n") + "`n"
+
+    $savedErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $probe = (($headerPayload | & $curl.Source --silent --show-error --output NUL --dump-header - --max-redirs 0 --http1.1 --tlsv1.2 --ssl-no-revoke --header "@-" $Uri 2>&1) | Out-String)
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $savedErrorActionPreference
+    }
+
+    $status = $null
+    foreach ($line in ($probe -split "`r?`n")) {
+        if ($line -match '^HTTP/\S+\s+(\d{3})') {
+            $status = [int]$Matches[1]
+            break
+        }
+    }
+
+    return [pscustomobject]@{
+        status = $status
+        ok = ($exitCode -eq 0 -and $null -ne $status)
+        detail = ("exit={0} status={1}" -f $exitCode, $status)
+    }
+}
+
 function Get-AuthenticatedWebText {
     param(
         [string]$Uri,
@@ -131,13 +171,16 @@ except Exception as e:
     sys.stderr.write("%s: %s" % (type(e).__name__, e))
     sys.exit(35)
 '@
+        $tmpPy = Join-Path ([IO.Path]::GetTempPath()) ("i2a_qh1_hf_" + [Guid]::NewGuid().ToString("N") + ".py")
         $savedErrorActionPreference = $ErrorActionPreference
         try {
+            [IO.File]::WriteAllText($tmpPy, $pythonCode, (New-Object Text.UTF8Encoding($false)))
             $ErrorActionPreference = "Continue"
-            $pythonOutput = ((& $pythonExe -c $pythonCode $Uri 2>&1) | Out-String)
+            $pythonOutput = ((& $pythonExe $tmpPy $Uri 2>&1) | Out-String)
             $pythonExit = $LASTEXITCODE
         } finally {
             $ErrorActionPreference = $savedErrorActionPreference
+            Remove-Item -LiteralPath $tmpPy -Force -ErrorAction SilentlyContinue
         }
         if ($pythonExit -eq 0) {
             return $pythonOutput
@@ -389,12 +432,21 @@ if ($hasToken) {
     }
 
     if ($metadataOk) {
-        try {
-            $configUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/config.yaml"
-            $configText = Get-AuthenticatedWebText -Uri $configUri -Headers $headers
-            Add-Check "hf_gated_config_access" (-not [string]::IsNullOrWhiteSpace($configText)) $true "Authenticated read of config.yaml succeeded at immutable revision."
-        } catch {
-            Add-Check "hf_gated_config_access" $false $true "Gated access is authenticated and metadata is resolved, but local transport could not read config.yaml at the immutable revision. $($_.Exception.Message)"
+        $configUri = "https://huggingface.co/$ModelRepo/resolve/$modelRevision/config.yaml"
+        $resolveProbe = Get-HfResolveStatus -Uri $configUri -Headers $headers
+        $gateStatus = $resolveProbe.status
+        $gateAuthorized = ($gateStatus -eq 200 -or $gateStatus -eq 301 -or $gateStatus -eq 302 -or $gateStatus -eq 303 -or $gateStatus -eq 307 -or $gateStatus -eq 308)
+        Add-Check "hf_gate_authorization" $gateAuthorized $true "no-follow config resolve status=$gateStatus; 2xx/3xx means Hub authorized the gated file request, 401/403 means access denied." $resolveProbe
+
+        if ($gateAuthorized) {
+            try {
+                $configText = Get-AuthenticatedWebText -Uri $configUri -Headers $headers
+                Add-Check "hf_gated_config_access" (-not [string]::IsNullOrWhiteSpace($configText)) $true "Authenticated read of config.yaml succeeded at immutable revision."
+            } catch {
+                Add-Check "hf_gated_config_access" $false $true "Hub authorization passed, but the small gated-file transfer failed after authorization/redirect. This is a transport/CDN blocker, not a gating verdict. $($_.Exception.Message)"
+            }
+        } else {
+            Add-Check "hf_gated_config_access" $false $false "Not attempted because Hub did not authorize the no-follow gated-file request."
         }
 
         try {
@@ -411,12 +463,14 @@ if ($hasToken) {
             Add-Check "hf_checkpoint_head_access" $false $false "Advisory only: HEAD probe failed; no checkpoint was downloaded. $($_.Exception.Message)"
         }
     } else {
-        Add-Check "hf_gated_config_access" $false $true "Model metadata did not pass, so gated config read was not attempted."
+        Add-Check "hf_gate_authorization" $false $true "Model metadata did not pass, so gated authorization probe was not attempted."
+        Add-Check "hf_gated_config_access" $false $false "Not attempted because model metadata did not pass."
     }
 } else {
     Add-Check "hf_immutable_revision" $false $true "No HF token/cache authentication available."
     Add-Check "hf_checkpoint_listing" $false $true "No authenticated model metadata access."
-    Add-Check "hf_gated_config_access" $false $true "No authenticated gated-file access."
+    Add-Check "hf_gate_authorization" $false $true "No HF token/cache authentication available for gated authorization probe."
+    Add-Check "hf_gated_config_access" $false $false "Not attempted because no authentication token is available."
 }
 
 $blockingFailures = @($Checks | Where-Object { $_.blocking -and -not $_.passed })
