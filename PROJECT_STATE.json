@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_W1_SHELL_REPAIRED_RESTART_UAT",
+  "status": "PRODUCT_NS_V1_UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_OPEN",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "pull the W1 shell repair, stop/restart the local web server, and submit one fresh browser job. The prior e1fe1d0a77a346ae job never reached product generation and is not a UAT result. Verify real stage progression and complete viewer/download UAT.",
+  "next_governance_action": "prepare a zero-generation Stable Fast 3D local CPU feasibility/preflight for the exact QH1 six-case cohort E01/E03/E04/E07 plus E05/E02 controls. Reuse incumbent TripoSR artifacts; do not open holdout100 or start character hardening yet.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "W1_SHELL_REPAIRED_RESTART_UAT",
+    "status": "UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_OPEN",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -1075,7 +1075,7 @@
       "source_summary_sha256": "357527396f310ce699881b244c8c46a8c3e750f1546a475c86c4bbb712fe5052"
     },
     "w1_interactive_viewer": {
-      "status": "SHELL_REPAIRED_RESTART_UAT",
+      "status": "PRODUCT_UI_UX_BASELINE_ACCEPTED",
       "level": "L0_L1_PRODUCT_HARDENING",
       "backend": "FastAPI 0.141.1",
       "server": "Uvicorn 0.54.0",
@@ -1102,7 +1102,42 @@
         "progress_parser": "PREFIX_ANCHORED",
         "web_job_self_test": "SKIP_PREQUALIFIED_PACKAGE",
         "direct_launcher_self_test_default": "ENABLED"
-      }
+      },
+      "browser_result_rendered": true,
+      "prepared_foreground_visible": true,
+      "neutral_previews_visible": true,
+      "product_owner_ui_ux_acceptance": true,
+      "further_ui_work": "DEFER_UNLESS_REAL_DEFECT"
+    },
+    "quality_hardening": {
+      "status": "QH1_OPEN",
+      "plan": "governance/docs/PRODUCT_NS_V1_QUALITY_HARDENING_BACKLOG_PROGRAM.md",
+      "qh1": {
+        "goal": "CORE_RECONSTRUCTION_UPLIFT",
+        "backlog": [
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ],
+        "exact_cases": [
+          "E01_WINDEX_BOTTLE",
+          "E03_FORK",
+          "E04_PADLOCK",
+          "E07_CHAIN",
+          "E05_ADJUSTABLE_WRENCH",
+          "E02_FOAM_BRICK"
+        ],
+        "incumbent": "TripoSR_REUSE_ONLY",
+        "first_alternate": "Stable Fast 3D",
+        "first_device": "CPU",
+        "generation_authorized": false,
+        "next": "ZERO_GENERATION_FEASIBILITY_PREFLIGHT"
+      },
+      "qh2": "CHARACTER_CAPABILITY_DEFERRED_UNTIL_QH1",
+      "qh3": "ROUTING_AFTER_MULTIPLE_VIABLE_ENDPOINTS",
+      "qh4": "RUNTIME_AFTER_QUALITY_SELECTION",
+      "holdout100": "SEALED"
     }
   }
 }
