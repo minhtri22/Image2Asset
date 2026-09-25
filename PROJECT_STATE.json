@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_A_LITE_OPAQUE_INPUT_PASS_MVP_CONTINUE",
+  "status": "PRODUCT_NS_V1_W1_INTERACTIVE_VIEWER_IMPLEMENTED_UAT_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "continue MVP product hardening. A-lite opaque input preparation has passed one real product smoke and is accepted into the MVP path. Next product step should improve the user-facing review/use loop rather than reopen generator research; interactive 3D viewing/turntable is the preferred next hardening item.",
+  "next_governance_action": "run setup_product_web_ui.ps1 once, then run_product_web_ui.ps1 and perform one real browser UAT: upload an image, wait for SUCCESS, rotate/zoom the final GLB, inspect prepared foreground/previews, and download the GLB. This is product hardening only; do not reopen generator research.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -812,7 +812,7 @@
   "product_north_star_v1": {
     "branch": "research/product-north-star-v1",
     "origin_commit": "209be9b9a0854424a0ca7786e651b180073d6d56",
-    "status": "A_LITE_OPAQUE_INPUT_PASS_MVP_CONTINUE",
+    "status": "W1_INTERACTIVE_VIEWER_IMPLEMENTED_UAT_PENDING",
     "governance_framework_sha256": "7728904007c519f92b2c6a9e9afdf93c5128901bc4449afb7b630d0729c878b5",
     "charter_path": "research/current/product_north_star_v1/CHARTER.md",
     "inheritance_registry_path": "research/current/product_north_star_v1/INHERITANCE_REGISTRY.md",
@@ -1073,6 +1073,23 @@
       "final_decision": "KEEP_REPAIRED",
       "final_asset_sha256": "e47eac49653ca5681b36744e25acaaac025797ba0ea591a327deb1bca6dd5c8f",
       "source_summary_sha256": "357527396f310ce699881b244c8c46a8c3e750f1546a475c86c4bbb712fe5052"
+    },
+    "w1_interactive_viewer": {
+      "status": "IMPLEMENTED_UAT_PENDING",
+      "level": "L0_L1_PRODUCT_HARDENING",
+      "backend": "FastAPI 0.141.1",
+      "server": "Uvicorn 0.54.0",
+      "upload_parser": "python-multipart 0.0.32",
+      "viewer": "@google/model-viewer 4.3.1 LOCAL_BUNDLE",
+      "bind": "127.0.0.1",
+      "default_port": 8765,
+      "queue_concurrency": 1,
+      "jobs_root": "D:\\I2A\\product_ns_v1\\web_jobs",
+      "pipeline_reuse": "ops/windows/product_north_star_v1/run_fresh_product_entrypoint.ps1",
+      "setup_launcher": "ops/windows/product_north_star_v1/setup_product_web_ui.ps1",
+      "run_launcher": "ops/windows/product_north_star_v1/run_product_web_ui.ps1",
+      "scientific_claim": false,
+      "holdout100": "SEALED"
     }
   }
 }

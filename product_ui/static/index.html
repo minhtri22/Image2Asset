@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image2Asset MVP</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/vendor/model-viewer.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">IMAGE2ASSET · LOCAL MVP</div>
+        <h1>Image → 3D asset</h1>
+        <p>Upload one PNG or JPG. The local pipeline prepares the foreground, generates the mesh, applies safe repair, and returns a GLB you can inspect and export.</p>
+      </div>
+      <div class="local-badge">LOCAL · ARC XPU</div>
+    </header>
+
+    <section class="grid">
+      <article class="card upload-card">
+        <h2>1 · Source</h2>
+        <label id="dropZone" class="drop-zone">
+          <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg">
+          <span class="drop-title">Choose an image</span>
+          <span class="drop-subtitle">PNG · JPG · JPEG · max 25 MB</span>
+        </label>
+        <div class="source-preview-wrap">
+          <img id="sourcePreview" class="source-preview hidden" alt="Source preview">
+        </div>
+        <button id="runButton" class="primary" disabled>Generate 3D</button>
+      </article>
+
+      <article class="card status-card">
+        <h2>2 · Processing</h2>
+        <div class="status-row">
+          <span id="statusDot" class="status-dot idle"></span>
+          <strong id="statusText">Waiting for image</strong>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <p id="statusMessage" class="muted">The GPU queue processes one asset at a time.</p>
+        <pre id="logTail" class="log-tail">No job started.</pre>
+      </article>
+    </section>
+
+    <section id="resultSection" class="card result-card hidden">
+      <div class="result-head">
+        <div>
+          <div class="eyebrow">RESULT</div>
+          <h2>3 · Interactive 3D</h2>
+          <p id="resultMeta" class="muted"></p>
+        </div>
+        <a id="downloadButton" class="primary link-button" href="#" download>Download GLB</a>
+      </div>
+
+      <div class="viewer-grid">
+        <div class="viewer-wrap">
+          <model-viewer
+            id="modelViewer"
+            camera-controls
+            auto-rotate
+            rotation-per-second="18deg"
+            shadow-intensity="1"
+            exposure="1"
+            interaction-prompt="auto"
+            touch-action="pan-y"
+            alt="Generated Image2Asset 3D model">
+          </model-viewer>
+          <div class="viewer-hint">Drag to rotate · wheel/pinch to zoom · auto-turntable enabled</div>
+        </div>
+
+        <aside>
+          <h3>Prepared foreground</h3>
+          <img id="preparedImage" class="prepared-image" alt="Prepared transparent foreground">
+          <h3>Neutral previews</h3>
+          <div id="previewGrid" class="preview-grid"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
