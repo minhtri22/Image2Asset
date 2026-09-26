@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_NEXT_CANDIDATE_SELECTION_REVIEW",
+  "date": "2026-09-26",
+  "incumbent": "TripoSR_REUSE_ONLY",
+  "closed_candidate": "Stable Fast 3D",
+  "question": "After SF3D quality failure, is Hunyuan3D-2 / Hunyuan3D-2mini mechanism-distinct and locally plausible enough to justify a bounded preflight before spending another exact-six?",
+  "public_source_review": {
+    "official_repo": "Tencent-Hunyuan/Hunyuan3D-2",
+    "source_commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+    "official_model_repo": "tencent/Hunyuan3D-2mini",
+    "proposed_model_revision": "f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6",
+    "proposed_subfolder": "hunyuan3d-dit-v2-mini",
+    "proposed_variant": "fp16",
+    "base_shape_safetensors": {
+      "bytes": 3819958234,
+      "sha256": "3cc66f3bea33e4062b7dbc875ffe1d70c4888914aec3e91b60f94e9bd01b522b",
+      "xet_hash": "e5d04846c8b192f340a77c49516af174ea0bb61dd6fcc3eee39ef65264aee681"
+    }
+  },
+  "mechanism_review": {
+    "verdict": "PASS_MATERIALLY_DISTINCT",
+    "facts": [
+      "Official mini config instantiates Hunyuan3DDiT with a FlowMatchEulerDiscreteScheduler.",
+      "The image condition is encoded by a configured DINOv2 giant-class encoder (hidden_size 1536, 40 layers) whose weights are loaded from the unified checkpoint.",
+      "Generation is iterative flow matching in a learned latent representation, followed by ShapeVAE decoding and volumetric/surface extraction.",
+      "The base mini configuration uses image_size 512 and num_latents 512.",
+      "This is materially different from the already-tested direct reconstruction endpoints, so a new candidate test is scientifically non-redundant."
+    ]
+  },
+  "candidate_comparison": {
+    "Hunyuan3D-2_full": {
+      "parameters": "1.1B class in current model zoo",
+      "decision": "DEFER_AS_FIRST_LOCAL_TEST",
+      "reason": "Larger than mini with no mechanism advantage needed for the first boundary test."
+    },
+    "Hunyuan3D-2mini_base": {
+      "parameters": "0.6B class in current model zoo",
+      "decision": "SELECT_FOR_PREFLIGHT",
+      "reason": "Same mechanism family with lower model scale; base/standard path avoids introducing distillation as an extra quality variable."
+    },
+    "Hunyuan3D-2mini_fast_or_turbo": {
+      "decision": "DEFER_UNTIL_BASE_FEASIBILITY_OR_RUNTIME_NEED",
+      "reason": "Distilled variants change the inference regime; turbo config also increases image/latent settings, so they are not the cleanest first quality comparison."
+    }
+  },
+  "local_feasibility_review": {
+    "verdict": "CONDITIONAL_NOT_KILLED",
+    "facts": [
+      "Official shape pipeline exposes device and dtype arguments and moves VAE/model/conditioner through pipeline.to(device,dtype).",
+      "Official application code explicitly distinguishes cpu/mps when choosing mesh extraction behavior, so CPU is contemplated by the source.",
+      "Official examples remain CUDA/fp16-first; no authoritative CPU latency guarantee was found.",
+      "The selected base mini safetensors is ~3.82 GB and contains grouped model/vae/conditioner state used by from_single_file, avoiding a mandatory whole 25.3 GB model-repository checkout.",
+      "32 GB system RAM is not a source-level capacity kill, but Windows CPU load/inference memory and latency must be measured locally.",
+      "Intel Arc XPU is not treated as qualified by upstream evidence and is explicitly out of scope until CPU quality feasibility exists."
+    ],
+    "blockers_to_resolve_in_preflight": [
+      "current free disk after the existing SF3D artifacts",
+      "Windows dependency/install closure",
+      "CPU dtype/operator compatibility",
+      "offline full-model construction and peak RSS",
+      "bounded non-cohort runtime microprobe before exact-six",
+      "custom Tencent community-license obligations for future distribution"
+    ]
+  },
+  "decision": {
+    "verdict": "QH1_NEXT_CANDIDATE_SELECTION_REVIEW_PASS",
+    "selected_candidate": "Hunyuan3D-2mini base / hunyuan3d-dit-v2-mini",
+    "preflight_authorized": true,
+    "model_download_authorized_only_after_capacity_checks": true,
+    "exact_six_authorized": false,
+    "quality_generation_authorized": false,
+    "kill_at_preflight_if_local_feasibility_fails": true,
+    "qh1_remains_open": true
+  },
+  "next_gate": "QH1_HY3D2MINI_ZERO_GENERATION_PREFLIGHT",
+  "boundaries": {
+    "no_model_download_during_selection_review": true,
+    "no_generation": true,
+    "no_holdout_access": true,
+    "qh2_qh3_qh4_remain_closed": true,
+    "holdout100": "SEALED"
+  }
+}
