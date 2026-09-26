@@ -34,6 +34,8 @@ $sfRepo = Join-Path $Sf3dRoot "repo"
 $python = Join-Path $Sf3dRoot "venv\Scripts\python.exe"
 $sfModelDir = Join-Path $Sf3dRoot ("models\stable-fast-3d-" + [string]$smoke.candidate.model_revision)
 $dinoDir = [string]$closure.dinov2.local_root
+$openClipDir = [string]$closure.openclip.local_root
+$openClipFile = [string]$closure.openclip.local_file
 $evidencePath = Join-Path $RepoRoot $ClosureEvidenceRel
 
 if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw "SF3D venv Python missing." }
@@ -65,6 +67,25 @@ if ($imageBlob -eq $expectedImageBlob) {
     throw "image.py is neither exact upstream nor the expected local-DINO shim."
 }
 $imagePatchedSha = (Get-FileHash -LiteralPath $imagePy -Algorithm SHA256).Hash.ToLowerInvariant()
+
+$clipPy = Join-Path $sfRepo "sf3d\models\image_estimator\clip_based_estimator.py"
+$expectedClipBlob = [string]$closure.openclip.clip_estimator_upstream_blob
+$clipText = Get-Content -LiteralPath $clipPy -Raw
+$clipBlob = ((& git -C $sfRepo hash-object "sf3d/models/image_estimator/clip_based_estimator.py") | Out-String).Trim()
+$clipShimMarker = "SF3D_OPENCLIP_LOCAL_PATH"
+if ($clipBlob -eq $expectedClipBlob) {
+    $n = $clipText -replace "`r`n", "`n"
+    if (-not $n.StartsWith("from dataclasses import dataclass, field`n")) { throw "clip_based_estimator.py import anchor drift." }
+    $n = $n.Replace("from dataclasses import dataclass, field`n", "import os`nfrom dataclasses import dataclass, field`n")
+    $old = "    def configure(self):`n        self.model, _, self.preprocess = open_clip.create_model_and_transforms(`n            self.cfg.model, pretrained=self.cfg.pretrain`n        )"
+    $new = "    def configure(self):`n        local_checkpoint = os.environ.get(`"SF3D_OPENCLIP_LOCAL_PATH`")`n        pretrained = local_checkpoint or self.cfg.pretrain`n        self.model, _, self.preprocess = open_clip.create_model_and_transforms(`n            self.cfg.model, pretrained=pretrained`n        )"
+    if (-not $n.Contains($old)) { throw "clip_based_estimator.py configure anchor drift." }
+    $n = $n.Replace($old,$new)
+    [IO.File]::WriteAllText($clipPy,$n,[Text.UTF8Encoding]::new($false))
+} elseif (-not $clipText.Contains($clipShimMarker)) {
+    throw "clip_based_estimator.py is neither exact upstream nor the expected local-OpenCLIP shim."
+}
+$clipPatchedSha = (Get-FileHash -LiteralPath $clipPy -Algorithm SHA256).Hash.ToLowerInvariant()
 
 New-Item -ItemType Directory -Path $dinoDir -Force | Out-Null
 $downloadCode = @'
@@ -144,18 +165,86 @@ $dinoWeightBytes = (Get-Item -LiteralPath $dinoWeights).Length
 if ($dinoWeightSha -ne [string]$closure.dinov2.weight_sha256) { throw "DINOv2 SHA drift after download." }
 if ([string]$dinoWeightBytes -ne [string]$closure.dinov2.weight_bytes) { throw "DINOv2 byte drift after download." }
 
+New-Item -ItemType Directory -Path $openClipDir -Force | Out-Null
+$clipDownloadCode = @'
+import hashlib, json, sys, time
+from pathlib import Path
+from urllib.parse import quote
+import requests
+repo_id, revision, filename, local_file_s, expected_bytes_s, expected_sha = sys.argv[1:7]
+local_file=Path(local_file_s); local_file.parent.mkdir(parents=True,exist_ok=True)
+expected_bytes=int(expected_bytes_s); expected_sha=expected_sha.lower()
+part=Path(str(local_file)+".part")
+def url(): return f"https://huggingface.co/{repo_id}/resolve/{revision}/{quote(filename)}"
+if local_file.is_file() and local_file.stat().st_size!=expected_bytes:
+    if part.exists(): part.unlink()
+    if local_file.stat().st_size<expected_bytes: local_file.replace(part)
+    else: local_file.unlink()
+last=None
+status="reuse_final" if local_file.is_file() else "pending"
+attempt_used=0
+if not local_file.is_file():
+    s=requests.Session(); s.headers.update({"User-Agent":"Image2Asset-QH1-Runtime-Closure-OpenCLIP"})
+    for a in range(1,13):
+        attempt_used=a; off=part.stat().st_size if part.exists() else 0
+        headers={"Range":f"bytes={off}-"} if off else {}
+        try:
+            with s.get(url(),headers=headers,stream=True,allow_redirects=True,timeout=(30,120)) as r:
+                if off and r.status_code==416 and off==expected_bytes:
+                    part.replace(local_file); status="resume_complete_416"; break
+                if r.status_code not in (200,206): raise RuntimeError(f"HTTP {r.status_code}")
+                mode="ab" if off and r.status_code==206 else "wb"
+                with part.open(mode) as fh:
+                    for chunk in r.iter_content(chunk_size=8*1024*1024):
+                        if chunk: fh.write(chunk)
+            size=part.stat().st_size
+            if size!=expected_bytes: raise IOError(f"incomplete {size}/{expected_bytes}")
+            part.replace(local_file); status="downloaded"; break
+        except RuntimeError: raise
+        except (requests.RequestException,OSError) as e:
+            last=repr(e); cur=part.stat().st_size if part.exists() else 0
+            print(f"{filename}: attempt {a}/12 interrupted at {cur} bytes: {e}",file=sys.stderr,flush=True)
+            if a<12: time.sleep(min(30,2**min(a,5)))
+    else: raise RuntimeError(f"OpenCLIP download exhausted: {last}")
+if local_file.stat().st_size!=expected_bytes: raise RuntimeError(f"OpenCLIP byte mismatch: {local_file.stat().st_size}")
+h=hashlib.sha256()
+with local_file.open("rb") as fh:
+    for b in iter(lambda:fh.read(16*1024*1024),b""): h.update(b)
+actual=h.hexdigest()
+if actual!=expected_sha: raise RuntimeError(f"OpenCLIP SHA256 mismatch: {actual}")
+print(json.dumps({"status":status,"attempts":attempt_used,"bytes":local_file.stat().st_size,"sha256":actual},sort_keys=True))
+'@
+$tmpClipDownload = Join-Path $env:TEMP ("i2a_openclip_" + [Guid]::NewGuid().ToString("N") + ".py")
+try {
+    [IO.File]::WriteAllText($tmpClipDownload,$clipDownloadCode,[Text.UTF8Encoding]::new($false))
+    $saved = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = "Continue"
+        $clipDownloadOut = ((& $python $tmpClipDownload $closure.openclip.repository $closure.openclip.revision $closure.openclip.filename $openClipFile $closure.openclip.weight_bytes $closure.openclip.weight_sha256 2>&1) | Out-String).Trim()
+        $clipDownloadExit = $LASTEXITCODE
+    } finally { $ErrorActionPreference = $saved }
+    if ($clipDownloadExit -ne 0) { throw "OpenCLIP exact-file download/verification failed (exit=$clipDownloadExit): $clipDownloadOut" }
+} finally { Remove-Item -LiteralPath $tmpClipDownload -Force -ErrorAction SilentlyContinue }
+$openClipSha = (Get-FileHash -LiteralPath $openClipFile -Algorithm SHA256).Hash.ToLowerInvariant()
+$openClipBytes = (Get-Item -LiteralPath $openClipFile).Length
+if ($openClipSha -ne [string]$closure.openclip.weight_sha256) { throw "OpenCLIP SHA drift after download." }
+if ([string]$openClipBytes -ne [string]$closure.openclip.weight_bytes) { throw "OpenCLIP byte drift after download." }
+
 $env:SF3D_USE_CPU = "1"
 $env:CUDA_VISIBLE_DEVICES = ""
 $env:SF3D_DINOV2_LOCAL_DIR = $dinoDir
+$env:SF3D_OPENCLIP_LOCAL_PATH = $openClipFile
 $env:HF_HUB_OFFLINE = "1"
 $env:TRANSFORMERS_OFFLINE = "1"
 $qualCode = @'
 import gc, json, os, sys, time
 from pathlib import Path
-repo=Path(sys.argv[1]); model_dir=Path(sys.argv[2]); dino=Path(sys.argv[3])
+repo=Path(sys.argv[1]); model_dir=Path(sys.argv[2]); dino=Path(sys.argv[3]); openclip=Path(sys.argv[4])
 assert os.environ.get("HF_HUB_OFFLINE")=="1"
 assert os.environ.get("TRANSFORMERS_OFFLINE")=="1"
 assert os.environ.get("SF3D_DINOV2_LOCAL_DIR")==str(dino)
+assert os.environ.get("SF3D_OPENCLIP_LOCAL_PATH")==str(openclip)
+assert openclip.is_file()
 sys.path.insert(0,str(repo))
 import torch
 from sf3d.system import SF3D
@@ -174,7 +263,7 @@ try {
     $saved = $ErrorActionPreference
     try {
         $ErrorActionPreference = "Continue"
-        $qualOut = ((& $python $tmpQual $sfRepo $sfModelDir $dinoDir 2>&1) | Out-String).Trim()
+        $qualOut = ((& $python $tmpQual $sfRepo $sfModelDir $dinoDir $openClipFile 2>&1) | Out-String).Trim()
         $qualExit = $LASTEXITCODE
     } finally { $ErrorActionPreference = $saved }
     if ($qualExit -ne 0) { throw "Offline full SF3D model-load qualification failed (exit=$qualExit): $qualOut" }
@@ -189,8 +278,10 @@ $result = [ordered]@{
     source_commit = $sourceHead
     sf3d_checkpoint_sha256 = $sfSha
     image_tokenizer_shim = [ordered]@{ upstream_blob=$expectedImageBlob; patched_sha256=$imagePatchedSha; env="SF3D_DINOV2_LOCAL_DIR" }
+    clip_estimator_shim = [ordered]@{ upstream_blob=$expectedClipBlob; patched_sha256=$clipPatchedSha; env="SF3D_OPENCLIP_LOCAL_PATH" }
     dino = [ordered]@{ repository=[string]$closure.dinov2.repository; revision=[string]$closure.dinov2.revision; local_dir=$dinoDir; config_sha256=$dinoConfigSha; weight_sha256=$dinoWeightSha; weight_bytes=$dinoWeightBytes; download_output=$downloadOut }
-    offline = [ordered]@{ hf_hub_offline=$true; transformers_offline=$true; local_files_only=$true }
+    openclip = [ordered]@{ repository=[string]$closure.openclip.repository; revision=[string]$closure.openclip.revision; local_file=$openClipFile; weight_sha256=$openClipSha; weight_bytes=$openClipBytes; download_output=$clipDownloadOut; model_name=[string]$closure.openclip.model_name; upstream_pretrain_tag=[string]$closure.openclip.upstream_pretrain_tag }
+    offline = [ordered]@{ hf_hub_offline=$true; transformers_offline=$true; dinov2_local_files_only=$true; openclip_local_checkpoint=$true }
     full_model_load_qualification = $qualOut
     full_model_constructed = $true
     model_to_cpu = $true
