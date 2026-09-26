@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_SF3D_RUNTIME_DEPENDENCY_CENSUS",
+  "source_commit": "ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2",
+  "scope": "Pinned SF3D core runtime path used by qh1_sf3d_cpu_smoke.py; documentation/example-only network references excluded.",
+  "findings": [
+    {
+      "path": "sf3d/system.py",
+      "finding": "SF3D.from_pretrained uses local config/weights when pretrained_model_name_or_path is a directory.",
+      "action": "Already satisfied by local pinned SF3D model directory."
+    },
+    {
+      "path": "sf3d/models/tokenizers/image.py",
+      "upstream_blob": "73dff311158c2932b1f0cf69a34c1dedfaddb374",
+      "finding": "DINOV2SingleImageTokenizer.configure calls Dinov2Model.from_pretrained; default model id is facebook/dinov2-large.",
+      "action": "Pin exact DINOv2 revision, materialize config.json + model.safetensors locally, redirect this single call to the local directory."
+    }
+  ],
+  "external_runtime_models": [
+    {
+      "repository": "facebook/dinov2-large",
+      "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+      "files": [
+        "config.json",
+        "model.safetensors"
+      ],
+      "weight_bytes": 1217522888,
+      "weight_sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+      "xet_hash": "14377984bf1cbe0fea804ba125fca8f5575d7fdb55424ca594f8698e41bd25f7"
+    }
+  ],
+  "conclusion": "One unresolved transitive remote model dependency exists on the locked SF3D construction path: facebook/dinov2-large. No additional executable core from_pretrained call was found after excluding examples/documentation.",
+  "generation_attempted": false,
+  "holdout100": "SEALED"
+}

@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_SF3D_EXACT_SIX_EXECUTION_READY",
+  "status": "PRODUCT_NS_V1_UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_SF3D_RUNTIME_CLOSURE_REQUIRED",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "Execute the one-shot exact-six SF3D CPU quality smoke, materialize neutral renders/review package, then adjudicate visible product-quality uplift versus reuse-only TripoSR. Do not open QH2/QH3/QH4 before QH1 review.",
+  "next_governance_action": "Run QH1 SF3D runtime-closure qualification: pin/materialize facebook/dinov2-large locally and prove full SF3D model construction on CPU with Hugging Face/Transformers offline. Only after PASS may the existing pre-case exact-six attempt continue.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -1132,7 +1132,7 @@
         "first_alternate": "Stable Fast 3D",
         "first_device": "CPU",
         "generation_authorized": true,
-        "next": "RUN_ONE_SHOT_EXACT_SIX_CPU_QUALITY_SMOKE",
+        "next": "RUN_SF3D_RUNTIME_CLOSURE_OFFLINE_FULL_MODEL_LOAD",
         "preflight": {
           "status": "FORMALLY_CLOSED_PASS",
           "verdict": "QH1_SF3D_PREFLIGHT_PASS",
@@ -1143,7 +1143,7 @@
           "generation_attempted": false
         },
         "smoke": {
-          "status": "SETUP_FORMALLY_CLOSED_PASS_EXECUTION_READY",
+          "status": "PRE_CASE_RUNTIME_CLOSURE_FAILURE_REPAIR_PREPARED",
           "lock": "research/current/product_north_star_v1/QH1_SF3D_CPU_SMOKE_LOCK.json",
           "design": "governance/docs/PRODUCT_NS_V1_QH1_SF3D_CPU_SMOKE.md",
           "setup_launcher": "ops/windows/product_north_star_v1/qh1_sf3d_cpu_smoke_setup.ps1",
@@ -1158,7 +1158,24 @@
           "setup_generation_attempted": false,
           "checkpoint_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
           "runtime": "Python 3.12.10 / Torch 2.4.0+cpu / torchvision 0.19.0+cpu",
-          "execution_ready": true
+          "execution_ready": false,
+          "runtime_closure": {
+            "status": "LOCAL_EXECUTION_PENDING",
+            "lock": "research/current/product_north_star_v1/QH1_SF3D_RUNTIME_CLOSURE_LOCK.json",
+            "launcher": "ops/windows/product_north_star_v1/qh1_sf3d_runtime_closure.ps1",
+            "evidence": "evidence/product_north_star_v1/qh1_sf3d_runtime_closure.json",
+            "dinov2_repository": "facebook/dinov2-large",
+            "dinov2_revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+            "offline_full_model_load_required": true,
+            "generation_attempted": false
+          },
+          "pre_case_failure": {
+            "classification": "PRE_CASE_TRANSITIVE_RUNTIME_DEPENDENCY_CLOSURE_FAILURE",
+            "failed_repo_head": "381a66ea59a643b0406700f8656c68586810f758",
+            "case_attempt_count": 0,
+            "scientific_result_consumed": false,
+            "same_attempt_continuation_eligible": true
+          }
         }
       },
       "qh2": "CHARACTER_CAPABILITY_DEFERRED_UNTIL_QH1",

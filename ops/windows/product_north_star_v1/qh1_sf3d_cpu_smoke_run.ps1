@@ -18,6 +18,7 @@ if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
 $ExpectedBranch = "research/product-north-star-v1"
 $Lock = Join-Path $RepoRoot "research\current\product_north_star_v1\QH1_SF3D_CPU_SMOKE_LOCK.json"
 $SetupEvidence = Join-Path $RepoRoot "evidence\product_north_star_v1\qh1_sf3d_cpu_smoke_setup.json"
+$RuntimeClosureEvidence = Join-Path $RepoRoot "evidence\product_north_star_v1\qh1_sf3d_runtime_closure.json"
 $Runner = Join-Path $RepoRoot "research\current\product_north_star_v1\qh1_sf3d_cpu_smoke.py"
 $Renderer = Join-Path $RepoRoot "research\archive\r2_4_b\blender\render_neutral_multiview.py"
 
@@ -35,6 +36,11 @@ $setup = Get-Content -LiteralPath $SetupEvidence -Raw | ConvertFrom-Json
 if ($setup.verdict -ne "QH1_SF3D_CPU_SMOKE_SETUP_PASS") { throw "Setup evidence is not PASS." }
 if ($setup.generation_attempted -ne $false) { throw "Setup boundary mismatch." }
 if ([string]$lockObj.candidate.remesh_option -ne "none") { throw "QH1 compatibility shim is valid only for remesh=none." }
+if (-not (Test-Path -LiteralPath $RuntimeClosureEvidence -PathType Leaf)) { throw "Runtime-closure PASS evidence missing. Run qh1_sf3d_runtime_closure.ps1 first." }
+$closure = Get-Content -LiteralPath $RuntimeClosureEvidence -Raw | ConvertFrom-Json
+if ($closure.verdict -ne [string]$lockObj.continuation.required_runtime_closure_verdict) { throw "Runtime closure is not PASS." }
+if (-not [bool]$closure.full_model_constructed -or -not [bool]$closure.model_to_cpu) { throw "Runtime closure did not prove full CPU model construction." }
+if ([bool]$closure.generation_attempted -or [bool]$closure.case_execution_attempted) { throw "Runtime closure boundary mismatch." }
 
 $meshPy = Join-Path $Sf3dRoot "repo\sf3d\models\mesh.py"
 if (-not (Test-Path -LiteralPath $meshPy -PathType Leaf)) { throw "Patched SF3D mesh.py missing." }
@@ -48,9 +54,21 @@ $modelDir = Join-Path $Sf3dRoot ("models\stable-fast-3d-" + $lockObj.candidate.m
 if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw "SF3D venv Python missing." }
 if (-not (Test-Path -LiteralPath $Blender -PathType Leaf)) { throw "Blender 5.2 missing: $Blender" }
 
+$isContinuation = $false
 if (Test-Path -LiteralPath $OutputRoot) {
     $existing = @(Get-ChildItem -LiteralPath $OutputRoot -Force -ErrorAction SilentlyContinue)
-    if ($existing.Count -gt 0) { throw "Smoke output root is not empty; no automatic retry/overwrite allowed: $OutputRoot" }
+    if ($existing.Count -gt 0) {
+        $marker = Join-Path $OutputRoot "meta\attempt_started.json"
+        $genResult = Join-Path $OutputRoot "meta\generation_result.json"
+        $caseFiles = @(Get-ChildItem -LiteralPath (Join-Path $OutputRoot "runs") -Recurse -File -ErrorAction SilentlyContinue)
+        $renderFiles = @(Get-ChildItem -LiteralPath (Join-Path $OutputRoot "renders") -Recurse -File -ErrorAction SilentlyContinue)
+        $reviewFiles = @(Get-ChildItem -LiteralPath (Join-Path $OutputRoot "review") -Recurse -File -ErrorAction SilentlyContinue)
+        if (-not (Test-Path -LiteralPath $marker -PathType Leaf)) { throw "Nonempty output root lacks original attempt marker." }
+        if (Test-Path -LiteralPath $genResult -PathType Leaf) { throw "Generation result already exists; continuation prohibited." }
+        if (($caseFiles.Count + $renderFiles.Count + $reviewFiles.Count) -ne 0) { throw "Pre-case continuation residue audit failed: case/render/review files exist." }
+        if ($lockObj.continuation.status -ne "CONDITIONALLY_AUTHORIZED_AFTER_RUNTIME_CLOSURE_PASS") { throw "Continuation not authorized by lock." }
+        $isContinuation = $true
+    }
 }
 
 $env:SF3D_USE_CPU = "1"
@@ -63,13 +81,30 @@ if ($rembgMd5 -ne [string]$lockObj.candidate.preprocessing.rembg_model_md5) { th
 $rembgSha256 = (Get-FileHash -LiteralPath $rembgModel -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($rembgSha256 -ne [string]$setup.rembg.model_sha256) { throw "rembg u2net SHA256 drift since setup." }
 
+$dinoDir = [string]$closure.dino.local_dir
+$dinoConfig = Join-Path $dinoDir "config.json"
+$dinoWeights = Join-Path $dinoDir "model.safetensors"
+if (-not (Test-Path -LiteralPath $dinoConfig -PathType Leaf)) { throw "Pinned DINOv2 config missing." }
+if (-not (Test-Path -LiteralPath $dinoWeights -PathType Leaf)) { throw "Pinned DINOv2 weights missing." }
+$dinoSha = (Get-FileHash -LiteralPath $dinoWeights -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($dinoSha -ne [string]$lockObj.candidate.runtime_dependencies.dinov2.weight_sha256) { throw "DINOv2 checkpoint SHA256 drift." }
+$dinoBytes = (Get-Item -LiteralPath $dinoWeights).Length
+if ([string]$dinoBytes -ne [string]$lockObj.candidate.runtime_dependencies.dinov2.weight_bytes) { throw "DINOv2 checkpoint byte drift." }
+$imagePy = Join-Path $Sf3dRoot "repo\sf3d\models\tokenizers\image.py"
+$imageSha = (Get-FileHash -LiteralPath $imagePy -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($imageSha -ne [string]$closure.image_tokenizer_shim.patched_sha256) { throw "DINOv2 local-redirect shim SHA256 drift since runtime closure." }
+$env:SF3D_DINOV2_LOCAL_DIR = $dinoDir
+$env:HF_HUB_OFFLINE = "1"
+$env:TRANSFORMERS_OFFLINE = "1"
+
+Write-Host ("Continuation: {0}" -f $isContinuation)
 Write-Host "=== QH1 SF3D CPU EXACT-SIX QUALITY SMOKE ==="
 Write-Host "Device: CPU"
 Write-Host "Cases: 6 exact"
 Write-Host "Holdout100: SEALED"
 Write-Host "Automatic retry: false"
 
-& $python $Runner generate --lock $Lock --output-root $OutputRoot --sf3d-repo $sfRepo --model-dir $modelDir
+& $python $Runner generate --lock $Lock --runtime-closure-evidence $RuntimeClosureEvidence --output-root $OutputRoot --sf3d-repo $sfRepo --model-dir $modelDir
 if ($LASTEXITCODE -ne 0) { throw "SF3D generation harness failed before completing the exact-six attempt." }
 
 $renderManifest = Join-Path $OutputRoot "meta\render_manifest.json"

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_SF3D_CPU_SMOKE",
+  "event": "PRE_CASE_RUNTIME_CLOSURE_FAILURE",
+  "failed_repo_head": "381a66ea59a643b0406700f8656c68586810f758",
+  "classification": "PRE_CASE_TRANSITIVE_RUNTIME_DEPENDENCY_CLOSURE_FAILURE",
+  "observed_error": "Transformers attempted to resolve facebook/dinov2-large during SF3D model construction and failed with Hugging Face transport/cache miss.",
+  "code_order_evidence": {
+    "attempt_marker_written_before_model_load": true,
+    "failure_during_model_load": true,
+    "case_loop_after_model_load": true,
+    "case_loop_entered": false,
+    "case_attempt_count": 0
+  },
+  "scientific_effect": "NONE",
+  "same_attempt_continuation_eligible": true,
+  "continuation_condition": "QH1_SF3D_RUNTIME_CLOSURE_PASS plus local residue audit proving no case artifact/result exists.",
+  "automatic_retry": false,
+  "generation_result_written": false,
+  "holdout100": "SEALED"
+}

@@ -60,6 +60,26 @@
       "xet_hash": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c",
       "bytes": 4024289892,
       "correction_reason": "The prior authenticated 64-hex HEAD identifier was an Xet/ETag identifier, not the checkpoint content SHA256. Exact immutable-revision download produced the content hash below, consistent with Hugging Face Xet/LFS pointer semantics."
+    },
+    "runtime_dependencies": {
+      "census_status": "CORE_RUNTIME_REMOTE_MODEL_CLOSURE_IDENTIFIED",
+      "dinov2": {
+        "repository": "facebook/dinov2-large",
+        "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+        "config_file": "config.json",
+        "weight_file": "model.safetensors",
+        "weight_bytes": 1217522888,
+        "weight_sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+        "xet_hash": "14377984bf1cbe0fea804ba125fca8f5575d7fdb55424ca594f8698e41bd25f7",
+        "local_root": "D:\\I2A\\product_ns_v1\\sf3d\\models\\facebook-dinov2-large-47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+        "image_tokenizer_source": "sf3d/models/tokenizers/image.py",
+        "image_tokenizer_upstream_blob": "73dff311158c2932b1f0cf69a34c1dedfaddb374",
+        "local_redirect_env": "SF3D_DINOV2_LOCAL_DIR",
+        "transformers_local_files_only": true
+      },
+      "closure_evidence": "evidence/product_north_star_v1/qh1_sf3d_runtime_closure.json",
+      "required_before_generation": true,
+      "offline_qualification_required": true
     }
   },
   "comparison_plane": {
@@ -228,5 +248,19 @@
     "render_authorized": true,
     "review_materialization_authorized": true,
     "scope": "EXACT_SIX_CASE_CPU_SMOKE_ONLY"
+  },
+  "continuation": {
+    "status": "CONDITIONALLY_AUTHORIZED_AFTER_RUNTIME_CLOSURE_PASS",
+    "classification": "PRE_CASE_TRANSITIVE_RUNTIME_DEPENDENCY_CLOSURE_FAILURE",
+    "failed_repo_head": "381a66ea59a643b0406700f8656c68586810f758",
+    "failure_site": "SF3D.from_pretrained -> DINOV2SingleImageTokenizer.configure -> Dinov2Model.from_pretrained(facebook/dinov2-large)",
+    "case_loop_entered": false,
+    "case_attempt_count": 0,
+    "generation_result_written": false,
+    "scientific_result_consumed": false,
+    "same_scientific_attempt": true,
+    "automatic_retry": false,
+    "preserve_existing_attempt_marker": true,
+    "required_runtime_closure_verdict": "QH1_SF3D_RUNTIME_CLOSURE_PASS"
   }
 }

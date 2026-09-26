@@ -46,11 +46,28 @@ def validate_inputs(lock:dict):
 
 def generate(args)->int:
     lock=load_lock(Path(args.lock).resolve())
+    closure=read_json(Path(args.runtime_closure_evidence).resolve())
+    require(closure.get("verdict")==lock.get("continuation",{}).get("required_runtime_closure_verdict"),"runtime closure evidence is not PASS")
+    require(closure.get("full_model_constructed") is True and closure.get("model_to_cpu") is True,"runtime closure did not prove full CPU model construction")
+    require(closure.get("generation_attempted") is False and closure.get("case_execution_attempted") is False,"runtime closure boundary drift")
     validate_inputs(lock)
     out=Path(args.output_root).resolve()
     meta=out/"meta"; runs=out/"runs"; renders=out/"renders"; review=out/"review"
-    require(not (meta/"attempt_started.json").exists(),"smoke attempt marker already exists; no automatic retry")
-    require(not (meta/"generation_result.json").exists(),"generation result already exists")
+    marker_path=meta/"attempt_started.json"
+    generation_result_path=meta/"generation_result.json"
+    continuation=False
+    if marker_path.exists():
+        cont=lock.get("continuation",{})
+        require(cont.get("status")=="CONDITIONALLY_AUTHORIZED_AFTER_RUNTIME_CLOSURE_PASS","existing attempt marker but continuation is not authorized")
+        require(not generation_result_path.exists(),"generation result already exists")
+        for p in (runs,renders,review):
+            if p.exists(): require(not any(x.is_file() for x in p.rglob("*")),"pre-case continuation residue contains files")
+        old_marker=read_json(marker_path)
+        require(old_marker.get("case_count")==6,"original attempt marker case-count drift")
+        require(old_marker.get("model_revision")==lock["candidate"]["model_revision"],"original attempt marker model-revision drift")
+        continuation=True
+    else:
+        require(not generation_result_path.exists(),"generation result already exists")
     for p in (meta,runs,renders,review): p.mkdir(parents=True,exist_ok=True)
 
     repo=Path(args.sf3d_repo).resolve()
@@ -67,6 +84,17 @@ def generate(args)->int:
 
     os.environ["SF3D_USE_CPU"]="1"
     os.environ["CUDA_VISIBLE_DEVICES"]=""
+    os.environ["HF_HUB_OFFLINE"]="1"
+    os.environ["TRANSFORMERS_OFFLINE"]="1"
+    dino_dep=lock["candidate"]["runtime_dependencies"]["dinov2"]
+    dino_dir=Path(closure["dino"]["local_dir"]).resolve()
+    require((dino_dir/"config.json").is_file(),"locked DINOv2 config missing")
+    dino_weights=dino_dir/"model.safetensors"
+    require(dino_weights.is_file(),"locked DINOv2 weights missing")
+    require(dino_weights.stat().st_size==int(dino_dep["weight_bytes"]),"DINOv2 byte-size drift")
+    actual_dino_sha256=sha256_file(dino_weights)
+    require(actual_dino_sha256==dino_dep["weight_sha256"],f"DINOv2 SHA256 drift: {actual_dino_sha256}")
+    os.environ["SF3D_DINOV2_LOCAL_DIR"]=str(dino_dir)
     pre=lock["candidate"]["preprocessing"]
     u2home=os.environ.get("U2NET_HOME","")
     require(bool(u2home),"U2NET_HOME missing; setup/run launcher must pin the preprocessing model root")
@@ -87,7 +115,14 @@ def generate(args)->int:
       "case_count":6,"device":"cpu","model_revision":lock["candidate"]["model_revision"],
       "source_commit":lock["candidate"]["source_commit"],"automatic_retry":False,"holdout100":"SEALED"
     }
-    (meta/"attempt_started.json").write_text(json.dumps(marker,indent=2)+"\n",encoding="utf-8")
+    if not continuation:
+        marker_path.write_text(json.dumps(marker,indent=2)+"\n",encoding="utf-8")
+    else:
+        (meta/"continuation_authorized.json").write_text(json.dumps({
+          "schema_version":1,"classification":lock["continuation"]["classification"],
+          "same_scientific_attempt":True,"original_attempt_marker_preserved":True,
+          "runtime_closure_verdict":closure["verdict"],"case_attempt_count_before_continuation":0
+        },indent=2)+"\n",encoding="utf-8")
 
     load_t0=time.perf_counter()
     model=SF3D.from_pretrained(str(model_dir),config_name="config.yaml",weight_name="model.safetensors")
@@ -139,7 +174,8 @@ def generate(args)->int:
     result={
       "schema_version":1,"stage":"QH1_SF3D_CPU_SMOKE_GENERATION","status":"COMPLETE",
       "device":"cpu","model_load_seconds":model_load_s,"model_revision":lock["candidate"]["model_revision"],
-      "checkpoint_sha256":actual_checkpoint_sha256,
+      "checkpoint_sha256":actual_checkpoint_sha256,"dinov2_checkpoint_sha256":actual_dino_sha256,
+      "continuation_from_pre_case_failure":continuation,
       "preprocessing":{"rembg_model":pre["rembg_model"],"rembg_model_md5":pre["rembg_model_md5"],"providers":pre["providers"],"u2net_home":u2home},
       "source_commit":lock["candidate"]["source_commit"],"cases":rows,
       "success_count":sum(1 for r in rows if r["success"]),"failed_count":sum(1 for r in rows if not r["success"]),
@@ -198,7 +234,7 @@ def main()->int:
         p=sub.add_parser(name)
         p.add_argument("--lock",required=True); p.add_argument("--output-root",required=True)
         if name=="generate":
-            p.add_argument("--sf3d-repo",required=True); p.add_argument("--model-dir",required=True)
+            p.add_argument("--sf3d-repo",required=True); p.add_argument("--model-dir",required=True); p.add_argument("--runtime-closure-evidence",required=True)
     a=ap.parse_args()
     return generate(a) if a.cmd=="generate" else package(a)
 

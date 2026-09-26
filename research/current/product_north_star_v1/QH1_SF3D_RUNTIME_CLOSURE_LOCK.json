@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_SF3D_RUNTIME_CLOSURE",
+  "status": "STATIC_PACKAGE_REVIEW_PASS_LOCAL_EXECUTION_AUTHORIZED",
+  "source_commit": "ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2",
+  "sf3d_model_revision": "f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778",
+  "dinov2": {
+    "repository": "facebook/dinov2-large",
+    "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "config_file": "config.json",
+    "weight_file": "model.safetensors",
+    "weight_bytes": 1217522888,
+    "weight_sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+    "xet_hash": "14377984bf1cbe0fea804ba125fca8f5575d7fdb55424ca594f8698e41bd25f7",
+    "local_root": "D:\\I2A\\product_ns_v1\\sf3d\\models\\facebook-dinov2-large-47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+    "image_tokenizer_source": "sf3d/models/tokenizers/image.py",
+    "image_tokenizer_upstream_blob": "73dff311158c2932b1f0cf69a34c1dedfaddb374",
+    "local_redirect_env": "SF3D_DINOV2_LOCAL_DIR",
+    "transformers_local_files_only": true
+  },
+  "qualification": {
+    "network_policy": [
+      "HF_HUB_OFFLINE=1",
+      "TRANSFORMERS_OFFLINE=1",
+      "Dinov2Model.from_pretrained(local_dir, local_files_only=True)"
+    ],
+    "full_sf3d_model_construction": true,
+    "move_to_cpu": true,
+    "eval_mode": true,
+    "run_image": false,
+    "required_verdict": "QH1_SF3D_RUNTIME_CLOSURE_PASS"
+  },
+  "boundaries": {
+    "exact_case_count": 6,
+    "generation_attempted": false,
+    "no_case_execution": true,
+    "holdout100": "SEALED",
+    "no_qh2_qh3_qh4": true
+  }
+}
