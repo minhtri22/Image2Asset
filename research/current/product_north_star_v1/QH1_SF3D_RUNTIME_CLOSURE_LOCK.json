@@ -23,7 +23,8 @@
     "network_policy": [
       "HF_HUB_OFFLINE=1",
       "TRANSFORMERS_OFFLINE=1",
-      "Dinov2Model.from_pretrained(local_dir, local_files_only=True)"
+      "Dinov2Model.from_pretrained(local_dir, local_files_only=True)",
+      "open_clip.create_model_and_transforms(ViT-B-32, pretrained=local_checkpoint_path)"
     ],
     "full_sf3d_model_construction": true,
     "move_to_cpu": true,
@@ -37,5 +38,22 @@
     "no_case_execution": true,
     "holdout100": "SEALED",
     "no_qh2_qh3_qh4": true
+  },
+  "openclip": {
+    "repository": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+    "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+    "filename": "open_clip_pytorch_model.bin",
+    "weight_bytes": 605219813,
+    "weight_sha256": "1bd3c7172de5b207ceac554f5ab5266166f3b9baccc9af5989bc801016d080ad",
+    "xet_hash": "ad1203a17ef4d53b418cec05d433c59f2be4d0f25c985da5b66bb64d01ee0a1e",
+    "local_root": "D:\\I2A\\product_ns_v1\\sf3d\\models\\laion-clip-vit-b-32-1a25a446712ba5ee05982a381eed697ef9b435cf",
+    "local_file": "D:\\I2A\\product_ns_v1\\sf3d\\models\\laion-clip-vit-b-32-1a25a446712ba5ee05982a381eed697ef9b435cf\\open_clip_pytorch_model.bin",
+    "model_name": "ViT-B-32",
+    "upstream_pretrain_tag": "laion2b_s34b_b79k",
+    "clip_estimator_source": "sf3d/models/image_estimator/clip_based_estimator.py",
+    "clip_estimator_upstream_blob": "e267c7c7be25cbee73b0655777f7e84dd3992fa7",
+    "local_redirect_env": "SF3D_OPENCLIP_LOCAL_PATH",
+    "open_clip_version": "2.24.0",
+    "local_path_supported": true
   }
 }
