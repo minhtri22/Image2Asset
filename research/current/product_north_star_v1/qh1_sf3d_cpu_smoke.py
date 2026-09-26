@@ -95,6 +95,13 @@ def generate(args)->int:
     actual_dino_sha256=sha256_file(dino_weights)
     require(actual_dino_sha256==dino_dep["weight_sha256"],f"DINOv2 SHA256 drift: {actual_dino_sha256}")
     os.environ["SF3D_DINOV2_LOCAL_DIR"]=str(dino_dir)
+    clip_dep=lock["candidate"]["runtime_dependencies"]["openclip"]
+    openclip_file=Path(closure["openclip"]["local_file"]).resolve()
+    require(openclip_file.is_file(),"locked OpenCLIP checkpoint missing")
+    require(openclip_file.stat().st_size==int(clip_dep["weight_bytes"]),"OpenCLIP byte-size drift")
+    actual_openclip_sha256=sha256_file(openclip_file)
+    require(actual_openclip_sha256==clip_dep["weight_sha256"],f"OpenCLIP SHA256 drift: {actual_openclip_sha256}")
+    os.environ["SF3D_OPENCLIP_LOCAL_PATH"]=str(openclip_file)
     pre=lock["candidate"]["preprocessing"]
     u2home=os.environ.get("U2NET_HOME","")
     require(bool(u2home),"U2NET_HOME missing; setup/run launcher must pin the preprocessing model root")
@@ -174,7 +181,7 @@ def generate(args)->int:
     result={
       "schema_version":1,"stage":"QH1_SF3D_CPU_SMOKE_GENERATION","status":"COMPLETE",
       "device":"cpu","model_load_seconds":model_load_s,"model_revision":lock["candidate"]["model_revision"],
-      "checkpoint_sha256":actual_checkpoint_sha256,"dinov2_checkpoint_sha256":actual_dino_sha256,
+      "checkpoint_sha256":actual_checkpoint_sha256,"dinov2_checkpoint_sha256":actual_dino_sha256,"openclip_checkpoint_sha256":actual_openclip_sha256,
       "continuation_from_pre_case_failure":continuation,
       "preprocessing":{"rembg_model":pre["rembg_model"],"rembg_model_md5":pre["rembg_model_md5"],"providers":pre["providers"],"u2net_home":u2home},
       "source_commit":lock["candidate"]["source_commit"],"cases":rows,
