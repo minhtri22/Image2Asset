@@ -93,7 +93,17 @@ if ([string]$dinoBytes -ne [string]$lockObj.candidate.runtime_dependencies.dinov
 $imagePy = Join-Path $Sf3dRoot "repo\sf3d\models\tokenizers\image.py"
 $imageSha = (Get-FileHash -LiteralPath $imagePy -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($imageSha -ne [string]$closure.image_tokenizer_shim.patched_sha256) { throw "DINOv2 local-redirect shim SHA256 drift since runtime closure." }
+$openClipFile = [string]$closure.openclip.local_file
+if (-not (Test-Path -LiteralPath $openClipFile -PathType Leaf)) { throw "Pinned OpenCLIP checkpoint missing." }
+$openClipSha = (Get-FileHash -LiteralPath $openClipFile -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($openClipSha -ne [string]$lockObj.candidate.runtime_dependencies.openclip.weight_sha256) { throw "OpenCLIP checkpoint SHA256 drift." }
+$openClipBytes = (Get-Item -LiteralPath $openClipFile).Length
+if ([string]$openClipBytes -ne [string]$lockObj.candidate.runtime_dependencies.openclip.weight_bytes) { throw "OpenCLIP checkpoint byte drift." }
+$clipPy = Join-Path $Sf3dRoot "repo\sf3d\models\image_estimator\clip_based_estimator.py"
+$clipSha = (Get-FileHash -LiteralPath $clipPy -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($clipSha -ne [string]$closure.clip_estimator_shim.patched_sha256) { throw "OpenCLIP local-redirect shim SHA256 drift since runtime closure." }
 $env:SF3D_DINOV2_LOCAL_DIR = $dinoDir
+$env:SF3D_OPENCLIP_LOCAL_PATH = $openClipFile
 $env:HF_HUB_OFFLINE = "1"
 $env:TRANSFORMERS_OFFLINE = "1"
 
