@@ -55,6 +55,7 @@ if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw "SF3D venv Pyt
 if (-not (Test-Path -LiteralPath $Blender -PathType Leaf)) { throw "Blender 5.2 missing: $Blender" }
 
 $isContinuation = $false
+$isPostGenerationResume = $false
 if (Test-Path -LiteralPath $OutputRoot) {
     $existing = @(Get-ChildItem -LiteralPath $OutputRoot -Force -ErrorAction SilentlyContinue)
     if ($existing.Count -gt 0) {
@@ -64,10 +65,13 @@ if (Test-Path -LiteralPath $OutputRoot) {
         $renderFiles = @(Get-ChildItem -LiteralPath (Join-Path $OutputRoot "renders") -Recurse -File -ErrorAction SilentlyContinue)
         $reviewFiles = @(Get-ChildItem -LiteralPath (Join-Path $OutputRoot "review") -Recurse -File -ErrorAction SilentlyContinue)
         if (-not (Test-Path -LiteralPath $marker -PathType Leaf)) { throw "Nonempty output root lacks original attempt marker." }
-        if (Test-Path -LiteralPath $genResult -PathType Leaf) { throw "Generation result already exists; continuation prohibited." }
-        if (($caseFiles.Count + $renderFiles.Count + $reviewFiles.Count) -ne 0) { throw "Pre-case continuation residue audit failed: case/render/review files exist." }
-        if ($lockObj.continuation.status -ne "CONDITIONALLY_AUTHORIZED_AFTER_RUNTIME_CLOSURE_PASS") { throw "Continuation not authorized by lock." }
-        $isContinuation = $true
+        if (Test-Path -LiteralPath $genResult -PathType Leaf) {
+            $isPostGenerationResume = $true
+        } else {
+            if (($caseFiles.Count + $renderFiles.Count + $reviewFiles.Count) -ne 0) { throw "Pre-case continuation residue audit failed: case/render/review files exist." }
+            if ($lockObj.continuation.status -ne "CONDITIONALLY_AUTHORIZED_AFTER_RUNTIME_CLOSURE_PASS") { throw "Continuation not authorized by lock." }
+            $isContinuation = $true
+        }
     }
 }
 
@@ -114,15 +118,26 @@ Write-Host "Cases: 6 exact"
 Write-Host "Holdout100: SEALED"
 Write-Host "Automatic retry: false"
 
-& $python $Runner generate --lock $Lock --runtime-closure-evidence $RuntimeClosureEvidence --output-root $OutputRoot --sf3d-repo $sfRepo --model-dir $modelDir
-if ($LASTEXITCODE -ne 0) { throw "SF3D generation harness failed before completing the exact-six attempt." }
+if ($isPostGenerationResume) {
+    Write-Host "Existing generation_result.json detected; auditing before downstream resume."
+    & $python $Runner audit-existing --lock $Lock --output-root $OutputRoot
+    if ($LASTEXITCODE -ne 0) { throw "Existing generation result failed forensic audit; generation will not be overwritten or rerun." }
+    Write-Host "Existing exact-six generation audit PASS; generation will NOT be rerun."
+} else {
+    & $python $Runner generate --lock $Lock --runtime-closure-evidence $RuntimeClosureEvidence --output-root $OutputRoot --sf3d-repo $sfRepo --model-dir $modelDir
+    if ($LASTEXITCODE -ne 0) { throw "SF3D generation harness failed before completing the exact-six attempt." }
+}
 
 $renderManifest = Join-Path $OutputRoot "meta\render_manifest.json"
 $renders = Join-Path $OutputRoot "renders"
 $manifestRows = @(Get-Content -LiteralPath $renderManifest -Raw | ConvertFrom-Json)
-if ($manifestRows.Count -gt 0) {
+$expectedRenderCount = $manifestRows.Count * 3
+$existingRenderCount = @(Get-ChildItem -LiteralPath $renders -Recurse -File -Filter "*.png" -ErrorAction SilentlyContinue).Count
+if ($manifestRows.Count -gt 0 -and $existingRenderCount -ne $expectedRenderCount) {
     & $Blender --background --python $Renderer -- --manifest $renderManifest --out-dir $renders
     if ($LASTEXITCODE -ne 0) { throw "Neutral render materialization failed." }
+} elseif ($manifestRows.Count -gt 0) {
+    Write-Host ("Neutral renders already complete ({0}/{1}); render step skipped." -f $existingRenderCount,$expectedRenderCount)
 }
 
 & $python $Runner package --lock $Lock --output-root $OutputRoot
