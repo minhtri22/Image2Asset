@@ -76,3 +76,17 @@ Pinned local artifact:
 - SF3D estimator upstream blob: `e267c7c7be25cbee73b0655777f7e84dd3992fa7`
 
 OpenCLIP 2.24.0 accepts an existing local filesystem path in its `pretrained` argument. QH1 redirects only that argument via `SF3D_OPENCLIP_LOCAL_PATH`; model architecture and weights are unchanged. Offline full-model construction remains the gate.
+
+
+## Formal close — runtime closure PASS
+
+The workstation return was adjudicated as `QH1_SF3D_RUNTIME_CLOSURE_PASS`.
+
+- SF3D checkpoint SHA256 matched the frozen lock.
+- DINOv2 was reused from the pinned local artifact and re-verified.
+- OpenCLIP ViT-B-32 was materialized from the pinned revision and matched the frozen byte-size and SHA256.
+- `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` remained enabled.
+- Full `SF3D.from_pretrained(...)` completed, the model moved to CPU, and eval mode was set.
+- `run_image()` was not called; no QH1 case was attempted; Holdout100 remained SEALED.
+
+This closes runtime dependency qualification only. It is not a product-quality result and is not added to LINEAGE. The existing exact-six attempt may continue only through the guarded launcher, which must preserve the original attempt marker and pass its residue audit before case 1.

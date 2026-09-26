@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_SF3D_RUNTIME_CLOSURE_REQUIRED",
+  "status": "PRODUCT_NS_V1_UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_SF3D_EXACT_SIX_CONTINUATION_READY",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "Rerun QH1 SF3D runtime closure with both DINOv2 and OpenCLIP pinned locally. Require full SF3D model construction on CPU with Hub/Transformers offline before continuing the existing pre-case exact-six attempt.",
+  "next_governance_action": "Continue the existing pre-case exact-six SF3D CPU smoke attempt. The launcher must first pass its local residue audit, re-verify SF3D/DINOv2/OpenCLIP hashes, and keep Hub/Transformers offline.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -1132,7 +1132,7 @@
         "first_alternate": "Stable Fast 3D",
         "first_device": "CPU",
         "generation_authorized": true,
-        "next": "RERUN_SF3D_RUNTIME_CLOSURE_WITH_DINOV2_AND_OPENCLIP_LOCAL",
+        "next": "CONTINUE_EXISTING_EXACT_SIX_CPU_QUALITY_SMOKE_ATTEMPT",
         "preflight": {
           "status": "FORMALLY_CLOSED_PASS",
           "verdict": "QH1_SF3D_PREFLIGHT_PASS",
@@ -1143,7 +1143,7 @@
           "generation_attempted": false
         },
         "smoke": {
-          "status": "PRE_CASE_RUNTIME_CLOSURE_FAILURE_REPAIR_PREPARED",
+          "status": "RUNTIME_CLOSURE_FORMALLY_CLOSED_PASS_CONTINUATION_READY",
           "lock": "research/current/product_north_star_v1/QH1_SF3D_CPU_SMOKE_LOCK.json",
           "design": "governance/docs/PRODUCT_NS_V1_QH1_SF3D_CPU_SMOKE.md",
           "setup_launcher": "ops/windows/product_north_star_v1/qh1_sf3d_cpu_smoke_setup.ps1",
@@ -1158,9 +1158,9 @@
           "setup_generation_attempted": false,
           "checkpoint_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
           "runtime": "Python 3.12.10 / Torch 2.4.0+cpu / torchvision 0.19.0+cpu",
-          "execution_ready": false,
+          "execution_ready": true,
           "runtime_closure": {
-            "status": "LOCAL_EXECUTION_PENDING_OPENCLIP_ADDED",
+            "status": "FORMALLY_CLOSED_PASS",
             "lock": "research/current/product_north_star_v1/QH1_SF3D_RUNTIME_CLOSURE_LOCK.json",
             "launcher": "ops/windows/product_north_star_v1/qh1_sf3d_runtime_closure.ps1",
             "evidence": "evidence/product_north_star_v1/qh1_sf3d_runtime_closure.json",
@@ -1171,7 +1171,18 @@
             "openclip_repository": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
             "openclip_revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
             "openclip_weight_sha256": "1bd3c7172de5b207ceac554f5ab5266166f3b9baccc9af5989bc801016d080ad",
-            "last_failure_classification": "RUNTIME_CLOSURE_INCOMPLETE_OPENCLIP_TRANSITIVE_DEPENDENCY"
+            "last_failure_classification": "RUNTIME_CLOSURE_INCOMPLETE_OPENCLIP_TRANSITIVE_DEPENDENCY",
+            "verdict": "QH1_SF3D_RUNTIME_CLOSURE_PASS",
+            "result": "evidence/product_north_star_v1/qh1_sf3d_runtime_closure_result.json",
+            "raw_workstation_evidence_sha256": "dc593b732253bae18f3c6b3f3b704408570cdd48ad021963c891904ebbde93c0",
+            "full_model_constructed": true,
+            "model_to_cpu": true,
+            "case_execution_attempted": false,
+            "hf_hub_offline": true,
+            "transformers_offline": true,
+            "dinov2_local_files_only": true,
+            "openclip_local_checkpoint": true,
+            "formal_close_head": null
           },
           "pre_case_failure": {
             "classification": "PRE_CASE_TRANSITIVE_RUNTIME_DEPENDENCY_CLOSURE_FAILURE",
