@@ -59,3 +59,20 @@ This is continuation after a pre-case harness repair, not an automatic scientifi
 ## Boundaries
 
 Exact six only. CPU only. remesh=none. No QH2/QH3/QH4. No retraining. No paid cloud. Holdout100 SEALED.
+
+
+## Runtime closure extension — OpenCLIP
+
+The first offline full-model construction progressed past DINOv2 and then stopped in `ClipBasedHeadEstimator.configure()`. The pinned SF3D source requests OpenCLIP `ViT-B-32` with pretrained tag `laion2b_s34b_b79k`, which open_clip_torch 2.24.0 maps to `laion/CLIP-ViT-B-32-laion2B-s34B-b79K/open_clip_pytorch_model.bin`.
+
+Pinned local artifact:
+
+- repository: `laion/CLIP-ViT-B-32-laion2B-s34B-b79K`
+- revision: `1a25a446712ba5ee05982a381eed697ef9b435cf`
+- file: `open_clip_pytorch_model.bin`
+- bytes: `605219813`
+- SHA256: `1bd3c7172de5b207ceac554f5ab5266166f3b9baccc9af5989bc801016d080ad`
+- Xet hash: `ad1203a17ef4d53b418cec05d433c59f2be4d0f25c985da5b66bb64d01ee0a1e`
+- SF3D estimator upstream blob: `e267c7c7be25cbee73b0655777f7e84dd3992fa7`
+
+OpenCLIP 2.24.0 accepts an existing local filesystem path in its `pretrained` argument. QH1 redirects only that argument via `SF3D_OPENCLIP_LOCAL_PATH`; model architecture and weights are unchanged. Offline full-model construction remains the gate.
