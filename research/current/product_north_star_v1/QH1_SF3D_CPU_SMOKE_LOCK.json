@@ -62,7 +62,7 @@
       "correction_reason": "The prior authenticated 64-hex HEAD identifier was an Xet/ETag identifier, not the checkpoint content SHA256. Exact immutable-revision download produced the content hash below, consistent with Hugging Face Xet/LFS pointer semantics."
     },
     "runtime_dependencies": {
-      "census_status": "CORE_RUNTIME_REMOTE_MODEL_CLOSURE_IDENTIFIED",
+      "census_status": "CORE_RUNTIME_REMOTE_MODEL_CLOSURE_IDENTIFIED_DINOV2_PLUS_OPENCLIP",
       "dinov2": {
         "repository": "facebook/dinov2-large",
         "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
@@ -79,7 +79,24 @@
       },
       "closure_evidence": "evidence/product_north_star_v1/qh1_sf3d_runtime_closure.json",
       "required_before_generation": true,
-      "offline_qualification_required": true
+      "offline_qualification_required": true,
+      "openclip": {
+        "repository": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+        "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+        "filename": "open_clip_pytorch_model.bin",
+        "weight_bytes": 605219813,
+        "weight_sha256": "1bd3c7172de5b207ceac554f5ab5266166f3b9baccc9af5989bc801016d080ad",
+        "xet_hash": "ad1203a17ef4d53b418cec05d433c59f2be4d0f25c985da5b66bb64d01ee0a1e",
+        "local_root": "D:\\I2A\\product_ns_v1\\sf3d\\models\\laion-clip-vit-b-32-1a25a446712ba5ee05982a381eed697ef9b435cf",
+        "local_file": "D:\\I2A\\product_ns_v1\\sf3d\\models\\laion-clip-vit-b-32-1a25a446712ba5ee05982a381eed697ef9b435cf\\open_clip_pytorch_model.bin",
+        "model_name": "ViT-B-32",
+        "upstream_pretrain_tag": "laion2b_s34b_b79k",
+        "clip_estimator_source": "sf3d/models/image_estimator/clip_based_estimator.py",
+        "clip_estimator_upstream_blob": "e267c7c7be25cbee73b0655777f7e84dd3992fa7",
+        "local_redirect_env": "SF3D_OPENCLIP_LOCAL_PATH",
+        "open_clip_version": "2.24.0",
+        "local_path_supported": true
+      }
     }
   },
   "comparison_plane": {
