@@ -13,12 +13,21 @@
     "status_code": 200,
     "content_length": "4024289892",
     "etag": "\"3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c\"",
-    "authenticated": true
+    "authenticated": true,
+    "etag_semantics": "OBSERVED_HF_XET_OR_ETAG_IDENTIFIER_NOT_CONTENT_SHA256",
+    "xet_hash": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c"
   },
   "observed_at_utc": "2026-09-25T14:59:25.7689500Z",
   "evidence_image2asset_head": "84cdceab85c47580b3c6ec36d9d0e5ea2bad3e35",
   "evidence_kind": "zero_generation_authenticated_checkpoint_head",
   "generation_attempted": false,
   "checkpoint_downloaded": false,
-  "interpretation": "Locks model provenance and records that gated artifact access succeeded at least once. Live Hugging Face network availability remains advisory and may be retried during bounded smoke setup."
+  "interpretation": "Locks model provenance and records that gated artifact access succeeded at least once. Live Hugging Face network availability remains advisory and may be retried during bounded smoke setup.",
+  "checkpoint_identity": {
+    "content_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
+    "xet_hash": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c",
+    "bytes": 4024289892,
+    "corrected_at_utc": "2026-09-26T02:34:00Z",
+    "correction_reason": "Do not interpret the observed 64-hex Xet/ETag identifier as file-content SHA256."
+  }
 }

@@ -415,8 +415,11 @@ with weights.open("rb") as fh:
         h.update(chunk)
 actual_sha256 = h.hexdigest()
 if actual_sha256 != expected_sha256:
-    weights.unlink(missing_ok=True)
-    raise RuntimeError(f"checkpoint SHA256 mismatch: {actual_sha256} != {expected_sha256}")
+    quarantine = Path(str(weights) + f".sha256_mismatch_{actual_sha256[:12]}")
+    if quarantine.exists():
+        quarantine.unlink()
+    weights.replace(quarantine)
+    raise RuntimeError(f"checkpoint SHA256 mismatch: {actual_sha256} != {expected_sha256}; quarantined={quarantine}")
 
 print(json.dumps({
     "strategy": "DIRECT_IMMUTABLE_RESOLVE_RANGE_RESUME",

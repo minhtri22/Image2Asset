@@ -52,8 +52,15 @@
       "algorithmic_effect_on_locked_path": "NONE_EXPECTED",
       "rationale": "QH1 locks remesh=none; triangle_remesh is not called. Avoid building the broken PyPI gpytoolbox 0.2.0 sdist on Windows/Python 3.12 while preserving exact behavior if triangle remeshing is selected later."
     },
-    "model_checkpoint_sha256": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c",
-    "model_download_strategy": "DIRECT_IMMUTABLE_RESOLVE_RANGE_RESUME"
+    "model_checkpoint_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
+    "model_download_strategy": "DIRECT_IMMUTABLE_RESOLVE_RANGE_RESUME",
+    "model_xet_hash": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c",
+    "model_identity_provenance": {
+      "content_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
+      "xet_hash": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c",
+      "bytes": 4024289892,
+      "correction_reason": "The prior authenticated 64-hex HEAD identifier was an Xet/ETag identifier, not the checkpoint content SHA256. Exact immutable-revision download produced the content hash below, consistent with Hugging Face Xet/LFS pointer semantics."
+    }
   },
   "comparison_plane": {
     "kind": "ENDPOINT_LEVEL_PRODUCT_QUALITY",

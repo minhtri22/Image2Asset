@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_CORE_RECONSTRUCTION_UPLIFT",
+  "event": "SF3D_CHECKPOINT_IDENTITY_CORRECTION",
+  "date_utc": "2026-09-26",
+  "model_repository": "stabilityai/stable-fast-3d",
+  "model_revision": "f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778",
+  "bytes": 4024289892,
+  "prior_incorrect_assumption": {
+    "value": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c",
+    "interpreted_as": "CONTENT_SHA256",
+    "actual_semantics": "XET_HASH_OR_OBSERVED_ETAG_IDENTIFIER"
+  },
+  "corrected_identity": {
+    "content_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
+    "xet_hash": "3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c"
+  },
+  "local_observation": {
+    "exact_revision_download_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
+    "result": "MATCHES_HF_XET_LFS_CONTENT_HASH_SEMANTICS"
+  },
+  "scientific_effect": "NONE",
+  "product_quality_effect": "NONE",
+  "infrastructure_effect": "MODEL_IDENTITY_LOCK_CORRECTED",
+  "generation_attempted": false,
+  "note": "This corrects infrastructure provenance only. The exact-six QH1 question, cohort, endpoint, preprocessing, and decision rule are unchanged."
+}

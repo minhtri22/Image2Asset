@@ -158,9 +158,9 @@ Instead it downloads exactly:
 using authenticated HTTPS with a persistent `.part` file, HTTP Range resume, bounded retry/backoff, and no repository metadata discovery. The checkpoint is accepted only after:
 
     bytes  = 4024289892
-    SHA256 = 3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c
+    SHA256 = a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388
 
-The SHA256 is locked from the prior authenticated 64-hex checkpoint ETag observation. A partial or corrupt checkpoint cannot pass setup.
+The prior authenticated 64-hex value `3318c1b94770b2793f3d83b11eb4d3110ef9f1e901fd3358084fc9979e529b5c` is retained separately as the Xet/observed ETag identifier; it is not the file-content SHA256. The content SHA256 is `a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388`. A partial or corrupt checkpoint cannot pass setup. A future true hash mismatch is quarantined rather than deleted.
 
 ## Execution shape
 
