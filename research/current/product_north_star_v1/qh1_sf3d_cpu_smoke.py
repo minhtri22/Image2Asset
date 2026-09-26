@@ -193,6 +193,87 @@ def generate(args)->int:
     print(json.dumps({"generation_result":str(meta/"generation_result.json"),"success_count":result["success_count"],"failed_count":result["failed_count"],"render_manifest":str(meta/"render_manifest.json")},indent=2))
     return 0
 
+
+def audit_existing_generation(args)->int:
+    lock=load_lock(Path(args.lock).resolve())
+    out=Path(args.output_root).resolve()
+    meta=out/"meta"; runs=out/"runs"
+    marker_path=meta/"attempt_started.json"
+    result_path=meta/"generation_result.json"
+    manifest_path=meta/"render_manifest.json"
+    require(marker_path.is_file(),"existing generation audit: attempt_started.json missing")
+    require(result_path.is_file(),"existing generation audit: generation_result.json missing")
+    require(manifest_path.is_file(),"existing generation audit: render_manifest.json missing")
+
+    marker=read_json(marker_path)
+    gen=read_json(result_path)
+    manifest=read_json(manifest_path)
+
+    require(marker.get("case_count")==6,"existing generation audit: marker case_count drift")
+    require(marker.get("model_revision")==lock["candidate"]["model_revision"],"existing generation audit: marker model_revision drift")
+    require(marker.get("source_commit")==lock["candidate"]["source_commit"],"existing generation audit: marker source_commit drift")
+    require(marker.get("holdout100")=="SEALED","existing generation audit: marker holdout drift")
+
+    require(gen.get("stage")=="QH1_SF3D_CPU_SMOKE_GENERATION","existing generation audit: wrong stage")
+    require(gen.get("status")=="COMPLETE","existing generation audit: result not COMPLETE")
+    require(gen.get("device")=="cpu","existing generation audit: device drift")
+    require(gen.get("model_revision")==lock["candidate"]["model_revision"],"existing generation audit: model_revision drift")
+    require(gen.get("source_commit")==lock["candidate"]["source_commit"],"existing generation audit: source_commit drift")
+    require(gen.get("checkpoint_sha256")==lock["candidate"]["model_checkpoint_sha256"],"existing generation audit: SF3D checkpoint drift")
+    require(gen.get("dinov2_checkpoint_sha256")==lock["candidate"]["runtime_dependencies"]["dinov2"]["weight_sha256"],"existing generation audit: DINOv2 checkpoint drift")
+    require(gen.get("openclip_checkpoint_sha256")==lock["candidate"]["runtime_dependencies"]["openclip"]["weight_sha256"],"existing generation audit: OpenCLIP checkpoint drift")
+    require(gen.get("holdout100")=="SEALED","existing generation audit: holdout drift")
+    require(gen.get("all_cases_attempted") is True,"existing generation audit: not all exact-six cases were attempted")
+    require(gen.get("automatic_retry") is False,"existing generation audit: automatic_retry drift")
+
+    rows=gen.get("cases",[])
+    require(len(rows)==6,"existing generation audit: result case count != 6")
+    expected=[c["slot_id"] for c in lock["cases"]]
+    actual=[r.get("slot_id") for r in rows]
+    require(actual==expected,f"existing generation audit: case order/identity drift: {actual}")
+
+    success_rows=[r for r in rows if r.get("success") is True]
+    failed_rows=[r for r in rows if r.get("success") is not True]
+    require(gen.get("success_count")==len(success_rows),"existing generation audit: success_count drift")
+    require(gen.get("failed_count")==len(failed_rows),"existing generation audit: failed_count drift")
+    require(len(success_rows)+len(failed_rows)==6,"existing generation audit: attempted-count drift")
+
+    manifest_by={m.get("case_id"):m for m in manifest}
+    require(len(manifest_by)==len(success_rows),"existing generation audit: render manifest cardinality drift")
+    artifact_checks=[]
+    for r in success_rows:
+        sid=r["slot_id"]
+        case_dir=runs/sid
+        inp=case_dir/"input.png"
+        glb=case_dir/"mesh.glb"
+        require(inp.is_file(),f"existing generation audit: missing prepared input {sid}")
+        require(glb.is_file(),f"existing generation audit: missing GLB {sid}")
+        require(r.get("prepared_input_sha256")==sha256_file(inp),f"existing generation audit: prepared input SHA drift {sid}")
+        require(r.get("glb_sha256")==sha256_file(glb),f"existing generation audit: GLB SHA drift {sid}")
+        require(int(r.get("glb_bytes",0))==glb.stat().st_size,f"existing generation audit: GLB byte drift {sid}")
+        require(r.get("glb_load_success") is True,f"existing generation audit: GLB load flag not true {sid}")
+        m=manifest_by.get(sid)
+        require(m is not None,f"existing generation audit: manifest missing {sid}")
+        require(m.get("artifact_sha256")==r.get("glb_sha256"),f"existing generation audit: manifest hash drift {sid}")
+        artifact_checks.append({"slot_id":sid,"glb_sha256":r["glb_sha256"],"glb_bytes":r["glb_bytes"]})
+
+    audit={
+      "schema_version":1,
+      "stage":"QH1_SF3D_CPU_SMOKE_EXISTING_GENERATION_AUDIT",
+      "verdict":"QH1_SF3D_EXISTING_GENERATION_AUDIT_PASS",
+      "same_attempt":True,
+      "generation_rerun_required":False,
+      "case_count":6,
+      "success_count":len(success_rows),
+      "failed_count":len(failed_rows),
+      "artifacts_verified":artifact_checks,
+      "holdout100":"SEALED"
+    }
+    audit_path=meta/"existing_generation_audit.json"
+    audit_path.write_text(json.dumps(audit,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps(audit,indent=2))
+    return 0
+
 def package(args)->int:
     lock=load_lock(Path(args.lock).resolve())
     out=Path(args.output_root).resolve(); meta=out/"meta"; renders=out/"renders"; review=out/"review"
@@ -237,13 +318,17 @@ def package(args)->int:
 
 def main()->int:
     ap=argparse.ArgumentParser(); sub=ap.add_subparsers(dest="cmd",required=True)
-    for name in ("generate","package"):
+    for name in ("generate","audit-existing","package"):
         p=sub.add_parser(name)
         p.add_argument("--lock",required=True); p.add_argument("--output-root",required=True)
         if name=="generate":
             p.add_argument("--sf3d-repo",required=True); p.add_argument("--model-dir",required=True); p.add_argument("--runtime-closure-evidence",required=True)
     a=ap.parse_args()
-    return generate(a) if a.cmd=="generate" else package(a)
+    if a.cmd=="generate":
+        return generate(a)
+    if a.cmd=="audit-existing":
+        return audit_existing_generation(a)
+    return package(a)
 
 if __name__=="__main__":
     raise SystemExit(main())
