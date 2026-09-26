@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_UI_UX_BASELINE_ACCEPTED_QUALITY_HARDENING_QH1_SF3D_EXACT_SIX_CONTINUATION_READY",
+  "status": "PRODUCT_NS_V1_QUALITY_HARDENING_QH1_NEXT_CANDIDATE_PREFLIGHT_PENDING",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "Continue the existing pre-case exact-six SF3D CPU smoke attempt. The launcher must first pass its local residue audit, re-verify SF3D/DINOv2/OpenCLIP hashes, and keep Hub/Transformers offline.",
+  "next_governance_action": "Run QH1_HY3D2MINI_ZERO_GENERATION_PREFLIGHT. Prove exact provenance, disk/RAM/runtime closure and CPU/Windows viability before any exact-six generation.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -1132,7 +1132,7 @@
         "first_alternate": "Stable Fast 3D",
         "first_device": "CPU",
         "generation_authorized": true,
-        "next": "CONTINUE_EXISTING_EXACT_SIX_CPU_QUALITY_SMOKE_ATTEMPT",
+        "next": "RUN_HY3D2MINI_ZERO_GENERATION_PREFLIGHT",
         "preflight": {
           "status": "FORMALLY_CLOSED_PASS",
           "verdict": "QH1_SF3D_PREFLIGHT_PASS",
@@ -1143,7 +1143,7 @@
           "generation_attempted": false
         },
         "smoke": {
-          "status": "RUNTIME_CLOSURE_FORMALLY_CLOSED_PASS_CONTINUATION_READY",
+          "status": "FORMALLY_CLOSED_EXECUTION_PASS_QUALITY_FAIL",
           "lock": "research/current/product_north_star_v1/QH1_SF3D_CPU_SMOKE_LOCK.json",
           "design": "governance/docs/PRODUCT_NS_V1_QH1_SF3D_CPU_SMOKE.md",
           "setup_launcher": "ops/windows/product_north_star_v1/qh1_sf3d_cpu_smoke_setup.ps1",
@@ -1158,7 +1158,7 @@
           "setup_generation_attempted": false,
           "checkpoint_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
           "runtime": "Python 3.12.10 / Torch 2.4.0+cpu / torchvision 0.19.0+cpu",
-          "execution_ready": true,
+          "execution_ready": false,
           "runtime_closure": {
             "status": "FORMALLY_CLOSED_PASS",
             "lock": "research/current/product_north_star_v1/QH1_SF3D_RUNTIME_CLOSURE_LOCK.json",
@@ -1190,7 +1190,34 @@
             "case_attempt_count": 0,
             "scientific_result_consumed": false,
             "same_attempt_continuation_eligible": true
-          }
+          },
+          "promoted": false,
+          "final_execution_verdict": "QH1_SF3D_CPU_SMOKE_EXECUTION_PASS",
+          "final_quality_verdict": "QH1_SF3D_CPU_SMOKE_QUALITY_FAIL",
+          "quality_review_result": "evidence/product_north_star_v1/qh1_sf3d_cpu_smoke_quality_review.json",
+          "formal_close": "governance/docs/PRODUCT_NS_V1_QH1_SF3D_FORMAL_CLOSE.md",
+          "review_zip_sha256": "d95cea9fd877e530df9958910266b97f61f9ef967530f13c04589d1b51800b15",
+          "failing_core_clear_improvement_count": 0,
+          "control_preserved_without_unacceptable_regression_count": 1
+        },
+        "status": "OPEN_NEXT_CANDIDATE_SELECTION_COMPLETE",
+        "next_candidate_selection": {
+          "status": "SELECTION_REVIEW_PASS_PREFLIGHT_AUTHORIZED",
+          "result": "evidence/product_north_star_v1/qh1_next_candidate_selection_review.json",
+          "document": "governance/docs/PRODUCT_NS_V1_QH1_NEXT_CANDIDATE_SELECTION_REVIEW.md",
+          "selected_candidate": "Hunyuan3D-2mini base",
+          "source_repository": "Tencent-Hunyuan/Hunyuan3D-2",
+          "source_commit_reviewed": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+          "model_repository": "tencent/Hunyuan3D-2mini",
+          "proposed_model_revision": "f90a0f7df7d5e6f71109cf333f6a95a0ae3194a6",
+          "subfolder": "hunyuan3d-dit-v2-mini",
+          "mechanism_verdict": "PASS_MATERIALLY_DISTINCT",
+          "local_feasibility_verdict": "CONDITIONAL_NOT_KILLED",
+          "preflight_authorized": true,
+          "exact_six_authorized": false,
+          "generation_authorized": false,
+          "xpu_adaptation_authorized": false,
+          "holdout100": "SEALED"
         }
       },
       "qh2": "CHARACTER_CAPABILITY_DEFERRED_UNTIL_QH1",
