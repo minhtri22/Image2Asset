@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_SF3D_RUNTIME_CLOSURE",
+  "event": "OFFLINE_FULL_MODEL_LOAD_DISCOVERED_OPENCLIP_DEPENDENCY",
+  "classification": "RUNTIME_CLOSURE_INCOMPLETE_OPENCLIP_TRANSITIVE_DEPENDENCY",
+  "observed_path": "SF3D.from_pretrained -> image_estimator -> open_clip.create_model_and_transforms -> download_pretrained_from_hf",
+  "requested_repository": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+  "requested_filename": "open_clip_pytorch_model.bin",
+  "network_was_forced_offline": true,
+  "dinov2_local_redirect_reached_past_tokenizer_construction": true,
+  "full_model_constructed": false,
+  "generation_attempted": false,
+  "case_execution_attempted": false,
+  "scientific_effect": "NONE",
+  "holdout100": "SEALED"
+}
