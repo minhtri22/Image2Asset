@@ -502,7 +502,7 @@ def mode_runtime(args) -> int:
         xx, yy, zz = torch.meshgrid(coords, coords, coords, indexing="ij")
         sphere = 0.55 - torch.sqrt(xx * xx + yy * yy + zz * zz)
         mc = MCSurfaceExtractor()
-        mesh = mc(sphere, mc_level=0.0, bounds=1.01, octree_resolution=synth_res - 1)[0]
+        mesh = mc(sphere.unsqueeze(0), mc_level=0.0, bounds=1.01, octree_resolution=synth_res - 1)[0]
         if mesh is None or len(mesh.mesh_v) == 0 or len(mesh.mesh_f) == 0:
             raise RuntimeError("source MCSurfaceExtractor synthetic probe returned empty mesh")
 
