@@ -15,6 +15,12 @@
       "upstream_blob": "73dff311158c2932b1f0cf69a34c1dedfaddb374",
       "finding": "DINOV2SingleImageTokenizer.configure calls Dinov2Model.from_pretrained; default model id is facebook/dinov2-large.",
       "action": "Pin exact DINOv2 revision, materialize config.json + model.safetensors locally, redirect this single call to the local directory."
+    },
+    {
+      "path": "sf3d/models/image_estimator/clip_based_estimator.py",
+      "upstream_blob": "e267c7c7be25cbee73b0655777f7e84dd3992fa7",
+      "finding": "ClipBasedHeadEstimator.configure calls open_clip.create_model_and_transforms(ViT-B-32, pretrained=laion2b_s34b_b79k), which open_clip_torch 2.24.0 resolves to laion/CLIP-ViT-B-32-laion2B-s34B-b79K/open_clip_pytorch_model.bin.",
+      "action": "Pin exact LAION repository revision and checkpoint SHA256; redirect pretrained to the local checkpoint path."
     }
   ],
   "external_runtime_models": [
@@ -28,9 +34,19 @@
       "weight_bytes": 1217522888,
       "weight_sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
       "xet_hash": "14377984bf1cbe0fea804ba125fca8f5575d7fdb55424ca594f8698e41bd25f7"
+    },
+    {
+      "repository": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+      "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+      "files": [
+        "open_clip_pytorch_model.bin"
+      ],
+      "weight_bytes": 605219813,
+      "weight_sha256": "1bd3c7172de5b207ceac554f5ab5266166f3b9baccc9af5989bc801016d080ad",
+      "xet_hash": "ad1203a17ef4d53b418cec05d433c59f2be4d0f25c985da5b66bb64d01ee0a1e"
     }
   ],
-  "conclusion": "One unresolved transitive remote model dependency exists on the locked SF3D construction path: facebook/dinov2-large. No additional executable core from_pretrained call was found after excluding examples/documentation.",
+  "conclusion": "Two transitive remote model dependencies are present on the locked SF3D construction path: facebook/dinov2-large and LAION OpenCLIP ViT-B-32. Both must be materialized and redirected locally before offline full-model construction can PASS.",
   "generation_attempted": false,
   "holdout100": "SEALED"
 }
