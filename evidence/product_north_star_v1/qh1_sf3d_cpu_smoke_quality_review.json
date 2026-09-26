@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_CORE_RECONSTRUCTION_UPLIFT",
+  "candidate": "Stable Fast 3D",
+  "candidate_source_commit": "ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2",
+  "candidate_model_revision": "f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778",
+  "review_zip_sha256": "d95cea9fd877e530df9958910266b97f61f9ef967530f13c04589d1b51800b15",
+  "execution": {
+    "verdict": "PASS",
+    "generation_success_count": 6,
+    "generation_failed_count": 0,
+    "glb_load_success_count": 6,
+    "exact_case_count": 6,
+    "holdout100": "SEALED"
+  },
+  "manual_matched_view_review": {
+    "modality": "manual visual review of source + matched incumbent/SF3D neutral views",
+    "cases": [
+      {
+        "slot_id": "E01_WINDEX_BOTTLE",
+        "role": "FAILING_CORE",
+        "incumbent": "NOT_USABLE",
+        "sf3d": "NOT_USABLE",
+        "dominant_defect": "GLOBAL_SHAPE",
+        "visual_improvement": "NEUTRAL",
+        "notes": "One view is more bottle-like, but severe depth/global-form collapse and disconnected/fragmented sprayer/body remain; no clear product uplift."
+      },
+      {
+        "slot_id": "E03_FORK",
+        "role": "FAILING_CORE",
+        "incumbent": "NOT_USABLE",
+        "sf3d": "NOT_USABLE",
+        "dominant_defect": "THIN_STRUCTURE",
+        "visual_improvement": "NEUTRAL",
+        "notes": "Thin fork structure and tines are not preserved; output collapses to stem/fragments across matched views."
+      },
+      {
+        "slot_id": "E04_PADLOCK",
+        "role": "FAILING_CORE",
+        "incumbent": "NOT_USABLE",
+        "sf3d": "NOT_USABLE",
+        "dominant_defect": "HOLE_CAVITY",
+        "visual_improvement": "REGRESSED",
+        "notes": "Padlock shackle/cavity/body relation is lost; output is flatter and less structurally faithful."
+      },
+      {
+        "slot_id": "E07_CHAIN",
+        "role": "FAILING_CORE",
+        "incumbent": "NOT_USABLE",
+        "sf3d": "NOT_USABLE",
+        "dominant_defect": "LINKED_THIN_STRUCTURE",
+        "visual_improvement": "REGRESSED",
+        "notes": "Linked topology is not recovered; chain collapses toward slab/rod-like geometry."
+      },
+      {
+        "slot_id": "E05_ADJUSTABLE_WRENCH",
+        "role": "CONTROL",
+        "incumbent": "USABLE_WITH_MINOR_DEFECTS",
+        "sf3d": "NOT_USABLE",
+        "dominant_defect": "GLOBAL_SHAPE",
+        "visual_improvement": "REGRESSED",
+        "notes": "Control degrades from recognizable wrench geometry to flattened/poorly recognizable geometry; unacceptable control regression."
+      },
+      {
+        "slot_id": "E02_FOAM_BRICK",
+        "role": "CONTROL",
+        "incumbent": "USABLE",
+        "sf3d": "USABLE_WITH_MINOR_DEFECTS",
+        "dominant_defect": "MINOR_SHAPE_PROPORTION",
+        "visual_improvement": "NEUTRAL",
+        "notes": "Simple block-like geometry remains usable, but there is no clear quality uplift over incumbent."
+      }
+    ],
+    "failing_core_clear_improvement_count": 0,
+    "failing_core_count": 4,
+    "control_preserved_without_unacceptable_regression_count": 1,
+    "control_count": 2
+  },
+  "adjudication": {
+    "execution_verdict": "QH1_SF3D_CPU_SMOKE_EXECUTION_PASS",
+    "quality_verdict": "QH1_SF3D_CPU_SMOKE_QUALITY_FAIL",
+    "promotion": "NOT_PROMOTED",
+    "candidate_status": "FORMALLY_CLOSED",
+    "qh1_status": "REMAINS_OPEN",
+    "rationale": "No failing-core case shows clear visible uplift, and one incumbent-usable control regresses to NOT_USABLE."
+  },
+  "boundaries": {
+    "no_retraining": true,
+    "no_same_plane_rescue": true,
+    "no_xpu_port_after_quality_fail": true,
+    "qh2_qh3_qh4_remain_closed": true,
+    "holdout100": "SEALED"
+  }
+}
