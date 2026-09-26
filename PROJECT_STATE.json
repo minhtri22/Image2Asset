@@ -1,7 +1,7 @@
 {
   "project": "Image2Asset",
   "repository_governance": "LEAN_RESEARCH_GOVERNANCE",
-  "status": "PRODUCT_NS_V1_QUALITY_HARDENING_QH1_NEXT_CANDIDATE_PREFLIGHT_PENDING",
+  "status": "PRODUCT_NS_V1_QUALITY_HARDENING_QH1_HY3D2MINI_PREFLIGHT_PACKAGE_READY",
   "scientific_checkpoint": {
     "stage": "R2.10-D3-A3.5",
     "expected_verdict": "D3_A3_ZERO_REVIEW_QA_PASS",
@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "Run QH1_HY3D2MINI_ZERO_GENERATION_PREFLIGHT. Prove exact provenance, disk/RAM/runtime closure and CPU/Windows viability before any exact-six generation.",
+  "next_governance_action": "Run the local QH1_HY3D2MINI_ZERO_GENERATION_PREFLIGHT. Do not open exact-six unless the returned local evidence is QH1_HY3D2MINI_PREFLIGHT_PASS and is formally closed.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -1132,7 +1132,7 @@
         "first_alternate": "Stable Fast 3D",
         "first_device": "CPU",
         "generation_authorized": true,
-        "next": "RUN_HY3D2MINI_ZERO_GENERATION_PREFLIGHT",
+        "next": "RUN_LOCAL_QH1_HY3D2MINI_ZERO_GENERATION_PREFLIGHT",
         "preflight": {
           "status": "FORMALLY_CLOSED_PASS",
           "verdict": "QH1_SF3D_PREFLIGHT_PASS",
@@ -1217,7 +1217,14 @@
           "exact_six_authorized": false,
           "generation_authorized": false,
           "xpu_adaptation_authorized": false,
-          "holdout100": "SEALED"
+          "holdout100": "SEALED",
+          "preflight_status": "PACKAGE_READY_LOCAL_EXECUTION_PENDING",
+          "preflight_lock": "research/current/product_north_star_v1/QH1_HY3D2MINI_PREFLIGHT_LOCK.json",
+          "preflight_launcher": "ops/windows/product_north_star_v1/qh1_hy3d2mini_preflight.ps1",
+          "preflight_probe": "research/current/product_north_star_v1/qh1_hy3d2mini_preflight_probe.py",
+          "preflight_evidence": "evidence/product_north_star_v1/qh1_hy3d2mini_preflight.json",
+          "quality_generation_authorized": false,
+          "xpu_authorized": false
         }
       },
       "qh2": "CHARACTER_CAPABILITY_DEFERRED_UNTIL_QH1",
