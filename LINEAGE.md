@@ -910,3 +910,64 @@ Product consequence:
 - no XPU adaptation is justified before visible CPU quality uplift;
 - QH2 character capability, QH3 routing and QH4 runtime optimization remain closed until QH1 is adjudicated.
 
+
+
+---
+
+## 2026-09-26 — QH1 Stable Fast 3D exact-six final review
+
+Question / stage:
+
+Does the locked SF3D CPU endpoint visibly improve the exact four failing-core cases versus reuse-only TripoSR while preserving the two controls?
+
+Observed result:
+
+- exact-six generation completed: 6/6;
+- GLB reload completed: 6/6;
+- review package completed;
+- matched-view manual review found **0/4 clear failing-core improvements**;
+- Windex Bottle remained NOT_USABLE with severe global/depth collapse;
+- Fork remained NOT_USABLE with thin-structure collapse;
+- Padlock remained NOT_USABLE and regressed in cavity/shackle structure;
+- Chain remained NOT_USABLE and regressed in linked structure;
+- Adjustable Wrench control regressed from USABLE_WITH_MINOR_DEFECTS to NOT_USABLE;
+- Foam Brick remained usable enough but showed no clear uplift;
+- Holdout100 remained SEALED.
+
+Result: **EXECUTION PASS / QUALITY FAIL**
+
+Scientific / product consequence:
+
+- the locked SF3D endpoint is **NOT PROMOTED**;
+- the SF3D candidate branch is formally closed;
+- no same-candidate tuning/rescue is authorized without a new mechanism-level reason;
+- QH1 remains open for a mechanism-distinct next candidate;
+- QH2/QH3/QH4 remain closed.
+
+---
+
+## 2026-09-26 — QH1 next-candidate selection review
+
+Question / stage:
+
+After SF3D quality failure, is Hunyuan3D-2 / Hunyuan3D-2mini sufficiently different in mechanism and locally plausible to justify another bounded preflight?
+
+Observed result:
+
+- official Hunyuan3D-2mini shape path uses a configured DINOv2 conditioner, Hunyuan3D DiT, iterative flow matching, ShapeVAE decoding and volume/surface extraction;
+- this is materially different from the already-tested direct reconstruction endpoints;
+- the base mini model is selected ahead of the full model and distilled Fast/Turbo variants for the first boundary test;
+- reviewed source exposes device/dtype routing and CPU/MPS-aware mesh-extraction handling;
+- upstream examples remain CUDA/fp16-first, so Windows CPU feasibility and runtime cost are not yet proven;
+- exact base mini safetensors is ~3.82 GB, permitting bounded exact-file acquisition rather than downloading the full model repository;
+- Holdout100 remained SEALED and no model was downloaded or executed in this selection review.
+
+Result: **PASS FOR PREFLIGHT / LOCAL FEASIBILITY CONDITIONAL**
+
+Scientific / product consequence:
+
+- select **Hunyuan3D-2mini base** as the next QH1 candidate;
+- authorize zero-generation local preflight only;
+- exact-six generation remains unauthorized;
+- kill at preflight if CPU/Windows/runtime-capacity viability fails;
+- no XPU adaptation before CPU feasibility and quality evidence.
