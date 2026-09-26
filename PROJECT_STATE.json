@@ -10,7 +10,7 @@
     "required_checks_passed": 15,
     "required_checks_failed": 0
   },
-  "next_governance_action": "Run QH1 SF3D runtime-closure qualification: pin/materialize facebook/dinov2-large locally and prove full SF3D model construction on CPU with Hugging Face/Transformers offline. Only after PASS may the existing pre-case exact-six attempt continue.",
+  "next_governance_action": "Rerun QH1 SF3D runtime closure with both DINOv2 and OpenCLIP pinned locally. Require full SF3D model construction on CPU with Hub/Transformers offline before continuing the existing pre-case exact-six attempt.",
   "next_scientific_gate": null,
   "scientific_execution_authorized": false,
   "holdout100": "SEALED",
@@ -1132,7 +1132,7 @@
         "first_alternate": "Stable Fast 3D",
         "first_device": "CPU",
         "generation_authorized": true,
-        "next": "RUN_SF3D_RUNTIME_CLOSURE_OFFLINE_FULL_MODEL_LOAD",
+        "next": "RERUN_SF3D_RUNTIME_CLOSURE_WITH_DINOV2_AND_OPENCLIP_LOCAL",
         "preflight": {
           "status": "FORMALLY_CLOSED_PASS",
           "verdict": "QH1_SF3D_PREFLIGHT_PASS",
@@ -1160,14 +1160,18 @@
           "runtime": "Python 3.12.10 / Torch 2.4.0+cpu / torchvision 0.19.0+cpu",
           "execution_ready": false,
           "runtime_closure": {
-            "status": "LOCAL_EXECUTION_PENDING",
+            "status": "LOCAL_EXECUTION_PENDING_OPENCLIP_ADDED",
             "lock": "research/current/product_north_star_v1/QH1_SF3D_RUNTIME_CLOSURE_LOCK.json",
             "launcher": "ops/windows/product_north_star_v1/qh1_sf3d_runtime_closure.ps1",
             "evidence": "evidence/product_north_star_v1/qh1_sf3d_runtime_closure.json",
             "dinov2_repository": "facebook/dinov2-large",
             "dinov2_revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
             "offline_full_model_load_required": true,
-            "generation_attempted": false
+            "generation_attempted": false,
+            "openclip_repository": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+            "openclip_revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+            "openclip_weight_sha256": "1bd3c7172de5b207ceac554f5ab5266166f3b9baccc9af5989bc801016d080ad",
+            "last_failure_classification": "RUNTIME_CLOSURE_INCOMPLETE_OPENCLIP_TRANSITIVE_DEPENDENCY"
           },
           "pre_case_failure": {
             "classification": "PRE_CASE_TRANSITIVE_RUNTIME_DEPENDENCY_CLOSURE_FAILURE",
