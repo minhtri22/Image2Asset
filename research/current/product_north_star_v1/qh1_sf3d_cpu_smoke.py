@@ -59,6 +59,11 @@ def generate(args)->int:
     weights=model_dir/"model.safetensors"
     require(weights.is_file(),"locked model.safetensors missing")
     require(weights.stat().st_size==int(lock["candidate"]["model_checkpoint_bytes"]),"checkpoint byte-size drift")
+    actual_checkpoint_sha256=sha256_file(weights)
+    require(
+        actual_checkpoint_sha256==lock["candidate"]["model_checkpoint_sha256"],
+        f"checkpoint SHA256 drift: {actual_checkpoint_sha256}",
+    )
 
     os.environ["SF3D_USE_CPU"]="1"
     os.environ["CUDA_VISIBLE_DEVICES"]=""
@@ -134,6 +139,7 @@ def generate(args)->int:
     result={
       "schema_version":1,"stage":"QH1_SF3D_CPU_SMOKE_GENERATION","status":"COMPLETE",
       "device":"cpu","model_load_seconds":model_load_s,"model_revision":lock["candidate"]["model_revision"],
+      "checkpoint_sha256":actual_checkpoint_sha256,
       "preprocessing":{"rembg_model":pre["rembg_model"],"rembg_model_md5":pre["rembg_model_md5"],"providers":pre["providers"],"u2net_home":u2home},
       "source_commit":lock["candidate"]["source_commit"],"cases":rows,
       "success_count":sum(1 for r in rows if r["success"]),"failed_count":sum(1 for r in rows if not r["success"]),

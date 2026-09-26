@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "project": "Image2Asset",
+  "stage": "QH1_CORE_RECONSTRUCTION_UPLIFT",
+  "step": "SF3D_CPU_SMOKE_SETUP",
+  "timestamp_utc": "2026-09-26T02:48:24.1046640Z",
+  "verdict": "QH1_SF3D_CPU_SMOKE_SETUP_PASS",
+  "source_commit": "ff21fc491b4dc5314bf6734c7c0dabd86b5f5bb2",
+  "model_repository": "stabilityai/stable-fast-3d",
+  "model_revision": "f0c9a8ffd62cb1bbc8a7a53c9f87a0be1b6be778",
+  "checkpoint_bytes": 4024289892,
+  "checkpoint_sha256": "a3416e1cf654e7d4f5e75f116cec2c3f0a14501a77d30c2f6068bbda178de388",
+  "model_download_strategy": "DIRECT_IMMUTABLE_RESOLVE_RANGE_RESUME",
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.4.0+cpu",
+    "torchvision": "0.19.0+cpu",
+    "torch_cuda_build": null,
+    "cuda_available": false,
+    "sf3d_import": "PASS"
+  },
+  "compatibility": {
+    "gpytoolbox_installed": false,
+    "remesh_option": "none",
+    "texture_baker_import": "PASS",
+    "uv_unwrapper_import": "PASS",
+    "rembg_model": "u2net",
+    "rembg_provider": "CPUExecutionProvider",
+    "rembg_md5": "60024c5c889badc19c04ad937298a77b",
+    "rembg_sha256": "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491"
+  },
+  "boundaries": {
+    "generation_attempted": false,
+    "sf3d_model_loaded_for_inference": false,
+    "holdout100": "SEALED"
+  },
+  "consequence": "EXACT_SIX_CPU_QUALITY_SMOKE_EXECUTION_READY"
+}
