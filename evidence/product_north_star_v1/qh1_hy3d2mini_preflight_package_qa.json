@@ -26,9 +26,13 @@
     "source_mc_wrapper": true,
     "peak_rss": true,
     "exact_six_projection": true,
-    "pass_requires_formal_close": true
+    "pass_requires_formal_close": true,
+    "synthetic_source_mc_batch_dimension": true
   },
   "open_findings": 0,
   "generation_attempted": false,
-  "holdout100": "SEALED"
+  "holdout100": "SEALED",
+  "final_audit_head": "359e949ac0c24ad93ff040274c6a989a0e97b069",
+  "probe_git_blob_sha": "668a5e271f912199cea1116b735832888ad59c2b",
+  "final_static_audit": "PASS"
 }
